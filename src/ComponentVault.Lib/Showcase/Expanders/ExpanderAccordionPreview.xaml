@@ -13,7 +13,7 @@
             <Setter Property="VerticalOptions" Value="Center" />
         </Style>
         <Style x:Key="FaqAnswer" TargetType="Label" BasedOn="{StaticResource BodyMuted}">
-            <Setter Property="Padding" Value="18,0,18,18" />
+            <Setter Property="Padding" Value="18,10,18,18" />
         </Style>
     </ContentView.Resources>
 

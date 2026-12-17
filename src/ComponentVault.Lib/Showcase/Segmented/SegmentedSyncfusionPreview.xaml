@@ -13,10 +13,11 @@
               Pílula preenchida na cor de destaque sobre um trilho só, sem contorno. VisibleSegmentsCount igual ao
               número de itens faz os segmentos dividirem a largura (sem ele, cada um tem largura fixa e o controle
               fica centralizado).
+              Os itens e o escolhido vêm do code-behind: no Android, o x:Array de SfSegmentItem no XAML não monta
+              (NullReferenceException), e o SelectedIndex precisa dos itens já postos.
             -->
             <seg:SfSegmentedControl x:Name="PeriodSegments"
                                     VisibleSegmentsCount="4"
-                                    SelectedIndex="1"
                                     SegmentHeight="40"
                                     CornerRadius="20"
                                     SegmentCornerRadius="16"
@@ -33,14 +34,6 @@
                                                     Background="{StaticResource Accent}"
                                                     TextColor="{StaticResource OnAccent}" />
                 </seg:SfSegmentedControl.SelectionIndicatorSettings>
-                <seg:SfSegmentedControl.ItemsSource>
-                    <x:Array Type="{x:Type seg:SfSegmentItem}">
-                        <seg:SfSegmentItem Text="Dia" />
-                        <seg:SfSegmentItem Text="Semana" />
-                        <seg:SfSegmentItem Text="Mês" />
-                        <seg:SfSegmentItem Text="Ano" />
-                    </x:Array>
-                </seg:SfSegmentedControl.ItemsSource>
             </seg:SfSegmentedControl>
 
             <Label x:Name="PeriodLabel" Style="{StaticResource BodyMuted}" Text="Mostrando a semana atual." />
@@ -48,7 +41,6 @@
             <!-- Sublinhado: a mesma lib, só trocando o posicionamento do indicador. -->
             <seg:SfSegmentedControl x:Name="SectionSegments"
                                     VisibleSegmentsCount="3"
-                                    SelectedIndex="0"
                                     SegmentHeight="40"
                                     CornerRadius="0"
                                     StrokeThickness="0"
@@ -63,13 +55,6 @@
                                                     StrokeThickness="2"
                                                     TextColor="{DynamicResource Ink}" />
                 </seg:SfSegmentedControl.SelectionIndicatorSettings>
-                <seg:SfSegmentedControl.ItemsSource>
-                    <x:Array Type="{x:Type seg:SfSegmentItem}">
-                        <seg:SfSegmentItem Text="Visão geral" />
-                        <seg:SfSegmentItem Text="Atividade" />
-                        <seg:SfSegmentItem Text="Membros" />
-                    </x:Array>
-                </seg:SfSegmentedControl.ItemsSource>
             </seg:SfSegmentedControl>
 
         </VerticalStackLayout>

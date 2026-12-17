@@ -24,13 +24,29 @@ public class AmbientBackground : AbsoluteLayout
     private readonly StarField _field = new();
     private double _intensity = 1;
 
+    // No celular o desenho é mais leve: metade dos quadros e das estrelas. O fluxo é lento (42s por
+    // volta), então ninguém nota a diferença, e a rolagem do conteúdo ganha folga.
+    private static readonly bool IsMobile = OperatingSystem.IsAndroid();
+    private static readonly int FrameStep = IsMobile ? 2 : 1;
+
+    private double _time;
+    private bool _pageVisible = true;
+    private bool _windowActive = true;
+    private Page? _page;
+    private Window? _window;
+
     /// <param name="View">A mancha.</param>
+    /// <param name="Area">Área da mancha, proporcional à página (x, y, largura, altura).</param>
     /// <param name="BrushKey">Chave do pincel radial na paleta.</param>
     /// <param name="Fx">Voltas no eixo X por ciclo.</param>
     /// <param name="Fy">Voltas no eixo Y por ciclo.</param>
     /// <param name="Phase">Defasagem, para as manchas não andarem juntas.</param>
     /// <param name="Spin">Sentido e velocidade do giro (voltas por ciclo).</param>
-    private sealed record Blob(Grid View, string BrushKey, int Fx, int Fy, double Phase, int Spin);
+    private sealed record Blob(Grid View, Rect Area, string BrushKey, int Fx, int Fy, double Phase, int Spin)
+    {
+        /// <summary>Quanto esticar na vertical o quadrado da mancha para ela ocupar a área toda.</summary>
+        public double Stretch { get; set; } = 1;
+    }
 
     public AmbientBackground()
     {
@@ -41,11 +57,11 @@ public class AmbientBackground : AbsoluteLayout
         // Posição e tamanho proporcionais à página: x, y, largura, altura.
         _blobs =
         [
-            new(Spot(new Rect(-0.2, -0.25, 0.9, 0.8)), "AmbientBlue", 1, 2, 0.0, 1),
-            new(Spot(new Rect(1.2, 0.2, 0.75, 0.7)), "AmbientTeal", 2, 1, 2.1, -1),
-            new(Spot(new Rect(0.3, 1.25, 0.95, 0.75)), "AmbientRose", 1, 3, 4.2, 1),
+            new(Spot(), new Rect(-0.2, -0.25, 0.9, 0.8), "AmbientBlue", 1, 2, 0.0, 1),
+            new(Spot(), new Rect(1.2, 0.2, 0.75, 0.7), "AmbientTeal", 2, 1, 2.1, -1),
+            new(Spot(), new Rect(0.3, 1.25, 0.95, 0.75), "AmbientRose", 1, 3, 4.2, 1),
             // Quarta mancha, menor, que atravessa o meio e mistura as outras.
-            new(Spot(new Rect(0.55, 0.45, 0.6, 0.55)), "AmbientTeal", 3, 2, 1.0, -1),
+            new(Spot(), new Rect(0.55, 0.45, 0.6, 0.55), "AmbientTeal", 3, 2, 1.0, -1),
         ];
 
         // As estrelas ficam por cima da nebulosa. O quadro é maior que a página (diagonal),
@@ -55,27 +71,48 @@ public class AmbientBackground : AbsoluteLayout
         SetLayoutBounds((IView)_stars, new Rect(0.5, 0.5, 1.6, 1.6));
         Add(_stars);
 
+        SizeChanged += (_, _) => PlaceBlobs();
+
         Loaded += (_, _) =>
         {
+            ThemeColors.PaletteChanged -= OnPaletteChanged;
             ThemeColors.PaletteChanged += OnPaletteChanged;
             Paint();
-            StartFlow();
+            WatchVisibility();
+            UpdateFlow();
         };
         Unloaded += (_, _) =>
         {
             ThemeColors.PaletteChanged -= OnPaletteChanged;
+            UnwatchVisibility();
             this.AbortAnimation(FlowAnimation);
         };
     }
 
-    private Grid Spot(Rect bounds)
+    private Grid Spot()
     {
         // Grid aceita pincel no Background; BoxView pinta só a Color e ignora o degradê.
         var blob = new Grid { InputTransparent = true };
-        SetLayoutFlags((IView)blob, AbsoluteLayoutFlags.All);
-        SetLayoutBounds((IView)blob, bounds);
         Add(blob);
         return blob;
+    }
+
+    // A mancha é um quadrado esticado na vertical por ScaleY, e não um retângulo: no Android o raio
+    // do degradê radial é medido pelo lado MAIOR, então num retângulo ele passava do lado menor e a
+    // luz terminava numa borda reta. No quadrado, o degradê some antes da borda nas duas plataformas.
+    private void PlaceBlobs()
+    {
+        if (Width <= 0 || Height <= 0) return;
+        foreach (var blob in _blobs)
+        {
+            var (side, height) = (blob.Area.Width * Width, blob.Area.Height * Height);
+            // Mesma conta da posição proporcional do AbsoluteLayout: a fração é do espaço que sobra.
+            var centerX = (Width - side) * blob.Area.X + side / 2;
+            var centerY = (Height - height) * blob.Area.Y + height / 2;
+            SetLayoutBounds((IView)blob.View, new Rect(centerX - side / 2, centerY - side / 2, side, side));
+            blob.Stretch = height / side;
+        }
+        Pose(_time);
     }
 
     private void OnPaletteChanged(object? sender, AppThemeChangedEventArgs e) => Paint();
@@ -114,36 +151,96 @@ public class AmbientBackground : AbsoluteLayout
         return copy;
     }
 
+    // O fundo só se move quando alguém o vê: a página coberta por outra e o app em segundo plano
+    // param a animação, e ela continua de onde estava ao voltar.
+    private void WatchVisibility()
+    {
+        UnwatchVisibility();
+        for (Element? current = Parent; current is not null && _page is null; current = current.Parent) _page = current as Page;
+        if (_page is not null)
+        {
+            _page.Appearing += OnPageAppearing;
+            _page.Disappearing += OnPageDisappearing;
+        }
+
+        _window = Window;
+        if (_window is not null)
+        {
+            _window.Resumed += OnWindowResumed;
+            _window.Stopped += OnWindowStopped;
+        }
+
+        _pageVisible = _windowActive = true;
+    }
+
+    private void UnwatchVisibility()
+    {
+        if (_page is not null)
+        {
+            _page.Appearing -= OnPageAppearing;
+            _page.Disappearing -= OnPageDisappearing;
+        }
+        if (_window is not null)
+        {
+            _window.Resumed -= OnWindowResumed;
+            _window.Stopped -= OnWindowStopped;
+        }
+        _page = null;
+        _window = null;
+    }
+
+    private void OnPageAppearing(object? sender, EventArgs e) { _pageVisible = true; UpdateFlow(); }
+
+    private void OnPageDisappearing(object? sender, EventArgs e) { _pageVisible = false; UpdateFlow(); }
+
+    private void OnWindowResumed(object? sender, EventArgs e) { _windowActive = true; UpdateFlow(); }
+
+    private void OnWindowStopped(object? sender, EventArgs e) { _windowActive = false; UpdateFlow(); }
+
+    private void UpdateFlow()
+    {
+        var shouldFlow = IsLoaded && _pageVisible && _windowActive;
+        if (!shouldFlow) this.AbortAnimation(FlowAnimation);
+        else if (!this.AnimationIsRunning(FlowAnimation)) StartFlow();
+    }
+
     private void StartFlow()
     {
-        this.AbortAnimation(FlowAnimation);
         var frame = 0;
+        var start = _time;
         var flow = new Animation(t =>
         {
-            var angle = t * Math.PI * 2;
-            var k = _intensity;
-            // Translation, Scale e Rotation mexem só no desenho: nenhum quadro dispara layout.
-            foreach (var b in _blobs)
-            {
-                var p = b.Phase;
-                b.View.TranslationX = Math.Sin(angle * b.Fx + p) * Width * 0.16 * k;
-                b.View.TranslationY = Math.Cos(angle * b.Fy + p * 1.3) * Height * 0.14 * k;
-                // Escalas fora de fase em X e Y: a mancha "respira" e se alonga como uma gota.
-                b.View.ScaleX = 1 + Math.Sin(angle * 2 + p) * 0.22 * k;
-                b.View.ScaleY = 1 + Math.Cos(angle * 3 + p * 0.7) * 0.18 * k;
-                b.View.Rotation = (t * 360 * b.Spin + p * 57.3) % 360;
-            }
+            frame++;
+            if (frame % FrameStep != 0) return;
+            _time = (start + t) % 1;
+            Pose(_time);
 
-            if (_stars.IsVisible)
-            {
-                // A galáxia dá 1/8 de volta por ciclo: perceptível só para quem repara.
-                _stars.Rotation = t * 45;
-                _field.Time = t;
-                // O brilho das estrelas muda devagar: redesenhar a cada 2 quadros basta.
-                if (++frame % 2 == 0) _stars.Invalidate();
-            }
+            // O brilho das estrelas muda devagar: redesenhar a cada 2 poses basta.
+            if (_stars.IsVisible && frame % (FrameStep * 2) == 0) _stars.Invalidate();
         });
         flow.Commit(this, FlowAnimation, rate: 16, length: CycleMs, easing: Easing.Linear, repeat: () => true);
+    }
+
+    private void Pose(double t)
+    {
+        var angle = t * Math.PI * 2;
+        var k = _intensity;
+        // Translation, Scale e Rotation mexem só no desenho: nenhum quadro dispara layout.
+        foreach (var b in _blobs)
+        {
+            var p = b.Phase;
+            b.View.TranslationX = Math.Sin(angle * b.Fx + p) * Width * 0.16 * k;
+            b.View.TranslationY = Math.Cos(angle * b.Fy + p * 1.3) * Height * 0.14 * k;
+            // Escalas fora de fase em X e Y: a mancha "respira" e se alonga como uma gota.
+            b.View.ScaleX = 1 + Math.Sin(angle * 2 + p) * 0.22 * k;
+            b.View.ScaleY = (1 + Math.Cos(angle * 3 + p * 0.7) * 0.18 * k) * b.Stretch;
+            b.View.Rotation = (t * 360 * b.Spin + p * 57.3) % 360;
+        }
+
+        if (!_stars.IsVisible) return;
+        // A galáxia dá 1/8 de volta por ciclo: perceptível só para quem repara.
+        _stars.Rotation = t * 45;
+        _field.Time = t;
     }
 
     /// <summary>Estrelas em posições fixas (semente constante), cada uma piscando no seu ritmo.</summary>
@@ -157,7 +254,7 @@ public class AmbientBackground : AbsoluteLayout
         public StarField()
         {
             var random = new Random(7);
-            _stars = new (float, float, float, float, int, bool)[140];
+            _stars = new (float, float, float, float, int, bool)[IsMobile ? 70 : 140];
             for (var i = 0; i < _stars.Length; i++)
             {
                 // Poucas estrelas grandes, muitas pequenas.

@@ -1,6 +1,8 @@
 # Roadmap
 
-O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 26/11/2026: 30 componentes e 63 variantes, 3 temas, barra flutuante de navegação e tema, build Release do Windows sem avisos e 63 testes passando.
+O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 17/12/2026: 33 componentes e 128 variantes, 3 temas, rodando no Windows e no Android (emulador), builds Release dos dois sem avisos e 69 testes passando.
+
+**Prioridade atual (decisão do dono em 17/12/2026): o mobile.** Corrigir e otimizar o Android em aspecto geral antes de voltar aos outros itens deste roadmap.
 
 ## Feito em 26/11/2026
 
@@ -28,16 +30,45 @@ O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 26/11
   - uma cor por nível (Base aço, Estilizado Cayenne, Custom verde-água, Biblioteca Amber Flame);
   - fundo de galáxia animado: manchas de luz que fluem como líquido e estrelas que piscam, mais forte no Vidro.
 
+## Feito em 17/12/2026: primeira rodada no Android
+
+Primeira execução no Android (emulador Pixel 7, API 36). As 128 variantes abriram e trocaram de tema sem cair nem travar.
+
+- **Travamento ao trocar o tema:** com a aba Código montada (mesmo escondida), a troca levava 40 s e o Android oferecia fechar o app. Agora leva menos de 1 s. A aba Código e o modo Apresentar só montam o conteúdo quando aparecem.
+- **Fundo animado:** as manchas tinham bordas retas no Android. No celular ele desenha metade dos quadros e das estrelas, e para quando a página fica coberta ou o app vai para segundo plano. Em Release: CPU com a Home parada caiu de 27% para 15% de um núcleo, e a abertura de 3,7–5,3 s para 3,0–3,3 s.
+- **Sistema:** ícones da barra de status legíveis no tema Claro e fim do clarão branco entre uma tela e outra.
+- **Disposição no celular:**
+  - seletor de nível e filtros do Catálogo com seta e esmaecimento quando há mais opções (`OverflowScroller`), rolando até o nível escolhido;
+  - Apresentar na linha do voltar, liberando espaço no Detalhe;
+  - conteúdo rolando por baixo da barra inferior, com esmaecimento (`DockScrim`);
+  - modo Apresentar com rolagem para componentes altos e título que não sai da tela;
+  - Home com uma linha por nível no exemplo do Switch.
+- **Componentes:** Segmented do Syncfusion não montava no Android (lista de itens no XAML); ícone cortado no Picker Estilizado; texto cortado no Sharpnado; linhas cortadas em Button, Chips, Popup e Progress do Syncfusion; legendas minúsculas no Microcharts; primeiro card do Carousel desalinhado; fundo cinza no Accordion; textos que falavam em "clique" no celular.
+- **Bibliotecas e tema:** Syncfusion, UraniumUI e Sharpnado não acompanhavam a troca de tema ao vivo (texto escuro sobre fundo escuro). Os previews de biblioteca são montados de novo quando a paleta muda.
+- **Datas em português** mesmo com o aparelho em outro idioma.
+- **Desenvolvimento:** link direto no Android sem reiniciar o app, com aviso de tela pronta no log (ver AGENTS).
+
 ## 1. Verificação pendente
 
-- [ ] **Barra inferior com clique** (faixa compacta): troca de seção e o seletor de temas que substitui a barra.
-- [ ] **Fundo animado no Android:** conferir a fluidez e o consumo de bateria das manchas e das estrelas. Se pesar, baixar a taxa de quadros ou desligar as estrelas no celular.
+### Mobile (prioridade)
+
+- [ ] **Aparelho físico.** O emulador usa uma GPU traduzida, e o tempo de quadro (~23 ms) não mudou com as otimizações. Medir fluidez e bateria num Android de verdade, de preferência modesto.
+- [ ] **Gestos com o dedo:** arrastar a folha inferior, a roda, a faixa de dias, o `SwipeRow`, o card que vira e o segurar para confirmar. A varredura só abriu as telas, e o deslizar da lista foi o único gesto testado.
+- [ ] **Abertura em 3 s:** ainda dá para ganhar. Medir por etapa (fontes, SkiaSharp, bibliotecas, primeira página) antes de mexer.
+- [ ] **Fonte grande do sistema** (acessibilidade) e **celular deitado**.
+- [ ] **Teclado sobre os campos** em formulários longos (Entry Estilizado e Custom).
+- [ ] **Modo Apresentar:** com o componente mais alto que a tela, deslizar para os lados sobre ele rola em vez de trocar o nível; só os botões e as laterais trocam.
+
+### Geral
+
+- [x] ~~Barra inferior com clique~~ (17/12/2026, no emulador): troca de seção e o seletor de temas.
+- [x] ~~Fundo animado no Android~~ (17/12/2026): metade dos quadros e das estrelas no celular, e pausa fora da tela. Falta medir a bateria num aparelho físico.
 - [x] ~~**Faixa da barra de título no Windows**~~: feito em 28/11/2026. A barra ficou transparente e a página passa por baixo dela (`TitleBarOverlay`), então o fundo animado vai até o topo da janela. Conferido por captura nos três temas, no celular e no modo Apresentar. Falta arrastar a janela pela barra à mão.
 - [x] ~~Revisar os níveis Estilizado lado a lado com o Base~~ (27/11/2026): campos preenchidos (`FieldFrame` + `FieldFrames.Apply`), ícones e força da senha no Entry, ícone que acompanha a escolha no Picker, barra de formatação no Editor, ícones e valor em pílula no Slider, envio já em andamento no Progress, grade de cards clicáveis no Card. Os previews ocupam a largura toda do card.
 
 O que foi escrito, mas ainda não rodou de ponta a ponta.
 
-- [ ] **Android em execução.** O build Android completo não coube no disco (sobram cerca de 2 GB). Liberar espaço e rodar no emulador: fontes, os 3 temas, o `AmbientBackground` e os mappers `Borderless*` (Background nulo).
+- [x] ~~Android em execução~~ (17/12/2026): fontes, os 3 temas, o `AmbientBackground` e os campos sem borda conferidos no emulador.
 - [x] ~~Componentes de biblioteca nos 3 temas~~ (varredura por captura em 27/11/2026: UraniumUI, Sharpnado, LiveCharts, Toolkit, MauiIcons, Carousel e Glass; correções testadas pelo dono no Windows). Achados e corrigidos:
   - LiveCharts com fundo preto sólido no Escuro e no Vidro, fonte do sistema nos eixos, total errado (1.284 em vez de 1.176), rosca com fatias em preto e branco e card dentro de card. O preview foi refeito: painel único, fundo transparente, mês atual em destaque, meta tracejada, rosca em tons de azul com o total no meio e legenda em XAML. A fonte do app vale para todos os gráficos (`HasTextSettings` em `UseVaultDesignSystem`).
   - Campos da UraniumUI (Entry, Picker e DatePicker) encolhidos ao tamanho do texto de exemplo: agora 440 px no desktop e largura total no celular.
@@ -52,7 +83,7 @@ O que foi escrito, mas ainda não rodou de ponta a ponta.
   - [ ] o copiar código
   - [ ] a busca e os filtros
 - [x] ~~Barra flutuante com cliques reais~~ (testada pelo dono no Windows em 26/11/2026).
-- [ ] **Barra flutuante no celular:** a largura (só a seção ativa mostra o nome) e a margem sobre a barra de gestos do Android.
+- [x] ~~Barra flutuante no celular~~ (17/12/2026): largura e margem sobre a barra de gestos conferidas no emulador.
 - [x] ~~Foco automático na busca~~ ao abrir o Catálogo: o campo recusa o foco que a plataforma dá sozinha no primeiro segundo (`VaultTextField.RefusesInitialFocus`).
 - [ ] **Tema Vidro em todas as telas** além de Home, Catálogo e Detalhe do Switch: o componente Glass, a aba Código (cores de sintaxe) e os popups.
 

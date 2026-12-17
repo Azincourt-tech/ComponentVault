@@ -19,6 +19,15 @@ public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
+        // Todo o texto do app é em português: datas, meses e números seguem o pt-BR mesmo num aparelho em
+        // outro idioma (o calendário mostrava "December" ao lado de rótulos em português). Quando vier a
+        // localização (.resx, pt-BR e en-US), a cultura passa a acompanhar o idioma escolhido.
+        var culture = System.Globalization.CultureInfo.GetCultureInfo("pt-BR");
+        System.Globalization.CultureInfo.DefaultThreadCurrentCulture = culture;
+        System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = culture;
+        System.Globalization.CultureInfo.CurrentCulture = culture;
+        System.Globalization.CultureInfo.CurrentUICulture = culture;
+
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()

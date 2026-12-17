@@ -27,7 +27,11 @@ dotnet build src/ComponentVault.App -c Release -f net10.0-windows10.0.19041.0
 dotnet build src/ComponentVault.App -f net10.0-windows10.0.19041.0 -t:Run
 ```
 
-- O build Android ocupa vários GB. Na máquina original não coube (disco cheio), então **o Android nunca rodou**. É a primeira coisa a validar numa máquina com espaço.
+- **Android:** roda no emulador desde 17/12/2026 (Pixel 7, API 36, 3 GB de RAM e 4 núcleos; a máquina de desenvolvimento é um i5 de 4 núcleos, então nada mais pesado que isso). Precisa dos workloads `maui-android` e `maui-windows` do SDK 10 (`dotnet workload install maui-windows maui-android`, rodado na pasta do repositório).
+  - Debug, só o emulador: `dotnet build src/ComponentVault.App -f net10.0-android -r android-x64 -t:Install` (3 a 4 min na primeira vez, menos de 1 min depois).
+  - Release para medir desempenho: `-c Release -r android-x64`. Sem o `-r`, gera as 4 arquiteturas e leva uns 14 min.
+  - O Debug abre em 13 a 18 s no emulador; o Release, em 4 a 5 s. Meça desempenho sempre no Release.
+  - Com o Visual Studio aberto desde antes de instalar os workloads, ele sobrescreve o `obj` do App e o build da linha de comando falha sem achar os tipos do MAUI. Feche e abra o Visual Studio.
 - Antes de recompilar o app Windows, feche-o (`Get-Process ComponentVault.App | Stop-Process`). Com ele aberto, o build falha por arquivo em uso.
 
 ## Git
@@ -57,7 +61,7 @@ tests/ComponentVault.Tests xUnit v3.
   - **Média e expandida:** cápsula no topo, com voltar, seções com nome e os 3 temas.
   - **Compacta:** barra inferior em largura total, com Início, Catálogo e Tema. Tocar em Tema troca a barra pelo seletor de temas. No Detalhe, o voltar fica no topo da página.
 
-  Página nova entra com `<controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" Section="..." />` num Grid `Auto,*,Auto`.
+  Página nova entra com `<controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" Section="..." />` num Grid `Auto,*,Auto`. No celular o conteúdo rola por baixo da barra: a barra leva `ZIndex="1"`, o conteúdo ocupa `Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"` com folga no fim (uns 100 px de `Padding`), e um `<controls:DockScrim Grid.Row="2" ZIndex="1" .../>` esmaece o que passa por trás (veja a Home).
 - **Responsivo pela largura, não pelo aparelho:**
   - `Lib/Theming/Adaptive.cs` define as faixas: compacta (até 600 px), média (até 1000 px) e expandida. O App atualiza a faixa quando a janela muda de tamanho.
   - No XAML, use `{adaptive:OnWidth Compact=..., Default=...}`, que muda ao vivo. Não use `OnIdiom`.
@@ -111,6 +115,23 @@ tests/ComponentVault.Tests xUnit v3.
 
 ## Armadilhas já encontradas
 
+### Encontradas no Android (17/12/2026)
+
+- **Degradê radial é medido pelo lado maior.** Numa mancha retangular, o degradê passava do lado menor e terminava numa borda reta. O `AmbientBackground` usa quadrados esticados por `ScaleY`.
+- **`DynamicResource` em cada `Span` congela a troca de tema.** Cada mudança de cor remonta o texto inteiro: com centenas de tokens na aba Código, trocar o tema travava o app por 40 s. O `CodeView` fixa as cores e se refaz uma vez no `PaletteChanged`.
+- **Não monte o que está escondido.** A aba Código e o modo Apresentar só recebem conteúdo quando aparecem (`VisibleSnippets`, `PresentVariantId`, como já era o `CompareVariants`).
+- **Margem negativa é recortada** pelo `Border` que contém o elemento. Use menos `Padding` na moldura.
+- **`OnWidth` não funciona dentro de `Setter`** (o estilo não sabe o tipo da propriedade). Use direto no elemento.
+- **Bibliotecas não acompanham a troca de tema ao vivo** (Syncfusion, UraniumUI, Sharpnado): o `PreviewHost` monta de novo os previews de biblioteca quando a paleta muda.
+- **`SfChipGroup` com `FlexLayout` estica cada chip na largura toda.** Deixe o grupo numa linha que rola.
+- **Microcharts desenha em pixels físicos:** multiplique tamanhos de texto e linha pela densidade da tela.
+- **O fundo da janela do Android é branco** e aparecia entre uma tela e outra. O `SystemBars` pinta a janela com a cor `Ground` e ajusta os ícones da barra de status (escuros no Claro).
+- **Texto de interação:** no celular não há "clique" nem "botão direito". Use `OnPlatform` (`WinUI` e `Default`) quando o texto falar de mouse.
+- **Linhas que não cabem no celular:** use `OverflowScroller` (seta e esmaecimento na ponta) para faixas de opções, ou `FlexLayout` com quebra.
+
+### Gerais
+
+
 - **No MAUI, um `Brush` só pode ter um pai.** Pincel de paleta compartilhado entre várias views some na segunda tela. Clone o pincel por instância (veja `AmbientBackground.Clone`).
 - **`BoxView` ignora `Background` em degradê.** Use `Grid` ou `Border`.
 - **Na Lib, o XamlC em Release não resolve os namespaces `http://` das libs.** Use `clr-namespace:...;assembly=...`. No Sharpnado, o assembly se chama `Maui.Tabs`.
@@ -161,6 +182,23 @@ tests/ComponentVault.Tests xUnit v3.
 
 ## Verificação visual
 
+### Android
+
+No Debug, a `MainActivity` aceita um link direto sem reiniciar o app (`Platforms/Android/MainActivity.DevLink.cs`):
+
+```powershell
+adb shell "am start -n tech.azincourt.componentvault/crc64887582f37421d2a6.MainActivity --es theme Dark --es start 'component?id=switch&present=true'"
+```
+
+- `start` é uma rota do Shell; vazio volta para a Home, e `.` fica na tela atual (para trocar só o tema).
+- Quando a tela termina de abrir, o app escreve no log `ready <rota> gref=... heap=...`, e a troca de tema escreve quanto tempo levou: `adb logcat -s CVDEV`. Espere essa linha antes de capturar; o Debug é lento e captura adiantada pega a tela anterior.
+- O `debug.mono.env` (o jeito de passar `COMPONENTVAULT_START` no Android) só funciona no Debug e corta valores com mais de uns 50 caracteres, derrubando o app na abertura. Prefira o link acima.
+- Para ver um componente inteiro numa captura, aumente a altura da tela: `adb shell wm size 1080x3700` (e `wm size reset` no fim).
+- Preview que falha mostra a mensagem no lugar dele; no Debug, a pilha completa vai para o log (`[ComponentVault] Preview`).
+
+### Windows
+
+
 Para capturar uma tela sem interagir, abra o exe com estas variáveis:
 
 - `COMPONENTVAULT_START`: uma rota do Shell (`catalog`, `component?id=switch`, `catalog/component?id=switch`; `&variant=switch.styled` escolhe o nível e `&present=true` abre no modo Apresentar);
@@ -172,4 +210,4 @@ Para uma revisão geral, capture todas as variantes no modo Apresentar e as pág
 
 ## Próximos passos
 
-Siga o [ROADMAP.md](ROADMAP.md), nesta ordem: validar o Android e os componentes de biblioteca, corrigir os bugs conhecidos, completar os níveis e depois os componentes novos e a direção de movimento.
+Siga o [ROADMAP.md](ROADMAP.md). A prioridade agora é o mobile (seção "Mobile" em Verificação pendente); depois, os bugs conhecidos, os níveis, os componentes novos e a direção de movimento.

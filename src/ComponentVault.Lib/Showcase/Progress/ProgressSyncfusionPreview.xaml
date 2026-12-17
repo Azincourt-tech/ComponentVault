@@ -38,7 +38,9 @@
             </VerticalStackLayout>
 
             <!-- Circulares: com o valor dentro (Content) e indeterminado para espera sem prazo. -->
-            <Grid ColumnDefinitions="Auto,*,Auto,*" ColumnSpacing="16">
+            <!-- No celular, um anel por linha: lado a lado, os rótulos quebravam no meio da palavra. -->
+            <Grid ColumnDefinitions="{fit:OnWidth Compact='Auto,*', Default='Auto,*,Auto,*'}" RowDefinitions="{fit:OnWidth Compact='Auto,Auto', Default='Auto'}"
+                  ColumnSpacing="16" RowSpacing="16">
                 <pb:SfCircularProgressBar Progress="72" WidthRequest="88" HeightRequest="88"
                                           TrackThickness="8" ProgressThickness="8"
                                           ProgressCornerStyle="BothCurve"
@@ -53,11 +55,11 @@
                     <Label Style="{StaticResource Body}" FontFamily="{StaticResource FontSemiBold}" LineHeight="1.2" Text="Armazenamento" />
                     <Label Style="{StaticResource Caption}" Text="7,2 GB de 10 GB" />
                 </VerticalStackLayout>
-                <pb:SfCircularProgressBar Grid.Column="2" IsIndeterminate="True" WidthRequest="44" HeightRequest="44"
+                <pb:SfCircularProgressBar Grid.Column="{fit:OnWidth Compact=0, Default=2}" Grid.Row="{fit:OnWidth Compact=1, Default=0}" IsIndeterminate="True" WidthRequest="44" HeightRequest="44" HorizontalOptions="Center"
                                           TrackThickness="4" ProgressThickness="4" ProgressCornerStyle="BothCurve"
                                           TrackFill="{DynamicResource HairlineStrong}"
                                           ProgressFill="{StaticResource Accent}" />
-                <VerticalStackLayout Grid.Column="3" Spacing="2" VerticalOptions="Center">
+                <VerticalStackLayout Grid.Column="{fit:OnWidth Compact=1, Default=3}" Grid.Row="{fit:OnWidth Compact=1, Default=0}" Spacing="2" VerticalOptions="Center">
                     <Label Style="{StaticResource Body}" FontFamily="{StaticResource FontSemiBold}" LineHeight="1.2" Text="Sincronizando" />
                     <Label Style="{StaticResource Caption}" Text="Sem prazo definido" />
                 </VerticalStackLayout>

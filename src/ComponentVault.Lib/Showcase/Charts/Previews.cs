@@ -192,6 +192,8 @@ public partial class ChartMicrochartsPreview : ContentView
         var ink = Sk("InkSecondary", Colors.Gray);
         var muted = Sk("HairlineStrong", Colors.LightGray);
         var typeface = ComponentVault.Lib.Hosting.VaultHostingExtensions.Typeface;
+        // O Microcharts desenha em pixels físicos: sem a densidade, o texto de 13 saía minúsculo no celular.
+        var px = (float)Math.Max(1, DeviceDisplay.Current.MainDisplayInfo.Density);
 
         float[] visits = [520, 610, 580, 720, 690, 810, 890];
 
@@ -200,16 +202,16 @@ public partial class ChartMicrochartsPreview : ContentView
             // Sparkline: sem rótulos. O título do card já diz o período, e 7 nomes de dia não cabem na largura.
             Entries = visits.Select(v => new Microcharts.ChartEntry(v) { Color = accent }),
             LineMode = Microcharts.LineMode.Spline,
-            LineSize = 3,
+            LineSize = 3 * px,
             LineAreaAlpha = 40,
             PointSize = 0,
             EnableYFadeOutGradient = true,
-            LabelTextSize = 13,
+            LabelTextSize = 13 * px,
             LabelOrientation = Microcharts.Orientation.Horizontal,
             BackgroundColor = SkiaSharp.SKColors.Transparent,
             LabelColor = ink,
             Typeface = typeface,
-            Margin = 8,
+            Margin = 8 * px,
         };
 
         SourcesChart.Chart = new Microcharts.DonutChart
@@ -222,10 +224,10 @@ public partial class ChartMicrochartsPreview : ContentView
             ],
             HoleRadius = 0.62f,
             LabelMode = Microcharts.LabelMode.RightOnly,
-            LabelTextSize = 13,
+            LabelTextSize = 13 * px,
             BackgroundColor = SkiaSharp.SKColors.Transparent,
             Typeface = typeface,
-            Margin = 6,
+            Margin = 6 * px,
         };
 
         GoalChart.Chart = new Microcharts.RadialGaugeChart
@@ -234,12 +236,12 @@ public partial class ChartMicrochartsPreview : ContentView
             Entries = [new Microcharts.ChartEntry(78) { Color = accent }],
             MinValue = 0,
             MaxValue = 100,
-            LineSize = 18,
+            LineSize = 18 * px,
             LineAreaAlpha = 40,
-            LabelTextSize = 13,
+            LabelTextSize = 13 * px,
             BackgroundColor = SkiaSharp.SKColors.Transparent,
             Typeface = typeface,
-            Margin = 6,
+            Margin = 6 * px,
         };
     }
 }

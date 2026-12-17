@@ -24,11 +24,15 @@
                     SemanticProperties.Description="Próximo slide" />
         </Grid>
 
-        <!-- O próximo card aparece pela borda (PeekAreaInsets): fica claro que há mais conteúdo. Nunca avança sozinho. -->
+        <!-- O próximo card aparece pela borda (PeekAreaInsets): fica claro que há mais conteúdo. Nunca avança sozinho.
+             O Android divide a espiada entre os dois lados e empurrava o primeiro card 20px: a margem negativa
+             devolve o alinhamento com o título e deixa o próximo card sair pela borda da moldura. -->
         <CarouselView x:Name="Carousel"
                       HeightRequest="196"
                       Loop="False"
-                      PeekAreaInsets="0,0,56,0"
+                      PeekAreaInsets="{OnPlatform Android='0,0,40,0', Default='0,0,56,0'}"
+                      Margin="{OnPlatform Android='-20,0', Default=0}"
+                      HorizontalScrollBarVisibility="Never"
                       PositionChanged="OnPositionChanged">
             <CarouselView.ItemsLayout>
                 <!-- Espaço entre cards no próprio template: o ItemSpacing do Windows também recua o primeiro card. -->

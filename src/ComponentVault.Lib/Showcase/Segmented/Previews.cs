@@ -31,10 +31,22 @@ public partial class SegmentedSyncfusionPreview : ContentView
 {
     private static readonly string[] Periods = ["o dia de hoje", "a semana atual", "o mês atual", "o ano atual"];
 
-    public SegmentedSyncfusionPreview() => InitializeComponent();
+    public SegmentedSyncfusionPreview()
+    {
+        InitializeComponent();
+        PeriodSegments.ItemsSource = Items("Dia", "Semana", "Mês", "Ano");
+        PeriodSegments.SelectedIndex = 1;
+        SectionSegments.ItemsSource = Items("Visão geral", "Atividade", "Membros");
+        SectionSegments.SelectedIndex = 0;
+    }
+
+    private static List<Syncfusion.Maui.Toolkit.SegmentedControl.SfSegmentItem> Items(params string[] texts) =>
+        [.. texts.Select(text => new Syncfusion.Maui.Toolkit.SegmentedControl.SfSegmentItem { Text = text })];
 
     private void OnSelectionChanged(object? sender, Syncfusion.Maui.Toolkit.SegmentedControl.SelectionChangedEventArgs e)
     {
+        // No Android o SelectedIndex do XAML dispara o evento durante a montagem, antes de o rótulo existir.
+        if (PeriodLabel is null) return;
         var index = PeriodSegments.SelectedIndex ?? -1;
         if (index >= 0 && index < Periods.Length) PeriodLabel.Text = $"Mostrando {Periods[index]}.";
     }

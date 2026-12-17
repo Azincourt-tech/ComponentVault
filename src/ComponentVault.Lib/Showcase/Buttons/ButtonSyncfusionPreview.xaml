@@ -15,7 +15,9 @@
             <!-- Degradê no fundo: o SfButton aceita qualquer Brush, não só uma cor. -->
             <VerticalStackLayout Spacing="10">
                 <Label Style="{StaticResource FieldLabel}" Text="Degradê e alternar" />
-                <HorizontalStackLayout Spacing="12">
+                <!-- Quebra para a linha de baixo quando não cabe (celular). O espaço vem do Grid: o FlexLayout não conta Margin. -->
+                <FlexLayout Wrap="Wrap" Margin="0,0,0,-10">
+                    <Grid Padding="0,0,12,10">
                     <sfb:SfButton Text="Publicar componente" HeightRequest="44" Padding="22,0" CornerRadius="22"
                                   FontFamily="JakartaSemiBold" FontSize="15" TextColor="{StaticResource OnAccent}">
                         <sfb:SfButton.Background>
@@ -26,20 +28,23 @@
                             </LinearGradientBrush>
                         </sfb:SfButton.Background>
                     </sfb:SfButton>
+                    </Grid>
 
                     <!-- IsCheckable: o mesmo botão liga e desliga, e o texto diz o estado atual. -->
+                    <Grid Padding="0,0,12,10">
                     <sfb:SfButton x:Name="FollowButton" Text="Seguir" IsCheckable="True" Clicked="OnFollowClicked"
                                   HeightRequest="44" Padding="22,0" CornerRadius="22" StrokeThickness="1"
                                   FontFamily="JakartaSemiBold" FontSize="15"
                                   Background="Transparent" Stroke="{DynamicResource HairlineStrong}"
                                   TextColor="{DynamicResource Ink}" />
-                </HorizontalStackLayout>
+                    </Grid>
+                </FlexLayout>
             </VerticalStackLayout>
 
             <!-- Contorno tracejado (DashArray, definido no código: é um float[]): área de soltar arquivos, com ícone. -->
             <VerticalStackLayout Spacing="10">
                 <Label Style="{StaticResource FieldLabel}" Text="Contorno tracejado" />
-                <sfb:SfButton x:Name="DropZone" Text="Solte os arquivos aqui ou clique para escolher"
+                <sfb:SfButton x:Name="DropZone" Text="{OnPlatform WinUI='Solte os arquivos aqui ou clique para escolher', Default='Toque para escolher os arquivos'}"
                               ImageSource="{mi:Fluent Icon=ArrowUpload20, IconSize=20, IconColor={DynamicResource AccentText}}"
                               ShowIcon="True" ImageAlignment="Top" ImageSize="22"
                               HeightRequest="96" CornerRadius="14" StrokeThickness="1.5"

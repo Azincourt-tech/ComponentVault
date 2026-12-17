@@ -17,7 +17,12 @@
             <Setter Property="StrokeShape" Value="RoundRectangle 9" />
             <Setter Property="BackgroundColor" Value="{DynamicResource AccentTint}" />
             <Setter Property="VerticalOptions" Value="Center" />
-            <Setter Property="Margin" Value="-6,0,12,0" />
+            <Setter Property="Margin" Value="0,0,12,0" />
+        </Style>
+        <!-- O bloco do ícone fica a 10px da borda. É padding menor na moldura, e não margem negativa no
+             bloco: o Android recorta o que passa da área de conteúdo do Border. -->
+        <Style x:Key="PickerFrame" TargetType="Border" BasedOn="{StaticResource FieldFrame}">
+            <Setter Property="Padding" Value="10,0,16,0" />
         </Style>
     </ContentView.Resources>
 
@@ -30,7 +35,7 @@
         -->
         <VerticalStackLayout Spacing="6">
             <Label Style="{StaticResource FieldLabel}" Text="Plataforma" />
-            <Border x:Name="PlatformFrame" Style="{StaticResource FieldFrame}">
+            <Border x:Name="PlatformFrame" Style="{StaticResource PickerFrame}">
                 <Grid ColumnDefinitions="Auto,*,Auto">
                     <Border Style="{StaticResource PickerIconTile}">
                         <mic:MauiIcon x:Name="PlatformIcon" Icon="{mi:Fluent Icon=PhoneLaptop20}" IconSize="16"
@@ -64,7 +69,7 @@
         <!-- Com valor padrão: a opção mais comum já vem escolhida. -->
         <VerticalStackLayout Spacing="6">
             <Label Style="{StaticResource FieldLabel}" Text="Ordenar por" />
-            <Border Style="{StaticResource FieldFrame}">
+            <Border Style="{StaticResource PickerFrame}">
                 <Grid ColumnDefinitions="Auto,*,Auto">
                     <Border Style="{StaticResource PickerIconTile}">
                         <mic:MauiIcon Icon="{mi:Fluent Icon=ArrowSort20}" IconSize="16"
@@ -90,7 +95,7 @@
         <!-- Desabilitado: cadeado no lugar do chevron e o motivo escrito embaixo. -->
         <VerticalStackLayout Spacing="6" Opacity="0.6">
             <Label Style="{StaticResource FieldLabel}" Text="Região" />
-            <Border Style="{StaticResource FieldFrame}" BackgroundColor="{DynamicResource SurfaceAlt}">
+            <Border Style="{StaticResource PickerFrame}" BackgroundColor="{DynamicResource SurfaceAlt}">
                 <Grid ColumnDefinitions="Auto,*,Auto">
                     <Border Style="{StaticResource PickerIconTile}" BackgroundColor="{DynamicResource Hairline}">
                         <mic:MauiIcon Icon="{mi:Fluent Icon=Globe20}" IconSize="16"

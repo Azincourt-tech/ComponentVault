@@ -26,7 +26,10 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         _tierIndicator = new SlidingIndicator(TierPill, TierRow);
         _tierIndicator.Measured += (_, _) =>
         {
-            if (_tierIndicator.Target is null) _tierIndicator.JumpTo(SelectedTierView());
+            TierScroller.Reveal(SelectedTierView());
+            if (_tierIndicator.Target is not null) return;
+            _tierIndicator.JumpTo(SelectedTierView());
+            TierScroller.Reveal(SelectedTierView());
         };
 
         viewModel.PropertyChanged += OnViewModelChanged;
@@ -142,6 +145,7 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         else if (e.PropertyName == nameof(ComponentDetailViewModel.SelectedVariant))
         {
             _tierIndicator.SlideTo(SelectedTierView());
+            TierScroller.Reveal(SelectedTierView());
         }
         else if (e.PropertyName == nameof(ComponentDetailViewModel.IsPresentationMode))
         {
@@ -167,6 +171,15 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         {
             if (Math.Abs(item.WidthRequest - width) > 0.5) item.WidthRequest = width;
         }
+    }
+
+    // Apresentar: a moldura tem a altura do componente, até o limite do palco.
+    private void OnPresentSizeChanged(object? sender, EventArgs e)
+    {
+        if (PresentStage.Height <= 0 || PresentHost.Height <= 0) return;
+        var available = PresentStage.Height - PresentFrame.Padding.VerticalThickness - 2;
+        var height = Math.Max(0, Math.Min(PresentHost.Height, available));
+        if (Math.Abs(PresentScroll.HeightRequest - height) > 1) PresentScroll.HeightRequest = height;
     }
 
     private View? SelectedTierView() =>

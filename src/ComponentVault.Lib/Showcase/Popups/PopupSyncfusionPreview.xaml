@@ -2,6 +2,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:pop="clr-namespace:Syncfusion.Maui.Toolkit.Popup;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
              x:Class="ComponentVault.Lib.Showcase.Popups.PopupSyncfusionPreview">
 
     <VerticalStackLayout Spacing="24">
@@ -10,10 +11,12 @@
         <VerticalStackLayout Spacing="12">
 
             <Label Style="{StaticResource FieldLabel}" Text="Confirmação destrutiva" />
-            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+            <!-- No celular o botão desce para baixo do texto: ao lado, ele cortava o rótulo. -->
+            <Grid ColumnDefinitions="{theming:OnWidth Compact='*', Default='*,Auto'}" RowDefinitions="{theming:OnWidth Compact='Auto,Auto', Default='Auto'}"
+                  ColumnSpacing="16" RowSpacing="12">
                 <Label x:Name="ResultLabel" Style="{StaticResource BodyMuted}" VerticalOptions="Center"
                        Text="Nenhuma ação ainda." />
-                <Button Grid.Column="1" Text="Excluir componente…" Style="{StaticResource SecondaryButton}" Clicked="OnOpenClicked" />
+                <Button Grid.Column="{theming:OnWidth Compact=0, Default=1}" Grid.Row="{theming:OnWidth Compact=1, Default=0}" HorizontalOptions="Start" Text="Excluir componente…" Style="{StaticResource SecondaryButton}" Clicked="OnOpenClicked" />
             </Grid>
 
             <!--

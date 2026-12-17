@@ -24,6 +24,28 @@ public sealed class PreviewHost : ContentView
 
     private int _loadVersion;
 
+    public PreviewHost()
+    {
+        // O Loaded pode chegar mais de uma vez: tira antes de pôr, para não assinar em dobro.
+        Loaded += (_, _) =>
+        {
+            ThemeColors.PaletteChanged -= OnPaletteChanged;
+            ThemeColors.PaletteChanged += OnPaletteChanged;
+        };
+        Unloaded += (_, _) => ThemeColors.PaletteChanged -= OnPaletteChanged;
+    }
+
+    // Componentes de biblioteca (Syncfusion, UraniumUI, Sharpnado...) leem as cores do tema ao serem
+    // montados e não acompanham a troca: no Escuro, o calendário e os campos ficavam com texto escuro
+    // sobre fundo escuro. Esses previews são montados de novo quando a paleta muda. Os níveis Base,
+    // Estilizado e Custom acompanham sozinhos e mantêm o que a pessoa já tinha feito neles.
+    private static readonly string[] OwnTiers = [".base", ".styled", ".custom"];
+
+    private void OnPaletteChanged(object? sender, AppThemeChangedEventArgs e)
+    {
+        if (VariantId is { } id && !OwnTiers.Any(t => id.EndsWith(t, StringComparison.Ordinal))) Load(id);
+    }
+
     private async void Load(string? variantId)
     {
         var version = ++_loadVersion;
@@ -62,6 +84,7 @@ public sealed class PreviewHost : ContentView
         {
             // Um preview quebrado não pode derrubar a vitrine inteira: mostra o erro no lugar dele.
             var error = ex.InnerException ?? ex;
+            System.Diagnostics.Debug.WriteLine($"[ComponentVault] Preview '{variantId}' falhou: {error}");
             return Message($"Falha ao montar o preview '{variantId}': {error.Message}");
         }
     }
@@ -73,9 +96,29 @@ public sealed class PreviewHost : ContentView
     };
 }
 
-/// <summary>Código com realce de sintaxe: cada token vira um Span com a cor do tema.</summary>
+/// <summary>
+/// Código com realce de sintaxe: cada token vira um Span com a cor do tema.
+/// A cor é fixa no Span, e o texto inteiro é refeito uma vez quando a paleta muda. Com DynamicResource
+/// em cada Span, o MAUI remontava o texto todo a cada token: a troca de tema travava o app por
+/// dezenas de segundos.
+/// </summary>
 public sealed class CodeView : Label
 {
+    public CodeView()
+    {
+        Loaded += (_, _) =>
+        {
+            ThemeColors.PaletteChanged -= OnPaletteChanged;
+            ThemeColors.PaletteChanged += OnPaletteChanged;
+            if (_renderedPalette != VaultThemeManager.Current) Render();
+        };
+        Unloaded += (_, _) => ThemeColors.PaletteChanged -= OnPaletteChanged;
+    }
+
+    private VaultPalette _renderedPalette;
+
+    private void OnPaletteChanged(object? sender, AppThemeChangedEventArgs e) => Render();
+
     public static readonly BindableProperty TokensProperty = BindableProperty.Create(
         nameof(Tokens), typeof(IReadOnlyList<SyntaxToken>), typeof(CodeView), null,
         propertyChanged: (b, _, _) => ((CodeView)b).Render());
@@ -106,12 +149,18 @@ public sealed class CodeView : Label
             return;
         }
 
+        _renderedPalette = VaultThemeManager.Current;
+        var plain = ThemeColors.Resolve("SyntaxPlain", Colors.Gray);
+        var colors = new Dictionary<SyntaxKind, Color>();
         var formatted = new FormattedString();
         foreach (var token in tokens)
         {
-            var span = new Span { Text = token.Text };
-            // SetThemeColor usa AppThemeColor: a cor troca sozinha com o tema, sem re-renderizar.
-            span.SetThemeColor(Span.TextColorProperty, $"Syntax{token.Kind}");
+            if (!colors.TryGetValue(token.Kind, out var color))
+            {
+                colors[token.Kind] = color = ThemeColors.Resolve($"Syntax{token.Kind}", plain);
+            }
+
+            var span = new Span { Text = token.Text, TextColor = color };
             if (token.Kind == SyntaxKind.Comment) span.FontAttributes = FontAttributes.Italic;
             formatted.Spans.Add(span);
         }

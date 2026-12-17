@@ -20,10 +20,12 @@
     <Grid x:Name="Root" RowDefinitions="Auto,*,Auto" Padding="{DynamicResource TitleBarInset}">
         <!-- Luz ambiente (tema Vidro) atrás de tudo -->
         <lib:AmbientBackground Grid.RowSpan="3" Margin="{DynamicResource TitleBarBleed}" />
+        <controls:DockScrim Grid.Row="2" ZIndex="1" IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
 
-        <controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" Section="Catalog" />
+        <controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" ZIndex="1" Section="Catalog" />
 
-        <Grid Grid.Row="1" RowDefinitions="Auto,*" SizeChanged="OnPageSizeChanged">
+        <!-- No celular a lista rola por baixo da barra inferior; a folga no fim é o Footer. -->
+        <Grid Grid.Row="1" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}" RowDefinitions="Auto,*" SizeChanged="OnPageSizeChanged">
 
         <!-- Busca (RF04) e filtro de origem -->
         <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,16,20,8', Default='40,16,40,8'}" Spacing="14"
@@ -37,7 +39,7 @@
                                 IconData="M7 1.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11M11 11L14.5 14.5"
                                 Text="{Binding SearchText, Mode=TwoWay}" />
 
-            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+            <controls:OverflowScroller>
                 <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Filters}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:OriginFilterOption">
@@ -70,7 +72,7 @@
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </HorizontalStackLayout>
-            </ScrollView>
+            </controls:OverflowScroller>
         </VerticalStackLayout>
 
         <!-- Lista agrupada por categoria: linhas finas, virtualizada (RNF 7.2). -->
@@ -128,7 +130,7 @@
             </CollectionView.EmptyView>
 
             <CollectionView.Footer>
-                <BoxView HeightRequest="32" Color="Transparent" />
+                <BoxView HeightRequest="{adaptive:OnWidth Compact=118, Default=32}" Color="Transparent" />
             </CollectionView.Footer>
         </CollectionView>
 

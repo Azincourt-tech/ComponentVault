@@ -5,6 +5,7 @@
              x:Class="ComponentVault.Lib.Showcase.Chips.ChipsSyncfusionPreview">
 
     <ContentView.Resources>
+        <!-- Cada grupo fica numa linha que rola: com quebra de linha, o SfChipGroup estica cada chip na largura toda. -->
         <!-- O que é comum aos grupos: altura de toque, raio de pílula, fonte e cores do design system. -->
         <Style x:Key="VaultChipGroup" TargetType="chip:SfChipGroup">
             <Setter Property="ChipCornerRadius" Value="17" />
@@ -27,6 +28,7 @@
             <!-- Escolha: um por vez, o selecionado preenchido na cor de destaque. -->
             <VerticalStackLayout Spacing="10">
                 <Label Style="{StaticResource FieldLabel}" Text="Escolha (um por vez)" />
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
                 <chip:SfChipGroup x:Name="ChoiceGroup" Style="{StaticResource VaultChipGroup}" ChipType="Choice" ChoiceMode="Single"
                                   SelectedChipBackground="{StaticResource Accent}"
                                   SelectedChipTextColor="{StaticResource OnAccent}">
@@ -37,11 +39,13 @@
                         <chip:SfChip Text="Bibliotecas" />
                     </chip:SfChipGroup.Items>
                 </chip:SfChipGroup>
+                </ScrollView>
             </VerticalStackLayout>
 
             <!-- Filtro: vários ao mesmo tempo, com check dentro do chip. -->
             <VerticalStackLayout Spacing="10">
                 <Label Style="{StaticResource FieldLabel}" Text="Filtro (vários)" />
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
                 <chip:SfChipGroup x:Name="FilterGroup" Style="{StaticResource VaultChipGroup}" ChipType="Filter"
                                   SelectedChipBackground="{DynamicResource AccentTint}"
                                   SelectedChipTextColor="{DynamicResource AccentText}"
@@ -53,11 +57,13 @@
                         <chip:SfChip Text="Tema escuro" />
                     </chip:SfChipGroup.Items>
                 </chip:SfChipGroup>
+                </ScrollView>
             </VerticalStackLayout>
 
             <!-- Entrada: cada tag com botão de remover. -->
             <VerticalStackLayout Spacing="10">
                 <Label Style="{StaticResource FieldLabel}" Text="Tags (com remover)" />
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
                 <chip:SfChipGroup Style="{StaticResource VaultChipGroup}" ChipType="Input"
                                   ChipBackground="{DynamicResource SurfaceAlt}"
                                   ChipStroke="Transparent"
@@ -68,6 +74,7 @@
                         <chip:SfChip Text="design-system" />
                     </chip:SfChipGroup.Items>
                 </chip:SfChipGroup>
+                </ScrollView>
             </VerticalStackLayout>
 
         </VerticalStackLayout>

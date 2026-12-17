@@ -159,6 +159,40 @@ public class ComponentDetailViewModelTests
         Assert.All(_vm.SnippetModels, s => Assert.True(s.IsMissing)); // não estão na fonte falsa
     }
 
+    // Texto e componente escondidos custam caro no celular: só são montados quando aparecem.
+    [Fact]
+    public void Codigo_so_e_montado_na_aba_codigo()
+    {
+        Open("button");
+        Assert.Empty(_vm.VisibleSnippets);
+
+        _vm.SelectTabCommand.Execute(DetailTab.Code);
+        Assert.Equal("button.base", _vm.SelectedVariant!.Id);
+        Assert.Equal(_vm.SnippetModels, _vm.VisibleSnippets);
+
+        var changed = new List<string?>();
+        _vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        _vm.SelectVariantCommand.Execute(_vm.Variants[1]);
+        Assert.Contains(nameof(_vm.VisibleSnippets), changed);
+        Assert.All(_vm.VisibleSnippets, s => Assert.True(s.IsMissing));
+    }
+
+    [Fact]
+    public void Componente_da_apresentacao_so_existe_durante_ela()
+    {
+        Open("button");
+        Assert.Null(_vm.PresentVariantId);
+
+        _vm.TogglePresentationCommand.Execute(null);
+        Assert.Equal("button.base", _vm.PresentVariantId);
+
+        _vm.NextVariantCommand.Execute(null);
+        Assert.Equal(_vm.SelectedVariant!.Id, _vm.PresentVariantId);
+
+        _vm.ExitPresentationCommand.Execute(null);
+        Assert.Null(_vm.PresentVariantId);
+    }
+
     [Fact]
     public void Componente_inexistente_vira_mensagem_de_erro()
     {

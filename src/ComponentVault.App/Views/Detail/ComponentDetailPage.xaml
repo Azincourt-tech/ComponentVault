@@ -30,12 +30,14 @@
     <Grid RowDefinitions="Auto,*,Auto" Padding="{DynamicResource TitleBarInset}">
         <!-- Luz ambiente (tema Vidro) atrás de tudo -->
         <lib:AmbientBackground Grid.RowSpan="3" Margin="{DynamicResource TitleBarBleed}" />
+        <controls:DockScrim Grid.Row="2" ZIndex="1" IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
 
         <!-- Voltar, seções e tema; some no modo apresentação -->
-        <controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" ShowBack="True"
+        <controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" ZIndex="1" ShowBack="True"
                           IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}" />
 
-        <Grid Grid.Row="1" RowDefinitions="Auto,*"
+        <!-- No celular o conteúdo rola por baixo da barra inferior; a folga no fim vem do Padding de cada aba. -->
+        <Grid Grid.Row="1" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}" RowDefinitions="Auto,*"
               IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}">
 
         <!-- ===== Cabeçalho, níveis e abas (somem no modo apresentação) ===== -->
@@ -43,11 +45,14 @@
                              MaximumWidthRequest="{StaticResource ContentMaxWidth}"
                              IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}">
 
-            <!-- Celular: voltar no canto superior esquerdo, onde se espera; a barra de baixo fica só com seções e tema. -->
+            <!--
+              Celular: voltar no canto superior esquerdo, onde se espera, e Apresentar na mesma linha, à
+              direita. O cabeçalho é fixo: cada linha a menos é espaço para o componente.
+            -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,-4" IsVisible="{adaptive:OnWidth Compact=True, Default=False}">
             <Border WidthRequest="40" HeightRequest="40" StrokeShape="RoundRectangle 20" StrokeThickness="1"
                     Stroke="{DynamicResource ChromeStroke}" BackgroundColor="{DynamicResource Chrome}"
-                    HorizontalOptions="Start" Margin="0,4,0,-4"
-                    IsVisible="{adaptive:OnWidth Compact=True, Default=False}"
+                    HorizontalOptions="Start"
                     motion:Motion.Press="True" SemanticProperties.Description="Voltar">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnBackTapped" />
@@ -55,15 +60,18 @@
                 <mic:MauiIcon Icon="{x:Static fluent:FluentIcons.ChevronLeft24}" IconSize="18"
                               IconColor="{DynamicResource Ink}" HorizontalOptions="Center" VerticalOptions="Center" />
             </Border>
+                <Button Grid.Column="1" Text="Apresentar" Style="{StaticResource SecondaryButtonSmall}"
+                        VerticalOptions="Center" Command="{Binding TogglePresentationCommand}"
+                        SemanticProperties.Hint="Mostra só o componente, sem a interface ao redor" />
+            </Grid>
 
             <!-- Ícone e título vêm voando da linha tocada no catálogo (Hero) -->
             <!--
-              No celular o Apresentar desce para baixo do texto: ao lado, ele espremia a coluna do título
-              e nomes longos ("Segmented control") quebravam no meio da palavra.
+              No celular o Apresentar sai daqui e vai para a linha do voltar: ao lado do texto, ele espremia
+              a coluna do título e nomes longos ("Segmented control") quebravam no meio da palavra.
             -->
             <Grid x:Name="Header" ColumnDefinitions="{adaptive:OnWidth Compact='Auto,*', Default='Auto,*,Auto'}"
-                  RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto'}"
-                  ColumnSpacing="16" RowSpacing="14">
+                  ColumnSpacing="16">
                 <controls:ComponentThumb WidthRequest="56" HeightRequest="56" IconSize="26"
                                          IconName="{Binding Component.Icon}" VerticalOptions="Start"
                                          controls:Hero.Key="thumb" />
@@ -77,7 +85,7 @@
                     <Label Style="{StaticResource Body}" TextColor="{DynamicResource DangerText}"
                            Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" />
                 </VerticalStackLayout>
-                <Button Grid.Column="{adaptive:OnWidth Compact=1, Default=2}" Grid.Row="{adaptive:OnWidth Compact=1, Default=0}"
+                <Button Grid.Column="2" IsVisible="{adaptive:OnWidth Compact=False, Default=True}"
                         Text="Apresentar" Style="{StaticResource SecondaryButtonSmall}"
                         motion:Motion.Entrance="True" motion:Motion.Delay="200"
                         HorizontalOptions="Start" VerticalOptions="Start" Command="{Binding TogglePresentationCommand}"
@@ -87,13 +95,14 @@
             <!--
               Seletor de nível: trilho segmentado com uma pílula só, que desliza até o nível escolhido
               (SlidingIndicator no code-behind). O peso do texto não muda na seleção, para a largura
-              do item ficar estável e a pílula não tremer.
+              do item ficar estável e a pílula não tremer. O trilho fica parado e arredondado nas duas
+              pontas; os níveis rolam dentro dele, com uma seta no lado que tem mais (OverflowScroller).
             -->
-            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never"
-                        motion:Motion.Entrance="True" motion:Motion.Delay="220">
-                <Border BackgroundColor="{DynamicResource SurfaceAlt}" StrokeThickness="0"
-                        StrokeShape="RoundRectangle 24" Padding="4" HorizontalOptions="Start">
-                    <Grid>
+            <Border BackgroundColor="{DynamicResource SurfaceAlt}" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 24" Padding="0" HorizontalOptions="Start"
+                    motion:Motion.Entrance="True" motion:Motion.Delay="220">
+                <controls:OverflowScroller x:Name="TierScroller">
+                    <Grid Padding="4">
                         <Border x:Name="TierPill" HeightRequest="40" WidthRequest="0" StrokeShape="RoundRectangle 20"
                                 StrokeThickness="1" Stroke="{DynamicResource Hairline}"
                                 BackgroundColor="{DynamicResource Surface}" />
@@ -123,8 +132,8 @@
                             </BindableLayout.ItemTemplate>
                         </HorizontalStackLayout>
                     </Grid>
-                </Border>
-            </ScrollView>
+                </controls:OverflowScroller>
+            </Border>
 
             <!--
               Abas Preview · Lado a lado · Docs · Código. O sublinhado é um só e desliza até a aba
@@ -187,7 +196,7 @@
         <!-- ===== Preview (RF02) + decisões do nível ===== -->
         <ScrollView Grid.Row="1" IsVisible="{Binding IsPreviewTab}"
                     motion:Motion.Entrance="True" motion:Motion.Delay="340">
-            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,20,20,40', Default='40,28,40,48'}" Spacing="28"
+            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,20,20,126', Default='40,28,40,48'}" Spacing="28"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
                 <Border Style="{StaticResource PreviewCanvas}" Padding="{adaptive:OnWidth Compact=20, Default=36}">
                     <controls:PreviewHost VariantId="{Binding SelectedVariant.Id}" />
@@ -234,7 +243,7 @@
           item (o FlexLayout não conta Margin) e a margem negativa absorve o da última coluna.
         -->
         <ScrollView Grid.Row="1" IsVisible="{Binding IsCompareTab}">
-            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,20,20,40', Default='40,28,40,48'}"
+            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,20,20,126', Default='40,28,40,48'}"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
             <FlexLayout x:Name="CompareFlex" Margin="0,0,-20,-20"
                         Direction="Row"
@@ -267,7 +276,7 @@
         <!-- ===== Docs (RF08) ===== -->
         <!-- Coluna do cabeçalho; dentro dela, o texto fica em 760px, a largura boa de leitura. -->
         <ScrollView Grid.Row="1" IsVisible="{Binding IsDocsTab}">
-            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,24,20,40', Default='40,32,40,48'}"
+            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,24,20,126', Default='40,32,40,48'}"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
             <VerticalStackLayout Spacing="32" MaximumWidthRequest="760" HorizontalOptions="Start">
                 <Label Style="{StaticResource Body}" FontSize="17" Text="{Binding Docs.Overview}" />
@@ -319,9 +328,9 @@
 
         <!-- ===== Código (RF03) ===== -->
         <ScrollView Grid.Row="1" IsVisible="{Binding IsCodeTab}">
-            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,24,20,40', Default='40,32,40,48'}" Spacing="20"
+            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,24,20,126', Default='40,32,40,48'}" Spacing="20"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}"
-                                 BindableLayout.ItemsSource="{Binding SnippetModels}">
+                                 BindableLayout.ItemsSource="{Binding VisibleSnippets}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:CodeSnippetModel">
                         <Border Style="{StaticResource Card}">
@@ -380,10 +389,12 @@
 
             <!-- Qual componente e qual nível -->
             <VerticalStackLayout Spacing="6" HorizontalOptions="Center" InputTransparent="True">
-                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <!-- Grid, e não HorizontalStackLayout: nomes longos quebram em duas linhas em vez de sair da tela. -->
+                <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="10" HorizontalOptions="Center">
                     <Ellipse WidthRequest="8" HeightRequest="8" VerticalOptions="Center"
                              Fill="{Binding SelectedVariant.Tier, Converter={StaticResource TierBrush}}" />
-                    <Label Style="{StaticResource CardTitle}" FontSize="20" VerticalOptions="Center">
+                    <Label Grid.Column="1" Style="{StaticResource CardTitle}" FontSize="20" VerticalOptions="Center"
+                           HorizontalTextAlignment="Center" LineBreakMode="WordWrap">
                         <Label.FormattedText>
                             <FormattedString>
                                 <Span Text="{Binding Component.Name}" />
@@ -392,16 +403,25 @@
                             </FormattedString>
                         </Label.FormattedText>
                     </Label>
-                </HorizontalStackLayout>
+                </Grid>
                 <Label Style="{StaticResource Caption}" Text="{Binding PositionText}" HorizontalOptions="Center" />
             </VerticalStackLayout>
 
-            <!-- O componente -->
-            <Border Grid.Row="1" Style="{StaticResource PreviewCanvas}"
-                    MaximumWidthRequest="760" VerticalOptions="Center" Margin="0,24"
-                    Padding="{adaptive:OnWidth Compact=24, Default=48}">
-                <controls:PreviewHost VariantId="{Binding SelectedVariant.Id}" />
-            </Border>
+            <!--
+              O componente. A moldura abraça o conteúdo e, se ele for mais alto que a tela, rola por dentro em
+              vez de sair cortado (a altura da rolagem é calculada no code-behind: sozinha, ela ocuparia a
+              tela toda no Android). O palco deixa passar o toque, para o gesto de trocar de nível.
+            -->
+            <Grid x:Name="PresentStage" Grid.Row="1" Margin="0,24" InputTransparent="True" CascadeInputTransparent="False"
+                  SizeChanged="OnPresentSizeChanged">
+                <Border x:Name="PresentFrame" Style="{StaticResource PreviewCanvas}" MaximumWidthRequest="760" VerticalOptions="Center"
+                        Padding="{adaptive:OnWidth Compact=24, Default=48}">
+                    <ScrollView x:Name="PresentScroll" VerticalScrollBarVisibility="Never">
+                        <controls:PreviewHost x:Name="PresentHost" VariantId="{Binding PresentVariantId}"
+                                              VerticalOptions="Start" SizeChanged="OnPresentSizeChanged" />
+                    </ScrollView>
+                </Border>
+            </Grid>
 
             <!-- Controle: anterior · pontos dos níveis · próximo | sair -->
             <VerticalStackLayout Grid.Row="2" Spacing="10" HorizontalOptions="Center">

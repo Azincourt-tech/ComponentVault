@@ -9,6 +9,8 @@
         <VerticalStackLayout Spacing="12">
             <Label Style="{StaticResource FieldLabel}" Text="Escolha: a pílula desliza até o chip tocado" />
             <!-- snippet:chips.custom -->
+            <!-- A pílula precisa dos chips numa linha só: quando não cabem, a linha rola. -->
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
             <chips:ChoiceChipGroup SelectedIndex="0">
                 <chips:ChoiceChipGroup.Options>
                     <x:Array Type="{x:Type x:String}">
@@ -19,6 +21,7 @@
                     </x:Array>
                 </chips:ChoiceChipGroup.Options>
             </chips:ChoiceChipGroup>
+            </ScrollView>
             <!-- /snippet:chips.custom -->
         </VerticalStackLayout>
 

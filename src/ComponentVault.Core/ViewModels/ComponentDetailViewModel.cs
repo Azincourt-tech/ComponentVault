@@ -30,14 +30,14 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
     private IReadOnlyList<VariantOption> _variants = [];
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(PositionText))]
+    [NotifyPropertyChangedFor(nameof(PositionText), nameof(PresentVariantId))]
     private VariantOption? _selectedVariant;
 
-    [ObservableProperty]
-    private IReadOnlyList<CodeSnippetModel> _snippetModels = [];
+    // Montado na primeira leitura: separar o código em tokens custa, e a maioria das visitas não abre a aba.
+    private IReadOnlyList<CodeSnippetModel>? _snippetModels;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsPreviewTab), nameof(IsCompareTab), nameof(IsDocsTab), nameof(IsCodeTab), nameof(CompareVariants))]
+    [NotifyPropertyChangedFor(nameof(IsPreviewTab), nameof(IsCompareTab), nameof(IsDocsTab), nameof(IsCodeTab), nameof(CompareVariants), nameof(VisibleSnippets))]
     private DetailTab _selectedTab = DetailTab.Preview;
 
     [ObservableProperty]
@@ -45,6 +45,7 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
     private string? _copyFeedback;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PresentVariantId))]
     private bool _isPresentationMode;
 
     public ComponentDetailViewModel(
@@ -82,6 +83,16 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
     public bool IsDocsTab => SelectedTab == DetailTab.Docs;
 
     public bool IsCodeTab => SelectedTab == DetailTab.Code;
+
+    /// <summary>Código do nível escolhido.</summary>
+    public IReadOnlyList<CodeSnippetModel> SnippetModels =>
+        _snippetModels ??= SelectedVariant?.Variant.Snippets.Select(BuildSnippet).ToArray() ?? [];
+
+    /// <summary>O que a aba Código mostra; vazio fora dela, para não montar texto escondido.</summary>
+    public IReadOnlyList<CodeSnippetModel> VisibleSnippets => IsCodeTab ? SnippetModels : [];
+
+    /// <summary>Nível no modo Apresentar; nulo fora dele, para não montar o componente duas vezes.</summary>
+    public string? PresentVariantId => IsPresentationMode ? SelectedVariant?.Id : null;
 
     public bool HasCopyFeedback => CopyFeedback is not null;
 
@@ -129,8 +140,10 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
         if (option is null) return;
 
         foreach (var variant in Variants) variant.IsSelected = ReferenceEquals(variant, option);
+        _snippetModels = null;
         SelectedVariant = option;
-        SnippetModels = option.Variant.Snippets.Select(BuildSnippet).ToArray();
+        OnPropertyChanged(nameof(SnippetModels));
+        OnPropertyChanged(nameof(VisibleSnippets));
     }
 
     [RelayCommand]

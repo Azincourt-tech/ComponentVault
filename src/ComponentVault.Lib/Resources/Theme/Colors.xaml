@@ -66,6 +66,11 @@
     <Color x:Key="SfCalendarRangeSelectionColor">#38E85D04</Color>
     <Color x:Key="SfCalendarMonthSelectionTextColor">#FFFFFF</Color>
     <Color x:Key="SfCalendarTodayHighlightColor">#E85D04</Color>
+    <!-- No celular o primeiro item do acordeão nasce com foco e ganhava um fundo cinza, como se estivesse tocado.
+         No Windows o foco fica visível, para quem navega pelo teclado. -->
+    <OnPlatform x:Key="SfAccordionFocusedHeaderBackground" x:TypeArguments="Color" Default="#14808080">
+        <On Platform="Android" Value="Transparent" />
+    </OnPlatform>
 
     <!-- Origens: o badge é neutro e só o ponto é colorido. Syncfusion em rosa, sem violeta. -->
     <Color x:Key="OriginNative">#2F6FE4</Color>

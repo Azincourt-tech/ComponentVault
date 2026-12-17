@@ -68,7 +68,7 @@
         <VerticalStackLayout Spacing="8">
             <Grid ColumnDefinitions="*,Auto" Margin="4,0">
                 <Label Style="{StaticResource FieldLabel}" Text="Mensagens" VerticalOptions="Center" />
-                <Label Grid.Column="1" Style="{StaticResource Caption}" Text="Deslize ou clique com o botão direito" VerticalOptions="Center" />
+                <Label Grid.Column="1" Style="{StaticResource Caption}" Text="{OnPlatform WinUI='Deslize ou clique com o botão direito', Default='Deslize para excluir'}" VerticalOptions="Center" />
             </Grid>
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout BindableLayout.ItemsSource="{Binding Messages, Source={x:Reference Root}, x:DataType=local:ListStyledPreview}">

@@ -34,7 +34,7 @@
             <tabs:ViewSwitcher x:DataType="tabs:TabHostView"
                                SelectedIndex="{Binding SelectedIndex, Source={x:Reference UnderlinedTabs}}"
                                Animate="True"
-                               HeightRequest="56"
+                               MinimumHeightRequest="56"
                                Padding="0,16,0,0">
                 <Label Style="{StaticResource BodyMuted}" Text="12 pedidos em andamento, 3 aguardando pagamento." />
                 <Label Style="{StaticResource BodyMuted}" Text="Nenhuma devolução aberta nos últimos 30 dias." />

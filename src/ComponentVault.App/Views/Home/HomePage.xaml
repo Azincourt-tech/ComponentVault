@@ -18,12 +18,14 @@
     <Grid x:Name="Root" RowDefinitions="Auto,*,Auto" Padding="{DynamicResource TitleBarInset}">
         <!-- Luz ambiente: só acende no tema Vidro, e deriva devagar. -->
         <lib:AmbientBackground Grid.RowSpan="3" Margin="{DynamicResource TitleBarBleed}" />
+        <controls:DockScrim Grid.Row="2" ZIndex="1" IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
 
         <!-- Navegação e tema: no topo no desktop, embaixo no celular -->
-        <controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" Section="Home" />
+        <controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" ZIndex="1" Section="Home" />
 
-        <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,16', Default='40,32'}" Spacing="52"
+        <!-- No celular o conteúdo rola por baixo da barra inferior; a folga no fim vem do Padding. -->
+        <ScrollView Grid.Row="1" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}">
+            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,16,20,102', Default='40,32'}" Spacing="{adaptive:OnWidth Compact=40, Default=52}"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
 
                 <!-- Abertura -->
@@ -53,29 +55,47 @@
                         <Label Style="{StaticResource BodySmall}" Text="Toque nos alternadores: todos funcionam." />
                     </VerticalStackLayout>
                     <Border Style="{StaticResource Card}">
+                        <!--
+                          No desktop: selo, controle e legenda empilhados, em três colunas. No celular: uma linha
+                          por nível, com o controle à direita, como numa tela de configurações. A altura do
+                          controle é fixa porque os três alternadores têm alturas diferentes.
+                        -->
                         <Grid ColumnDefinitions="{adaptive:OnWidth Compact='*', Default='*,*,*'}"
                               RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto,Auto', Default='Auto'}">
 
-                            <VerticalStackLayout Padding="28,24" Spacing="16">
-                                <lib:OriginBadge Kind="Base" />
-                                <!-- Faixa de altura fixa: os três alternadores têm alturas diferentes e precisam ficar na mesma linha -->
-                                <Grid HeightRequest="40"><Switch HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
-                                <Label Style="{StaticResource Caption}" Text="Visual da plataforma, sem tokens." />
-                            </VerticalStackLayout>
+                            <Grid Padding="{adaptive:OnWidth Compact='18,14', Default='28,24'}" ColumnSpacing="16"
+                                  RowSpacing="{adaptive:OnWidth Compact=8, Default=16}"
+                                  ColumnDefinitions="{adaptive:OnWidth Compact='*,Auto', Default='*'}"
+                                  RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto,Auto,Auto'}">
+                                <lib:OriginBadge Kind="Base" HorizontalOptions="Start" />
+                                <Grid Grid.Row="{adaptive:OnWidth Compact=0, Default=1}" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"
+                                      Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><Switch HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
+                                <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource Caption}" Text="Visual da plataforma, sem tokens." />
+                            </Grid>
 
-                            <VerticalStackLayout Grid.Column="{adaptive:OnWidth Compact=0, Default=1}" Grid.Row="{adaptive:OnWidth Compact=1, Default=0}"
-                                                 Padding="28,24" Spacing="16">
-                                <lib:OriginBadge Kind="Styled" />
-                                <Grid HeightRequest="40"><Switch Style="{StaticResource VaultSwitch}" HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
-                                <Label Style="{StaticResource Caption}" Text="Cor de destaque do design system." />
-                            </VerticalStackLayout>
+                            <BoxView Style="{StaticResource Divider}" Grid.Row="1" VerticalOptions="Start" Margin="18,0"
+                                     IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
+                            <Grid Grid.Column="{adaptive:OnWidth Compact=0, Default=1}" Grid.Row="{adaptive:OnWidth Compact=1, Default=0}" Padding="{adaptive:OnWidth Compact='18,14', Default='28,24'}" ColumnSpacing="16"
+                                  RowSpacing="{adaptive:OnWidth Compact=8, Default=16}"
+                                  ColumnDefinitions="{adaptive:OnWidth Compact='*,Auto', Default='*'}"
+                                  RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto,Auto,Auto'}">
+                                <lib:OriginBadge Kind="Styled" HorizontalOptions="Start" />
+                                <Grid Grid.Row="{adaptive:OnWidth Compact=0, Default=1}" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"
+                                      Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><Switch Style="{StaticResource VaultSwitch}" HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
+                                <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource Caption}" Text="Cor de destaque do design system." />
+                            </Grid>
 
-                            <VerticalStackLayout Grid.Column="{adaptive:OnWidth Compact=0, Default=2}" Grid.Row="{adaptive:OnWidth Compact=2, Default=0}"
-                                                 Padding="28,24" Spacing="16">
-                                <lib:OriginBadge Kind="Custom" />
-                                <Grid HeightRequest="40"><lib:VaultToggle HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
-                                <Label Style="{StaticResource Caption}" Text="Desenhado com Microsoft.Maui.Graphics." />
-                            </VerticalStackLayout>
+                            <BoxView Style="{StaticResource Divider}" Grid.Row="2" VerticalOptions="Start" Margin="18,0"
+                                     IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
+                            <Grid Grid.Column="{adaptive:OnWidth Compact=0, Default=2}" Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" Padding="{adaptive:OnWidth Compact='18,14', Default='28,24'}" ColumnSpacing="16"
+                                  RowSpacing="{adaptive:OnWidth Compact=8, Default=16}"
+                                  ColumnDefinitions="{adaptive:OnWidth Compact='*,Auto', Default='*'}"
+                                  RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto,Auto,Auto'}">
+                                <lib:OriginBadge Kind="Custom" HorizontalOptions="Start" />
+                                <Grid Grid.Row="{adaptive:OnWidth Compact=0, Default=1}" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"
+                                      Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><lib:VaultToggle HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
+                                <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource Caption}" Text="Desenhado com Microsoft.Maui.Graphics." />
+                            </Grid>
                         </Grid>
                     </Border>
                 </VerticalStackLayout>
