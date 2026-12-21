@@ -10,6 +10,7 @@
              x:Class="ComponentVault.App.Views.Catalog.CatalogPage"
              x:DataType="vm:CatalogViewModel"
              Style="{StaticResource VaultPage}"
+             SafeAreaEdges="Container, Container, Container, All"
              Title="">
 
     <!-- O voltar é o da barra flutuante; o do Shell duplicaria na barra de título do Windows. -->

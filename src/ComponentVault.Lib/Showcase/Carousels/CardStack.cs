@@ -31,6 +31,7 @@ public class CardStack : ContentView
         var pan = new PanGestureRecognizer();
         pan.PanUpdated += OnPanUpdated;
         GestureRecognizers.Add(pan);
+        Theming.Drag.SetAxis(this, Theming.DragAxis.Horizontal);
     }
 
     public ObservableCollection<View> Cards { get; } = [];

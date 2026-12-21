@@ -43,6 +43,31 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
             if (_viewModel.IsPresentationMode) OnPresentationChanged(true);
         };
         Unloaded += (_, _) => DetachKeyboard();
+        SizeChanged += (_, _) => ApplyHeight();
+    }
+
+    // Tela baixa (celular deitado, janela achatada): o cabeçalho é fixo e, inteiro, deixava uns 30px
+    // para o componente. Sai o resumo, o espaço encolhe e, se houver largura, níveis e abas dividem
+    // a mesma linha. No Apresentar, a dica sai e o palco perde a margem.
+    private const double ShortHeight = 520;
+
+    private void ApplyHeight()
+    {
+        if (Height <= 0) return;
+        var isShort = Height < ShortHeight;
+        var sideBySide = isShort && !Lib.Theming.Adaptive.Current.IsCompact;
+
+        HeaderDetails.IsVisible = !isShort;
+        HeaderStack.Spacing = isShort ? 10 : 18;
+        PresentHint.IsVisible = !isShort;
+        PresentStage.Margin = isShort ? new Thickness(0, 8) : new Thickness(0, 24);
+
+        if (sideBySide == NavRows.ColumnDefinitions.Count > 1) return;
+        NavRows.ColumnDefinitions = sideBySide ? [new(GridLength.Star), new(GridLength.Auto)] : [];
+        NavRows.RowDefinitions = sideBySide ? [new(GridLength.Auto)] : [new(GridLength.Auto), new(GridLength.Auto)];
+        Grid.SetRow(TabsBar, sideBySide ? 0 : 1);
+        Grid.SetColumn(TabsBar, sideBySide ? 1 : 0);
+        TabsBar.VerticalOptions = sideBySide ? LayoutOptions.Center : LayoutOptions.Fill;
     }
 
     // Ao sair, guarda onde o cabeçalho está, para a volta: a página de baixo faz o voo inverso.
@@ -141,6 +166,7 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         if (e.PropertyName == nameof(ComponentDetailViewModel.SelectedTab))
         {
             _tabIndicator.SlideTo(TabFor(_viewModel.SelectedTab));
+            TabScroller.Reveal(TabFor(_viewModel.SelectedTab));
         }
         else if (e.PropertyName == nameof(ComponentDetailViewModel.SelectedVariant))
         {
@@ -180,6 +206,15 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         var available = PresentStage.Height - PresentFrame.Padding.VerticalThickness - 2;
         var height = Math.Max(0, Math.Min(PresentHost.Height, available));
         if (Math.Abs(PresentScroll.HeightRequest - height) > 1) PresentScroll.HeightRequest = height;
+    }
+
+    // Apresentar: deslizar sobre o próprio componente troca o nível, como fora dele (só no Android).
+    private void OnPresentSwiped(object? sender, SwipeDirection direction)
+    {
+        var command = direction == SwipeDirection.Left ? _viewModel.NextVariantCommand : _viewModel.PreviousVariantCommand;
+        if (!command.CanExecute(null)) return;
+        command.Execute(null);
+        _ = PresentScroll.ScrollToAsync(0, 0, false);
     }
 
     private View? SelectedTierView() =>

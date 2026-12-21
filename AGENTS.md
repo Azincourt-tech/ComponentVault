@@ -29,8 +29,8 @@ dotnet build src/ComponentVault.App -f net10.0-windows10.0.19041.0 -t:Run
 
 - **Android:** roda no emulador desde 17/12/2026 (Pixel 7, API 36, 3 GB de RAM e 4 núcleos; a máquina de desenvolvimento é um i5 de 4 núcleos, então nada mais pesado que isso). Precisa dos workloads `maui-android` e `maui-windows` do SDK 10 (`dotnet workload install maui-windows maui-android`, rodado na pasta do repositório).
   - Debug, só o emulador: `dotnet build src/ComponentVault.App -f net10.0-android -r android-x64 -t:Install` (3 a 4 min na primeira vez, menos de 1 min depois).
-  - Release para medir desempenho: `-c Release -r android-x64`. Sem o `-r`, gera as 4 arquiteturas e leva uns 14 min.
-  - O Debug abre em 13 a 18 s no emulador; o Release, em 4 a 5 s. Meça desempenho sempre no Release.
+  - Release para medir desempenho: `-c Release -r android-x64` (uns 6 min, com AOT de todo o código; veja `AndroidEnableProfiledAot` no `.csproj` do App). Sem o `-r`, gera as 4 arquiteturas e leva bem mais. Mais de 10 min passa do limite de comando em primeiro plano: rode em segundo plano.
+  - O Debug abre em 13 a 18 s no emulador; o Release, em cerca de 2,2 s (`adb shell am start -W`, linha `TotalTime`). Meça desempenho sempre no Release.
   - Com o Visual Studio aberto desde antes de instalar os workloads, ele sobrescreve o `obj` do App e o build da linha de comando falha sem achar os tipos do MAUI. Feche e abra o Visual Studio.
 - Antes de recompilar o app Windows, feche-o (`Get-Process ComponentVault.App | Stop-Process`). Com ele aberto, o build falha por arquivo em uso.
 
@@ -128,6 +128,14 @@ tests/ComponentVault.Tests xUnit v3.
 - **O fundo da janela do Android é branco** e aparecia entre uma tela e outra. O `SystemBars` pinta a janela com a cor `Ground` e ajusta os ícones da barra de status (escuros no Claro).
 - **Texto de interação:** no celular não há "clique" nem "botão direito". Use `OnPlatform` (`WinUI` e `Default`) quando o texto falar de mouse.
 - **Linhas que não cabem no celular:** use `OverflowScroller` (seta e esmaecimento na ponta) para faixas de opções, ou `FlexLayout` com quebra.
+
+### Encontradas no Android (18/12/2026)
+
+- **A rolagem da página toma o arrasto dos controles.** O MAUI não avisa a rolagem nativa que um `PanGestureRecognizer` ou um `GraphicsView` quer o gesto. Use `controls:GestureScrollView` na rolagem da página (já está no Preview e no Lado a lado do Detalhe). Num controle novo que arrasta, declare `Drag.SetAxis(view, DragAxis.Horizontal|Vertical|Both)` (`Lib/Theming/Drag.cs`). Sem declaração, quem tem `PanGestureRecognizer` conta como `Both`, e bibliotecas são reconhecidas pelo nome do tipo (veja `GestureScrollView.AxisOf`).
+- **Gesto no pai e toque no filho:** no Android, um filho com `TapGestureRecognizer` fica com o toque, e o arrasto do pai nunca começa em cima dele (no Windows o evento sobe). Ponha o toque no mesmo elemento do arrasto e descubra o item pela posição (veja `WheelPicker.OnTapped`).
+- **Teclado:** a janela usa `WindowSoftInputModeAdjust.Resize` (`App.xaml.cs`), e as páginas com campo reservam a área do teclado com `SafeAreaEdges="Container, Container, Container, All"`. A barra inferior some com o teclado aberto (`SoftKeyboard`, avisado pela `MainActivity`). Página nova com campo precisa do `SafeAreaEdges`.
+- **Fonte grande do sistema:** a caixa do `MauiIcon` cresce com a fonte mesmo com `IconAutoScaling = false`. Em lugar de altura fixa, fixe também o `HeightRequest` do ícone. Teste com `adb shell settings put system font_scale 2.0` (e `1.0` no fim).
+- **Celular deitado:** a largura cai na faixa média, mas a altura fica em uns 400 px. O Detalhe se ajusta pela altura (`ApplyHeight`, abaixo de 520 px). Para girar: `adb shell settings put system accelerometer_rotation 0` e `user_rotation 1` (`0` volta em pé).
 
 ### Gerais
 

@@ -34,6 +34,11 @@ public static class MauiProgram
             .UseMauiCommunityToolkit()
             .UseVaultDesignSystem();
 
+#if ANDROID
+        builder.ConfigureMauiHandlers(handlers =>
+            handlers.AddHandler<Controls.GestureScrollView, GestureScrollViewHandler>());
+#endif
+
 #if DEBUG
         builder.Logging.AddDebug();
 #endif

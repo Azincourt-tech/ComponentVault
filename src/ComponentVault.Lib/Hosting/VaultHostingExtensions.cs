@@ -46,12 +46,18 @@ public static class VaultHostingExtensions
             .UseMicrocharts();
 
         // A LiveCharts desenha texto com SkiaSharp e não enxerga as fontes do MAUI: sem isto,
-        // eixos e dicas saem na fonte do sistema e destoam do resto do app.
-        Typeface = LoadTypeface("PlusJakartaSans-Regular.ttf");
-        if (Typeface is { } typeface)
+        // eixos e dicas saem na fonte do sistema e destoam do resto do app. A fonte carrega fora da
+        // abertura (levava uns 165 ms no Android, só para os gráficos): quem desenha pede Typeface,
+        // que espera a carga se ela ainda não acabou.
+        _typefaceLoad = Task.Run(() =>
         {
-            LiveCharts.Configure(config => config.HasTextSettings(new TextSettings { DefaultTypeface = typeface }));
-        }
+            var typeface = LoadTypeface("PlusJakartaSans-Regular.ttf");
+            if (typeface is not null)
+            {
+                LiveCharts.Configure(config => config.HasTextSettings(new TextSettings { DefaultTypeface = typeface }));
+            }
+            return typeface;
+        });
 
         RemoveNativeChrome();
         return builder;
@@ -61,7 +67,10 @@ public static class VaultHostingExtensions
     /// Plus Jakarta carregada para o SkiaSharp. As libs que desenham texto com Skia (LiveCharts,
     /// Microcharts) não enxergam as fontes do MAUI e precisam receber esta.
     /// </summary>
-    public static SKTypeface? Typeface { get; private set; }
+    /// <remarks>Carregada em segundo plano na abertura; a primeira leitura espera a carga terminar.</remarks>
+    public static SKTypeface? Typeface => _typefaceLoad?.GetAwaiter().GetResult();
+
+    private static Task<SKTypeface?>? _typefaceLoad;
 
     // MauiFont vai para a pasta do app no Windows e para os assets no Android.
     private static SKTypeface? LoadTypeface(string file)

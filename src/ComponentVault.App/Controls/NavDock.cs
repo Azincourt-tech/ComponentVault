@@ -68,7 +68,7 @@ public sealed class NavDock : ContentView
     private readonly SlidingIndicator _mobileThemeSlider;
     private readonly List<(NavSection Section, View View, MauiIcon Icon, Label Label)> _mobileNavItems = [];
     private readonly List<(ThemeOption Option, View View, MauiIcon Icon, Label Label)> _mobileThemeItems = [];
-    private readonly MauiIcon _mobileThemeIcon = new() { IconSize = 22, HorizontalOptions = LayoutOptions.Center };
+    private readonly MauiIcon _mobileThemeIcon = new() { IconSize = 22, IconAutoScaling = false, HorizontalOptions = LayoutOptions.Center };
     private bool _themesOpen;
 
     public NavDock()
@@ -198,7 +198,19 @@ public sealed class NavDock : ContentView
             if (!compact) SetThemesOpen(false, animated: false);
             Content = target;
         }
+        ApplyKeyboard();
     }
+
+    // Celular com o teclado aberto: a barra sai e a linha dela fecha, liberando a tela para o campo.
+    // Mexe no conteúdo e na margem, e não no IsVisible, que as páginas usam (modo Apresentar).
+    private void ApplyKeyboard()
+    {
+        var hidden = IsCompact && SoftKeyboard.IsVisible;
+        _mobileBar.IsVisible = !hidden;
+        if (IsCompact) Margin = hidden ? Thickness.Zero : new Thickness(12, 6, 12, 12);
+    }
+
+    private void OnKeyboardChanged(object? sender, EventArgs e) => Dispatcher.Dispatch(ApplyKeyboard);
 
     private void OnWidthClassChanged(object? sender, EventArgs e)
     {
@@ -244,6 +256,7 @@ public sealed class NavDock : ContentView
     private void OnLoaded(object? sender, EventArgs e)
     {
         Adaptive.Current.ClassChanged += OnWidthClassChanged;
+        SoftKeyboard.VisibilityChanged += OnKeyboardChanged;
         ApplyWidthClass();
         UpdateNavItems();
         if (_appearance is not null) _appearance.PropertyChanged += OnAppearanceChanged;
@@ -265,6 +278,7 @@ public sealed class NavDock : ContentView
     {
         // O seletor de aparência, o Shell e o Adaptive vivem mais que a página: sem isso ela ficaria presa a eles.
         Adaptive.Current.ClassChanged -= OnWidthClassChanged;
+        SoftKeyboard.VisibilityChanged -= OnKeyboardChanged;
         if (_appearance is not null) _appearance.PropertyChanged -= OnAppearanceChanged;
         if (Shell.Current is { } shell) shell.Navigated -= OnShellNavigated;
     }
@@ -436,14 +450,17 @@ public sealed class NavDock : ContentView
 
     private static (View Item, MauiIcon Icon, Label Label) MobileItem(FluentIcons glyph, string text)
     {
-        var icon = new MauiIcon { Icon = glyph, IconSize = 22, HorizontalOptions = LayoutOptions.Center };
+        var icon = new MauiIcon { Icon = glyph, IconSize = 22, IconAutoScaling = false, HorizontalOptions = LayoutOptions.Center };
         var label = MobileLabel(text);
         return (MobileTile(icon, label, text), icon, label);
     }
 
     // Ícone em cima e nome embaixo, centrados, com 54px de altura: alvo de toque confortável.
+    // A caixa do ícone tem altura fixa: com a fonte do sistema em 200%, ela crescia (de 23 para 35) mesmo
+    // sem o desenho crescer, e empurrava o nome para fora da barra.
     private static View MobileTile(MauiIcon icon, Label label, string description)
     {
+        icon.HeightRequest = 23;
         var tile = new VerticalStackLayout
         {
             Spacing = 2,
@@ -457,11 +474,15 @@ public sealed class NavDock : ContentView
         return tile;
     }
 
+    // O nome não cresce com a fonte do sistema: a barra tem altura fixa e, em 200%, cortava os nomes.
+    // O ícone diz a seção, e o leitor de tela lê a descrição do item. Mesmo motivo para os ícones
+    // (IconAutoScaling = false).
     private static Label MobileLabel(string text) => new()
     {
         Text = text,
         FontFamily = "JakartaMedium",
         FontSize = 12,
+        FontAutoScalingEnabled = false,
         HorizontalTextAlignment = TextAlignment.Center,
         LineBreakMode = LineBreakMode.NoWrap,
     };

@@ -13,6 +13,7 @@
              x:Class="ComponentVault.App.Views.Detail.ComponentDetailPage"
              x:DataType="vm:ComponentDetailViewModel"
              Style="{StaticResource VaultPage}"
+             SafeAreaEdges="Container, Container, Container, All"
              Title="">
 
     <ContentPage.Resources>
@@ -41,7 +42,7 @@
               IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}">
 
         <!-- ===== Cabeçalho, níveis e abas (somem no modo apresentação) ===== -->
-        <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,12,20,0', Default='40,12,40,0'}" Spacing="18"
+        <VerticalStackLayout x:Name="HeaderStack" Padding="{adaptive:OnWidth Compact='20,12,20,0', Default='40,12,40,0'}" Spacing="18"
                              MaximumWidthRequest="{StaticResource ContentMaxWidth}"
                              IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}">
 
@@ -78,7 +79,7 @@
                 <VerticalStackLayout Grid.Column="1" Spacing="4">
                     <Label Style="{StaticResource PageTitle}" Text="{Binding Component.Name}"
                            HorizontalOptions="Start" controls:Hero.Key="title" />
-                    <VerticalStackLayout Spacing="4" motion:Motion.Entrance="True" motion:Motion.Delay="140">
+                    <VerticalStackLayout x:Name="HeaderDetails" Spacing="4" motion:Motion.Entrance="True" motion:Motion.Delay="140">
                         <Label Style="{StaticResource BodySmall}" Text="{Binding Component.Summary}" />
                         <Label Style="{StaticResource Caption}" Text="{Binding Subtitle}" />
                     </VerticalStackLayout>
@@ -98,7 +99,9 @@
               do item ficar estável e a pílula não tremer. O trilho fica parado e arredondado nas duas
               pontas; os níveis rolam dentro dele, com uma seta no lado que tem mais (OverflowScroller).
             -->
-            <Border BackgroundColor="{DynamicResource SurfaceAlt}" StrokeThickness="0"
+            <!-- Níveis e abas: um embaixo do outro; lado a lado em tela baixa e larga (celular deitado, code-behind). -->
+            <Grid x:Name="NavRows" RowDefinitions="Auto,Auto" RowSpacing="18" ColumnSpacing="24">
+            <Border x:Name="TierTrack" BackgroundColor="{DynamicResource SurfaceAlt}" StrokeThickness="0"
                     StrokeShape="RoundRectangle 24" Padding="0" HorizontalOptions="Start"
                     motion:Motion.Entrance="True" motion:Motion.Delay="220">
                 <controls:OverflowScroller x:Name="TierScroller">
@@ -140,7 +143,11 @@
               escolhida (SlidingIndicator no code-behind), como a pílula da barra flutuante.
               O peso do texto não muda na seleção: mudar a largura da aba faria o sublinhado tremer.
             -->
-            <Grid RowDefinitions="Auto,Auto" motion:Motion.Entrance="True" motion:Motion.Delay="280">
+            <Grid x:Name="TabsBar" Grid.Row="1" motion:Motion.Entrance="True" motion:Motion.Delay="280">
+                <BoxView Style="{StaticResource Divider}" VerticalOptions="End" />
+                <!-- Com fonte grande do sistema, as quatro abas não cabem no celular: a faixa rola, com seta. -->
+                <controls:OverflowScroller x:Name="TabScroller">
+                <Grid RowDefinitions="Auto,Auto">
                 <HorizontalStackLayout x:Name="TabRow" Spacing="20">
                     <Label x:Name="PreviewTab" Text="Preview" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="15"
                            TextColor="{DynamicResource InkTertiary}" motion:Motion.Press="True">
@@ -187,15 +194,17 @@
                         </Label.Triggers>
                     </Label>
                 </HorizontalStackLayout>
-                <BoxView Grid.Row="1" Style="{StaticResource Divider}" />
                 <BoxView x:Name="TabUnderline" Grid.Row="1" HeightRequest="2" CornerRadius="1"
                          Color="{StaticResource Accent}" VerticalOptions="End" />
+                </Grid>
+                </controls:OverflowScroller>
+            </Grid>
             </Grid>
         </VerticalStackLayout>
 
         <!-- ===== Preview (RF02) + decisões do nível ===== -->
-        <ScrollView Grid.Row="1" IsVisible="{Binding IsPreviewTab}"
-                    motion:Motion.Entrance="True" motion:Motion.Delay="340">
+        <controls:GestureScrollView Grid.Row="1" IsVisible="{Binding IsPreviewTab}"
+                                    motion:Motion.Entrance="True" motion:Motion.Delay="340">
             <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,20,20,126', Default='40,28,40,48'}" Spacing="28"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
                 <Border Style="{StaticResource PreviewCanvas}" Padding="{adaptive:OnWidth Compact=20, Default=36}">
@@ -233,7 +242,7 @@
                     </VerticalStackLayout>
                 </Grid>
             </VerticalStackLayout>
-        </ScrollView>
+        </controls:GestureScrollView>
 
         <!-- ===== Lado a lado: todos os níveis ao vivo, para comparar o cru com o acabado ===== -->
         <!--
@@ -242,7 +251,7 @@
           percentual do FlexLayout não funciona no Windows. O espaço entre cards vem de Padding no
           item (o FlexLayout não conta Margin) e a margem negativa absorve o da última coluna.
         -->
-        <ScrollView Grid.Row="1" IsVisible="{Binding IsCompareTab}">
+        <controls:GestureScrollView Grid.Row="1" IsVisible="{Binding IsCompareTab}">
             <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,20,20,126', Default='40,28,40,48'}"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
             <FlexLayout x:Name="CompareFlex" Margin="0,0,-20,-20"
@@ -271,7 +280,7 @@
                 </BindableLayout.ItemTemplate>
             </FlexLayout>
             </VerticalStackLayout>
-        </ScrollView>
+        </controls:GestureScrollView>
 
         <!-- ===== Docs (RF08) ===== -->
         <!-- Coluna do cabeçalho; dentro dela, o texto fica em 760px, a largura boa de leitura. -->
@@ -410,16 +419,18 @@
             <!--
               O componente. A moldura abraça o conteúdo e, se ele for mais alto que a tela, rola por dentro em
               vez de sair cortado (a altura da rolagem é calculada no code-behind: sozinha, ela ocuparia a
-              tela toda no Android). O palco deixa passar o toque, para o gesto de trocar de nível.
+              tela toda no Android). O palco deixa passar o toque, para o gesto de trocar de nível, e a
+              rolagem repassa o deslizar para os lados feito sobre o próprio componente (GestureScrollView).
             -->
             <Grid x:Name="PresentStage" Grid.Row="1" Margin="0,24" InputTransparent="True" CascadeInputTransparent="False"
                   SizeChanged="OnPresentSizeChanged">
                 <Border x:Name="PresentFrame" Style="{StaticResource PreviewCanvas}" MaximumWidthRequest="760" VerticalOptions="Center"
                         Padding="{adaptive:OnWidth Compact=24, Default=48}">
-                    <ScrollView x:Name="PresentScroll" VerticalScrollBarVisibility="Never">
+                    <controls:GestureScrollView x:Name="PresentScroll" VerticalScrollBarVisibility="Never"
+                                              Swiped="OnPresentSwiped">
                         <controls:PreviewHost x:Name="PresentHost" VariantId="{Binding PresentVariantId}"
                                               VerticalOptions="Start" SizeChanged="OnPresentSizeChanged" />
-                    </ScrollView>
+                    </controls:GestureScrollView>
                 </Border>
             </Grid>
 
@@ -483,9 +494,12 @@
                                 SemanticProperties.Description="Sair da apresentação" />                    </HorizontalStackLayout>
                 </Border>
 
-                <Label Style="{StaticResource Caption}" HorizontalOptions="Center" InputTransparent="True"
-                       Text="← → trocam o nível  ·  Esc sai"
-                       IsVisible="{adaptive:OnWidth Compact=False, Default=True}" />
+                <!-- A dica some em telas baixas (celular deitado): ali cada linha é do componente (code-behind). -->
+                <ContentView x:Name="PresentHint" InputTransparent="True">
+                    <Label Style="{StaticResource Caption}" HorizontalOptions="Center"
+                           Text="{OnPlatform WinUI='← → trocam o nível  ·  Esc sai', Default='Deslize para os lados para trocar o nível'}"
+                           IsVisible="{adaptive:OnWidth Compact=False, Default=True}" />
+                </ContentView>
             </VerticalStackLayout>
         </Grid>
     </Grid>

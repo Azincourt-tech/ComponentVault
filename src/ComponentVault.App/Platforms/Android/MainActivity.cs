@@ -18,6 +18,14 @@ public partial class MainActivity : MauiAppCompatActivity
     {
         base.OnCreate(savedInstanceState);
         _systemBars = new SystemBars(this);
+
+        // O teclado muda as margens da janela e dispara um novo layout: é aí que se vê se ele abriu.
+        if (Window?.DecorView is { } decor && decor.ViewTreeObserver is { } observer)
+        {
+            observer.GlobalLayout += (_, _) =>
+                Controls.SoftKeyboard.Report(
+                    AndroidX.Core.View.ViewCompat.GetRootWindowInsets(decor)?.IsVisible(AndroidX.Core.View.WindowInsetsCompat.Type.Ime()) == true);
+        }
     }
 
     protected override void OnResume()

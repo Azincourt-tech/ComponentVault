@@ -19,6 +19,8 @@ public partial class ChartLiveChartsPreview : ContentView
 {
     public ChartLiveChartsPreview()
     {
+        // A fonte da LiveCharts é configurada quando a carga em segundo plano termina: garante isso antes do gráfico.
+        _ = ComponentVault.Lib.Hosting.VaultHostingExtensions.Typeface;
         InitializeComponent();
         Loaded += (_, _) => { ThemeColors.PaletteChanged += OnThemeChanged; };
         Unloaded += (_, _) => { ThemeColors.PaletteChanged -= OnThemeChanged; };

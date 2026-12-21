@@ -32,6 +32,7 @@ public class RangeSlider : GraphicsView, IDrawable
     {
         Drawable = this;
         HeightRequest = 44;
+        Drag.SetAxis(this, DragAxis.Horizontal);
         StartInteraction += (_, e) => Begin(e.Touches[0].X);
         DragInteraction += (_, e) => Move(e.Touches[0].X);
         EndInteraction += (_, _) => { _draggingLower = null; Invalidate(); };

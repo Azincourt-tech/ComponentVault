@@ -57,6 +57,7 @@ public class SwipeRow : ContentView, IDrawable
         var pan = new PanGestureRecognizer();
         pan.PanUpdated += OnPanUpdated;
         _front.GestureRecognizers.Add(pan);
+        Drag.SetAxis(_front, DragAxis.Horizontal);
 
         // No Windows, o botão direito oferece as mesmas ações (mouse sem arrasto e teclado).
         var archive = new MenuFlyoutItem { Text = "Arquivar" };

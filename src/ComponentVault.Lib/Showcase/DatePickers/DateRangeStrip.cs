@@ -76,6 +76,7 @@ public class DateRangeStrip : ContentView, IDrawable
         _canvas.DragInteraction += (_, e) => OnDrag(e.Touches[0]);
         _canvas.EndInteraction += (_, _) => OnRelease();
         _canvas.CancelInteraction += (_, _) => OnRelease();
+        Drag.SetAxis(_canvas, DragAxis.Both); // a faixa estica entre as semanas, para os lados e para baixo
 
         var month = new Label { Text = MonthTitle(), FontFamily = "JakartaSemiBold", FontSize = 15 };
         month.SetThemeColor(Label.TextColorProperty, "Ink");

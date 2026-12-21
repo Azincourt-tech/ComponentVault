@@ -46,6 +46,18 @@ public class WheelPicker : ContentView
         var pan = new PanGestureRecognizer();
         pan.PanUpdated += OnPanUpdated;
         _wheel.GestureRecognizers.Add(pan);
+
+        // O toque numa opção também fica na roda, e não em cada rótulo: no Android, um filho com gesto
+        // próprio fica com o toque, e o arrasto da roda nunca começava em cima de um número.
+        var tap = new TapGestureRecognizer();
+        tap.Tapped += OnTapped;
+        _wheel.GestureRecognizers.Add(tap);
+    }
+
+    private void OnTapped(object? sender, TappedEventArgs e)
+    {
+        if (e.GetPosition(_wheel) is not { } point) return;
+        SnapTo((int)Math.Round(_position + (point.Y - _wheel.Height / 2) / ItemHeight));
     }
 
     public int SelectedIndex { get => (int)GetValue(SelectedIndexProperty); set => SetValue(SelectedIndexProperty, value); }
@@ -62,7 +74,6 @@ public class WheelPicker : ContentView
             _labels.Clear();
             for (var i = 0; i < _items.Count; i++)
             {
-                var index = i;
                 var label = new Label
                 {
                     Text = _items[i],
@@ -71,10 +82,8 @@ public class WheelPicker : ContentView
                     HorizontalTextAlignment = TextAlignment.Center,
                     VerticalTextAlignment = TextAlignment.Center,
                     VerticalOptions = LayoutOptions.Center,
+                    InputTransparent = true,
                 };
-                var tap = new TapGestureRecognizer();
-                tap.Tapped += (_, _) => SnapTo(index);
-                label.GestureRecognizers.Add(tap);
                 _labels.Add(label);
                 _wheel.Children.Add(label);
             }

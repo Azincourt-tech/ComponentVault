@@ -15,6 +15,14 @@ public partial class App : Application
         InitializeComponent();
         _services = services;
 
+#if ANDROID
+        // Teclado: a janela encolhe em vez de subir inteira. Subindo, o campo ficava rente ao teclado,
+        // a dica e a força da senha logo abaixo dele sumiam e o topo da página ia para baixo da barra de
+        // status. As páginas reservam a área do teclado embaixo (SafeAreaEdges) e rolam até o campo.
+        Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific.Application.SetWindowSoftInputModeAdjust(
+            this, Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific.WindowSoftInputModeAdjust.Resize);
+#endif
+
         // Paleta inicial pelo tema do SO, antes de qualquer tela existir (sem piscar);
         // a preferência salva é aplicada logo em seguida.
         VaultThemeManager.Apply(PlatformAppTheme == AppTheme.Dark ? VaultPalette.Dark : VaultPalette.Light, followSystem: true);

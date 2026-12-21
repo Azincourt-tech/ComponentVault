@@ -48,16 +48,26 @@ Primeira execução no Android (emulador Pixel 7, API 36). As 128 variantes abri
 - **Datas em português** mesmo com o aparelho em outro idioma.
 - **Desenvolvimento:** link direto no Android sem reiniciar o app, com aviso de tela pronta no log (ver AGENTS).
 
+## Feito em 18/12/2026: segunda rodada no Android
+
+- **Gestos com o dedo dentro da página:** a rolagem do Detalhe tomava os arrastos verticais. A roda do Picker não girava, a folha inferior não subia e a faixa de dias virava um toque. Agora a rolagem (`GestureScrollView`) deixa o gesto com o controle sob o dedo, conforme a direção que ele declara (`Drag.Axis`). A roda tinha outra causa: cada número tinha o próprio toque e ficava com ele. Testados no emulador: roda, as três folhas inferiores, faixa de dias, slider de faixa, `SwipeRow`, `SwipeView`, pilha de cartões, segurar para confirmar, cartão que vira, busca que expande, popups e carrossel.
+- **Modo Apresentar:** deslizar para os lados sobre o componente troca o nível, inclusive com o componente mais alto que a tela. O que arrasta para os lados (slider, carrossel, linha que desliza) continua com o gesto.
+- **Teclado:** a janela encolhe em vez de subir inteira, a barra inferior some enquanto o teclado está aberto e o campo focado vai para o terço de cima, com a dica e a força da senha visíveis.
+- **Fonte grande do sistema:** em 130%, as abas do Detalhe rolam com seta. Em 200%, os nomes da barra inferior não são mais cortados.
+- **Celular deitado:** em tela baixa, o Detalhe esconde o resumo e põe níveis e abas na mesma linha. O componente passou de uns 30 px para cerca de 40% da altura. No Apresentar, a dica de teclado sai.
+- **Abertura** (21/12/2026): de 3,0–3,1 s para 2,2 s no Release (AOT completo e fonte dos gráficos fora da abertura).
+
 ## 1. Verificação pendente
 
 ### Mobile (prioridade)
 
-- [ ] **Aparelho físico.** O emulador usa uma GPU traduzida, e o tempo de quadro (~23 ms) não mudou com as otimizações. Medir fluidez e bateria num Android de verdade, de preferência modesto.
-- [ ] **Gestos com o dedo:** arrastar a folha inferior, a roda, a faixa de dias, o `SwipeRow`, o card que vira e o segurar para confirmar. A varredura só abriu as telas, e o deslizar da lista foi o único gesto testado.
-- [ ] **Abertura em 3 s:** ainda dá para ganhar. Medir por etapa (fontes, SkiaSharp, bibliotecas, primeira página) antes de mexer.
-- [ ] **Fonte grande do sistema** (acessibilidade) e **celular deitado**.
-- [ ] **Teclado sobre os campos** em formulários longos (Entry Estilizado e Custom).
-- [ ] **Modo Apresentar:** com o componente mais alto que a tela, deslizar para os lados sobre ele rola em vez de trocar o nível; só os botões e as laterais trocam.
+- [ ] **Aparelho físico.** O emulador usa uma GPU traduzida, e o tempo de quadro (~23 ms) não mudou com as otimizações. Medir fluidez e bateria num Android de verdade, de preferência modesto. Conferir também os gestos com o dedo de verdade: no emulador eles foram simulados (`adb shell input swipe`).
+- [x] ~~Gestos com o dedo~~ (18/12/2026, no emulador).
+- [x] ~~Abertura em 3 s~~ (21/12/2026): medida por etapa no Release. As bibliotecas somam uns 30 ms. Pesavam a fonte do SkiaSharp (165 ms, agora carregada em segundo plano) e o JIT do app e das bibliotecas na montagem da Home. Com AOT completo no Release do Android, a abertura caiu de 3,0–3,1 s para 2,2 s no emulador, com APK de 38 MB (antes 27). O que sobra é a montagem da Home e do Shell (~1,1 s): o próximo passo seria adiar o que fica abaixo da dobra.
+- [x] ~~Fonte grande do sistema e celular deitado~~ (18/12/2026). Deitado, o Detalhe ainda é apertado: um layout próprio (níveis numa coluna ao lado) seria o próximo passo.
+- [x] ~~Teclado sobre os campos~~ (18/12/2026).
+- [x] ~~Modo Apresentar: deslizar sobre componente alto~~ (18/12/2026).
+- [ ] **Popup do Syncfusion:** sobra um vão entre a mensagem e os botões. Vem do cálculo de altura da biblioteca (`AutoSizeMode="Height"`).
 
 ### Geral
 
