@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.ColorPickers.ColorPickerBasePreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <Border Style="{StaticResource Card}" Padding="20">
+            <VerticalStackLayout Spacing="14">
+                <Label Style="{StaticResource FieldLabel}" Text="Três Sliders e um BoxView" />
+                <!-- snippet:colorpicker.base -->
+                <VerticalStackLayout Spacing="8">
+                    <BoxView x:Name="Preview" HeightRequest="56" Color="#E85D04" />
+                    <Label x:Name="HexLabel" Text="#E85D04" />
+                    <Label Text="Vermelho" />
+                    <Slider x:Name="Red" Maximum="255" Value="232" ValueChanged="OnChannelChanged" />
+                    <Label Text="Verde" />
+                    <Slider x:Name="Green" Maximum="255" Value="93" ValueChanged="OnChannelChanged" />
+                    <Label Text="Azul" />
+                    <Slider x:Name="Blue" Maximum="255" Value="4" ValueChanged="OnChannelChanged" />
+                </VerticalStackLayout>
+                <!-- /snippet:colorpicker.base -->
+            </VerticalStackLayout>
+        </Border>
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O MAUI não tem seletor de cor. Três Sliders de 0 a 255 chegam a qualquer cor, mas ninguém pensa em cor como vermelho, verde e azul: achar um tom mais claro do mesmo laranja pede mexer nos três." />
+
+    </VerticalStackLayout>
+
+</ContentView>

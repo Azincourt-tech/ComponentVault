@@ -139,7 +139,12 @@ public class WheelPicker : ContentView
         this.AbortAnimation(SnapAnimation);
         this.Animate(SnapAnimation, t => { _position = from + (index - from) * t; Layout(); },
             length: (uint)Math.Clamp(Math.Abs(index - from) * 90, 120, 360), easing: Easing.CubicOut,
-            finished: (_, cancelled) => { if (!cancelled) SelectedIndex = index; });
+            finished: (_, cancelled) =>
+            {
+                if (cancelled) return;
+                if (SelectedIndex != index) Haptics.Tick(); // encaixe numa opção nova
+                SelectedIndex = index;
+            });
     }
 
     private void OnSelectedIndexChanged(int index)

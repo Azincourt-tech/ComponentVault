@@ -1,3 +1,5 @@
+using ComponentVault.Lib.Theming;
+
 namespace ComponentVault.App.Controls;
 
 /// <summary>
@@ -49,6 +51,7 @@ public static class Cascade
 
     private static void TryPlay(VisualElement view)
     {
+        if (ReducedMotion.IsOn) return;
         if (DateTime.UtcNow - s_openedAt > Window) return;
         if ((int)view.GetValue(GenerationProperty) == s_generation) return;
         var generation = s_generation;

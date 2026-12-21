@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.Timelines"
+             x:Class="ComponentVault.Lib.Showcase.Timelines.TimelineCustomPreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <Border Style="{StaticResource Card}" Padding="20">
+            <VerticalStackLayout Spacing="18">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Style="{StaticResource CardTitle}" Text="Pedido 4821" />
+                        <Label x:Name="EtaLabel" Style="{StaticResource BodySmall}" Text="Chega hoje até as 18h" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- snippet:timeline.custom -->
+                <local:TrackingTimeline x:Name="Timeline" CurrentIndex="2" />
+                <!-- /snippet:timeline.custom -->
+
+                <HorizontalStackLayout Spacing="8">
+                    <Button x:Name="AdvanceButton" Text="Avançar etapa" Style="{StaticResource SecondaryButton}" Clicked="OnAdvanceClicked" />
+                    <Button Text="Recomeçar" Style="{StaticResource TertiaryButton}" Clicked="OnRestartClicked" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="TrackingTimeline: os textos são Labels comuns, e o trilho é desenhado ao lado, alinhado ao título de cada etapa. O progresso percorre o trilho até a etapa atual, as feitas ganham check e a atual pulsa devagar (parado, se o sistema pedir menos movimento)." />
+
+    </VerticalStackLayout>
+
+</ContentView>

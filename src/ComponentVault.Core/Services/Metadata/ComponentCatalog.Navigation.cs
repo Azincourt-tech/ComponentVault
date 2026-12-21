@@ -284,5 +284,87 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "pagination",
+            Name = "Paginação",
+            Icon = "DocumentPageNumber24",
+            Category = ComponentCategory.Navigation,
+            Summary = "Navegar entre páginas de uma lista ou de um carrossel.",
+            Tags = ["paginação", "páginas", "indicador", "pontos", "carrossel", "lista"],
+            AddedOn = new DateOnly(2026, 12, 21),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MAUI não tem paginação. Para listas, o Base usa dois Buttons e o Estilizado um paginador numerado com reticências; para carrosséis, o Custom desenha um indicador que acompanha o dedo. O IndicatorView do MAUI aparece no Carousel.",
+                Properties =
+                [
+                    new("Count / Position (WormIndicator)", "Número de páginas e posição atual, com frações durante o arrasto."),
+                    new("PageRequested (WormIndicator)", "Um ponto foi tocado: a página pedida."),
+                    new("CarouselView.Scrolled", "Deslocamento a cada quadro, para calcular a posição com frações."),
+                ],
+                UseCases =
+                [
+                    "Resultados de busca e tabelas longas: paginador numerado.",
+                    "Galerias e telas de boas-vindas: indicador de pontos.",
+                ],
+                Limitations =
+                [
+                    "No celular, rolagem infinita (carregar mais ao chegar no fim) costuma funcionar melhor que páginas numeradas.",
+                ],
+            },
+            Variants =
+            [
+                new()
+                {
+                    Id = "pagination.base",
+                    Title = "Base MAUI",
+                    Tier = VariantTier.Base,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Anterior, Próximo e \"Página 3 de 12\" com Buttons e um Label.",
+                    Highlights =
+                    [
+                        "Para ir da página 3 à 10 são sete toques.",
+                        "Nada diz quantos itens há nem o intervalo que a página mostra.",
+                    ],
+                    Snippets = [Xaml("Uso", "pagination.base")],
+                },
+                new()
+                {
+                    Id = "pagination.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Paginador numerado com reticências, que mostra menos números no celular, e o intervalo em texto.",
+                    Highlights =
+                    [
+                        "Primeira e última página sempre à vista; a atual com os vizinhos no meio.",
+                        "Uma página escondida só vira número, não reticências: \"1 2 3\" em vez de \"1 … 3\".",
+                        "\"Mostrando 21–30 de 118\" diz o que a página tem.",
+                        "Alvos de 40px e uma descrição por botão para o leitor de tela.",
+                    ],
+                    Snippets = [Xaml("Uso", "pagination.styled"), CSharp("Quais páginas mostrar (Previews.cs)", "pagination.styled.pages")],
+                },
+                new()
+                {
+                    Id = "pagination.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "WormIndicator: o ponto ativo estica até o próximo e recolhe a cauda, acompanhando o dedo no carrossel.",
+                    Highlights =
+                    [
+                        "A posição chega com frações a cada quadro do arrasto, não só quando a página troca.",
+                        "Primeiro a cabeça avança, depois a cauda alcança: o movimento conta para onde se vai.",
+                        "Tocar num ponto leva àquela página.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "pagination.custom"),
+                        CSharp("Ligação com o carrossel (Previews.cs)", "pagination.custom.code"),
+                        CSharp("Controle (WormIndicator.cs)", "control.wormindicator"),
+                    ],
+                },
+            ],
+        },
     ];
 }

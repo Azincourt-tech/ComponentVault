@@ -17,6 +17,8 @@
     <Color x:Key="Ground">#F6F1EC</Color>
     <Color x:Key="Surface">#FFFFFF</Color>
     <Color x:Key="SurfaceRaised">#FFFFFF</Color>
+    <!-- Superfície que não deixa ver o que está atrás: pilhas de cartões e folhas inferiores. No Vidro, as superfícies comuns são translúcidas e o texto de trás aparecia. -->
+    <Color x:Key="SurfaceOpaque">#FFFFFF</Color>
     <Color x:Key="SurfaceAlt">#EFE8E1</Color>
     <Color x:Key="SurfaceHover">#E8DED5</Color>
     <Color x:Key="Hairline">#E6DCD2</Color>

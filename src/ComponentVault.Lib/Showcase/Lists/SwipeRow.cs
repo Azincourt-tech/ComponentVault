@@ -131,7 +131,11 @@ public class SwipeRow : ContentView, IDrawable
             // Passou do ponto: o ícone fica branco e dá um pulo; o círculo cobre o fundo.
             _archiveIcon.SetThemeColor(MauiIcon.IconColorProperty, armed ? "OnAccent" : "InkSecondary");
             _deleteIcon.SetThemeColor(MauiIcon.IconColorProperty, armed ? "OnAccent" : "InkSecondary");
-            if (armed) _ = Pop(active);
+            if (armed)
+            {
+                _ = Pop(active);
+                Haptics.Tick(); // soltar agora confirma: o dedo sente a passagem do limite
+            }
             var from = _fill;
             this.AbortAnimation(FillAnimation);
             this.Animate(FillAnimation, v => { _fill = (float)v; _reveal.Invalidate(); }, from, armed ? 1 : 0, length: 220, easing: Easing.CubicOut);

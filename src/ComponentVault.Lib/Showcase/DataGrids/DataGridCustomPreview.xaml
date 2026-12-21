@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.DataGrids.DataGridCustomPreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <!-- snippet:datagrid.custom -->
+        <!-- A tabela é criada no código (DataTable<T> é genérica) e entra nesta moldura sólida. -->
+        <Border x:Name="TableFrame" StrokeShape="RoundRectangle 20" StrokeThickness="1" Padding="0"
+                Stroke="{DynamicResource Hairline}" BackgroundColor="{DynamicResource SurfaceOpaque}" />
+        <!-- /snippet:datagrid.custom -->
+
+        <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="Role a tabela para os lados; a primeira coluna fica." />
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="DataTable: duas grades lado a lado, a da primeira coluna parada e a das outras dentro de uma rolagem horizontal, com a mesma altura de linha para alinharem. Quando há colunas escondidas à esquerda, a coluna fixa ganha uma sombra." />
+
+    </VerticalStackLayout>
+
+</ContentView>

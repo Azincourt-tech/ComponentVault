@@ -25,7 +25,7 @@
                 <!-- Folha com alça, cantos de cima arredondados e tokens; sobe da borda em 260ms. -->
                 <Border x:Name="Sheet" IsVisible="False" VerticalOptions="End" Padding="20,0,20,20"
                         StrokeThickness="1" StrokeShape="RoundRectangle 24,24,0,0"
-                        BackgroundColor="{DynamicResource SurfaceRaised}" Stroke="{DynamicResource Hairline}">
+                        BackgroundColor="{DynamicResource SurfaceOpaque}" Stroke="{DynamicResource Hairline}">
                     <VerticalStackLayout Spacing="14">
                         <Border WidthRequest="40" HeightRequest="5" StrokeThickness="0" StrokeShape="RoundRectangle 3"
                                 BackgroundColor="{DynamicResource HairlineStrong}" HorizontalOptions="Center" Margin="0,10,0,0" />

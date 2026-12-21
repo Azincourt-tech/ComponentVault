@@ -415,5 +415,88 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "colorpicker",
+            Name = "Seletor de cor",
+            Icon = "Color24",
+            Category = ComponentCategory.Selection,
+            Summary = "Escolha de uma cor: da paleta, pelo hexadecimal ou livre.",
+            Tags = ["cor", "color picker", "paleta", "hexadecimal", "matiz", "contraste"],
+            AddedOn = new DateOnly(2026, 12, 21),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MAUI não tem seletor de cor. O Base chega a qualquer cor com três Sliders; o Estilizado oferece as amostras da paleta e um campo de hexadecimal; o Custom desenha o quadrado de saturação e brilho e a faixa de matiz, e mostra o contraste do texto sobre a cor.",
+                Properties =
+                [
+                    new("Color (HsvColorPicker)", "Cor escolhida, nos dois sentidos (TwoWay)."),
+                    new("ColorChanged (HsvColorPicker)", "Disparado enquanto o dedo arrasta."),
+                    new("Color.ToHsv / Color.FromHsv", "Conversão entre RGB e matiz, saturação e brilho."),
+                ],
+                UseCases =
+                [
+                    "Cor de etiqueta, pasta ou calendário: amostras da paleta bastam.",
+                    "Personalizar o tema ou uma marca: seletor livre com hexadecimal.",
+                ],
+                Limitations =
+                [
+                    "Cor livre deixa escolher combinações ilegíveis: mostre o contraste ou limite à paleta.",
+                ],
+            },
+            Variants =
+            [
+                new()
+                {
+                    Id = "colorpicker.base",
+                    Title = "Base MAUI",
+                    Tier = VariantTier.Base,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Três Sliders de 0 a 255 e um BoxView com a cor.",
+                    Highlights =
+                    [
+                        "Chega a qualquer cor, mas ninguém pensa em cor como vermelho, verde e azul.",
+                        "Clarear o mesmo tom pede mexer nos três Sliders.",
+                    ],
+                    Snippets = [Xaml("Uso", "colorpicker.base"), CSharp("Código (Previews.cs)", "colorpicker.base.code")],
+                },
+                new()
+                {
+                    Id = "colorpicker.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Amostras da paleta numa grade que acompanha a largura, mais um campo de hexadecimal com validação.",
+                    Highlights =
+                    [
+                        "A amostra escolhida ganha anel e check: o estado não depende de enxergar a cor.",
+                        "O check fica branco ou preto, o que tiver mais contraste com a amostra.",
+                        "Seis colunas no celular e doze com mais espaço, sem largura fixa.",
+                        "Hexadecimal inválido deixa a moldura e o aviso na cor de perigo, sem trocar a cor.",
+                    ],
+                    Snippets = [Xaml("Uso", "colorpicker.styled")],
+                },
+                new()
+                {
+                    Id = "colorpicker.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "HsvColorPicker: quadrado de saturação e brilho e faixa de matiz, com o contraste do texto sobre a cor.",
+                    Highlights =
+                    [
+                        "Primeiro o tom, depois o quanto ele é vivo e claro: como as pessoas pensam em cor.",
+                        "Um GraphicsView só; o toque decide o que arrastar pelo ponto onde começou.",
+                        "Marcadores com borda branca e contorno escuro, visíveis sobre qualquer cor.",
+                        "O exemplo embaixo usa texto branco ou preto e diz o contraste (AA, AAA ou ilegível).",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "colorpicker.custom"),
+                        CSharp("Contraste (Previews.cs)", "colorpicker.custom.code"),
+                        CSharp("Controle (HsvColorPicker.cs)", "control.hsvcolorpicker"),
+                    ],
+                },
+            ],
+        },
     ];
 }

@@ -75,6 +75,7 @@ tests/ComponentVault.Tests xUnit v3.
   - **Claro e Escuro são metalizados.** Os cards usam um degradê de cima para baixo (`CardFill`) e uma aresta com brilho em cima e sombra embaixo (`CardStroke`): bronze claro no Claro, metal noturno no Escuro. A luz ambiente é de pôr do sol: suave no Claro (açafrão, ocre e âmbar) e de brasa no Escuro (Oxblood, Cayenne e açafrão).
   - **Vidro:** superfícies translúcidas sobre luzes Red Ochre, Deep Saffron e Oxblood. As chaves `AmbientBlue/Teal/Rose` mantêm o nome antigo, mas as cores são as da paleta.
   - No Escuro, `SurfaceAlt` precisa ser mais claro que o topo do `CardFill`, senão selos e chips somem dentro dos cards.
+  - No Vidro, `Surface`, `SurfaceRaised` e `CardFill` são translúcidas. O que fica por cima de outro conteúdo (pilha de cartões, folha inferior, ações que abrem sobre a lista, popup) usa `SurfaceOpaque`: igual ao `SurfaceRaised` no Claro e no Escuro, um azul-noite sólido no Vidro (com 95% de opacidade, o texto de trás ainda aparecia no Windows).
   - As cores trocáveis ficam em `Lib/Resources/Theme/LightPalette.xaml`, `DarkPalette.xaml` e `GlassPalette.xaml`. As três têm exatamente as mesmas chaves, e o `ResourceKeyTests` garante isso.
   - Use sempre `{DynamicResource Chave}` para essas cores.
 - **Campos "preenchidos":** o estilo `FieldFrame` usa `FieldFill` (tom próprio) e `FieldStroke` (contorno quase invisível), com raio 14. No foco e na validação, chame `FieldFrames.Apply(frame, focused, stateKey)` (`Lib/Theming/FieldFrames.cs`): o campo clareia e ganha o anel de 2px. Não pinte a borda à mão. O `VaultTextField` tem ícone à esquerda (acende no foco) e mostrar/ocultar senha.
@@ -100,6 +101,8 @@ tests/ComponentVault.Tests xUnit v3.
   - um campo de estrelas pisca e gira devagar, só no Escuro e no Vidro;
   - tudo se move só por `Translation`, `Scale` e `Rotation`, sem disparar layout;
   - o movimento é amplo no Vidro e contido no Claro e no Escuro.
+- **Reduzir movimento:** animação nova confere `ReducedMotion.IsOn` (`Lib/Theming/ReducedMotion.cs`) e, se ligado, mostra o estado final direto. Vale para "remover animações" no Android e efeitos de animação desligados no Windows. Animação que se repete sem fim (como a do fundo) precisa parar: com as animações do Android em 0, ela se repetiria sem parar.
+- **Vibração:** `Haptics.Tick()` e `Haptics.Confirm()` (`Lib/Theming/Haptics.cs`), só onde o dedo não vê o resultado na hora (encaixe, limite passado, ação confirmada). Botão comum não vibra.
 - **Regras de gosto** (adaptadas da taste-skill, Leonxlnx/taste-skill):
   - interface majoritariamente neutra, com uma só cor de destaque (o Cayenne da paleta), usada com intenção nos pontos de ação e estado; o dono pediu mais presença de cor e o acabamento metálico nos temas Claro e Escuro;
   - tinta quase preta;
@@ -135,6 +138,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Gesto no pai e toque no filho:** no Android, um filho com `TapGestureRecognizer` fica com o toque, e o arrasto do pai nunca começa em cima dele (no Windows o evento sobe). Ponha o toque no mesmo elemento do arrasto e descubra o item pela posição (veja `WheelPicker.OnTapped`).
 - **Teclado:** a janela usa `WindowSoftInputModeAdjust.Resize` (`App.xaml.cs`), e as páginas com campo reservam a área do teclado com `SafeAreaEdges="Container, Container, Container, All"`. A barra inferior some com o teclado aberto (`SoftKeyboard`, avisado pela `MainActivity`). Página nova com campo precisa do `SafeAreaEdges`.
 - **Fonte grande do sistema:** a caixa do `MauiIcon` cresce com a fonte mesmo com `IconAutoScaling = false`. Em lugar de altura fixa, fixe também o `HeightRequest` do ícone. Teste com `adb shell settings put system font_scale 2.0` (e `1.0` no fim).
+- **Degradê no `GraphicsView`:** depois de um `canvas.SetFillPaint(...)`, o `FillColor` não desliga o degradê no Android, e o que vem depois sai pintado com ele. Ponha os degradês entre `SaveState()` e `RestoreState()` (veja `HsvColorPicker`). O `StrokeColor` do `ICanvas` também não pode ser lido: passe a cor adiante.
 - **Celular deitado:** a largura cai na faixa média, mas a altura fica em uns 400 px. O Detalhe se ajusta pela altura (`ApplyHeight`, abaixo de 520 px). Para girar: `adb shell settings put system accelerometer_rotation 0` e `user_rotation 1` (`0` volta em pé).
 
 ### Gerais

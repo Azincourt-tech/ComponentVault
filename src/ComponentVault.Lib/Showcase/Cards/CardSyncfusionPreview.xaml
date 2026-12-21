@@ -51,22 +51,22 @@
             <!-- Pilha: o card de cima sai arrastando e revela o próximo, como num baralho. -->
             <VerticalStackLayout Spacing="10">
                 <Label Style="{StaticResource FieldLabel}" Text="Pilha (arraste o de cima para a esquerda)" />
-                <card:SfCardLayout HeightRequest="132" SwipeDirection="Left" ShowSwipedCard="True">
-                    <card:SfCardView CornerRadius="16" BorderWidth="1" BorderColor="{DynamicResource Hairline}" Background="{DynamicResource SurfaceAlt}">
+                <card:SfCardLayout HeightRequest="132" SwipeDirection="Left" ShowSwipedCard="True" BackgroundColor="Transparent">
+                    <card:SfCardView CornerRadius="16" BorderWidth="1" BorderColor="{DynamicResource Hairline}" Background="{DynamicResource SurfaceOpaque}">
                         <VerticalStackLayout Padding="20,18" Spacing="4">
                             <Label Style="{StaticResource Caption}" Text="3 de 3" />
                             <Label Style="{StaticResource CardTitle}" Text="Convide sua equipe" />
                             <Label Style="{StaticResource BodySmall}" Text="Componentes favoritos ficam visíveis para todos." />
                         </VerticalStackLayout>
                     </card:SfCardView>
-                    <card:SfCardView CornerRadius="16" BorderWidth="1" BorderColor="{DynamicResource Hairline}" Background="{DynamicResource Surface}">
+                    <card:SfCardView CornerRadius="16" BorderWidth="1" BorderColor="{DynamicResource Hairline}" Background="{DynamicResource SurfaceOpaque}">
                         <VerticalStackLayout Padding="20,18" Spacing="4">
                             <Label Style="{StaticResource Caption}" Text="2 de 3" />
                             <Label Style="{StaticResource CardTitle}" Text="Escolha um tema" />
                             <Label Style="{StaticResource BodySmall}" Text="Claro, Escuro ou Vidro, trocando ao vivo." />
                         </VerticalStackLayout>
                     </card:SfCardView>
-                    <card:SfCardView CornerRadius="16" BorderWidth="1" BorderColor="{DynamicResource HairlineStrong}" Background="{DynamicResource CardFill}">
+                    <card:SfCardView CornerRadius="16" BorderWidth="1" BorderColor="{DynamicResource HairlineStrong}" Background="{DynamicResource SurfaceOpaque}">
                         <VerticalStackLayout Padding="20,18" Spacing="4">
                             <Label Style="{StaticResource Caption}" Text="1 de 3" />
                             <Label Style="{StaticResource CardTitle}" Text="Bem-vindo ao ComponentVault" />

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:tk="clr-namespace:CommunityToolkit.Maui.Views;assembly=CommunityToolkit.Maui"
+             x:Class="ComponentVault.Lib.Showcase.Signatures.SignatureToolkitPreview">
+
+    <ContentView.Resources>
+        <Style x:Key="InkSwatch" TargetType="Border">
+            <Setter Property="WidthRequest" Value="32" />
+            <Setter Property="HeightRequest" Value="32" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="Stroke" Value="Transparent" />
+        </Style>
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="20">
+
+        <!-- snippet:signature.toolkit -->
+        <!--
+          DrawingView do CommunityToolkit.Maui: guarda cada linha (Lines), aceita várias linhas
+          (IsMultiLineModeEnabled) e exporta o desenho como imagem (GetImageStream).
+        -->
+        <Border Style="{StaticResource Card}" Padding="0">
+            <tk:DrawingView x:Name="Drawing" HeightRequest="200"
+                            IsMultiLineModeEnabled="True" ShouldClearOnFinish="False"
+                            LineColor="{DynamicResource Ink}" LineWidth="4"
+                            BackgroundColor="Transparent" Background="Transparent"
+                            DrawingLineCompleted="OnLineCompleted" />
+        </Border>
+        <!-- /snippet:signature.toolkit -->
+
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <HorizontalStackLayout x:Name="Swatches" Spacing="10" VerticalOptions="Center" />
+            <Button Grid.Column="1" Text="Limpar" Style="{StaticResource TertiaryButton}" Clicked="OnClearClicked" />
+        </Grid>
+
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+            <Button Text="Exportar PNG" Style="{StaticResource SecondaryButton}" Clicked="OnExportClicked" />
+            <Label x:Name="ExportLabel" Grid.Column="1" Style="{StaticResource Caption}" VerticalOptions="Center"
+                   Text="Desenhe algo e exporte." />
+        </Grid>
+
+        <Border x:Name="ExportFrame" IsVisible="False" StrokeShape="RoundRectangle 12" StrokeThickness="1"
+                Stroke="{DynamicResource Hairline}" BackgroundColor="{DynamicResource SurfaceAlt}" Padding="8"
+                HorizontalOptions="Start">
+            <Image x:Name="ExportImage" HeightRequest="90" Aspect="AspectFit" />
+        </Border>
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O DrawingView (CommunityToolkit.Maui, MIT) desenha com o dedo ou o mouse, guarda as linhas para salvar ou refazer o desenho e exporta como imagem. Cor, espessura e modo de várias linhas são propriedades; o traço não muda de espessura com a velocidade." />
+
+    </VerticalStackLayout>
+
+</ContentView>

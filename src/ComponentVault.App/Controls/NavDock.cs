@@ -348,7 +348,7 @@ public sealed class NavDock : ContentView
 
     private void PlayIntro()
     {
-        if (s_introPlayed) return;
+        if (s_introPlayed || ReducedMotion.IsOn) return;
         s_introPlayed = true;
 
         var bar = Content;

@@ -112,5 +112,76 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "datagrid",
+            Name = "Tabela",
+            Icon = "Table24",
+            Category = ComponentCategory.Data,
+            Summary = "Dados em linhas e colunas, com ordenação e seleção.",
+            Tags = ["tabela", "datagrid", "grade", "planilha", "ordenar", "colunas"],
+            AddedOn = new DateOnly(2026, 12, 21),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MAUI não tem tabela, e nenhuma lib livre com .NET 10 traz uma (o Maui.DataGrid parou no .NET 9). O Base escreve as células num Grid; o Estilizado monta a tabela no código com ordenação e linhas alternadas; o Custom fixa a primeira coluna e rola as outras para os lados.",
+                Properties =
+                [
+                    new("Load(columns, items) (DataTable)", "Colunas (título, largura, texto e chave de ordenação) e as linhas."),
+                    new("RowSelected / Sorted (DataTable)", "Linha tocada e mudança de ordenação."),
+                ],
+                UseCases =
+                [
+                    "Comparar itens por vários números: preços, estoque, métricas.",
+                    "Relatórios e listas administrativas no desktop.",
+                ],
+                Limitations =
+                [
+                    "No celular, tabela larga cansa: prefira uma lista com os dois ou três dados que importam e o resto no detalhe.",
+                    "Com centenas de linhas, troque as grades por uma lista virtualizada (CollectionView) com o mesmo desenho por linha.",
+                ],
+            },
+            Variants =
+            [
+                Base("datagrid.base", "Grid com Labels: cabeçalho em negrito e uma célula por Label.",
+                    "Cada célula é escrita à mão, e não dá para ordenar.",
+                    "Nada separa as linhas, e colunas a mais não cabem no celular."),
+                new()
+                {
+                    Id = "datagrid.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Tabela montada no código: ordena ao tocar no cabeçalho, linhas alternadas e uma coluna a menos no celular.",
+                    Highlights =
+                    [
+                        "O cabeçalho diz por qual coluna está ordenado e em que sentido (↑ ↓).",
+                        "Números à direita, para comparar de olho; o nível com o ponto na cor do nível.",
+                        "No celular a coluna de data sai, para o resto caber sem rolar.",
+                    ],
+                    Snippets = [Xaml("Uso", "datagrid.styled")],
+                },
+                new()
+                {
+                    Id = "datagrid.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "DataTable: primeira coluna fixa, as outras rolando para os lados, com ordenação e seleção da linha inteira.",
+                    Highlights =
+                    [
+                        "Como numa planilha: o nome fica à vista enquanto os números rolam por baixo.",
+                        "A coluna fixa ganha uma sombra quando há colunas escondidas atrás dela.",
+                        "Tocar numa linha a marca nos dois lados ao mesmo tempo.",
+                        "Genérica: as colunas dizem o título, a largura, o texto e a chave de ordenação.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "datagrid.custom"),
+                        CSharp("Colunas (Previews.cs)", "datagrid.custom.columns"),
+                        CSharp("Controle (DataTable.cs)", "control.datatable"),
+                    ],
+                },
+            ],
+        },
     ];
 }

@@ -149,6 +149,28 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
             ? Microsoft.UI.Windowing.AppWindowPresenterKind.FullScreen
             : Microsoft.UI.Windowing.AppWindowPresenterKind.Overlapped);
     }
+#elif ANDROID
+    private void AttachKeyboard() { }
+
+    private void DetachKeyboard() { }
+
+    // Tela cheia imersiva: a barra de status e a de gestos somem durante a apresentação e voltam por
+    // um instante ao deslizar da borda, como num player de vídeo.
+    private static void SetFullScreen(bool fullScreen)
+    {
+        if (Platform.CurrentActivity?.Window is not { } window) return;
+        if (AndroidX.Core.View.WindowCompat.GetInsetsController(window, window.DecorView) is not { } controller) return;
+        var bars = AndroidX.Core.View.WindowInsetsCompat.Type.SystemBars();
+        if (fullScreen)
+        {
+            controller.SystemBarsBehavior = AndroidX.Core.View.WindowInsetsControllerCompat.BehaviorShowTransientBarsBySwipe;
+            controller.Hide(bars);
+        }
+        else
+        {
+            controller.Show(bars);
+        }
+    }
 #else
     private void AttachKeyboard() { }
 

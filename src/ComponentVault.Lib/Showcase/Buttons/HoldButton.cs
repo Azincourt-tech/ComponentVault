@@ -99,6 +99,7 @@ public class HoldButton : ContentView, IDrawable
         UpdateLabel();
         _canvas.Invalidate();
         SemanticScreenReader.Announce(DoneText);
+        Haptics.Confirm();
         Confirmed?.Invoke(this, EventArgs.Empty);
         Pulse();
     }

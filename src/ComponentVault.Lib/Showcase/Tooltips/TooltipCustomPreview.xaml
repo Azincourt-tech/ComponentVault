@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.Tooltips"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             x:Class="ComponentVault.Lib.Showcase.Tooltips.TooltipCustomPreview">
+
+    <ContentView.Resources>
+        <Style x:Key="MockChip" TargetType="Border">
+            <Setter Property="HeightRequest" Value="34" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 17" />
+            <Setter Property="Stroke" Value="{DynamicResource Hairline}" />
+        </Style>
+        <Style x:Key="MockRow" TargetType="Label" BasedOn="{StaticResource Body}">
+            <Setter Property="LineHeight" Value="1.2" />
+        </Style>
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="20">
+
+        <!-- snippet:tooltip.custom -->
+        <!-- A tela e o tour no mesmo Grid: o tour escurece tudo e recorta o elemento da vez. -->
+        <Grid x:Name="Stage" HeightRequest="400">
+            <Border Style="{StaticResource Card}" Padding="16">
+                <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
+                    <Label Style="{StaticResource CardTitle}" Text="Componentes" />
+                    <Border x:Name="SearchBox" Grid.Row="1" Style="{StaticResource FieldFrame}">
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <mic:MauiIcon Icon="{mi:Fluent Icon=Search20}" IconSize="18" IconColor="{DynamicResource InkTertiary}" />
+                            <Label Text="Buscar componente" TextColor="{DynamicResource InkTertiary}" FontSize="15" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    <HorizontalStackLayout Grid.Row="2" Spacing="8">
+                        <Border Style="{StaticResource MockChip}" BackgroundColor="{StaticResource Accent}" Stroke="Transparent">
+                            <Label Text="Todos" TextColor="White" FontSize="14" VerticalOptions="Center" />
+                        </Border>
+                        <Border x:Name="CustomChip" Style="{StaticResource MockChip}">
+                            <Label Text="Custom" TextColor="{DynamicResource Ink}" FontSize="14" VerticalOptions="Center" />
+                        </Border>
+                        <Border Style="{StaticResource MockChip}">
+                            <Label Text="Biblioteca" TextColor="{DynamicResource Ink}" FontSize="14" VerticalOptions="Center" />
+                        </Border>
+                    </HorizontalStackLayout>
+                    <VerticalStackLayout Grid.Row="3" Spacing="14" Padding="0,6,0,0">
+                        <Label Style="{StaticResource MockRow}" Text="Button" />
+                        <Label Style="{StaticResource MockRow}" Text="Chips" />
+                        <Label Style="{StaticResource MockRow}" Text="Seletor de cor" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border x:Name="Fab" WidthRequest="56" HeightRequest="56" StrokeThickness="0" StrokeShape="RoundRectangle 18"
+                    BackgroundColor="{StaticResource Accent}" HorizontalOptions="End" VerticalOptions="End" Margin="16">
+                <mic:MauiIcon Icon="{mi:Fluent Icon=Add24}" IconSize="22" IconColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+
+            <local:SpotlightTour x:Name="Tour" CornerRadius="20" Finished="OnTourFinished" />
+        </Grid>
+        <!-- /snippet:tooltip.custom -->
+
+        <Button x:Name="ReplayButton" Text="Ver o tour de novo" Style="{StaticResource SecondaryButton}"
+                HorizontalOptions="Start" IsEnabled="False" Clicked="OnReplayClicked" />
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="SpotlightTour: um GraphicsView escurece a tela e deixa um recorte arredondado no elemento explicado, com um anel na cor de destaque. Entre as paradas o recorte desliza até o próximo alvo, e o balão vai para baixo ou para cima, onde couber." />
+
+    </VerticalStackLayout>
+
+</ContentView>

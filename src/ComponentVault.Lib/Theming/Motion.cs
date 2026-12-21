@@ -36,6 +36,7 @@ public static class Motion
     private static void OnEntranceChanged(BindableObject bindable, object oldValue, object newValue)
     {
         if (bindable is not VisualElement view || newValue is not true) return;
+        if (ReducedMotion.IsOn) return; // pediu menos movimento: aparece no lugar, sem subir
 
         view.Opacity = 0;
         view.TranslationY = 14;

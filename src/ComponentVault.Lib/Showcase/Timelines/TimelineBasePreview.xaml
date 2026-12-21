@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.Timelines.TimelineBasePreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <Border Style="{StaticResource Card}" Padding="20">
+            <VerticalStackLayout Spacing="14">
+                <Label Style="{StaticResource FieldLabel}" Text="Labels empilhados" />
+                <!-- snippet:timeline.base -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Seg, 09:12   Pedido confirmado" />
+                    <Label Text="Seg, 16:40   Separado no estoque" />
+                    <Label Text="Ter, 07:55   Saiu para entrega" />
+                    <Label Text="Previsto hoje   Entregue" />
+                </VerticalStackLayout>
+                <!-- /snippet:timeline.base -->
+            </VerticalStackLayout>
+        </Border>
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O MAUI não tem linha do tempo. Labels empilhados contam a ordem, mas não mostram o que já passou, em que etapa o pedido está agora e o que ainda falta: tudo tem o mesmo peso." />
+
+    </VerticalStackLayout>
+
+</ContentView>

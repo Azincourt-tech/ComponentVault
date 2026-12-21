@@ -1,6 +1,6 @@
 # Roadmap
 
-O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 17/12/2026: 33 componentes e 128 variantes, 3 temas, rodando no Windows e no Android (emulador), builds Release dos dois sem avisos e 69 testes passando.
+O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 21/12/2026: 39 componentes e 145 variantes, 3 temas, rodando no Windows e no Android (emulador), builds Release dos dois sem avisos e 69 testes passando.
 
 **Prioridade atual (decisão do dono em 17/12/2026): o mobile.** Corrigir e otimizar o Android em aspecto geral antes de voltar aos outros itens deste roadmap.
 
@@ -57,6 +57,25 @@ Primeira execução no Android (emulador Pixel 7, API 36). As 128 variantes abri
 - **Celular deitado:** em tela baixa, o Detalhe esconde o resumo e põe níveis e abas na mesma linha. O componente passou de uns 30 px para cerca de 40% da altura. No Apresentar, a dica de teclado sai.
 - **Abertura** (21/12/2026): de 3,0–3,1 s para 2,2 s no Release (AOT completo e fonte dos gráficos fora da abertura).
 
+## Feito em 21/12/2026: tema Vidro, tela cheia e movimento
+
+- **Varredura do tema Vidro** nas 128 variantes, na aba Código e nos popups, no emulador. Nenhuma caiu. Corrigido:
+  - pilhas de cartões (CardStack e `SfCardLayout`) e folhas inferiores translúcidas, com o texto e o mapa de trás aparecendo pela frente. Entrou a chave `SurfaceOpaque` nas três paletas;
+  - calendário do Syncfusion e abas da UraniumUI com pouco contraste;
+  - ações do FAB Custom e barra inferior deixando ver o conteúdo de trás.
+- **Popup do Syncfusion:** o vão entre a mensagem e os botões sumiu (mensagem num `ContentTemplate`).
+- **Tela cheia imersiva no Android** durante o modo Apresentar: as barras do sistema somem e voltam deslizando da borda.
+- **Reduzir movimento:** com "remover animações" no Android ou os efeitos de animação desligados no Windows, o fundo fica parado e as entradas, a cascata, a barra e o voo entre páginas mostram o estado final direto (`ReducedMotion`).
+- **Vibração curta** no Android quando a roda encaixa numa opção, a linha que desliza passa do limite e o segurar chega ao fim (`Haptics`).
+- **Três componentes novos**, conferidos no emulador nos três temas, com toque, arrasto e o modo Apresentar:
+  - **Assinatura:** Custom (`SignaturePad`, traço em curvas que afina com a velocidade, desfazer por traço) e Toolkit `DrawingView` (várias linhas, cor da tinta e exportação em PNG transparente);
+  - **Timeline:** Base (Labels), Estilizado (acompanhamento de pedido com tokens) e Custom (`TrackingTimeline`, trilho desenhado com progresso animado e pulso na etapa atual);
+  - **Seletor de cor:** Base (três Sliders), Estilizado (amostras da paleta e hexadecimal com validação) e Custom (`HsvColorPicker`, quadrado de saturação e brilho, faixa de matiz e contraste do texto pelo WCAG).
+- **Mais três componentes novos**, conferidos do mesmo jeito:
+  - **Paginação:** Base (Anterior e Próximo), Estilizado (paginador numerado com reticências, menos números no celular e o intervalo em texto) e Custom (`WormIndicator`, ponto que estica e recolhe acompanhando o dedo no carrossel);
+  - **Tooltip e menu:** Base (`ToolTipProperties` e `ContextFlyout`), Estilizado (balão num ⓘ e menu ⋯ ancorados numa camada, com `Anchor.BoundsIn`) e Custom (`SpotlightTour`, tour que escurece a tela e recorta o elemento da vez);
+  - **Tabela:** Base (Grid com Labels), Estilizado (ordenação no cabeçalho, linhas alternadas, uma coluna a menos no celular) e Custom (`DataTable<T>`, primeira coluna fixa e as outras rolando para os lados).
+
 ## 1. Verificação pendente
 
 ### Mobile (prioridade)
@@ -67,7 +86,7 @@ Primeira execução no Android (emulador Pixel 7, API 36). As 128 variantes abri
 - [x] ~~Fonte grande do sistema e celular deitado~~ (18/12/2026). Deitado, o Detalhe ainda é apertado: um layout próprio (níveis numa coluna ao lado) seria o próximo passo.
 - [x] ~~Teclado sobre os campos~~ (18/12/2026).
 - [x] ~~Modo Apresentar: deslizar sobre componente alto~~ (18/12/2026).
-- [ ] **Popup do Syncfusion:** sobra um vão entre a mensagem e os botões. Vem do cálculo de altura da biblioteca (`AutoSizeMode="Height"`).
+- [x] ~~Popup do Syncfusion com vão~~ (21/12/2026).
 
 ### Geral
 
@@ -83,8 +102,8 @@ O que foi escrito, mas ainda não rodou de ponta a ponta.
   - LiveCharts com fundo preto sólido no Escuro e no Vidro, fonte do sistema nos eixos, total errado (1.284 em vez de 1.176), rosca com fatias em preto e branco e card dentro de card. O preview foi refeito: painel único, fundo transparente, mês atual em destaque, meta tracejada, rosca em tons de azul com o total no meio e legenda em XAML. A fonte do app vale para todos os gráficos (`HasTextSettings` em `UseVaultDesignSystem`).
   - Campos da UraniumUI (Entry, Picker e DatePicker) encolhidos ao tamanho do texto de exemplo: agora 440 px no desktop e largura total no celular.
 - [x] ~~UraniumUI `TimePickerField` vazio com o título no alto~~: o exemplo ganhou um horário inicial (14:30), e o par agora mostra os dois estados (data vazia, horário preenchido). As caixas cinzas que o TimePicker nativo desenhava no Windows dentro do campo foram removidas (mesma limpeza dos campos sem borda). Os campos de data e horário ficaram com 280 px no desktop, o tamanho do conteúdo, em vez dos 440 px dos campos de texto.
-- [ ] **SwipeView e Popup com interação real** (deslizar a linha, abrir o popup): as capturas só mostram o estado inicial.
-- [ ] **Gestos dos Custom novos** (segurar, virar, arrastar, rodas, folha inferior, faixa de dias, `SwipeRow`, busca que expande, ícones animados): as capturas só mostram o estado estático. Conferir à mão no Windows e no Android, principalmente o arrasto com mouse (`PanGestureRecognizer`) no Windows.
+- [x] ~~SwipeView e Popup com interação real~~ (18 e 21/12/2026, no emulador Android).
+- [ ] **Gestos dos Custom novos no Windows:** no Android foram conferidos em 18/12/2026. Falta o arrasto com mouse (`PanGestureRecognizer`) no Windows, à mão.
 - [ ] **Interação real no Windows.** As capturas automatizadas só abrem rotas. Clicar à mão e conferir:
   - [ ] o seletor "Aparência"
   - [ ] o botão Tema
@@ -95,7 +114,8 @@ O que foi escrito, mas ainda não rodou de ponta a ponta.
 - [x] ~~Barra flutuante com cliques reais~~ (testada pelo dono no Windows em 26/11/2026).
 - [x] ~~Barra flutuante no celular~~ (17/12/2026): largura e margem sobre a barra de gestos conferidas no emulador.
 - [x] ~~Foco automático na busca~~ ao abrir o Catálogo: o campo recusa o foco que a plataforma dá sozinha no primeiro segundo (`VaultTextField.RefusesInitialFocus`).
-- [ ] **Tema Vidro em todas as telas** além de Home, Catálogo e Detalhe do Switch: o componente Glass, a aba Código (cores de sintaxe) e os popups.
+- [x] ~~Tema Vidro em todas as telas~~ (21/12/2026, varredura das 128 variantes no emulador).
+- [ ] **Estrelas através do vidro:** no tema Vidro, as estrelas do fundo aparecem através dos botões e cards translúcidos, como um ponto solto ao lado do texto. Avaliar apagá-las atrás das superfícies.
 
 ## 2. Bugs conhecidos
 
@@ -166,8 +186,14 @@ Pedido do dono em 27/11/2026: se mais de uma lib tem o componente, cada uma ganh
 | Stepper | ✓ | ✓ | ✓ contador que rola | ✓ Syncfusion `SfNumericUpDown` |
 | Tabs | | ✓ | ✓ | ✓ Sharpnado, ✓ Syncfusion `SfTabView`, ✓ UraniumUI `TabView` |
 | Toast | | ✓ | ✓ | ✓ Toolkit |
+| Assinatura | | | ✓ `SignaturePad` | ✓ Toolkit `DrawingView` |
+| Timeline | ✓ | ✓ | ✓ `TrackingTimeline` | |
+| Seletor de cor | ✓ | ✓ | ✓ `HsvColorPicker` | |
+| Paginação | ✓ | ✓ | ✓ `WormIndicator` | |
+| Tooltip e menu | ✓ | ✓ | ✓ `SpotlightTour` | |
+| Tabela | ✓ | ✓ | ✓ `DataTable<T>` | |
 
-Lacunas que ficam de propósito: Chart, Segmented, Skeleton, Tabs e Toast não têm Base porque o MAUI não tem esses controles (o Estilizado já mostra a montagem com controles nativos). O Skeleton não tem Estilizado porque o Custom já é feito só com `Border` e pulso de opacidade. Rating e OTP não têm Estilizado: o Base mostra o limite, e o Custom resolve.
+Lacunas que ficam de propósito: Chart, Segmented, Skeleton, Tabs, Toast e Assinatura não têm Base porque o MAUI não tem esses controles (o Estilizado já mostra a montagem com controles nativos). O Skeleton não tem Estilizado porque o Custom já é feito só com `Border` e pulso de opacidade. Rating e OTP não têm Estilizado: o Base mostra o limite, e o Custom resolve.
 
 Componentes novos que o Syncfusion Toolkit também cobre: Navigation drawer (`SfNavigationDrawer`) e Pull to refresh. Bottom sheet e Expander já viraram componentes próprios.
 
@@ -180,15 +206,15 @@ Candidatos, priorizando os que mais aparecem nos apps de referência (Mobbin, Sc
 - [x] ~~**Bottom sheet**~~: feito em 28/11/2026 com os quatro níveis: Base (`Border` com `IsVisible`), Estilizado (tokens, fundo escurecido e animação), Custom (`SnapSheet` com três paradas arrastáveis, como nos apps de mapa) e Biblioteca (`SfBottomSheet`). Falta testar o arrasto à mão.
 - [x] ~~**Expander / Accordion**~~: feito em 28/11/2026 como o componente Expander: Base (`Button` e `IsVisible`), Estilizado (seções de configurações com resumo e seta), Custom (`Collapsible` com altura animada e `AccordionStack` com um aberto por vez) e as bibliotecas Toolkit `Expander`, `SfExpander` e `SfAccordion`. As abas Toolkit Expander e Syncfusion Accordion saíram do Card e vieram para cá. Falta testar a abertura à mão.
 - [x] ~~**FAB e menu de ações**~~: feito em 28/11/2026 com Base (`Button` redondo e lista de ações nativa), Estilizado (FAB estendido que encolhe ao rolar) e Custom (`SpeedDial` com as ações em leque). Sem Biblioteca: nenhuma lib livre com .NET 10 traz FAB. Falta testar o toque e a rolagem à mão.
-- [ ] **Assinatura / desenho**: CommunityToolkit `DrawingView`.
-- [ ] **Calendário**: seleção de intervalo, mais rico que o DatePicker. Libs: `SfCalendar` (Syncfusion Toolkit) e Plugin.Maui.Calendar.
-- [ ] **DataGrid / tabela**: ordenação e colunas fixas. Sem lib livre com .NET 10 hoje (o Maui.DataGrid parou no .NET 9): Custom.
-- [ ] **Range slider**: dois polegares, por exemplo para filtro de preço.
+- [x] ~~Assinatura / desenho~~ (21/12/2026): Custom e Toolkit `DrawingView`.
+- [x] ~~Calendário~~: coberto pelo DatePicker, que já tem o intervalo no `SfCalendar` e no Custom (`DateRangeStrip`) e a agenda no Plugin.Maui.Calendar.
+- [x] ~~DataGrid / tabela~~ (21/12/2026): Base, Estilizado e Custom com coluna fixa.
+- [x] ~~Range slider~~: já existe como o Custom do Slider (`RangeSlider`).
 - [ ] **Animação Lottie / vetorial**: o SkiaSharp.Extended parou no .NET 9; reavaliar quando sair versão para .NET 10.
-- [ ] **Paginação e indicador de páginas** (complementa o Carousel).
-- [ ] **Timeline / linha do tempo** (Custom).
-- [ ] **Tooltip e menu de contexto**: `MenuFlyout` no Windows, toque longo no Android.
-- [ ] **Seletor de cor** (Custom com Maui.Graphics).
+- [x] ~~Paginação e indicador de páginas~~ (21/12/2026): Base, Estilizado e Custom.
+- [x] ~~Timeline / linha do tempo~~ (21/12/2026): Base, Estilizado e Custom.
+- [x] ~~Tooltip e menu de contexto~~ (21/12/2026): Base, Estilizado e Custom (tour guiado).
+- [x] ~~Seletor de cor~~ (21/12/2026): Base, Estilizado e Custom.
 
 ### Mídia e documentos
 
@@ -212,10 +238,10 @@ Candidatos, priorizando os que mais aparecem nos apps de referência (Mobbin, Sc
 - [x] ~~Transição de volta~~: ao voltar do Detalhe, o ícone e o título descem do cabeçalho até a linha de onde saíram, no Catálogo ou nos recentes da Home. Voam como cópias por cima da página, porque a lista recorta o que passa fora dela. Na barra, tocar na seção de onde o Detalhe veio volta uma página. Testado pelo dono no Windows.
 - [x] ~~Entrada em cascata~~ dos itens e grupos do catálogo, ao abrir a página e ao trocar o filtro (`App/Controls/Cascade.cs`). De propósito, não anima ao rolar, ao digitar na busca nem ao voltar do Detalhe. Testado pelo dono no Windows.
 - [x] ~~Modo Apresentar~~: componente centralizado sobre o fundo, com nome, nível e "2 de 3" no topo e um controle flutuante embaixo (anterior, pontos dos níveis, próximo, sair). No Windows abre em tela cheia, ← e → trocam o nível e Esc sai. Deslizar para os lados fora do componente também troca. O voltar do Android sai da apresentação. Link direto com `present=true`. Teclado e cliques testados pelo dono no Windows; gesto e voltar do Android dependem do Android.
-- [ ] **Tela cheia imersiva no Android** durante a apresentação (esconder barras do sistema).
-- [ ] **Microinterações**: feedback háptico no Android (`HapticFeedback`) e o realce do botão copiar.
+- [x] ~~Tela cheia imersiva no Android~~ (21/12/2026).
+- [ ] **Microinterações:** a vibração curta entrou em 21/12/2026 (roda, linha que desliza, segurar para confirmar). Falta o realce do botão copiar.
 - [ ] **Fundo ambiente que reage**: as manchas puxam levemente para o ponteiro ou o toque, ou mudam de tom conforme a categoria.
-- [ ] **Respeitar "reduzir movimento"** do sistema e desligar a deriva e as entradas.
+- [x] ~~Respeitar "reduzir movimento"~~ (21/12/2026, `ReducedMotion`).
 - [x] ~~Ícone do app e splash com a identidade nova~~ (27/11/2026): degradê Amber Flame, Cayenne e Oxblood.
 
 ## 6. Produto (PRD)

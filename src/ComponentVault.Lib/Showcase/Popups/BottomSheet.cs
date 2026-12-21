@@ -58,7 +58,7 @@ public class BottomSheet : Grid
             Padding = new Thickness(20, 0, 20, 24),
             Content = new VerticalStackLayout { Children = { handle, _body } },
         };
-        _sheet.SetThemeColor(BackgroundColorProperty, "SurfaceRaised");
+        _sheet.SetThemeColor(BackgroundColorProperty, "SurfaceOpaque");
         _sheet.SetThemeBrush(Border.StrokeProperty, "Hairline");
 
         Children.Add(_scrim);

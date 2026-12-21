@@ -29,7 +29,7 @@
                                     <Setter Property="TextColor" Value="{DynamicResource Ink}" />
                                 </DataTrigger>
                                 <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="False">
-                                    <Setter Property="TextColor" Value="{DynamicResource InkTertiary}" />
+                                    <Setter Property="TextColor" Value="{DynamicResource InkSecondary}" />
                                 </DataTrigger>
                             </Label.Triggers>
                         </Label>

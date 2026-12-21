@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.Timelines.TimelineStyledPreview">
+
+    <ContentView.Resources>
+        <!-- Ponto da etapa: cheio (feita), com anel (agora) e vazio (falta). -->
+        <Style x:Key="DotDone" TargetType="Border">
+            <Setter Property="WidthRequest" Value="14" />
+            <Setter Property="HeightRequest" Value="14" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 7" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="Margin" Value="0,4,0,0" />
+        </Style>
+        <Style x:Key="DotNow" TargetType="Border" BasedOn="{StaticResource DotDone}">
+            <Setter Property="StrokeThickness" Value="3" />
+            <Setter Property="Stroke" Value="{DynamicResource AccentTint}" />
+            <Setter Property="WidthRequest" Value="18" />
+            <Setter Property="HeightRequest" Value="18" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 9" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+        </Style>
+        <Style x:Key="DotNext" TargetType="Border" BasedOn="{StaticResource DotDone}">
+            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="Stroke" Value="{DynamicResource HairlineStrong}" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+        </Style>
+        <!-- Trecho de linha até a próxima etapa. -->
+        <Style x:Key="RailDone" TargetType="BoxView">
+            <Setter Property="WidthRequest" Value="2" />
+            <Setter Property="Color" Value="{StaticResource Accent}" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="Margin" Value="0,24,0,0" />
+        </Style>
+        <Style x:Key="RailNext" TargetType="BoxView" BasedOn="{StaticResource RailDone}">
+            <Setter Property="Color" Value="{DynamicResource HairlineStrong}" />
+        </Style>
+        <Style x:Key="StepTitle" TargetType="Label" BasedOn="{StaticResource Body}">
+            <Setter Property="LineHeight" Value="1.2" />
+        </Style>
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="24">
+
+        <Border Style="{StaticResource Card}" Padding="20">
+            <VerticalStackLayout Spacing="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Style="{StaticResource CardTitle}" Text="Pedido 4821" VerticalOptions="Center" />
+                    <Border Grid.Column="1" Style="{StaticResource Tag}">
+                        <Label Style="{StaticResource TagText}" Text="A caminho" />
+                    </Border>
+                </Grid>
+
+                <!-- snippet:timeline.styled -->
+                <!--
+                  Cada etapa é uma linha de um Grid: o ponto e o trecho de linha até a próxima à esquerda,
+                  o texto à direita. O que passou fica na cor de destaque, a etapa atual ganha um anel e
+                  o texto forte, e o que falta fica apagado.
+                -->
+                <Grid ColumnDefinitions="18,*" ColumnSpacing="14" RowDefinitions="Auto,Auto,Auto,Auto">
+                    <BoxView Style="{StaticResource RailDone}" />
+                    <Border Style="{StaticResource DotDone}" />
+                    <Grid Grid.Column="1" ColumnDefinitions="*,Auto" Padding="0,0,0,18">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Style="{StaticResource StepTitle}" Text="Pedido confirmado" />
+                            <Label Style="{StaticResource BodySmall}" Text="Pagamento aprovado no cartão" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Style="{StaticResource Caption}" Text="Seg, 09:12" />
+                    </Grid>
+
+                    <BoxView Grid.Row="1" Style="{StaticResource RailDone}" />
+                    <Border Grid.Row="1" Style="{StaticResource DotDone}" />
+                    <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,Auto" Padding="0,0,0,18">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Style="{StaticResource StepTitle}" Text="Separado no estoque" />
+                            <Label Style="{StaticResource BodySmall}" Text="3 volumes, 4,2 kg" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Style="{StaticResource Caption}" Text="Seg, 16:40" />
+                    </Grid>
+
+                    <BoxView Grid.Row="2" Style="{StaticResource RailNext}" />
+                    <Border Grid.Row="2" Style="{StaticResource DotNow}" />
+                    <Grid Grid.Row="2" Grid.Column="1" ColumnDefinitions="*,Auto" Padding="0,0,0,18">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Style="{StaticResource StepTitle}" FontFamily="{StaticResource FontSemiBold}" Text="Saiu para entrega" />
+                            <Label Style="{StaticResource BodySmall}" Text="Motorista a 6 paradas de você" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Style="{StaticResource Caption}" TextColor="{DynamicResource AccentText}" Text="Agora" />
+                    </Grid>
+
+                    <Border Grid.Row="3" Style="{StaticResource DotNext}" />
+                    <Grid Grid.Row="3" Grid.Column="1" ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Style="{StaticResource StepTitle}" TextColor="{DynamicResource InkTertiary}" Text="Entregue" />
+                            <Label Style="{StaticResource BodySmall}" TextColor="{DynamicResource InkTertiary}" Text="Previsto até as 18h" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Style="{StaticResource Caption}" Text="Hoje" />
+                    </Grid>
+                </Grid>
+                <!-- /snippet:timeline.styled -->
+            </VerticalStackLayout>
+        </Border>
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="Só Grid, Border e BoxView com os tokens: o passado na cor de destaque, a etapa atual com anel, texto forte e &quot;Agora&quot;, e o futuro apagado. A linha é feita de trechos, um por etapa, então a cor muda no ponto certo." />
+
+    </VerticalStackLayout>
+
+</ContentView>

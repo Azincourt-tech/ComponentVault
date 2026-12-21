@@ -17,6 +17,8 @@
     <Color x:Key="Ground">#03071E</Color>
     <Color x:Key="Surface">#0B0F27</Color>
     <Color x:Key="SurfaceRaised">#131731</Color>
+    <!-- Superfície que não deixa ver o que está atrás: pilhas de cartões e folhas inferiores. No Vidro, as superfícies comuns são translúcidas e o texto de trás aparecia. -->
+    <Color x:Key="SurfaceOpaque">#131731</Color>
     <!-- Mais claro que o topo do CardFill, senão os selos e chips somem dentro dos cards -->
     <Color x:Key="SurfaceAlt">#1D2142</Color>
     <Color x:Key="SurfaceHover">#262A4E</Color>

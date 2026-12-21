@@ -88,7 +88,7 @@ public class SnapSheet : Grid
             Padding = new Thickness(20, 0, 20, 0),
             Content = layout,
         };
-        _sheet.SetThemeColor(BackgroundColorProperty, "SurfaceRaised");
+        _sheet.SetThemeColor(BackgroundColorProperty, "SurfaceOpaque");
         _sheet.SetThemeBrush(Border.StrokeProperty, "Hairline");
 
         Children.Add(_scrim);

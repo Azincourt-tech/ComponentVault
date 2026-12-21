@@ -562,5 +562,72 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "signature",
+            Name = "Assinatura",
+            Icon = "Signature24",
+            Category = ComponentCategory.Inputs,
+            Summary = "Campo para assinar ou desenhar com o dedo ou o mouse.",
+            Tags = ["assinatura", "desenho", "caneta", "drawing", "entrega", "termo"],
+            AddedOn = new DateOnly(2026, 12, 21),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MAUI não tem campo de desenho. O Custom desenha os traços num GraphicsView, com curvas e espessura que varia com a velocidade; o DrawingView do CommunityToolkit.Maui guarda as linhas e exporta o desenho como imagem.",
+                Properties =
+                [
+                    new("IsEmpty / Changed (SignaturePad)", "Se já há assinatura, e o aviso a cada traço, desfazer ou limpar."),
+                    new("Undo() / Clear() (SignaturePad)", "Tira o último traço ou recomeça."),
+                    new("Lines (DrawingView)", "As linhas desenhadas, para salvar e redesenhar depois."),
+                    new("GetImageStream (DrawingView)", "Exporta o desenho como imagem PNG."),
+                ],
+                UseCases =
+                [
+                    "Confirmar o recebimento de uma entrega.",
+                    "Aceitar um termo ou contrato no próprio aparelho.",
+                    "Anotar à mão sobre uma tela (rabisco, marcação).",
+                ],
+                Limitations =
+                [
+                    "Uma assinatura desenhada não tem valor jurídico por si: para isso entra uma assinatura digital com certificado.",
+                    "Dentro de uma página que rola, o campo precisa ficar com o gesto, senão a página rola no lugar do traço.",
+                ],
+            },
+            Variants =
+            [
+                new()
+                {
+                    Id = "signature.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "SignaturePad: traço em curvas que afina com a velocidade, linha de base com × e desfazer por traço.",
+                    Highlights =
+                    [
+                        "Curvas entre os pontos: sem os degraus de ligar ponto a ponto quando o dedo corre.",
+                        "Mais rápido, mais fino, como uma caneta; a espessura muda aos poucos, sem saltos.",
+                        "A linha com × e \"Assine aqui\" diz onde assinar e some no primeiro traço.",
+                        "Confirmar só liga depois do primeiro traço; desfazer tira só o último.",
+                    ],
+                    Snippets = [Xaml("Uso", "signature.custom"), CSharp("Controle (SignaturePad.cs)", "control.signaturepad")],
+                },
+                new()
+                {
+                    Id = "signature.toolkit",
+                    Title = "Toolkit DrawingView",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "CommunityToolkit.Maui",
+                    Summary = "DrawingView com várias linhas, cor da tinta escolhida e exportação em PNG.",
+                    Highlights =
+                    [
+                        "IsMultiLineModeEnabled guarda todas as linhas; sem ele, cada traço apaga o anterior.",
+                        "Lines é uma coleção: dá para salvar o desenho e redesenhar depois.",
+                        "GetImageStream gera o PNG só com as linhas, com fundo transparente.",
+                    ],
+                    Snippets = [Xaml("Uso", "signature.toolkit"), CSharp("Exportar (Previews.cs)", "signature.toolkit.export")],
+                },
+            ],
+        },
     ];
 }

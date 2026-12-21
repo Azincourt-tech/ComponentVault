@@ -12,7 +12,8 @@
             <Setter Property="StrokeShape" Value="RoundRectangle 20" />
             <Setter Property="StrokeThickness" Value="1" />
             <Setter Property="Stroke" Value="{DynamicResource HairlineStrong}" />
-            <Setter Property="Background" Value="{DynamicResource Surface}" />
+            <!-- Opaco: na pilha, o texto dos cartões de trás não pode aparecer através do da frente (tema Vidro). -->
+            <Setter Property="Background" Value="{DynamicResource SurfaceOpaque}" />
             <Setter Property="Padding" Value="22,20" />
             <Setter Property="HeightRequest" Value="180" />
         </Style>

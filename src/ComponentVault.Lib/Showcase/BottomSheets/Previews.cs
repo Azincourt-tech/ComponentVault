@@ -97,7 +97,7 @@ public partial class BottomSheetSyncfusionPreview : ContentView
     // Background e GrabberBackground são Brush: o DynamicResource de cor não serve, então vão pelo código.
     private void ApplyColors()
     {
-        Sheet.Background = new SolidColorBrush(ThemeColors.Resolve("SurfaceRaised", Colors.White));
+        Sheet.Background = new SolidColorBrush(ThemeColors.Resolve("SurfaceOpaque", Colors.White));
         Sheet.GrabberBackground = new SolidColorBrush(ThemeColors.Resolve("HairlineStrong", Colors.Gray));
     }
 

@@ -98,7 +98,7 @@ public class SpeedDial : Grid
             HorizontalOptions = LayoutOptions.Center,
             Content = icon,
         };
-        button.SetThemeColor(BackgroundColorProperty, "SurfaceRaised");
+        button.SetThemeColor(BackgroundColorProperty, "SurfaceOpaque"); // opaco: as ações abrem por cima da lista
         button.SetThemeBrush(Border.StrokeProperty, "Hairline");
 
         var label = new Label

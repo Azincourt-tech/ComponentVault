@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.Paginations"
+             x:Class="ComponentVault.Lib.Showcase.Paginations.PaginationCustomPreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <Border Style="{StaticResource Card}" Padding="20">
+            <!-- snippet:pagination.custom -->
+            <!--
+              O indicador recebe a posição fracionária do carrossel a cada quadro do arrasto (Scrolled),
+              e não só quando a página termina de trocar: o ponto acompanha o dedo.
+            -->
+            <VerticalStackLayout Spacing="14">
+                <CarouselView x:Name="Gallery" HeightRequest="200" Loop="False"
+                              HorizontalScrollBarVisibility="Never" Scrolled="OnScrolled" PositionChanged="OnPositionChanged">
+                    <CarouselView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" SnapPointsType="MandatorySingle" SnapPointsAlignment="Center" />
+                    </CarouselView.ItemsLayout>
+                    <CarouselView.ItemTemplate>
+                        <DataTemplate x:DataType="local:GallerySlide">
+                            <Grid Padding="2,0">
+                                <Border StrokeThickness="0" StrokeShape="RoundRectangle 18" BackgroundColor="{Binding Color}" Padding="20">
+                                    <VerticalStackLayout VerticalOptions="End" Spacing="2">
+                                        <Label Text="{Binding Title}" TextColor="White" FontFamily="{StaticResource FontSemiBold}" FontSize="18" />
+                                        <Label Text="{Binding Place}" TextColor="White" Opacity="0.85" FontSize="14" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+                    </CarouselView.ItemTemplate>
+                </CarouselView>
+
+                <Grid ColumnDefinitions="*,Auto,*">
+                    <local:WormIndicator x:Name="Indicator" Grid.Column="1" Count="5" PageRequested="OnPageRequested" />
+                    <Label x:Name="CounterLabel" Grid.Column="2" Style="{StaticResource Caption}"
+                           HorizontalOptions="End" VerticalOptions="Center" Text="1 de 5" />
+                </Grid>
+            </VerticalStackLayout>
+            <!-- /snippet:pagination.custom -->
+        </Border>
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="WormIndicator: desenhado num GraphicsView, recebe a posição com frações. No meio do arrasto o ponto ativo estica até o próximo e depois recolhe a cauda; tocar num ponto leva àquela página." />
+
+    </VerticalStackLayout>
+
+</ContentView>

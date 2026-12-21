@@ -197,5 +197,74 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "timeline",
+            Name = "Timeline",
+            Icon = "Timeline24",
+            Category = ComponentCategory.Display,
+            Summary = "Etapas em ordem: o que já aconteceu, o que acontece agora e o que falta.",
+            Tags = ["linha do tempo", "timeline", "rastreio", "etapas", "histórico", "pedido"],
+            AddedOn = new DateOnly(2026, 12, 21),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MAUI não tem linha do tempo. O Estilizado monta cada etapa num Grid com ponto e trecho de linha; o Custom desenha o trilho num GraphicsView ao lado dos textos, com o progresso animado até a etapa atual.",
+                Properties =
+                [
+                    new("Steps (TrackingTimeline)", "Etapas, com título, detalhe e horário."),
+                    new("CurrentIndex (TrackingTimeline)", "Etapa atual; mudar o valor anima o progresso até ela."),
+                ],
+                UseCases =
+                [
+                    "Acompanhar um pedido, uma entrega ou um chamado.",
+                    "Histórico de uma conta ou de um documento.",
+                ],
+                Limitations =
+                [
+                    "Para muitas etapas (um histórico longo), use uma lista virtualizada com o mesmo desenho por item.",
+                ],
+            },
+            Variants =
+            [
+                Base("timeline.base", "Labels empilhados com data e etapa.",
+                    "Todas as etapas têm o mesmo peso: não se vê o que passou, o que é agora e o que falta.",
+                    "Sem linha nem ponto, a ordem depende só de ler as datas."),
+                new()
+                {
+                    Id = "timeline.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Acompanhamento de pedido com ponto e trecho de linha por etapa, nos tokens do design system.",
+                    Highlights =
+                    [
+                        "Passado na cor de destaque, etapa atual com anel e \"Agora\", futuro apagado.",
+                        "A linha é feita de um trecho por etapa, então a cor muda exatamente no ponto atual.",
+                        "Só Grid, Border e BoxView: nada desenhado à mão.",
+                    ],
+                    Snippets = [Xaml("Uso", "timeline.styled")],
+                },
+                new()
+                {
+                    Id = "timeline.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "TrackingTimeline: trilho desenhado com progresso animado, check nas etapas feitas e pulso na atual.",
+                    Highlights =
+                    [
+                        "O progresso percorre o trilho até a etapa atual: 700ms ao abrir, 420ms a cada avanço.",
+                        "Textos são Labels comuns: leitor de tela e fonte grande continuam funcionando.",
+                        "A etapa atual pulsa devagar; com \"reduzir movimento\" ligado, fica parada.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "timeline.custom"),
+                        CSharp("Etapas (Previews.cs)", "timeline.custom.steps"),
+                        CSharp("Controle (TrackingTimeline.cs)", "control.trackingtimeline"),
+                    ],
+                },
+            ],
+        },
     ];
 }

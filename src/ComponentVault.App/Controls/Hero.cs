@@ -1,3 +1,5 @@
+using ComponentVault.Lib.Theming;
+
 namespace ComponentVault.App.Controls;
 
 /// <summary>
@@ -47,7 +49,7 @@ public static class Hero
     {
         var origin = s_origin;
         s_origin = null;
-        if (origin is null || DateTime.UtcNow - s_capturedAt > MaxAge) return;
+        if (origin is null || DateTime.UtcNow - s_capturedAt > MaxAge || ReducedMotion.IsOn) return;
 
         var targets = Keyed(root)
             .Where(t => origin.ContainsKey(t.Key))
@@ -108,7 +110,7 @@ public static class Hero
     {
         var from = s_return;
         s_return = null;
-        if (from is null || DateTime.UtcNow - s_returnAt > MaxAge) return;
+        if (from is null || DateTime.UtcNow - s_returnAt > MaxAge || ReducedMotion.IsOn) return;
         if (s_sourceRow is null || !s_sourceRow.TryGetTarget(out var row)) return;
 
         // A linha precisa estar nesta página e ainda mostrar o mesmo item (a lista recicla linhas).

@@ -375,5 +375,92 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "tooltip",
+            Name = "Tooltip e menu",
+            Icon = "ChatBubblesQuestion24",
+            Category = ComponentCategory.Feedback,
+            Summary = "Dica sobre um elemento, menu de ações junto dele e tour guiado pela tela.",
+            Tags = ["tooltip", "dica", "menu de contexto", "popover", "tour", "coach mark", "onboarding"],
+            AddedOn = new DateOnly(2026, 12, 21),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MAUI tem dica (ToolTipProperties) e menu de contexto (ContextFlyout), mas no visual do sistema e pensados para mouse: no Android a dica só aparece ao segurar e o menu não abre. O Estilizado abre balão e menu junto do botão; o Custom faz um tour que destaca um elemento de cada vez.",
+                Properties =
+                [
+                    new("ToolTipProperties.Text", "Dica nativa: passar o mouse no Windows, segurar no Android."),
+                    new("FlyoutBase.ContextFlyout", "Menu do botão direito (MenuFlyout), no Windows."),
+                    new("Anchor.BoundsIn", "Posição de um elemento dentro de um Grid, para ancorar balão e menu numa camada."),
+                    new("Start(steps) (SpotlightTour)", "Começa o tour pelas paradas (alvo, título e texto)."),
+                ],
+                UseCases =
+                [
+                    "Explicar um campo ou um número sem ocupar a tela: ⓘ com balão.",
+                    "Ações de um item (renomear, compartilhar, excluir) num menu junto dele.",
+                    "Mostrar as novidades de uma tela na primeira visita.",
+                ],
+                Limitations =
+                [
+                    "Dica que depende de passar o mouse não existe no celular: o que importa precisa estar escrito ou num ⓘ visível.",
+                    "Tour longo cansa: três paradas, com \"Pular\" sempre à mão.",
+                ],
+            },
+            Variants =
+            [
+                new()
+                {
+                    Id = "tooltip.base",
+                    Title = "Base MAUI",
+                    Tier = VariantTier.Base,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "ToolTipProperties num Button e um MenuFlyout no botão direito.",
+                    Highlights =
+                    [
+                        "No Windows a dica aparece ao passar o mouse e o menu no botão direito.",
+                        "No Android a dica só aparece ao segurar, e ninguém descobre que ela existe.",
+                        "O ContextFlyout não abre no Android.",
+                    ],
+                    Snippets = [Xaml("Uso", "tooltip.base")],
+                },
+                new()
+                {
+                    Id = "tooltip.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Balão num ⓘ visível e menu \"⋯\" com ícones, abertos junto do botão numa camada por cima.",
+                    Highlights =
+                    [
+                        "A dica fica num ⓘ que se vê, porque no celular não há mouse para passar por cima.",
+                        "O balão some sozinho em 4 segundos; tocar fora fecha balão e menu.",
+                        "A ação destrutiva fica separada no fim do menu, em vermelho.",
+                        "Abrem com 120ms de escala e opacidade, sem sair das bordas do palco.",
+                    ],
+                    Snippets = [Xaml("Uso", "tooltip.styled"), CSharp("Abrir junto do botão (Previews.cs)", "tooltip.styled.code")],
+                },
+                new()
+                {
+                    Id = "tooltip.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "SpotlightTour: escurece a tela e recorta o elemento da vez, com balão e \"1 de 3\".",
+                    Highlights =
+                    [
+                        "O recorte desliza e muda de tamanho até o próximo alvo (380ms).",
+                        "O balão vai para baixo do alvo, ou para cima se não couber.",
+                        "\"Pular\" sempre à mão; cada parada é anunciada ao leitor de tela.",
+                        "Com \"reduzir movimento\", o recorte pula direto para o alvo.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "tooltip.custom"),
+                        CSharp("Paradas (Previews.cs)", "tooltip.custom.steps"),
+                        CSharp("Controle (SpotlightTour.cs)", "control.spotlighttour"),
+                    ],
+                },
+            ],
+        },
     ];
 }

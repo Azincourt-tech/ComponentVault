@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             xmlns:motion="clr-namespace:ComponentVault.Lib.Theming"
+             x:Class="ComponentVault.Lib.Showcase.Tooltips.TooltipStyledPreview">
+
+    <ContentView.Resources>
+        <Style x:Key="IconHit" TargetType="Border">
+            <Setter Property="WidthRequest" Value="40" />
+            <Setter Property="HeightRequest" Value="40" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="motion:Motion.Press" Value="True" />
+        </Style>
+        <Style x:Key="MenuRow" TargetType="Grid">
+            <Setter Property="ColumnDefinitions" Value="Auto,*" />
+            <Setter Property="ColumnSpacing" Value="12" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="HeightRequest" Value="44" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+        </Style>
+        <Style x:Key="MenuText" TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource FontMedium}" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="24">
+
+        <!-- snippet:tooltip.styled -->
+        <!--
+          O balão e o menu ficam numa camada por cima do conteúdo, na mesma célula do Grid, e são
+          posicionados junto do botão que os abriu (Anchor.BoundsIn). Tocar fora fecha; o balão
+          também some sozinho depois de 4 segundos.
+        -->
+        <Grid x:Name="Stage">
+            <!-- O texto embaixo do cartão fica dentro do palco: o menu cabe nele sem o palco crescer ao abrir. -->
+            <VerticalStackLayout Spacing="24">
+            <Border Style="{StaticResource Card}" Padding="20">
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Style="{StaticResource CardTitle}" Text="Relatório trimestral.pdf" />
+                            <Label Style="{StaticResource BodySmall}" Text="2,4 MB · editado há 3 horas" />
+                        </VerticalStackLayout>
+                        <Border x:Name="MoreButton" Grid.Column="1" Style="{StaticResource IconHit}"
+                                SemanticProperties.Description="Mais opções">
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnMoreTapped" /></Border.GestureRecognizers>
+                            <mic:MauiIcon Icon="{mi:Fluent Icon=MoreHorizontal20}" IconSize="20" IconColor="{DynamicResource Ink}"
+                                          HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <BoxView Style="{StaticResource Divider}" />
+                    <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="2">
+                        <Label Style="{StaticResource Body}" LineHeight="1" Text="Limite de envio" VerticalOptions="Center" />
+                        <Border x:Name="InfoButton" Grid.Column="1" Style="{StaticResource IconHit}"
+                                SemanticProperties.Description="O que é o limite de envio">
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnInfoTapped" /></Border.GestureRecognizers>
+                            <mic:MauiIcon Icon="{mi:Fluent Icon=Info20}" IconSize="18" IconColor="{DynamicResource InkTertiary}"
+                                          HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Grid.Column="2" Style="{StaticResource Body}" LineHeight="1" Text="25 MB"
+                               HorizontalOptions="End" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="ResultLabel" Style="{StaticResource Caption}" Text="Toque no ⓘ ou no ⋯." />
+
+            <Label Style="{StaticResource BodySmall}"
+                   Text="Balão e menu montados com Border e os tokens, abrindo junto do botão que os chamou. A dica fica num ⓘ visível, porque no celular não há mouse para passar por cima; o menu separa a ação destrutiva no fim, em vermelho." />
+            </VerticalStackLayout>
+
+            <!-- Camada: pega o toque fora para fechar, e por cima dela o balão ou o menu. -->
+            <Grid x:Name="Catcher" IsVisible="False" BackgroundColor="Transparent">
+                <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnOutsideTapped" /></Grid.GestureRecognizers>
+            </Grid>
+
+            <Border x:Name="Bubble" IsVisible="False" Opacity="0" HorizontalOptions="Start" VerticalOptions="Start"
+                    MaximumWidthRequest="260" Padding="12,10" StrokeThickness="0" StrokeShape="RoundRectangle 10"
+                    BackgroundColor="{DynamicResource Ink}">
+                <Label Text="Tamanho máximo de cada arquivo. Arquivos maiores podem ir por link."
+                       TextColor="{DynamicResource Ground}" FontSize="14" />
+            </Border>
+
+            <Border x:Name="Menu" IsVisible="False" Opacity="0" HorizontalOptions="Start" VerticalOptions="Start"
+                    WidthRequest="220" Padding="0,6" StrokeThickness="1" StrokeShape="RoundRectangle 14"
+                    Stroke="{DynamicResource Hairline}" BackgroundColor="{DynamicResource SurfaceOpaque}">
+                <Border.Shadow><Shadow Brush="Black" Opacity="0.22" Radius="24" Offset="0,8" /></Border.Shadow>
+                <VerticalStackLayout>
+                    <Grid Style="{StaticResource MenuRow}">
+                        <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnMenuItemTapped" CommandParameter="Renomear" /></Grid.GestureRecognizers>
+                        <mic:MauiIcon Icon="{mi:Fluent Icon=Edit20}" IconSize="18" IconColor="{DynamicResource InkSecondary}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Renomear" />
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}">
+                        <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnMenuItemTapped" CommandParameter="Duplicar" /></Grid.GestureRecognizers>
+                        <mic:MauiIcon Icon="{mi:Fluent Icon=Copy20}" IconSize="18" IconColor="{DynamicResource InkSecondary}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Duplicar" />
+                    </Grid>
+                    <Grid Style="{StaticResource MenuRow}">
+                        <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnMenuItemTapped" CommandParameter="Compartilhar" /></Grid.GestureRecognizers>
+                        <mic:MauiIcon Icon="{mi:Fluent Icon=Share20}" IconSize="18" IconColor="{DynamicResource InkSecondary}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" Text="Compartilhar" />
+                    </Grid>
+                    <BoxView Style="{StaticResource Divider}" Margin="0,6" />
+                    <Grid Style="{StaticResource MenuRow}">
+                        <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnMenuItemTapped" CommandParameter="Excluir" /></Grid.GestureRecognizers>
+                        <mic:MauiIcon Icon="{mi:Fluent Icon=Delete20}" IconSize="18" IconColor="{DynamicResource DangerText}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Style="{StaticResource MenuText}" TextColor="{DynamicResource DangerText}" Text="Excluir" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        <!-- /snippet:tooltip.styled -->
+
+    </VerticalStackLayout>
+
+</ContentView>

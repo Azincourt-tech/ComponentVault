@@ -19,6 +19,8 @@
     <!-- Vidro: branco com pouca opacidade sobre o fundo de luz -->
     <Color x:Key="Surface">#17FFFFFF</Color>
     <Color x:Key="SurfaceRaised">#24FFFFFF</Color>
+    <!-- Superfície que não deixa ver o que está atrás: pilhas de cartões e folhas inferiores. No Vidro, as superfícies comuns são translúcidas e o texto de trás aparecia. -->
+    <Color x:Key="SurfaceOpaque">#161A35</Color>
     <Color x:Key="SurfaceAlt">#12FFFFFF</Color>
     <Color x:Key="SurfaceHover">#2BFFFFFF</Color>
     <Color x:Key="Hairline">#1FFFFFFF</Color>
@@ -35,7 +37,7 @@
     <!-- Vidro: preenchimento translúcido liso (o "metal" fica para o Claro e o Escuro) -->
     <SolidColorBrush x:Key="CardFill" Color="#17FFFFFF" />
     <!-- Barra flutuante: vidro fumê, mais denso que os cards para continuar legível sobre o conteúdo -->
-    <Color x:Key="Chrome">#C70B0F27</Color>
+    <Color x:Key="Chrome">#E60B0F27</Color>
     <Color x:Key="ChromeStroke">#40FFFFFF</Color>
 
     <!-- Texto em destaque: Amber Flame, o tom mais claro da paleta, legível sobre o vidro -->

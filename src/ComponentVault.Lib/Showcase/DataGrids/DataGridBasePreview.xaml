@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.DataGrids.DataGridBasePreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <Border Style="{StaticResource Card}" Padding="20">
+            <VerticalStackLayout Spacing="14">
+                <Label Style="{StaticResource FieldLabel}" Text="Grid com Labels" />
+                <!-- snippet:datagrid.base -->
+                <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="8">
+                    <Label Text="Componente" FontAttributes="Bold" />
+                    <Label Grid.Column="1" Text="Nível" FontAttributes="Bold" />
+                    <Label Grid.Column="2" Text="Variantes" FontAttributes="Bold" />
+
+                    <Label Grid.Row="1" Text="Button" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="Base" />
+                    <Label Grid.Row="1" Grid.Column="2" Text="5" />
+
+                    <Label Grid.Row="2" Text="Seletor de cor" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="Custom" />
+                    <Label Grid.Row="2" Grid.Column="2" Text="3" />
+
+                    <Label Grid.Row="3" Text="Chart" />
+                    <Label Grid.Row="3" Grid.Column="1" Text="Biblioteca" />
+                    <Label Grid.Row="3" Grid.Column="2" Text="5" />
+                </Grid>
+                <!-- /snippet:datagrid.base -->
+            </VerticalStackLayout>
+        </Border>
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O MAUI não tem tabela: um Grid com Labels mostra os dados, mas cada célula é escrita à mão, não dá para ordenar, nada separa as linhas e, num celular, colunas a mais simplesmente não cabem." />
+
+    </VerticalStackLayout>
+
+</ContentView>

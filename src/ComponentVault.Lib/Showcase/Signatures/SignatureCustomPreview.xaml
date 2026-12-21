@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.Signatures"
+             x:Class="ComponentVault.Lib.Showcase.Signatures.SignatureCustomPreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <!-- snippet:signature.custom -->
+        <!--
+          Assinatura no fim de um fluxo (receber uma entrega, aceitar um termo). Confirmar só liga
+          depois do primeiro traço; desfazer tira o último traço, para não recomeçar por um tremido.
+        -->
+        <Border Style="{StaticResource Card}" Padding="20">
+            <VerticalStackLayout Spacing="14">
+                <VerticalStackLayout Spacing="2">
+                    <Label Style="{StaticResource CardTitle}" Text="Confirme o recebimento" />
+                    <Label Style="{StaticResource BodySmall}" Text="Pedido 4821 · 3 volumes entregues às 14:20" />
+                </VerticalStackLayout>
+
+                <Border StrokeShape="RoundRectangle 16" StrokeThickness="1" Padding="0"
+                        Stroke="{DynamicResource HairlineStrong}" BackgroundColor="{DynamicResource FieldFill}">
+                    <local:SignaturePad x:Name="Pad" Changed="OnPadChanged" />
+                </Border>
+
+                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="4">
+                    <Button x:Name="UndoButton" Text="Desfazer" Style="{StaticResource TertiaryButton}"
+                            IsEnabled="False" Clicked="OnUndoClicked" />
+                    <Button x:Name="ClearButton" Grid.Column="1" Text="Limpar" Style="{StaticResource TertiaryButton}"
+                            IsEnabled="False" Clicked="OnClearClicked" />
+                    <Button x:Name="ConfirmButton" Grid.Column="2" Text="Confirmar" Style="{StaticResource PrimaryButton}"
+                            HorizontalOptions="End" IsEnabled="False" Clicked="OnConfirmClicked" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+        <!-- /snippet:signature.custom -->
+
+        <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="Nenhuma assinatura ainda." />
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="SignaturePad: um GraphicsView que guarda os traços e os desenha em curvas entre os pontos. O traço afina quando o dedo corre, como uma caneta, e a linha com × diz onde assinar até o primeiro traço." />
+
+    </VerticalStackLayout>
+
+</ContentView>

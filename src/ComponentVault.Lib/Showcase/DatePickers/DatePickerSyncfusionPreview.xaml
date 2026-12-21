@@ -35,8 +35,22 @@
                     <cal:SfCalendar.MonthView>
                         <cal:CalendarMonthView>
                             <cal:CalendarMonthView.HeaderView>
-                                <cal:CalendarMonthHeaderView TextFormat="ddd" Height="36" />
+                                <cal:CalendarMonthHeaderView TextFormat="ddd" Height="36">
+                                    <cal:CalendarMonthHeaderView.TextStyle>
+                                        <cal:CalendarTextStyle TextColor="{StaticResource InkSecondary}" FontFamily="JakartaMedium" FontSize="12" />
+                                    </cal:CalendarMonthHeaderView.TextStyle>
+                                </cal:CalendarMonthHeaderView>
                             </cal:CalendarMonthView.HeaderView>
+                            <!-- Dias na tinta do tema: as cores da lib sumiam sobre o vidro. Os passados ficam apagados. -->
+                            <cal:CalendarMonthView.TextStyle>
+                                <cal:CalendarTextStyle TextColor="{StaticResource Ink}" FontFamily="JakartaRegular" FontSize="14" />
+                            </cal:CalendarMonthView.TextStyle>
+                            <cal:CalendarMonthView.DisabledDatesTextStyle>
+                                <cal:CalendarTextStyle TextColor="{StaticResource InkTertiary}" FontFamily="JakartaRegular" FontSize="14" />
+                            </cal:CalendarMonthView.DisabledDatesTextStyle>
+                            <cal:CalendarMonthView.RangeTextStyle>
+                                <cal:CalendarTextStyle TextColor="{StaticResource Ink}" FontFamily="JakartaRegular" FontSize="14" />
+                            </cal:CalendarMonthView.RangeTextStyle>
                             <cal:CalendarMonthView.SelectionTextStyle>
                                 <cal:CalendarTextStyle TextColor="{StaticResource OnAccent}" FontFamily="JakartaSemiBold" FontSize="14" />
                             </cal:CalendarMonthView.SelectionTextStyle>

@@ -193,12 +193,26 @@ public class AmbientBackground : AbsoluteLayout
 
     private void OnPageDisappearing(object? sender, EventArgs e) { _pageVisible = false; UpdateFlow(); }
 
-    private void OnWindowResumed(object? sender, EventArgs e) { _windowActive = true; UpdateFlow(); }
+    private void OnWindowResumed(object? sender, EventArgs e)
+    {
+        // A pessoa pode ter mudado "remover animações" fora do app.
+        ReducedMotion.Refresh();
+        _windowActive = true;
+        UpdateFlow();
+    }
 
     private void OnWindowStopped(object? sender, EventArgs e) { _windowActive = false; UpdateFlow(); }
 
     private void UpdateFlow()
     {
+        // Menos movimento pedido no sistema: as luzes ficam numa pose fixa, sem fluir.
+        if (ReducedMotion.IsOn)
+        {
+            this.AbortAnimation(FlowAnimation);
+            if (IsLoaded) Pose(_time);
+            return;
+        }
+
         var shouldFlow = IsLoaded && _pageVisible && _windowActive;
         if (!shouldFlow) this.AbortAnimation(FlowAnimation);
         else if (!this.AnimationIsRunning(FlowAnimation)) StartFlow();

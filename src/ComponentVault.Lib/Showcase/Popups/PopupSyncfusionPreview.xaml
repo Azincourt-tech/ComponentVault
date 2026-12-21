@@ -25,7 +25,6 @@
             -->
             <pop:SfPopup x:Name="DeletePopup"
                          HeaderTitle="Excluir “Switch”?"
-                         Message="As 3 variantes e os snippets saem do catálogo. Dá para desfazer em até 30 dias."
                          ShowFooter="True"
                          AppearanceMode="TwoButton"
                          AcceptButtonText="Excluir"
@@ -35,13 +34,25 @@
                          AnimationDuration="180"
                          WidthRequest="380"
                          AutoSizeMode="Height"
+                         FooterHeight="72"
                          Closed="OnPopupClosed">
+                <!--
+                  A mensagem vai num modelo próprio, e não em Message: com Message, o AutoSizeMode
+                  reservava mais altura que o texto ocupa e sobrava um vão antes dos botões.
+                -->
+                <pop:SfPopup.ContentTemplate>
+                    <DataTemplate>
+                        <Label Padding="24,0,24,4" FontFamily="JakartaRegular" FontSize="15" LineHeight="1.3"
+                               TextColor="{DynamicResource InkSecondary}"
+                               Text="As 3 variantes e os snippets saem do catálogo. Dá para desfazer em até 30 dias." />
+                    </DataTemplate>
+                </pop:SfPopup.ContentTemplate>
                 <pop:SfPopup.PopupStyle>
                     <pop:PopupStyle CornerRadius="20"
-                                    PopupBackground="{DynamicResource SurfaceRaised}"
-                                    HeaderBackground="{DynamicResource SurfaceRaised}"
-                                    MessageBackground="{DynamicResource SurfaceRaised}"
-                                    FooterBackground="{DynamicResource SurfaceRaised}"
+                                    PopupBackground="{DynamicResource SurfaceOpaque}"
+                                    HeaderBackground="{DynamicResource SurfaceOpaque}"
+                                    MessageBackground="{DynamicResource SurfaceOpaque}"
+                                    FooterBackground="{DynamicResource SurfaceOpaque}"
                                     HeaderFontFamily="JakartaBold" HeaderFontSize="18"
                                     HeaderTextColor="{DynamicResource Ink}"
                                     MessageFontFamily="JakartaRegular" MessageFontSize="15"
