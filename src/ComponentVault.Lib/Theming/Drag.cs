@@ -31,6 +31,27 @@ public static class Drag
 
     public static void SetAxis(BindableObject view, DragAxis? value) => view.SetValue(AxisProperty, value);
 
+    /// <summary>
+    /// Com o segundo dedo no elemento, nenhuma rolagem em volta toma mais o gesto. No Android, sem isto, a
+    /// rolagem ficava com a pinça assim que um dos dedos andava alguns pixels, antes de a ampliação começar.
+    /// </summary>
+    public static void KeepPinch(View view)
+    {
+#if ANDROID
+        void OnTouch(object? sender, Android.Views.View.TouchEventArgs e)
+        {
+            if (e.Event?.PointerCount > 1) (sender as Android.Views.View)?.Parent?.RequestDisallowInterceptTouchEvent(true);
+        }
+        void Attach()
+        {
+            if (view.Handler?.PlatformView is Android.Views.View native) native.Touch += OnTouch;
+        }
+        view.HandlerChanging += (_, e) => { if (e.OldHandler?.PlatformView is Android.Views.View native) native.Touch -= OnTouch; };
+        view.HandlerChanged += (_, _) => Attach();
+        Attach();
+#endif
+    }
+
     /// <summary>A direção declarada, ou a deduzida dos reconhecedores de gesto.</summary>
     public static DragAxis Resolve(View view)
     {

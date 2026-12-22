@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.PdfViewers.PdfBasePreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <Border Style="{StaticResource Card}" Padding="20">
+            <VerticalStackLayout Spacing="14">
+                <Label Style="{StaticResource FieldLabel}" Text="Launcher num Button" />
+                <!-- snippet:pdf.base -->
+                <VerticalStackLayout Spacing="10">
+                    <Button Text="Abrir PDF" HorizontalOptions="Start" Clicked="OnOpenClicked" />
+                    <Label x:Name="StatusLabel" Text="guia_de_trilhas.pdf" />
+                </VerticalStackLayout>
+                <!-- /snippet:pdf.base -->
+            </VerticalStackLayout>
+        </Border>
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O MAUI não tem controle de PDF. O Launcher entrega o arquivo ao leitor instalado no aparelho: funciona sem código de desenho, mas a pessoa sai do app, e quem não tem leitor não abre nada." />
+
+    </VerticalStackLayout>
+
+</ContentView>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ComponentVault.Lib.Controls"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             x:Class="ComponentVault.Lib.Showcase.PdfViewers.PdfCustomPreview">
+
+    <VerticalStackLayout Spacing="28">
+
+        <!-- snippet:pdf.custom -->
+        <!-- O documento como um livro na estante: capa, quanto já foi lido e "Continuar" de onde parou. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Continuar lendo" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                    <Border WidthRequest="104" HeightRequest="147" Padding="0" StrokeThickness="1" StrokeShape="RoundRectangle 8"
+                            Stroke="{DynamicResource Hairline}" BackgroundColor="White" VerticalOptions="Start">
+                        <Image x:Name="Cover" Aspect="AspectFill" SemanticProperties.Description="Capa do documento" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label x:Name="TitleLabel" Style="{StaticResource CardTitle}" Text="Guia de trilhas" MaxLines="2" LineBreakMode="TailTruncation" />
+                        <Label x:Name="InfoLabel" Style="{StaticResource Caption}" Text="Abrindo…" />
+                        <ProgressBar x:Name="ReadProgress" Style="{StaticResource VaultProgressBar}" Margin="0,12,0,2" />
+                        <Label x:Name="ProgressLabel" Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8" theming:Fit.MaxWidth="420">
+                <Button x:Name="ReadButton" Text="Ler" Style="{StaticResource PrimaryButton}" Clicked="OnReadClicked" />
+                <Button Grid.Column="1" Text="Abrir outro PDF" Style="{StaticResource SecondaryButton}" Clicked="OnPickClicked" />
+            </Grid>
+            <Label x:Name="ErrorLabel" IsVisible="False" Style="{StaticResource BodySmall}" TextColor="{DynamicResource DangerText}" />
+        </VerticalStackLayout>
+
+        <!-- O mesmo leitor em três modos. A leitura obrigatória libera uma página de cada vez e guarda o andamento. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Três jeitos de ler" Margin="0,0,0,4" />
+            <Border Style="{StaticResource Card}" Padding="16,14" theming:Motion.Press="True" SemanticProperties.Description="Rolagem contínua. Uma página embaixo da outra">
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnContinuousTapped" /></Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                    <mic:MauiIcon Icon="{mi:Fluent Icon=ArrowSort24}" IconSize="24" IconColor="{DynamicResource AccentText}" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Style="{StaticResource CardTitle}" Text="Rolagem contínua" />
+                        <Label Style="{StaticResource Caption}" Text="Uma página embaixo da outra" />
+                    </VerticalStackLayout>
+                    <mic:MauiIcon Grid.Column="2" Icon="{mi:Fluent Icon=ChevronRight24}" IconSize="18" IconColor="{DynamicResource InkSecondary}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource Card}" Padding="16,14" theming:Motion.Press="True" SemanticProperties.Description="Uma página por vez. Deslize ou use as setas para virar">
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnSingleTapped" /></Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                    <mic:MauiIcon Icon="{mi:Fluent Icon=DocumentOnePage24}" IconSize="24" IconColor="{DynamicResource AccentText}" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Style="{StaticResource CardTitle}" Text="Uma página por vez" />
+                        <Label Style="{StaticResource Caption}" Text="Deslize ou use as setas para virar" />
+                    </VerticalStackLayout>
+                    <mic:MauiIcon Grid.Column="2" Icon="{mi:Fluent Icon=ChevronRight24}" IconSize="18" IconColor="{DynamicResource InkSecondary}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource Card}" Padding="16,14" theming:Motion.Press="True" SemanticProperties.Description="Leitura obrigatória. Quatro segundos por página, sem pular">
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOrderTapped" /></Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                    <mic:MauiIcon Icon="{mi:Fluent Icon=LockClosed24}" IconSize="24" IconColor="{DynamicResource AccentText}" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Style="{StaticResource CardTitle}" Text="Leitura obrigatória" />
+                        <Label x:Name="OrderLabel" Style="{StaticResource Caption}" Text="Quatro segundos por página, sem pular" />
+                    </VerticalStackLayout>
+                    <mic:MauiIcon Grid.Column="2" Icon="{mi:Fluent Icon=ChevronRight24}" IconSize="18" IconColor="{DynamicResource InkSecondary}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- A busca lê o texto do PDF; tocar num resultado abre o leitor já com os trechos destacados. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Buscar dentro do documento" />
+            <VerticalStackLayout x:Name="SearchArea" Spacing="8">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <controls:VaultTextField x:Name="SearchField" Text="ponte" Placeholder="Uma palavra ou frase" ReturnType="Search" Completed="OnSearch" />
+                    <Button Grid.Column="1" Text="Buscar" Style="{StaticResource SecondaryButton}" HeightRequest="{StaticResource TouchInput}" CornerRadius="14" Clicked="OnSearch" />
+                </Grid>
+                <VerticalStackLayout x:Name="Results" Spacing="6" />
+            </VerticalStackLayout>
+            <Label x:Name="NoSearchLabel" IsVisible="False" Style="{StaticResource BodySmall}" Text="O leitor deste sistema só desenha as páginas. Busca, texto e links precisam do Android 15 ou mais novo." />
+        </VerticalStackLayout>
+
+        <!-- Todas as páginas de uma vez: toque para abrir nela. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Todas as páginas" />
+            <Grid x:Name="PageGrid" ColumnSpacing="12" RowSpacing="12" />
+        </VerticalStackLayout>
+
+        <!-- A marca aparece na hora na página de exemplo; o arquivo baixado leva a mesma marca em todas. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Marca d'água" />
+            <Border Padding="20" StrokeThickness="0" StrokeShape="RoundRectangle 20" BackgroundColor="{DynamicResource SurfaceAlt}">
+                <Border WidthRequest="220" HeightRequest="311" Padding="0" StrokeThickness="1" StrokeShape="RoundRectangle 6"
+                        Stroke="{DynamicResource Hairline}" BackgroundColor="White" HorizontalOptions="Center">
+                    <Image x:Name="MarkPreview" Aspect="AspectFill" SemanticProperties.Description="Página com a marca d'água" />
+                </Border>
+            </Border>
+            <controls:VaultTextField x:Name="MarkField" Text="Cópia de demonstração" Placeholder="Texto da marca" TextChanged="OnMarkChanged" />
+            <segmented:SegmentedControl x:Name="MarkStyle" SelectionChanged="OnMarkStyleChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Na diagonal</x:String>
+                        <x:String>Repetida</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8" theming:Fit.MaxWidth="420">
+                <Button x:Name="MarkDownload" Text="Baixar PDF" Style="{StaticResource SecondaryButton}" Clicked="OnMarkDownload" />
+                <Button Grid.Column="1" x:Name="MarkRead" Text="Ler marcado" Style="{StaticResource SecondaryButton}" Clicked="OnMarkRead" />
+            </Grid>
+            <Label x:Name="MarkStatus" Style="{StaticResource Caption}" Text="A marca vira parte da imagem da página: não sai como uma camada." />
+        </VerticalStackLayout>
+
+        <!-- Senha errada marca o campo, sem fechar o que já estava aberto. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Documento com senha" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <controls:VaultTextField x:Name="PasswordField" IsPassword="True" Placeholder="Senha do recibo" ReturnType="Go"
+                                         Hint="Exemplo de demonstração: a senha é 1234." Completed="OnUnlock" />
+                <Button Grid.Column="1" Text="Abrir" Style="{StaticResource SecondaryButton}" HeightRequest="{StaticResource TouchInput}" CornerRadius="14"
+                        VerticalOptions="Start" Clicked="OnUnlock" />
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:pdf.custom -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O leitor em tela cheia tem rolagem contínua, pinça e toque duplo para ampliar, miniaturas, marcadores, links que funcionam, papel sépia e noturno, leitura em voz alta, impressão e página inteira. Ele guarda a página em que você parou." />
+
+    </VerticalStackLayout>
+
+</ContentView>

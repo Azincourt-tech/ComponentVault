@@ -112,6 +112,7 @@ tests/ComponentVault.Tests xUnit v3.
   - sem violeta;
   - um botão primário por tela;
   - movimento curto (press de 90ms, escala 0,985).
+- **Extrair o máximo de cada componente** (pedido do dono em 22/12/2026): antes de desenhar, levante tudo o que o controle, a API do sistema ou a biblioteca oferece. Cada recurso que vale a pena vira um exemplo com título no preview, à vista, e não escondido num menu. O que ficar de fora vai para as limitações, com o motivo.
 - **Evitar** o padrão "pill + título enorme + CTA + cards de estatística", que o dono achou com cara de IA.
 - **Referências visuais:** Mobbin, ScreensDesign, Appshots, Loadmore, o estilo de vidro da Apple e apps populares de Android e iOS. **Não usar o Grial UI Kit** (é pago e foi descartado).
 - **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui e CommunityToolkit.Maui.MediaElement.
@@ -150,6 +151,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Página modal no Android:** ela fica numa janela própria (um diálogo), e a página de baixo é descarregada (`Unloaded`) enquanto a modal está aberta.
   - A página de baixo recebe `OnDisappearing` antes de a modal entrar na `ModalStack`. Abra modais com `Modal.PushAsync` (`Lib/Theming/Modal.cs`) e confira `Modal.IsOpen` (o Detalhe saía do Apresentar e desmontava o preview).
   - Para esconder as barras do sistema numa modal, use `Immersive.Set` (`Lib/Theming/Immersive.cs`), que acha a janela do diálogo. Girar a tela traz as barras de volta: esconda de novo no `SizeChanged`.
+  - O `OnAppearing` da modal chega antes de o diálogo existir: o `Immersive` espera por ele. Teste tela cheia também fora do modo Apresentar, que já esconde as barras e disfarça esse erro.
 - **YouTube e Vimeo:** só no player oficial embutido (`youtube-nocookie.com/embed`, `player.vimeo.com`), num `HtmlWebViewSource` com `BaseUrl` https e `referrerpolicy` no iframe. Sem isso, o YouTube mostra o erro 153. Do link compartilhado, fica só o ID (o `?si=` é rastreio).
 - **Toque duplo pelo `adb`:** dois `input tap` seguidos chegam espaçados demais. Dispare em paralelo: `adb shell "input tap X Y & sleep 0.12; input tap X Y"`.
 
@@ -159,6 +161,15 @@ tests/ComponentVault.Tests xUnit v3.
 - **App que cai ao abrir com `Resources$NotFoundException` depois de religar o emulador:** ele voltou de um snapshot com um APK antigo, e o build só mandou as DLLs. Reinstale o APK inteiro: `adb install -r` do `*-Signed.apk` em `src/ComponentVault.App/bin/Debug/net10.0-android/android-x64`.
 - **"ComponentVault isn't responding" no Debug** logo depois de ligar o emulador: apareceu na primeira abertura a frio e não voltou depois de reabrir o app. A causa não foi confirmada; se voltar com o app já aquecido, investigue.
 - **`uiautomator dump` não funciona no app:** ele espera a tela parar, e o fundo animado não para. Confira por captura.
+- **Pinça:** um controle com `PinchGestureRecognizer` precisa de `Drag.KeepPinch(view)` (`Lib/Theming/Drag.cs`). Sem isso, no Android, a rolagem em volta toma o gesto e a página rola em vez de ampliar.
+- **Pinça simulada:** o `sendevent` é negado, mas o console do emulador aceita: `adb emu event send EV_ABS:ABS_MT_SLOT:0 EV_ABS:ABS_MT_TRACKING_ID:101 EV_ABS:ABS_MT_POSITION_X:... EV_ABS:ABS_MT_POSITION_Y:... EV_ABS:ABS_MT_PRESSURE:1024 EV_SYN:0:0`, um `SLOT` por dedo, posições de 0 a 32767. Sem `PRESSURE`, o toque é ignorado, e os dedos precisam terminar a mais de uns 450 px um do outro.
+- **`ScrollView` com `Orientation="Both"` toma o arrasto para os lados** no Android, mesmo sem ter o que rolar: um `SwipeGestureRecognizer` dentro dela não dispara. Troque para `Vertical` quando não houver ampliação (veja `PdfReaderPage.LayoutSheets`).
+- **`ScrollView` horizontal numa linha `Auto`** ocupa a altura toda: fixe o `HeightRequest`.
+- **Botão num `FlexLayout` pode perder 1 px de largura** e jogar a última palavra para uma segunda linha, que não aparece ("Abrir outro PDF" virou "Abrir outro"). Dois botões lado a lado ficam num `Grid` com colunas `*,*`.
+- **Toque simples e duplo na mesma view:** o simples dispara também no duplo. Espere uns 260 ms antes de agir (veja `PdfReaderPage.OnTap`).
+- **PDF no Android:** o `PdfRenderer` abre uma página por vez (o `PdfPages` faz fila). Busca, texto, links e senha só a partir do Android 15 (API 35). Ele ignora link interno gravado como `/Dest`, que é o que o SkiaSharp gera; só vê `/A << /S /GoTo ... >>`.
+- **Aviso CA1416 dentro de lambda:** o analisador ignora a checagem de versão e o atributo na lambda. Ponha o código num método próprio com `[SupportedOSPlatform("android35.0")]`.
+- **XAML no Debug só falha ao abrir a tela** (propriedade que não existe, por exemplo). Abra toda variante nova pelo menos uma vez.
 - **Animação que passa sozinha** (autoplay): confira `ReducedMotion.IsOn`, pare no `Unloaded` e dê sempre um botão de pausar. O `StoryProgress` já faz as duas primeiras.
 
 ### Gerais

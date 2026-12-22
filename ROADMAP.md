@@ -1,6 +1,6 @@
 # Roadmap
 
-O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 22/12/2026: 45 componentes e 163 variantes, 3 temas, rodando no Windows e no Android (emulador), builds Release dos dois sem avisos e 69 testes passando.
+O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 22/12/2026: 46 componentes e 166 variantes, 3 temas, rodando no Windows e no Android (emulador), builds Release dos dois sem avisos e 69 testes passando.
 
 **Prioridade atual (decisão do dono em 17/12/2026): o mobile.** Corrigir e otimizar o Android em aspecto geral antes de voltar aos outros itens deste roadmap.
 
@@ -88,6 +88,16 @@ Primeira execução no Android (emulador Pixel 7, API 36). As 128 variantes abri
 - **Carrossel de mídia**, conferido no emulador, com os gestos um a um e "reduzir movimento" ligado:
   - Base (`CarouselView` com foto e texto), Estilizado (passa sozinho a cada 5 s, um traço de progresso por slide, pausa ao tocar) e Custom (`StoryView`: toque nos lados, deslizar, segurar para pausar e ver a foto sem o texto, zoom lento no ritmo do traço).
 - **Player de vídeo:** testados no emulador o envio de um vídeo do aparelho, o link direto e o Vimeo. O campo de link passou a ser o `VaultTextField` (o texto ficava colado no alto), aceita endereço sem `https://` e marca o erro. Trocar de origem durante o envio cancela o envio.
+
+## Feito em 22/12/2026: visualizador de PDF
+
+- **Visualizador de PDF,** sem biblioteca: o `PdfPages` usa o `PdfRenderer` do Android e o `Windows.Data.Pdf`. O PDF de exemplo (`guia_de_trilhas.pdf`) e o recibo com senha foram gerados por código.
+  - **Base:** o `Launcher` entrega o arquivo ao leitor do aparelho.
+  - **Estilizado:** uma página por vez, os três papéis lado a lado (branco, sépia e noturno), compartilhar e imprimir.
+  - **Custom:** `PdfReaderPage` em tela cheia, com três jeitos de ler (rolagem contínua, uma página por vez e leitura obrigatória, em ordem e sem pular), miniaturas, marcadores, ir para a página, PDF do aparelho e PDF com senha. A marca d'água (diagonal ou repetida) tem prévia na hora e cópia para baixar.
+  - **No Android 15 ou mais novo:** busca com destaque, links, copiar e ouvir a página. O Windows só desenha as páginas.
+- **Pinça com dois dedos,** testada pelo console do emulador: a rolagem em volta tomava o gesto, e agora o `Drag.KeepPinch` o segura. Vale para o leitor e para o `ZoomImage` da Imagem.
+- **Falta conferir:** a leitura em voz alta (som), a impressão numa impressora de verdade e, no Windows, os cliques e o "salvar como" à mão.
 
 ## 1. Verificação pendente
 
@@ -238,9 +248,9 @@ Candidatos, priorizando os que mais aparecem nos apps de referência (Mobbin, Sc
 
 - [x] ~~Player de vídeo~~ (21/12/2026). Fica de fora o que o `MediaElement` não tem: legendas, miniatura ao arrastar e picture-in-picture.
 - [x] ~~Player de áudio~~ (21/12/2026). O mini player fixo (`Tocando agora`) fica para depois.
-- [ ] **Visualizador de PDF**: não há lib gratuita nativa e multiplataforma. Avaliar `WebView` com pdf.js empacotado (offline), o visualizador do sistema (`Launcher`) como Base, e citar a opção paga (Syncfusion) só como referência.
+- [x] ~~Visualizador de PDF~~ (22/12/2026). Ficam de fora: seleção de trechos com o dedo, formulários e anotações. A cópia com marca d'água vira imagem; para manter o texto selecionável seria preciso uma lib que edite PDF (avaliar PDFsharp, MIT).
 - [ ] **Visualizador de documentos** (texto, Markdown, código): Markdown renderizado com uma lib gratuita (ex.: Markdig + `HtmlWebViewSource`, ou um renderizador nativo de Labels); prévia de arquivos por tipo com ícone e metadados.
-- [x] ~~Imagem~~ (21/12/2026). Falta testar a pinça com dois dedos de verdade (o `adb` não simula multitoque).
+- [x] ~~Imagem~~ (21/12/2026). Pinça com dois dedos testada em 22/12/2026.
 - [x] ~~Galeria e lightbox~~ (21/12/2026).
 - [x] ~~Carrossel de mídia~~ (22/12/2026): Base, Estilizado e Custom (stories).
 - [x] ~~Seleção e envio de arquivos~~ (21/12/2026). Falta soltar arquivos de verdade no Windows, à mão (não dá para automatizar sem UI Automation).

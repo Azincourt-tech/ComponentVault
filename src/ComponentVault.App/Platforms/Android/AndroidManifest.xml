@@ -4,4 +4,7 @@
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 	<!-- Vibração curta nos gestos (Lib/Theming/Haptics.cs). -->
 	<uses-permission android:name="android.permission.VIBRATE" />
+	<!-- Salvar arquivos (FileSaver) até o Android 12; do 13 em diante não precisa de permissão. -->
+	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 </manifest>

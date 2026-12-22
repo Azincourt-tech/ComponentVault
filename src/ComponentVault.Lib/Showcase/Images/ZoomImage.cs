@@ -27,6 +27,7 @@ public class ZoomImage : ContentView
         Content = new Grid { IsClippedToBounds = true, Children = { _image } };
         Drag.SetAxis(this, DragAxis.Both); // a rolagem da página não toma a pinça nem o arrasto
 
+        Drag.KeepPinch(this);
         var pinch = new PinchGestureRecognizer();
         pinch.PinchUpdated += OnPinch;
         var pan = new PanGestureRecognizer();

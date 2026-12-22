@@ -649,5 +649,113 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "pdfviewer",
+            Name = "Visualizador de PDF",
+            Icon = "DocumentPdf24",
+            Category = ComponentCategory.Display,
+            Summary = "PDF dentro do app: três jeitos de ler, busca, links, senha e cópia com marca d'água.",
+            Tags = ["pdf", "documento", "leitor", "zoom", "páginas", "miniaturas", "leitura noturna", "busca", "marca d'água", "senha", "imprimir", "baixar", "leitura obrigatória"],
+            AddedOn = new DateOnly(2026, 12, 22),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MAUI não tem controle de PDF, mas o Android (PdfRenderer) e o Windows (Windows.Data.Pdf) já sabem desenhar as páginas. O PdfPages junta os dois numa só classe, sem biblioteca, internet ou WebView. O Base entrega o arquivo ao leitor do sistema; o Estilizado mostra uma página por vez; o Custom é um leitor em tela cheia.",
+                Properties =
+                [
+                    new("PdfPages.OpenAsync(caminho, senha)", "Abre o arquivo e lê o tamanho das páginas. Falha com PdfOpenException: mensagem pronta para a tela e NeedsPassword, que diz se vale pedir a senha."),
+                    new("PdfPages.RenderAsync(página, largura, papel, marca)", "Desenha uma página com a largura em pixels, em papel branco, sépia ou noturno, com marca d'água se houver."),
+                    new("PdfPages.SearchAsync / TextAsync / LinksAsync", "Busca, texto e links da página. Só no Android 15 ou mais novo (ReadsText)."),
+                    new("PdfReaderPage(páginas, título, leitura, opções)", "Leitor em tela cheia. Closed devolve a página em que a leitura parou; Finished avisa que a leitura obrigatória foi concluída."),
+                    new("PdfReaderOptions", "Start, Search, SinglePage (uma página por vez), InOrder com SecondsPerPage (leitura obrigatória) e Watermark."),
+                    new("PdfExport.MarkAsync / DownloadAsync", "Gera a cópia com a marca d'água e abre o \"salvar como\" do sistema."),
+                    new("PdfPrinter.Print", "Tela de impressão do Android."),
+                ],
+                UseCases =
+                [
+                    "Contratos, boletos e recibos que a pessoa confere sem sair do app.",
+                    "Manuais, apostilas e guias para ler em mais de uma vez.",
+                    "Termos, normas e treinamentos que precisam ser vistos até o fim, na ordem.",
+                    "Cópias identificadas com o nome de quem baixou.",
+                ],
+                Limitations =
+                [
+                    "Busca, texto, leitura em voz alta e links precisam do Android 15 ou mais novo: antes dele, e no Windows, o leitor do sistema só desenha as páginas.",
+                    "PDF com senha abre no Windows e no Android 15 ou mais novo.",
+                    "Link interno só funciona quando o PDF o grava como ação GoTo; o Android ignora o destino solto (Dest).",
+                    "A cópia com marca d'água vira imagem: a marca não sai como uma camada, mas o texto da cópia não pode ser selecionado nem buscado.",
+                    "A leitura obrigatória conta o tempo na página; não prova que a pessoa leu.",
+                    "Sem seleção de trechos com o dedo, sem preencher formulários e sem anotações.",
+                    "O papel noturno clareia também as fotos escuras.",
+                    "Imprimir direto só no Android; no Windows, use Abrir em outro app.",
+                    "No iOS e no Mac seria preciso ligar o PDFKit no PdfPages.",
+                ],
+            },
+            Variants =
+            [
+                Base("pdf.base", "Launcher: o leitor instalado no aparelho abre o arquivo.",
+                    "A pessoa sai do app, e sem leitor instalado nada abre.") with
+                {
+                    Snippets =
+                    [
+                        Xaml("Uso", "pdf.base"),
+                        CSharp("Abrir (Previews.cs)", "pdf.base.code"),
+                        CSharp("Copiar o PDF do app (Previews.cs)", "pdf.sample"),
+                    ],
+                },
+                new()
+                {
+                    Id = "pdf.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Uma página por vez, como folha sobre a mesa, com deslizar para virar e zoom.",
+                    Highlights =
+                    [
+                        "Desenhada pelo próprio sistema, com o dobro da largura: nítida também ampliada.",
+                        "Deslizar ou as setas viram a página; toque duplo amplia no ponto tocado.",
+                        "Só toma o gesto para os lados: a página do app rola com o dedo em cima da folha.",
+                        "Papel branco, sépia e noturno, tingido nos pixels: o texto continua nítido.",
+                        "Compartilhar e, no Android, imprimir.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "pdf.styled"),
+                        CSharp("Abrir e virar a página (Previews.cs)", "pdf.styled.code"),
+                        CSharp("Desenho das páginas (PdfPages.cs)", "control.pdfpages"),
+                    ],
+                },
+                new()
+                {
+                    Id = "pdf.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "PdfReaderPage: leitor em tela cheia com três jeitos de ler, busca, links, senha e marca d'água.",
+                    Highlights =
+                    [
+                        "Três jeitos de ler: rolagem contínua, uma página por vez e leitura obrigatória, em ordem e sem pular.",
+                        "Marca d'água na diagonal ou repetida, com prévia na hora e cópia em PDF para baixar.",
+                        "Busca com os trechos destacados, links que funcionam, copiar e ouvir a página (Android 15 ou mais novo).",
+                        "Pinça, toque duplo ou botões ampliam sem perder o ponto de leitura.",
+                        "Miniaturas, marcadores, ir para a página e continuar de onde parou.",
+                        "Papel branco, sépia ou noturno; a tela não apaga durante a leitura.",
+                        "Abre PDF do aparelho e PDF com senha; compartilha, baixa, imprime e abre em outro app.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "pdf.custom"),
+                        CSharp("Abrir e continuar (Previews.cs)", "pdf.custom.code"),
+                        CSharp("Leitor (PdfReaderPage.cs)", "control.pdfreader"),
+                        CSharp("Busca e menu (PdfReaderPage.Tools.cs)", "control.pdfreader.tools"),
+                        CSharp("Leitura obrigatória (PdfReaderPage.Order.cs)", "control.pdfreader.order"),
+                        CSharp("Marca d'água e download (PdfExport.cs)", "control.pdfexport"),
+                        CSharp("Página e marcadores guardados (PdfReading.cs)", "control.pdfreading"),
+                        CSharp("Impressão (PdfPrinter.cs)", "control.pdfprinter"),
+                        CSharp("Desenho das páginas (PdfPages.cs)", "control.pdfpages"),
+                    ],
+                },
+            ],
+        },
     ];
 }

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:images="clr-namespace:ComponentVault.Lib.Showcase.Images"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             x:Class="ComponentVault.Lib.Showcase.PdfViewers.PdfStyledPreview">
+
+    <ContentView.Resources>
+        <Style x:Key="RoundControl" TargetType="Border">
+            <Setter Property="WidthRequest" Value="{StaticResource TouchButton}" />
+            <Setter Property="HeightRequest" Value="{StaticResource TouchButton}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 22" />
+            <Setter Property="Stroke" Value="{DynamicResource Hairline}" />
+            <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceAlt}" />
+            <Setter Property="theming:Motion.Press" Value="True" />
+        </Style>
+        <Style x:Key="PaperFrame" TargetType="Border">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+            <Setter Property="Stroke" Value="{DynamicResource Hairline}" />
+        </Style>
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="24">
+
+        <!-- snippet:pdf.styled -->
+        <!--
+          Uma página por vez, como folha sobre a mesa. Deslize ou use as setas para virar; toque duplo
+          amplia no ponto tocado. A folha é um ZoomImage com a página desenhada pelo sistema.
+        -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Uma página por vez" />
+            <Border x:Name="Desk" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="16"
+                    BackgroundColor="{DynamicResource SurfaceAlt}" SizeChanged="OnDeskSizeChanged">
+                <Border x:Name="Paper" Padding="0" StrokeThickness="1" Stroke="{DynamicResource Hairline}" StrokeShape="RoundRectangle 6"
+                        BackgroundColor="White" HorizontalOptions="Center">
+                    <images:ZoomImage x:Name="PageImage" />
+                </Border>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <Label x:Name="PositionLabel" Style="{StaticResource Caption}" Text="Abrindo…" VerticalOptions="Center" />
+                <Border x:Name="PreviousButton" Grid.Column="1" Style="{StaticResource RoundControl}" SemanticProperties.Description="Página anterior">
+                    <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnPreviousTapped" /></Border.GestureRecognizers>
+                    <mic:MauiIcon Icon="{mi:Fluent Icon=ChevronLeft24}" IconSize="20" HeightRequest="20" IconColor="{DynamicResource Ink}"
+                                  HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Border x:Name="NextButton" Grid.Column="2" Style="{StaticResource RoundControl}" SemanticProperties.Description="Próxima página">
+                    <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnNextTapped" /></Border.GestureRecognizers>
+                    <mic:MauiIcon Icon="{mi:Fluent Icon=ChevronRight24}" IconSize="20" HeightRequest="20" IconColor="{DynamicResource Ink}"
+                                  HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- O papel muda nos pixels da página, não numa película por cima: o texto continua nítido. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Papel branco, sépia e noturno" />
+            <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="6">
+                <Border Style="{StaticResource PaperFrame}" BackgroundColor="White" SizeChanged="OnPaperSizeChanged"><Image x:Name="WhitePaper" Aspect="AspectFill" /></Border>
+                <Border Grid.Column="1" Style="{StaticResource PaperFrame}" BackgroundColor="#F6E9D2" SizeChanged="OnPaperSizeChanged"><Image x:Name="SepiaPaper" Aspect="AspectFill" /></Border>
+                <Border Grid.Column="2" Style="{StaticResource PaperFrame}" BackgroundColor="#12141F" SizeChanged="OnPaperSizeChanged"><Image x:Name="NightPaper" Aspect="AspectFill" /></Border>
+                <Label Grid.Row="1" Style="{StaticResource Caption}" Text="Branco" HorizontalOptions="Center" />
+                <Label Grid.Row="1" Grid.Column="1" Style="{StaticResource Caption}" Text="Sépia" HorizontalOptions="Center" />
+                <Label Grid.Row="1" Grid.Column="2" Style="{StaticResource Caption}" Text="Noturno" HorizontalOptions="Center" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Levar o documento" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8" theming:Fit.MaxWidth="420">
+                <Button Text="Compartilhar" Style="{StaticResource SecondaryButton}" Clicked="OnShareClicked" />
+                <Button Grid.Column="1" x:Name="PrintButton" Text="Imprimir" Style="{StaticResource SecondaryButton}" Clicked="OnPrintClicked" />
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:pdf.styled -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="As páginas são desenhadas pelo leitor que o Android e o Windows já trazem, sem biblioteca nem internet. Deslize para virar a página; toque duplo amplia, e de novo volta." />
+
+    </VerticalStackLayout>
+
+</ContentView>
