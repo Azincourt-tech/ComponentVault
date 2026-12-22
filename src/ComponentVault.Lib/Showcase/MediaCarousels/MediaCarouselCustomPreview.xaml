@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.MediaCarousels"
+             x:Class="ComponentVault.Lib.Showcase.MediaCarousels.MediaCarouselCustomPreview">
+
+    <VerticalStackLayout Spacing="16">
+
+        <!-- snippet:mediacarousel.custom -->
+        <!-- Toque à direita avança, à esquerda volta; segurar pausa e mostra a foto sem o texto. -->
+        <VerticalStackLayout Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Style="{StaticResource FieldLabel}" Text="Passeios da semana" VerticalOptions="Center" />
+                <Label x:Name="CounterLabel" Grid.Column="1" Style="{StaticResource Caption}" VerticalOptions="Center" />
+            </Grid>
+            <local:StoryView x:Name="Story" SizeChanged="OnStorySizeChanged" />
+
+            <!-- Os mesmos comandos em botões, para mouse, teclado e leitor de tela. -->
+            <FlexLayout Wrap="Wrap" AlignItems="Center">
+                <Grid Padding="0,0,8,8"><Button Text="Anterior" Style="{StaticResource SecondaryButton}" Clicked="OnPreviousClicked" /></Grid>
+                <Grid Padding="0,0,8,8"><Button x:Name="PauseButton" Text="Pausar" Style="{StaticResource SecondaryButton}" Clicked="OnPauseClicked" /></Grid>
+                <Grid Padding="0,0,8,8"><Button Text="Próximo" Style="{StaticResource SecondaryButton}" Clicked="OnNextClicked" /></Grid>
+            </FlexLayout>
+        </VerticalStackLayout>
+        <!-- /snippet:mediacarousel.custom -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="StoryView: as fotos ficam empilhadas e trocam com fade, e a atual aproxima devagar no ritmo do traço. Toque nos lados para trocar, deslize, ou segure para pausar e ver a foto sem o texto." />
+
+    </VerticalStackLayout>
+
+</ContentView>

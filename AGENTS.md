@@ -153,6 +153,14 @@ tests/ComponentVault.Tests xUnit v3.
 - **YouTube e Vimeo:** só no player oficial embutido (`youtube-nocookie.com/embed`, `player.vimeo.com`), num `HtmlWebViewSource` com `BaseUrl` https e `referrerpolicy` no iframe. Sem isso, o YouTube mostra o erro 153. Do link compartilhado, fica só o ID (o `?si=` é rastreio).
 - **Toque duplo pelo `adb`:** dois `input tap` seguidos chegam espaçados demais. Dispare em paralelo: `adb shell "input tap X Y & sleep 0.12; input tap X Y"`.
 
+### Encontradas em 22/12/2026
+
+- **Campo de texto é `VaultTextField`,** não `Border` com `BorderlessEntry` montado à mão: sem `VerticalOptions="Center"`, o texto fica colado no alto no Android, e faltam o foco e o botão de limpar.
+- **App que cai ao abrir com `Resources$NotFoundException` depois de religar o emulador:** ele voltou de um snapshot com um APK antigo, e o build só mandou as DLLs. Reinstale o APK inteiro: `adb install -r` do `*-Signed.apk` em `src/ComponentVault.App/bin/Debug/net10.0-android/android-x64`.
+- **"ComponentVault isn't responding" no Debug** logo depois de ligar o emulador: apareceu na primeira abertura a frio e não voltou depois de reabrir o app. A causa não foi confirmada; se voltar com o app já aquecido, investigue.
+- **`uiautomator dump` não funciona no app:** ele espera a tela parar, e o fundo animado não para. Confira por captura.
+- **Animação que passa sozinha** (autoplay): confira `ReducedMotion.IsOn`, pare no `Unloaded` e dê sempre um botão de pausar. O `StoryProgress` já faz as duas primeiras.
+
 ### Gerais
 
 

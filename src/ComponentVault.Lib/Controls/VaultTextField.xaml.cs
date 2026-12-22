@@ -81,6 +81,9 @@ public partial class VaultTextField : ContentView
 
     public event EventHandler<TextChangedEventArgs>? TextChanged;
 
+    /// <summary>A pessoa confirmou pelo teclado (Enter, Ir, Concluir).</summary>
+    public event EventHandler? Completed;
+
     public string? Label { get => (string?)GetValue(LabelProperty); set => SetValue(LabelProperty, value); }
 
     public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
@@ -111,6 +114,8 @@ public partial class VaultTextField : ContentView
         TextChanged?.Invoke(this, new TextChangedEventArgs(oldValue, newValue));
     }
 
+    private void OnInputCompleted(object? sender, EventArgs e) => Completed?.Invoke(this, EventArgs.Empty);
+
     private void OnRevealTapped(object? sender, TappedEventArgs e)
     {
         _revealed = !_revealed;
@@ -139,6 +144,9 @@ public partial class VaultTextField : ContentView
             Dispatcher.Dispatch(() => Input.Unfocus());
             return;
         }
+
+        // Endereço comprido: ao sair do campo, volta a mostrar o começo (o site), não o fim.
+        if (!e.IsFocused && Keyboard == Keyboard.Url) Input.CursorPosition = 0;
 
         UpdateVisuals();
     }

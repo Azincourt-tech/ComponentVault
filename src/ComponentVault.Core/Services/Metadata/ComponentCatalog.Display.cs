@@ -570,5 +570,84 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "mediacarousel",
+            Name = "Carrossel de mídia",
+            Icon = "SlideTransition24",
+            Category = ComponentCategory.Display,
+            Summary = "Fotos com texto por cima que passam sozinhas, no estilo dos stories.",
+            Tags = ["carrossel", "stories", "autoplay", "banner", "fotos", "slides", "progresso"],
+            AddedOn = new DateOnly(2026, 12, 22),
+            Docs = new ComponentDocs
+            {
+                Overview = "O CarouselView mostra fotos com texto, mas não passa sozinho nem diz quanto falta para o próximo slide. O Estilizado acrescenta os dois, com traços de progresso e pausa ao tocar; o Custom é um story: toque nos lados, segurar para pausar e foto que aproxima devagar.",
+                Properties =
+                [
+                    new("StoryProgress.Count / Show(índice)", "Quantos traços e qual é o atual."),
+                    new("StoryProgress.SlideDuration", "Quanto tempo cada slide fica na tela (5 segundos)."),
+                    new("StoryProgress.Play / Pause / Completed", "Toca, pausa no ponto em que está e avisa o fim do slide."),
+                    new("StoryView.Slides / IsPaused", "Os slides e a pausa pedida pela pessoa."),
+                ],
+                UseCases =
+                [
+                    "Destaques na abertura de um app de viagem, loja ou eventos.",
+                    "Novidades em sequência, no formato de stories.",
+                ],
+                Limitations =
+                [
+                    "Quem passa sozinho precisa de um jeito de pausar: não tire o botão.",
+                    "Nunca ponha algo essencial só no terceiro slide: muita gente não chega lá.",
+                    "O StoryView mantém todas as fotos montadas; para dezenas delas, use o CarouselView.",
+                ],
+            },
+            Variants =
+            [
+                Base("mediacarousel.base", "CarouselView com foto e texto no template.",
+                    "Não passa sozinho, e o texto claro depende da foto para ser lido."),
+                new()
+                {
+                    Id = "mediacarousel.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Passa sozinho com um traço de progresso por slide; tocar na foto pausa.",
+                    Highlights =
+                    [
+                        "O traço enche em 5 segundos: dá para ver quanto falta e quantos slides há.",
+                        "Tocar na foto ou no botão pausa; arrastar pausa enquanto o dedo está nela.",
+                        "Degradê atrás do texto e dos traços: legível em qualquer foto.",
+                        "Com \"reduzir movimento\" ligado, nada passa sozinho.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "mediacarousel.styled"),
+                        CSharp("Autoplay e pausa (Previews.cs)", "mediacarousel.styled.code"),
+                        CSharp("Traços (StoryProgress.cs)", "control.storyprogress"),
+                    ],
+                },
+                new()
+                {
+                    Id = "mediacarousel.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "StoryView: toque nos lados para trocar, segure para pausar e ver a foto sem o texto.",
+                    Highlights =
+                    [
+                        "Toque à direita avança, à esquerda volta; deslizar também troca.",
+                        "Segurar pausa e esconde o texto; soltar continua do mesmo ponto.",
+                        "A foto aproxima devagar no ritmo do traço e para junto com ele.",
+                        "Anterior, Pausar e Próximo em botões, para mouse, teclado e leitor de tela.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "mediacarousel.custom"),
+                        CSharp("Controle (StoryView.cs)", "control.storyview"),
+                        CSharp("Traços (StoryProgress.cs)", "control.storyprogress"),
+                    ],
+                },
+            ],
+        },
     ];
 }

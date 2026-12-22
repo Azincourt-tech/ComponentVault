@@ -29,11 +29,10 @@
         <HorizontalStackLayout x:Name="Sources" Spacing="8" />
 
         <Grid x:Name="LinkRow" ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="False">
-            <Border Style="{StaticResource FieldFrame}">
-                <controls:BorderlessEntry x:Name="LinkEntry" Style="{StaticResource BareEntry}" Keyboard="Url"
-                                          Placeholder="Link do YouTube, do Vimeo ou de um .mp4" Completed="OnOpenLink" />
-            </Border>
-            <Button Grid.Column="1" Text="Abrir" Style="{StaticResource PrimaryButton}" Clicked="OnOpenLink" />
+            <controls:VaultTextField x:Name="LinkEntry" Keyboard="Url" ReturnType="Go" Placeholder="YouTube, Vimeo ou .mp4"
+                                     TextChanged="OnLinkChanged" Completed="OnOpenLink" />
+            <Button Grid.Column="1" Text="Abrir" Style="{StaticResource PrimaryButton}" HeightRequest="{StaticResource TouchInput}"
+                    CornerRadius="14" Clicked="OnOpenLink" />
         </Grid>
 
         <Border x:Name="VideoFrame" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="0"
@@ -47,13 +46,13 @@
                 <VerticalStackLayout x:Name="Uploading" IsVisible="False" Spacing="10"
                                      HorizontalOptions="Center" VerticalOptions="Center">
                     <progress:ProgressRing x:Name="UploadRing" WidthRequest="56" HeightRequest="56" Thickness="5" HorizontalOptions="Center" />
-                    <Label x:Name="UploadLabel" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                    <Label x:Name="UploadLabel" TextColor="White" FontFamily="{StaticResource FontRegular}" FontSize="14" HorizontalOptions="Center" />
                 </VerticalStackLayout>
 
                 <!-- Aparelho, antes de escolher: um convite no lugar do vídeo. -->
                 <VerticalStackLayout x:Name="PickPrompt" IsVisible="False" Spacing="12"
                                      HorizontalOptions="Center" VerticalOptions="Center">
-                    <Label Text="Escolha um vídeo do aparelho" TextColor="White" FontSize="15" HorizontalOptions="Center" />
+                    <Label Text="Escolha um vídeo do aparelho" TextColor="White" FontFamily="{StaticResource FontRegular}" FontSize="15" HorizontalOptions="Center" />
                     <Button Text="Escolher vídeo" Style="{StaticResource PrimaryButton}" HorizontalOptions="Center" Clicked="OnPickVideo" />
                 </VerticalStackLayout>
             </Grid>

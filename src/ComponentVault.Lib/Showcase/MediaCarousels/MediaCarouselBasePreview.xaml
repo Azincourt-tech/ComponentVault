@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.MediaCarousels"
+             x:Class="ComponentVault.Lib.Showcase.MediaCarousels.MediaCarouselBasePreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <!-- Border invisível em volta: recorta o slide seguinte, que no Windows vazava até a borda do card. -->
+        <Border StrokeThickness="0" Padding="0" BackgroundColor="Transparent">
+            <!-- snippet:mediacarousel.base -->
+            <VerticalStackLayout Spacing="8">
+                <CarouselView x:Name="Slides" HeightRequest="200" Loop="False" IndicatorView="{x:Reference SlideIndicator}">
+                    <CarouselView.ItemTemplate>
+                        <DataTemplate x:DataType="local:MediaSlide">
+                            <Grid>
+                                <Image Source="{Binding Image}" Aspect="AspectFill" />
+                                <VerticalStackLayout VerticalOptions="End" Padding="12">
+                                    <Label Text="{Binding Title}" TextColor="White" />
+                                    <Label Text="{Binding Text}" TextColor="White" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </DataTemplate>
+                    </CarouselView.ItemTemplate>
+                </CarouselView>
+                <IndicatorView x:Name="SlideIndicator" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+            <!-- /snippet:mediacarousel.base -->
+        </Border>
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="A foto e o texto entram no template, mas o CarouselView não passa sozinho nem mostra o tempo de cada slide. Sem um fundo atrás do texto, a leitura depende da foto." />
+
+    </VerticalStackLayout>
+
+</ContentView>

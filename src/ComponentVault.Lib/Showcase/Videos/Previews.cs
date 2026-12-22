@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using CommunityToolkit.Maui.Core;
 using CommunityToolkit.Maui.Views;
+using ComponentVault.Lib.Controls;
 using ComponentVault.Lib.Theming;
 using Microsoft.Maui.Controls.Shapes;
 
@@ -51,7 +52,10 @@ public sealed record VideoLink(VideoLinkKind Kind, string Address)
 
     public static VideoLink? Parse(string? text)
     {
-        if (!Uri.TryCreate(text?.Trim(), UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https")) return null;
+        text = text?.Trim();
+        if (string.IsNullOrEmpty(text)) return null;
+        if (!text.Contains("://")) text = $"https://{text}"; // "youtu.be/..." também vale
+        if (!Uri.TryCreate(text, UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https")) return null;
 
         // Só o identificador do vídeo: parâmetros de rastreio do compartilhamento (?si=...) ficam de fora.
         if (YouTube.Match(uri.ToString()) is { Success: true } yt)
@@ -75,11 +79,12 @@ public partial class VideoCustomPreview : ContentView
     private const string Credit = "Big Buck Bunny © Blender Foundation · CC BY 3.0";
     private readonly List<(Border Chip, Label Text, string Key)> _chips = [];
     private WebViewSource? _embedded;
+    private int _upload; // envio em curso: trocar de origem invalida o anterior
 
     public VideoCustomPreview()
     {
         InitializeComponent();
-        LinkEntry.Text = "https://youtu.be/UqdOZmMQfSk";
+        LinkEntry.Text = "youtu.be/UqdOZmMQfSk";
         foreach (var (key, title) in new[] { ("app", "Do app"), ("device", "Do aparelho"), ("link", "Link") }) AddChip(key, title);
         // Saiu da tela: pausa o vídeo e descarrega o player embutido (senão o YouTube seguia tocando);
         // na volta, o link aberto carrega de novo.
@@ -120,6 +125,8 @@ public partial class VideoCustomPreview : ContentView
         }
 
         Player.Stop();
+        _upload++;
+        Uploading.IsVisible = false;
         LinkRow.IsVisible = key == "link";
         PickPrompt.IsVisible = key == "device";
         switch (key)
@@ -142,14 +149,17 @@ public partial class VideoCustomPreview : ContentView
         var file = await FilePicker.Default.PickAsync(new PickOptions { PickerTitle = "Vídeo para enviar", FileTypes = FilePickerFileType.Videos });
         if (file is null) return;
 
+        var upload = ++_upload;
         PickPrompt.IsVisible = false;
         Uploading.IsVisible = true;
         for (var p = 0; p <= 100; p += 4)
         {
+            if (upload != _upload) return; // trocou de origem no meio: o envio para
             UploadRing.Progress = p / 100.0;
             UploadLabel.Text = $"Enviando {file.FileName} · {p}%";
             await Task.Delay(45);
         }
+        if (upload != _upload) return;
         Uploading.IsVisible = false;
         ShowPlayer(MediaSource.FromFile(file.FullPath), $"{file.FileName} · enviado e pronto para assistir");
         Player.Play();
@@ -167,10 +177,13 @@ public partial class VideoCustomPreview : ContentView
                 ShowEmbed(link.Address);
                 break;
             default:
+                LinkEntry.State = FieldState.Error;
                 ShowNothing("Esse link não é um vídeo: use YouTube, Vimeo ou um endereço que termine em .mp4.");
                 break;
         }
     }
+
+    private void OnLinkChanged(object? sender, TextChangedEventArgs e) => LinkEntry.State = FieldState.Normal;
 
     private void ShowPlayer(MediaSource source, string status)
     {

@@ -41,7 +41,7 @@ public class VideoControls : Grid
     private readonly HorizontalStackLayout _top;
     private readonly Border _bigPlay;
     private readonly ActivityIndicator _loading = new() { Color = Colors.White, WidthRequest = 40, HeightRequest = 40, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, IsVisible = false };
-    private readonly Label _message = new() { TextColor = Colors.White, FontSize = 14, HorizontalTextAlignment = TextAlignment.Center, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, Margin = new Thickness(24, 0), IsVisible = false };
+    private readonly Label _message = new() { TextColor = Colors.White, FontFamily = "JakartaRegular", FontSize = 14, HorizontalTextAlignment = TextAlignment.Center, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, Margin = new Thickness(24, 0), IsVisible = false };
     private readonly Border _skipBadge;
     private readonly Label _skipText = new() { TextColor = Colors.White, FontFamily = "JakartaSemiBold", FontSize = 15 };
     private readonly MauiIcon _playIcon = Icon(FluentIcons.Play24, 20);

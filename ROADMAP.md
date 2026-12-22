@@ -1,6 +1,6 @@
 # Roadmap
 
-O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 21/12/2026: 44 componentes e 160 variantes, 3 temas, rodando no Windows e no Android (emulador), builds Release dos dois sem avisos e 69 testes passando.
+O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 22/12/2026: 45 componentes e 163 variantes, 3 temas, rodando no Windows e no Android (emulador), builds Release dos dois sem avisos e 69 testes passando.
 
 **Prioridade atual (decisão do dono em 17/12/2026): o mobile.** Corrigir e otimizar o Android em aspecto geral antes de voltar aos outros itens deste roadmap.
 
@@ -82,6 +82,12 @@ Primeira execução no Android (emulador Pixel 7, API 36). As 128 variantes abri
 - **Players de vídeo e áudio** (`CommunityToolkit.Maui.MediaElement` 11; clipe Big Buck Bunny, CC BY 3.0, e uma faixa sintetizada, em `App/Resources/Raw`):
   - **Vídeo:** Base (controles do sistema), Estilizado (`VideoControls`: ±10 s por botão e por toque duplo nas laterais, velocidade, repetir, encaixar ou preencher, som, volume na janela larga, carregando, erro, tela ligada e tela cheia deitada e sem barras, que devolve a posição) e Custom (do app, do aparelho com envio e reprodução em seguida, e link: `.mp4`/`.m3u8` direto, YouTube e Vimeo no player oficial embutido, sem o rastreio do link);
   - **Áudio:** Base (controles do sistema), Estilizado (capa, posição, ±10 s, velocidade e repetir) e Custom (`WaveformView`, forma de onda lida do próprio arquivo, tocar ou arrastar para pular, velocidade).
+
+## Feito em 22/12/2026: carrossel de mídia
+
+- **Carrossel de mídia**, conferido no emulador, com os gestos um a um e "reduzir movimento" ligado:
+  - Base (`CarouselView` com foto e texto), Estilizado (passa sozinho a cada 5 s, um traço de progresso por slide, pausa ao tocar) e Custom (`StoryView`: toque nos lados, deslizar, segurar para pausar e ver a foto sem o texto, zoom lento no ritmo do traço).
+- **Player de vídeo:** testados no emulador o envio de um vídeo do aparelho, o link direto e o Vimeo. O campo de link passou a ser o `VaultTextField` (o texto ficava colado no alto), aceita endereço sem `https://` e marca o erro. Trocar de origem durante o envio cancela o envio.
 
 ## 1. Verificação pendente
 
@@ -236,7 +242,7 @@ Candidatos, priorizando os que mais aparecem nos apps de referência (Mobbin, Sc
 - [ ] **Visualizador de documentos** (texto, Markdown, código): Markdown renderizado com uma lib gratuita (ex.: Markdig + `HtmlWebViewSource`, ou um renderizador nativo de Labels); prévia de arquivos por tipo com ícone e metadados.
 - [x] ~~Imagem~~ (21/12/2026). Falta testar a pinça com dois dedos de verdade (o `adb` não simula multitoque).
 - [x] ~~Galeria e lightbox~~ (21/12/2026).
-- [ ] **Carrossel de mídia**: além do Carousel atual, versões com imagem de fundo e texto por cima, autoplay com pausa ao tocar e indicador de progresso por slide (no estilo dos stories).
+- [x] ~~Carrossel de mídia~~ (22/12/2026): Base, Estilizado e Custom (stories).
 - [x] ~~Seleção e envio de arquivos~~ (21/12/2026). Falta soltar arquivos de verdade no Windows, à mão (não dá para automatizar sem UI Automation).
 - [ ] **Câmera e leitor de código**: avaliar `CommunityToolkit.Maui.Camera` e ZXing.Net.Maui (gratuitos) para foto e QR code.
 

@@ -35,7 +35,7 @@
                     </Border>
                     <HorizontalStackLayout Grid.Row="2" Spacing="8">
                         <Border Style="{StaticResource MockChip}" BackgroundColor="{StaticResource Accent}" Stroke="Transparent">
-                            <Label Text="Todos" TextColor="White" FontSize="14" VerticalOptions="Center" />
+                            <Label Text="Todos" TextColor="White" FontFamily="{StaticResource FontRegular}" FontSize="14" VerticalOptions="Center" />
                         </Border>
                         <Border x:Name="CustomChip" Style="{StaticResource MockChip}">
                             <Label Text="Custom" TextColor="{DynamicResource Ink}" FontSize="14" VerticalOptions="Center" />

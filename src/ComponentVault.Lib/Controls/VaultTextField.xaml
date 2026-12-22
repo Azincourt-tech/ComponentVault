@@ -39,7 +39,8 @@
                                           ReturnType="{Binding ReturnType, Source={x:Reference Root}}"
                                           VerticalOptions="Center"
                                           Focused="OnInputFocusChanged"
-                                          Unfocused="OnInputFocusChanged" />
+                                          Unfocused="OnInputFocusChanged"
+                                          Completed="OnInputCompleted" />
                 <!-- Limpar: aparece só com texto, alvo de 32px. -->
                 <Border x:Name="ClearButton"
                         Grid.Column="2"
