@@ -36,6 +36,8 @@
     <MauiImage Include="Resources\Images\*" />
     <!-- Plus Jakarta Sans + JetBrains Mono (SIL OFL). Os apelidos são registrados em UseVaultDesignSystem. -->
     <MauiFont Include="Resources\Fonts\*" />
+    <!-- Mídia dos players: o clipe (Big Buck Bunny, Blender Foundation, CC BY 3.0) e a faixa sintetizada. -->
+    <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

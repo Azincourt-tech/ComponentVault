@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:tkv="clr-namespace:CommunityToolkit.Maui.Views;assembly=CommunityToolkit.Maui.MediaElement"
+             xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.Videos"
+             xmlns:progress="clr-namespace:ComponentVault.Lib.Showcase.Progress"
+             xmlns:controls="clr-namespace:ComponentVault.Lib.Controls"
+             x:Class="ComponentVault.Lib.Showcase.Videos.VideoCustomPreview">
+
+    <ContentView.Resources>
+        <Style x:Key="SourceChip" TargetType="Border">
+            <Setter Property="HeightRequest" Value="36" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+            <Setter Property="Stroke" Value="{DynamicResource Hairline}" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+        </Style>
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="14">
+
+        <!-- snippet:video.custom -->
+        <!--
+          Um player, três origens: o vídeo do app, um vídeo do aparelho (enviado e assistido em
+          seguida) ou um link. Link direto de vídeo toca no MediaElement; YouTube e Vimeo abrem no
+          player oficial de cada site, embutido.
+        -->
+        <HorizontalStackLayout x:Name="Sources" Spacing="8" />
+
+        <Grid x:Name="LinkRow" ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="False">
+            <Border Style="{StaticResource FieldFrame}">
+                <controls:BorderlessEntry x:Name="LinkEntry" Style="{StaticResource BareEntry}" Keyboard="Url"
+                                          Placeholder="Link do YouTube, do Vimeo ou de um .mp4" Completed="OnOpenLink" />
+            </Border>
+            <Button Grid.Column="1" Text="Abrir" Style="{StaticResource PrimaryButton}" Clicked="OnOpenLink" />
+        </Grid>
+
+        <Border x:Name="VideoFrame" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="0"
+                BackgroundColor="Black" SizeChanged="OnFrameSizeChanged">
+            <Grid>
+                <tkv:MediaElement x:Name="Player" ShouldShowPlaybackControls="False" Aspect="AspectFit" MediaFailed="OnMediaFailed" />
+                <local:VideoControls x:Name="PlayerControls" Player="{x:Reference Player}" />
+                <WebView x:Name="Embed" IsVisible="False" BackgroundColor="Black" />
+
+                <!-- Envio do vídeo do aparelho: o anel enche e, no fim, o vídeo já toca. -->
+                <VerticalStackLayout x:Name="Uploading" IsVisible="False" Spacing="10"
+                                     HorizontalOptions="Center" VerticalOptions="Center">
+                    <progress:ProgressRing x:Name="UploadRing" WidthRequest="56" HeightRequest="56" Thickness="5" HorizontalOptions="Center" />
+                    <Label x:Name="UploadLabel" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- Aparelho, antes de escolher: um convite no lugar do vídeo. -->
+                <VerticalStackLayout x:Name="PickPrompt" IsVisible="False" Spacing="12"
+                                     HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="Escolha um vídeo do aparelho" TextColor="White" FontSize="15" HorizontalOptions="Center" />
+                    <Button Text="Escolher vídeo" Style="{StaticResource PrimaryButton}" HorizontalOptions="Center" Clicked="OnPickVideo" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+        <!-- /snippet:video.custom -->
+
+        <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="Big Buck Bunny © Blender Foundation · CC BY 3.0" />
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="Do aparelho: o vídeo escolhido passa por um envio (simulado) e toca em seguida, como numa plataforma. Link: .mp4 e .m3u8 tocam com os controles do design system; YouTube e Vimeo abrem o player oficial embutido, que já traz velocidade, legendas e qualidade, e é o que os termos desses sites permitem." />
+
+    </VerticalStackLayout>
+
+</ContentView>

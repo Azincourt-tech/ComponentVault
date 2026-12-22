@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.Images.ImageBasePreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <Border Style="{StaticResource Card}" Padding="20">
+            <VerticalStackLayout Spacing="14">
+                <Label Style="{StaticResource FieldLabel}" Text="Image com os três Aspect" />
+                <!-- snippet:image.base -->
+                <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="6">
+                    <Image Source="cena_serra.jpg" Aspect="AspectFit" HeightRequest="110" BackgroundColor="Gray" />
+                    <Image Grid.Column="1" Source="cena_serra.jpg" Aspect="AspectFill" HeightRequest="110" />
+                    <Image Grid.Column="2" Source="cena_serra.jpg" Aspect="Fill" HeightRequest="110" />
+                    <Label Grid.Row="1" Text="AspectFit" FontSize="12" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="AspectFill" FontSize="12" />
+                    <Label Grid.Row="1" Grid.Column="2" Text="Fill" FontSize="12" />
+                </Grid>
+                <!-- /snippet:image.base -->
+            </VerticalStackLayout>
+        </Border>
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O Image mostra a imagem e escolhe como ela cabe: inteira com faixas (AspectFit), cortando as bordas (AspectFill) ou esticada (Fill). Não arredonda os cantos, não mostra nada enquanto carrega e não dá zoom." />
+
+    </VerticalStackLayout>
+
+</ContentView>

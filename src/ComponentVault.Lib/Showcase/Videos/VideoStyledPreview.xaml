@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:tkv="clr-namespace:CommunityToolkit.Maui.Views;assembly=CommunityToolkit.Maui.MediaElement"
+             xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.Videos"
+             x:Class="ComponentVault.Lib.Showcase.Videos.VideoStyledPreview">
+
+    <VerticalStackLayout Spacing="16">
+
+        <!-- snippet:video.styled -->
+        <!--
+          O mesmo MediaElement, com os controles nativos desligados e os do design system por cima:
+          cantos de 20, botão grande de tocar e uma barra que some sozinha enquanto o vídeo toca.
+        -->
+        <Border x:Name="VideoFrame" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="0"
+                BackgroundColor="Black" SizeChanged="OnFrameSizeChanged">
+            <Grid>
+                <tkv:MediaElement x:Name="Player" Source="embed://clipe_big_buck_bunny.mp4"
+                                  ShouldShowPlaybackControls="False" Aspect="AspectFit" />
+                <local:VideoControls Player="{x:Reference Player}" />
+            </Grid>
+        </Border>
+        <!-- /snippet:video.styled -->
+
+        <Label Style="{StaticResource Caption}" Text="Big Buck Bunny © Blender Foundation · CC BY 3.0 · peach.blender.org" />
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="Os mesmos controles no Android e no Windows: tocar, voltar e avançar 10 s (também com dois toques nas laterais), velocidade, repetir, encaixar ou preencher, som e tela cheia, que no celular deita a tela. Tocando, os controles somem em 2,5 s; um toque no vídeo traz de volta." />
+
+    </VerticalStackLayout>
+
+</ContentView>

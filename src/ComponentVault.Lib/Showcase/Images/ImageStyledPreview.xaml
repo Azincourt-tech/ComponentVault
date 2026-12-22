@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.Images.ImageStyledPreview">
+
+    <VerticalStackLayout Spacing="20">
+
+        <!-- snippet:image.styled -->
+        <!--
+          Imagem em 16:9 pela largura (a altura é calculada no code-behind), cantos do design system,
+          um bloco pulsando no lugar enquanto carrega e a legenda sobre um degradê, para o texto
+          continuar legível em cima de qualquer foto.
+        -->
+        <Border x:Name="PhotoFrame" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="0"
+                BackgroundColor="{DynamicResource SurfaceAlt}" SizeChanged="OnFrameSizeChanged">
+            <Grid>
+                <Grid x:Name="Placeholder" BackgroundColor="{DynamicResource SurfaceHover}" />
+                <Image x:Name="Photo" Aspect="AspectFill" Opacity="0" />
+                <Grid VerticalOptions="End" Padding="18,48,18,16" InputTransparent="True">
+                    <Grid.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#0003071E" Offset="0" />
+                            <GradientStop Color="#C003071E" Offset="1" />
+                        </LinearGradientBrush>
+                    </Grid.Background>
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Serra ao entardecer" TextColor="White" FontFamily="{StaticResource FontSemiBold}" FontSize="17" />
+                        <Label Text="Ilustração gerada para o catálogo · 1600 × 1100" TextColor="White" Opacity="0.82" FontSize="13" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Grid>
+        </Border>
+        <!-- /snippet:image.styled -->
+
+        <Button Text="Carregar de novo" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" Clicked="OnReloadClicked" />
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O mesmo Image, dentro de um Border com cantos de 20. A proporção vem da largura (16:9), sem altura fixa; enquanto carrega, um bloco pulsa no lugar, e a foto entra com fade. A legenda fica sobre um degradê escuro, legível em qualquer foto e tema." />
+
+    </VerticalStackLayout>
+
+</ContentView>

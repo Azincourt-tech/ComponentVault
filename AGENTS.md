@@ -114,7 +114,7 @@ tests/ComponentVault.Tests xUnit v3.
   - movimento curto (press de 90ms, escala 0,985).
 - **Evitar** o padrão "pill + título enorme + CTA + cards de estatística", que o dono achou com cara de IA.
 - **Referências visuais:** Mobbin, ScreensDesign, Appshots, Loadmore, o estilo de vidro da Apple e apps populares de Android e iOS. **Não usar o Grial UI Kit** (é pago e foi descartado).
-- **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar e Microcharts.Maui.
+- **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui e CommunityToolkit.Maui.MediaElement.
 
 ## Armadilhas já encontradas
 
@@ -140,6 +140,18 @@ tests/ComponentVault.Tests xUnit v3.
 - **Fonte grande do sistema:** a caixa do `MauiIcon` cresce com a fonte mesmo com `IconAutoScaling = false`. Em lugar de altura fixa, fixe também o `HeightRequest` do ícone. Teste com `adb shell settings put system font_scale 2.0` (e `1.0` no fim).
 - **Degradê no `GraphicsView`:** depois de um `canvas.SetFillPaint(...)`, o `FillColor` não desliga o degradê no Android, e o que vem depois sai pintado com ele. Ponha os degradês entre `SaveState()` e `RestoreState()` (veja `HsvColorPicker`). O `StrokeColor` do `ICanvas` também não pode ser lido: passe a cor adiante.
 - **Celular deitado:** a largura cai na faixa média, mas a altura fica em uns 400 px. O Detalhe se ajusta pela altura (`ApplyHeight`, abaixo de 520 px). Para girar: `adb shell settings put system accelerometer_rotation 0` e `user_rotation 1` (`0` volta em pé).
+
+### Encontradas nos players (21/12/2026)
+
+- **MediaElement** (`CommunityToolkit.Maui.MediaElement` 11, o último com .NET 10): registrado com `UseMauiCommunityToolkitMediaElement(false, ...)` no `MauiProgram`, sem o serviço em primeiro plano do Android.
+  - **No Android, use `TextureView`** (`SetDefaultAndroidViewType`). O `SurfaceView` padrão fica atrás da janela: dentro de moldura arredondada só aparecia o fundo.
+  - Mídia do app fica em `App/Resources/Raw` (`MauiAsset` com `LogicalName`) e entra como `embed://arquivo` ou `MediaSource.FromResource`. Crédito do clipe: Big Buck Bunny © Blender Foundation, CC BY 3.0.
+  - No `Unloaded`, chame `Pause`, não `Stop`: o `Stop` volta ao início.
+- **Página modal no Android:** ela fica numa janela própria (um diálogo), e a página de baixo é descarregada (`Unloaded`) enquanto a modal está aberta.
+  - A página de baixo recebe `OnDisappearing` antes de a modal entrar na `ModalStack`. Abra modais com `Modal.PushAsync` (`Lib/Theming/Modal.cs`) e confira `Modal.IsOpen` (o Detalhe saía do Apresentar e desmontava o preview).
+  - Para esconder as barras do sistema numa modal, use `Immersive.Set` (`Lib/Theming/Immersive.cs`), que acha a janela do diálogo. Girar a tela traz as barras de volta: esconda de novo no `SizeChanged`.
+- **YouTube e Vimeo:** só no player oficial embutido (`youtube-nocookie.com/embed`, `player.vimeo.com`), num `HtmlWebViewSource` com `BaseUrl` https e `referrerpolicy` no iframe. Sem isso, o YouTube mostra o erro 153. Do link compartilhado, fica só o ID (o `?si=` é rastreio).
+- **Toque duplo pelo `adb`:** dois `input tap` seguidos chegam espaçados demais. Dispare em paralelo: `adb shell "input tap X Y & sleep 0.12; input tap X Y"`.
 
 ### Gerais
 

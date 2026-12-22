@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:motion="clr-namespace:ComponentVault.Lib.Theming"
+             x:Class="ComponentVault.Lib.Showcase.Galleries.GalleryStyledPreview">
+
+    <ContentView.Resources>
+        <Style x:Key="Tile" TargetType="Border">
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceAlt}" />
+            <Setter Property="motion:Motion.Press" Value="True" />
+        </Style>
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="16">
+
+        <!-- snippet:gallery.styled -->
+        <!--
+          Mosaico: a primeira foto grande à esquerda, duas menores à direita, e a última diz quantas
+          fotos faltam (+2). A altura acompanha a largura, sem tamanho fixo.
+        -->
+        <Grid x:Name="Mosaic" ColumnDefinitions="2*,*" RowDefinitions="*,*" ColumnSpacing="6" RowSpacing="6"
+              SizeChanged="OnMosaicSizeChanged">
+            <Border Grid.RowSpan="2" Style="{StaticResource Tile}">
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTileTapped" CommandParameter="Pôr do sol" /></Border.GestureRecognizers>
+                <Image Source="cena_por_do_sol.jpg" Aspect="AspectFill" />
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Tile}">
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTileTapped" CommandParameter="Cidade" /></Border.GestureRecognizers>
+                <Image Source="cena_cidade.jpg" Aspect="AspectFill" />
+            </Border>
+            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Tile}">
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTileTapped" CommandParameter="mais 2 fotos" /></Border.GestureRecognizers>
+                <Grid>
+                    <Image Source="cena_serra.jpg" Aspect="AspectFill" />
+                    <Grid BackgroundColor="#8C03071E">
+                        <Label Text="+2" TextColor="White" FontFamily="{StaticResource FontSemiBold}" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+        <!-- /snippet:gallery.styled -->
+
+        <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="5 fotos · toque numa delas" />
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="Grid com Borders de cantos de 14 e as fotos cortadas para encher (AspectFill). A primeira manda no olhar; a última avisa quantas faltam em vez de cortar a lista; a altura do mosaico vem da largura." />
+
+    </VerticalStackLayout>
+
+</ContentView>

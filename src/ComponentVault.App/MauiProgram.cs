@@ -32,6 +32,11 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>()
             .UseMauiCommunityToolkit()
+            // Players de vídeo e áudio. Sem o serviço em primeiro plano do Android: a mídia toca só com o
+            // app aberto, sem notificação nem permissões a mais. TextureView no Android: o SurfaceView
+            // padrão fica atrás da janela e não aparecia dentro das molduras arredondadas (via-se o fundo).
+            .UseMauiCommunityToolkitMediaElement(false, options =>
+                options.SetDefaultAndroidViewType(CommunityToolkit.Maui.Core.AndroidViewType.TextureView))
             .UseVaultDesignSystem();
 
 #if ANDROID

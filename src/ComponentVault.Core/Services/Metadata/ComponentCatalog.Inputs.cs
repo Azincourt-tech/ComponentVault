@@ -629,5 +629,87 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "upload",
+            Name = "Envio de arquivos",
+            Icon = "CloudArrowUp24",
+            Category = ComponentCategory.Inputs,
+            Summary = "Escolher arquivos, soltá-los numa área e acompanhar o envio.",
+            Tags = ["upload", "arquivo", "anexo", "enviar", "soltar", "drag and drop", "progresso"],
+            AddedOn = new DateOnly(2026, 12, 21),
+            Docs = new ComponentDocs
+            {
+                Overview = "O FilePicker do MAUI abre o seletor do sistema e devolve o arquivo. O Estilizado mostra a área, os tipos aceitos e uma lista com o andamento do envio; o Custom é uma fila com anel de progresso, pausa, nova tentativa e, no Windows, arquivos soltos na área.",
+                Properties =
+                [
+                    new("FilePicker.PickAsync / PickMultipleAsync", "Abre o seletor do sistema; PickOptions filtra os tipos."),
+                    new("DropGestureRecognizer", "Recebe o que é solto em cima (no Windows, arquivos pelo PlatformArgs)."),
+                    new("Add(nome, bytes) (UploadQueue)", "Põe um arquivo na fila de envio."),
+                ],
+                UseCases =
+                [
+                    "Anexos de um chamado, de um e-mail ou de uma conversa.",
+                    "Envio de documentos num cadastro.",
+                ],
+                Limitations =
+                [
+                    "Soltar arquivos é coisa de desktop: no celular, a área vira um botão que abre o seletor.",
+                    "O progresso real depende de como o envio é feito (HttpClient com um conteúdo que conta os bytes).",
+                ],
+            },
+            Variants =
+            [
+                new()
+                {
+                    Id = "upload.base",
+                    Title = "Base MAUI",
+                    Tier = VariantTier.Base,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Um Button que abre o FilePicker e um Label com o nome do arquivo.",
+                    Highlights =
+                    [
+                        "Abre o seletor do sistema e devolve o arquivo, e só.",
+                        "Não diz o que é aceito, não lista o que foi escolhido e não mostra o envio.",
+                    ],
+                    Snippets = [Xaml("Uso", "upload.base"), CSharp("Código (Previews.cs)", "upload.base.code")],
+                },
+                new()
+                {
+                    Id = "upload.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Área tracejada com os tipos aceitos e, embaixo, cada arquivo com ícone, tamanho, barra de envio e X.",
+                    Highlights =
+                    [
+                        "A área diz o que é aceito (tipos e tamanho) antes de a pessoa tentar.",
+                        "Ícone pelo tipo do arquivo e tamanho legível (860 KB, 2,4 MB).",
+                        "A barra some quando o envio termina, e o texto diz \"enviado\".",
+                    ],
+                    Snippets = [Xaml("Uso", "upload.styled"), CSharp("Linha do arquivo (Previews.cs)", "upload.styled.code")],
+                },
+                new()
+                {
+                    Id = "upload.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "UploadQueue: anel de progresso, tempo que falta, pausar e retomar, nova tentativa e arquivos soltos no Windows.",
+                    Highlights =
+                    [
+                        "Cada arquivo diz quanto já foi e quanto tempo falta; o resumo conta os enviados.",
+                        "Se o envio cair, a linha diz em que ponto e oferece tentar de novo, sem atrapalhar os outros.",
+                        "No Windows, a área se destaca com arquivos em cima e aceita soltar vários de uma vez.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "upload.custom"),
+                        CSharp("Soltar arquivos (Previews.cs)", "upload.custom.drop"),
+                        CSharp("Controle (UploadQueue.cs)", "control.uploadqueue"),
+                    ],
+                },
+            ],
+        },
     ];
 }

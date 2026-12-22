@@ -72,8 +72,15 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
 
     // Ao sair, guarda onde o cabeçalho está, para a volta: a página de baixo faz o voo inverso.
     // Saindo no meio da apresentação, a janela não pode ficar presa em tela cheia.
+    // Uma página modal por cima (tela cheia do vídeo, visualizador de fotos) também dispara o
+    // OnDisappearing: aí a página fica como está, senão o preview era desmontado e perdia o estado.
     protected override void OnDisappearing()
     {
+        if (Lib.Theming.Modal.IsOpen)
+        {
+            base.OnDisappearing();
+            return;
+        }
         if (_viewModel.IsPresentationMode) _viewModel.ExitPresentationCommand.Execute(null);
         Hero.CaptureReturn(Header);
         base.OnDisappearing();

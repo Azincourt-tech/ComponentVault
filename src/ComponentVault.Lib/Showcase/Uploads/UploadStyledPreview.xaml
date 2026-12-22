@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             xmlns:motion="clr-namespace:ComponentVault.Lib.Theming"
+             x:Class="ComponentVault.Lib.Showcase.Uploads.UploadStyledPreview">
+
+    <VerticalStackLayout Spacing="20">
+
+        <!-- snippet:upload.styled -->
+        <!--
+          Área tracejada que diz o que aceitar (tipos e tamanho) e, embaixo, cada arquivo com ícone do
+          tipo, tamanho, barra de envio e um X para tirar. Tocar na área abre o seletor do sistema.
+        -->
+        <VerticalStackLayout Spacing="14">
+            <Border x:Name="DropZone" StrokeThickness="1.5" StrokeDashArray="6,4" StrokeShape="RoundRectangle 18"
+                    Stroke="{DynamicResource HairlineStrong}" BackgroundColor="{DynamicResource SurfaceAlt}"
+                    Padding="20,24" motion:Motion.Press="True" SemanticProperties.Description="Escolher arquivos para enviar">
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnPickTapped" /></Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <mic:MauiIcon Icon="{mi:Fluent Icon=CloudArrowUp24}" IconSize="28" IconColor="{DynamicResource AccentText}" HorizontalOptions="Center" />
+                    <Label Text="{OnPlatform WinUI='Clique para escolher arquivos', Default='Toque para escolher arquivos'}"
+                           Style="{StaticResource Body}" LineHeight="1.2" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    <Label Text="PDF, PNG ou JPG, até 25 MB cada" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+            <VerticalStackLayout x:Name="Files" Spacing="10" />
+        </VerticalStackLayout>
+        <!-- /snippet:upload.styled -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="Border tracejado e os tokens. A área diz o que é aceito antes de a pessoa tentar; cada arquivo mostra tipo, tamanho e o andamento do envio, e o X tira o arquivo da lista. Os dois primeiros arquivos são de exemplo." />
+
+    </VerticalStackLayout>
+
+</ContentView>

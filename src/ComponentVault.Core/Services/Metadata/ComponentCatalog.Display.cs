@@ -266,5 +266,309 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "image",
+            Name = "Imagem",
+            Icon = "Image24",
+            Category = ComponentCategory.Display,
+            Summary = "Foto com proporção, carregamento e zoom.",
+            Tags = ["imagem", "foto", "zoom", "pinça", "aspect", "carregando"],
+            AddedOn = new DateOnly(2026, 12, 21),
+            Docs = new ComponentDocs
+            {
+                Overview = "O Image do MAUI mostra a foto e escolhe como ela cabe (Aspect). O Estilizado dá cantos, proporção pela largura, espera e legenda; o Custom amplia com pinça, arrasto e toque duplo.",
+                Properties =
+                [
+                    new("Aspect", "AspectFit (inteira, com faixas), AspectFill (corta as bordas) ou Fill (estica)."),
+                    new("Source", "Arquivo do app, endereço na web ou stream."),
+                    new("ZoomBy / Reset (ZoomImage)", "Amplia em torno do centro e volta ao normal, para botões e teclado."),
+                ],
+                UseCases =
+                [
+                    "Capa de um item, foto de perfil, ilustração de um artigo.",
+                    "Ver detalhes de uma foto: documento, mapa, produto.",
+                ],
+                Limitations =
+                [
+                    "Fotos grandes pesam na memória: no celular, carregue no tamanho em que vão aparecer.",
+                ],
+            },
+            Variants =
+            [
+                Base("image.base", "Image com os três Aspect lado a lado.",
+                    "Fill estica e deforma a foto.",
+                    "Não arredonda cantos, não mostra nada enquanto carrega e não dá zoom."),
+                new()
+                {
+                    Id = "image.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Foto em 16:9 pela largura, cantos de 20, bloco pulsando enquanto carrega e legenda sobre degradê.",
+                    Highlights =
+                    [
+                        "A proporção vem da largura: a mesma foto cabe no celular e no desktop, sem altura fixa.",
+                        "Enquanto carrega, um bloco pulsa no lugar; a foto entra com fade, sem pular o layout.",
+                        "A legenda fica sobre um degradê escuro, legível em qualquer foto e tema.",
+                    ],
+                    Snippets = [Xaml("Uso", "image.styled"), CSharp("Proporção e carregamento (Previews.cs)", "image.styled.code")],
+                },
+                new()
+                {
+                    Id = "image.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "ZoomImage: pinça com o ponto entre os dedos parado, arrasto quando ampliada e toque duplo no ponto tocado.",
+                    Highlights =
+                    [
+                        "O que está entre os dedos continua entre os dedos enquanto se amplia.",
+                        "Toque duplo amplia 2,5× onde se tocou, ou volta ao normal.",
+                        "A imagem nunca descola das bordas: o arrasto para nelas.",
+                        "Botões − e + para quem usa mouse, e o selo diz quanto está ampliado.",
+                    ],
+                    Snippets = [Xaml("Uso", "image.custom"), CSharp("Controle (ZoomImage.cs)", "control.zoomimage")],
+                },
+            ],
+        },
+        new()
+        {
+            Id = "gallery",
+            Name = "Galeria",
+            Icon = "ImageMultiple24",
+            Category = ComponentCategory.Display,
+            Summary = "Fotos em grade que abrem em tela cheia.",
+            Tags = ["galeria", "fotos", "lightbox", "grade", "mosaico", "tela cheia"],
+            AddedOn = new DateOnly(2026, 12, 21),
+            Docs = new ComponentDocs
+            {
+                Overview = "A CollectionView monta a grade, mas não abre a foto. O Estilizado arruma as fotos num mosaico; o Custom abre a foto em tela cheia numa página modal, com deslizar entre fotos e arrastar para fechar.",
+                Properties =
+                [
+                    new("GridItemsLayout (CollectionView)", "Grade com Span colunas, virtualizada."),
+                    new("LightboxPage(fotos, posição)", "Página modal que abre na foto tocada."),
+                ],
+                UseCases =
+                [
+                    "Fotos de um produto, de um imóvel ou de um evento.",
+                    "Anexos de imagem numa conversa.",
+                ],
+                Limitations =
+                [
+                    "Com muitas fotos, a grade precisa ser virtualizada (CollectionView) e as miniaturas pequenas.",
+                ],
+            },
+            Variants =
+            [
+                Base("gallery.base", "CollectionView com GridItemsLayout de três colunas.",
+                    "Tocar numa foto só a seleciona: abrir em tela cheia fica por conta de quem usa."),
+                new()
+                {
+                    Id = "gallery.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Mosaico com uma foto grande, duas menores e \"+2\" no lugar das que faltam.",
+                    Highlights =
+                    [
+                        "A primeira foto manda no olhar; a última diz quantas faltam em vez de cortar a lista.",
+                        "Cantos de 14 e fotos cortadas para encher (AspectFill).",
+                        "A altura do mosaico vem da largura.",
+                    ],
+                    Snippets = [Xaml("Uso", "gallery.styled")],
+                },
+                new()
+                {
+                    Id = "gallery.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "LightboxPage: foto em tela cheia sobre o app, deslizar entre fotos, \"2 de 5\" e arrastar para baixo para fechar.",
+                    Highlights =
+                    [
+                        "Abre como página modal, já na foto tocada; o voltar do sistema fecha.",
+                        "Arrastar para baixo leva a foto junto e clareia o fundo: soltar depois do limite fecha.",
+                        "No Windows, setas nas laterais passam as fotos (o CarouselView não desliza com o mouse).",
+                        "Miniaturas quadradas pela largura: três colunas no celular, cinco com mais espaço.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "gallery.custom"),
+                        CSharp("Abrir a foto (Previews.cs)", "gallery.custom.code"),
+                        CSharp("Controle (LightboxPage.cs)", "control.lightbox"),
+                    ],
+                },
+            ],
+        },
+        new()
+        {
+            Id = "video",
+            Name = "Player de vídeo",
+            Icon = "Video24",
+            Category = ComponentCategory.Display,
+            Summary = "Vídeo do app, do aparelho ou de um link, com controles do design system.",
+            Tags = ["vídeo", "player", "mediaelement", "youtube", "vimeo", "upload", "streaming"],
+            AddedOn = new DateOnly(2026, 12, 21),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MediaElement do CommunityToolkit.Maui toca arquivos e endereços de vídeo com os controles do sistema. O Estilizado desliga esses controles e põe os do design system por cima; o Custom junta três origens: o vídeo do app, um vídeo do aparelho enviado e assistido em seguida, e links, inclusive do YouTube e do Vimeo, que abrem no player oficial embutido.",
+                Properties =
+                [
+                    new("Source", "embed://arquivo (do app), FromFile (do aparelho) ou FromUri (endereço)."),
+                    new("ShouldShowPlaybackControls", "Liga ou desliga os controles do sistema."),
+                    new("Play / Pause / SeekTo", "Comandos do player; Position, Duration e CurrentState dizem o estado."),
+                    new("Speed / ShouldLoopPlayback / Aspect", "Velocidade, repetir e encaixar ou preencher o quadro."),
+                    new("ShouldMute / Volume / ShouldKeepScreenOn", "Som, volume e tela ligada enquanto toca."),
+                    new("VideoLink.Parse", "Diz se um link é vídeo direto ou página do YouTube/Vimeo."),
+                ],
+                UseCases =
+                [
+                    "Vídeo de apresentação de um produto ou de uma aula.",
+                    "Plataforma em que a pessoa envia o próprio vídeo e assiste em seguida.",
+                    "Conteúdo hospedado no YouTube ou no Vimeo dentro do app.",
+                ],
+                Limitations =
+                [
+                    "Página do YouTube ou do Vimeo não é arquivo de vídeo: só toca no player oficial embutido, como os termos desses sites pedem.",
+                    "O MediaElement não tem legendas, miniatura ao arrastar nem picture-in-picture.",
+                    "Pacote CommunityToolkit.Maui.MediaElement 11: o último com .NET 10.",
+                ],
+            },
+            Variants =
+            [
+                new()
+                {
+                    Id = "video.base",
+                    Title = "Base MAUI",
+                    Tier = VariantTier.Base,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "CommunityToolkit.Maui.MediaElement",
+                    Summary = "MediaElement com os controles de cada sistema.",
+                    Highlights =
+                    [
+                        "Toca, pausa e avança, cada sistema com o seu desenho e o seu tamanho de botão.",
+                        "Nada conversa com o resto do app: cores, cantos e fonte são os do sistema.",
+                    ],
+                    Snippets = [Xaml("Uso", "video.base")],
+                },
+                new()
+                {
+                    Id = "video.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "CommunityToolkit.Maui.MediaElement",
+                    Summary = "O mesmo MediaElement com os controles do design system por cima, iguais no Android e no Windows.",
+                    Highlights =
+                    [
+                        "Voltar e avançar 10 s por botão e com dois toques nas laterais, como nos apps de celular.",
+                        "Velocidade (0,5× a 2×), repetir, encaixar ou preencher, som e volume (na janela larga).",
+                        "Tela cheia que deita a tela e esconde as barras do sistema; na volta, o vídeo segue do mesmo ponto.",
+                        "Carregando, erro e tela sempre ligada enquanto toca; tocando, os controles somem em 2,5 s.",
+                    ],
+                    Snippets = [Xaml("Uso", "video.styled"), CSharp("Controles (VideoControls.cs)", "control.videocontrols")],
+                },
+                new()
+                {
+                    Id = "video.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "Três origens num player: do app, do aparelho (enviado e assistido em seguida) e link, com YouTube e Vimeo embutidos.",
+                    Highlights =
+                    [
+                        "Do aparelho: o vídeo escolhido passa pelo envio (o anel enche) e toca logo depois.",
+                        "Link direto (.mp4, .m3u8) toca com os controles do design system.",
+                        "YouTube e Vimeo abrem no player oficial embutido; do link fica só o ID, sem o rastreio do compartilhamento.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "video.custom"),
+                        CSharp("Origens e envio (Previews.cs)", "video.custom.code"),
+                        CSharp("Reconhecer o link (Previews.cs)", "video.custom.link"),
+                    ],
+                },
+            ],
+        },
+        new()
+        {
+            Id = "audio",
+            Name = "Player de áudio",
+            Icon = "MusicNote224",
+            Category = ComponentCategory.Display,
+            Summary = "Áudio com capa, posição, avanço e forma de onda.",
+            Tags = ["áudio", "música", "podcast", "mensagem de voz", "forma de onda", "player"],
+            AddedOn = new DateOnly(2026, 12, 21),
+            Docs = new ComponentDocs
+            {
+                Overview = "O mesmo MediaElement toca áudio. O Base mostra os controles do sistema; o Estilizado esconde o player e desenha capa, posição e botões; o Custom desenha a forma de onda da própria faixa, que se toca para pular.",
+                Properties =
+                [
+                    new("Speed (MediaElement)", "Velocidade de reprodução (0,75×, 1,5×, 2×)."),
+                    new("LoadWavAsync (WaveformView)", "Lê o arquivo e calcula as barras da forma de onda."),
+                ],
+                UseCases =
+                [
+                    "Mensagem de voz numa conversa.",
+                    "Podcast, aula ou audiobook, com voltar e avançar 10 segundos.",
+                ],
+                Limitations =
+                [
+                    "A forma de onda aqui lê WAV; para MP3 e AAC, as barras costumam vir prontas do servidor.",
+                ],
+            },
+            Variants =
+            [
+                new()
+                {
+                    Id = "audio.base",
+                    Title = "Base MAUI",
+                    Tier = VariantTier.Base,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "CommunityToolkit.Maui.MediaElement",
+                    Summary = "MediaElement só com áudio e os controles do sistema.",
+                    Highlights = ["Os controles ficam sobre um retângulo preto, sem capa nem título."],
+                    Snippets = [Xaml("Uso", "audio.base")],
+                },
+                new()
+                {
+                    Id = "audio.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "CommunityToolkit.Maui.MediaElement",
+                    Summary = "Capa, título, barra de posição com os tempos, voltar/avançar 10 segundos, velocidade e repetir.",
+                    Highlights =
+                    [
+                        "O MediaElement fica invisível e só toca; o resto é o design system.",
+                        "Tempos em fonte mono: os números não dançam enquanto tocam.",
+                        "Voltar e avançar 10 segundos, o mais usado em áudio falado.",
+                        "Velocidade (0,75× a 2×) e repetir acendem na cor de destaque quando ligados.",
+                    ],
+                    Snippets = [Xaml("Uso", "audio.styled"), CSharp("Ligação com o player (Previews.cs)", "audio.styled.code")],
+                },
+                new()
+                {
+                    Id = "audio.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "Mensagem de voz com a forma de onda da própria faixa, que enche ao tocar e se toca para pular, e velocidade.",
+                    Highlights =
+                    [
+                        "As barras são os picos lidos do arquivo, não um desenho genérico.",
+                        "Tocar ou arrastar na onda pula até ali.",
+                        "Velocidade 1×, 1,5×, 2× e 0,75×; tocando, o tempo mostra quanto falta.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "audio.custom"),
+                        CSharp("Ler a faixa (Previews.cs)", "audio.custom.code"),
+                        CSharp("Controle (WaveformView.cs)", "control.waveform"),
+                    ],
+                },
+            ],
+        },
     ];
 }

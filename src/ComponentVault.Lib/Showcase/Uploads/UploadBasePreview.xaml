@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.Uploads.UploadBasePreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <Border Style="{StaticResource Card}" Padding="20">
+            <VerticalStackLayout Spacing="14">
+                <Label Style="{StaticResource FieldLabel}" Text="FilePicker num Button" />
+                <!-- snippet:upload.base -->
+                <VerticalStackLayout Spacing="10">
+                    <Button Text="Escolher arquivo" HorizontalOptions="Start" Clicked="OnPickClicked" />
+                    <Label x:Name="FileLabel" Text="Nenhum arquivo escolhido" />
+                </VerticalStackLayout>
+                <!-- /snippet:upload.base -->
+            </VerticalStackLayout>
+        </Border>
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O FilePicker abre o seletor de arquivos do sistema e devolve o arquivo escolhido. Não há área para soltar arquivos, lista do que já foi escolhido, progresso de envio nem como desfazer a escolha." />
+
+    </VerticalStackLayout>
+
+</ContentView>

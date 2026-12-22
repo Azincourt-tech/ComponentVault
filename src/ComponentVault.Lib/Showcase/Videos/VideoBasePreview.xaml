@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:tkv="clr-namespace:CommunityToolkit.Maui.Views;assembly=CommunityToolkit.Maui.MediaElement"
+             x:Class="ComponentVault.Lib.Showcase.Videos.VideoBasePreview">
+
+    <VerticalStackLayout Spacing="16">
+
+        <Border x:Name="VideoFrame" StrokeThickness="0" Padding="0" BackgroundColor="Black" SizeChanged="OnFrameSizeChanged">
+            <!-- snippet:video.base -->
+            <tkv:MediaElement x:Name="Player" Source="embed://clipe_big_buck_bunny.mp4"
+                              ShouldShowPlaybackControls="True" Aspect="AspectFit" />
+            <!-- /snippet:video.base -->
+        </Border>
+
+        <Label Style="{StaticResource Caption}" Text="Big Buck Bunny © Blender Foundation · CC BY 3.0 · peach.blender.org" />
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O MediaElement do CommunityToolkit.Maui toca vídeo com os controles de cada sistema: o do Android num, o do Windows noutro, cada um com as suas cores e o seu tamanho de botão. Funciona, mas não conversa com o resto do app." />
+
+    </VerticalStackLayout>
+
+</ContentView>

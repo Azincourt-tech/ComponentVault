@@ -1,6 +1,6 @@
 # Roadmap
 
-O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 21/12/2026: 39 componentes e 145 variantes, 3 temas, rodando no Windows e no Android (emulador), builds Release dos dois sem avisos e 69 testes passando.
+O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 21/12/2026: 44 componentes e 160 variantes, 3 temas, rodando no Windows e no Android (emulador), builds Release dos dois sem avisos e 69 testes passando.
 
 **Prioridade atual (decisão do dono em 17/12/2026): o mobile.** Corrigir e otimizar o Android em aspecto geral antes de voltar aos outros itens deste roadmap.
 
@@ -74,7 +74,14 @@ Primeira execução no Android (emulador Pixel 7, API 36). As 128 variantes abri
 - **Mais três componentes novos**, conferidos do mesmo jeito:
   - **Paginação:** Base (Anterior e Próximo), Estilizado (paginador numerado com reticências, menos números no celular e o intervalo em texto) e Custom (`WormIndicator`, ponto que estica e recolhe acompanhando o dedo no carrossel);
   - **Tooltip e menu:** Base (`ToolTipProperties` e `ContextFlyout`), Estilizado (balão num ⓘ e menu ⋯ ancorados numa camada, com `Anchor.BoundsIn`) e Custom (`SpotlightTour`, tour que escurece a tela e recorta o elemento da vez);
-  - **Tabela:** Base (Grid com Labels), Estilizado (ordenação no cabeçalho, linhas alternadas, uma coluna a menos no celular) e Custom (`DataTable<T>`, primeira coluna fixa e as outras rolando para os lados).
+  - **Tabela:** Base (Grid com Labels), Estilizado (ordenação no cabeçalho, linhas alternadas, uma coluna a menos no celular) e Custom (`DataTable<T>`, primeira coluna fixa e as outras rolando para os lados, com seta e esmaecimento na borda).
+- **Mídia, primeira parte** (as fotos são cenas geradas por código, sem licença de terceiros, em `App/Resources/Images`):
+  - **Imagem:** Base (os três `Aspect`), Estilizado (16:9 pela largura, bloco pulsando enquanto carrega, legenda sobre degradê) e Custom (`ZoomImage`, pinça, arrasto e toque duplo);
+  - **Galeria:** Base (`CollectionView` em grade), Estilizado (mosaico com `+2`) e Custom (`LightboxPage`, tela cheia modal com deslizar entre fotos e arrastar para fechar);
+  - **Envio de arquivos:** Base (`FilePicker`), Estilizado (área tracejada e lista com barra de envio) e Custom (`UploadQueue`, anel de progresso, pausa, nova tentativa e arquivos soltos no Windows).
+- **Players de vídeo e áudio** (`CommunityToolkit.Maui.MediaElement` 11; clipe Big Buck Bunny, CC BY 3.0, e uma faixa sintetizada, em `App/Resources/Raw`):
+  - **Vídeo:** Base (controles do sistema), Estilizado (`VideoControls`: ±10 s por botão e por toque duplo nas laterais, velocidade, repetir, encaixar ou preencher, som, volume na janela larga, carregando, erro, tela ligada e tela cheia deitada e sem barras, que devolve a posição) e Custom (do app, do aparelho com envio e reprodução em seguida, e link: `.mp4`/`.m3u8` direto, YouTube e Vimeo no player oficial embutido, sem o rastreio do link);
+  - **Áudio:** Base (controles do sistema), Estilizado (capa, posição, ±10 s, velocidade e repetir) e Custom (`WaveformView`, forma de onda lida do próprio arquivo, tocar ou arrastar para pular, velocidade).
 
 ## 1. Verificação pendente
 
@@ -150,7 +157,7 @@ Pedido do dono em 27/11/2026: se mais de uma lib tem o componente, cada uma ganh
 | Syncfusion.Maui.Toolkit 1.0.12 | MIT | sim | **Entra.** É o toolkit open source, diferente da linha paga (que pede chave). Origem "Syncfusion" no catálogo. |
 | Plugin.Maui.Calendar 3.3.0 | MIT | sim | **Entra** (calendário). |
 | Microcharts.Maui 2.0.0.3 | MIT | sim (TFM `net10.0`) | **Entra** (gráficos). Conferir no Windows. |
-| CommunityToolkit.Maui.MediaElement 11.0.0 | MIT | sim | **Entra** quando vierem os players (a 12 já é .NET 11). |
+| CommunityToolkit.Maui.MediaElement 11.0.0 | MIT | sim | **No projeto** (players). A 12 já é .NET 11. |
 | UraniumUI, CommunityToolkit.Maui, Sharpnado.Tabs, LiveCharts, MauiIcons | MIT | sim | Já no projeto. |
 | Mopups, Maui.DataGrid, Plugin.Maui.Audio, SkiaSharp.Extended, Sharpnado.CollectionView, The49.BottomSheet | MIT | não | **Fora:** param no .NET 7, 8 ou 9. |
 | HorusStudio MaterialDesignControls | MIT | sem Windows | Fora. |
@@ -192,6 +199,11 @@ Pedido do dono em 27/11/2026: se mais de uma lib tem o componente, cada uma ganh
 | Paginação | ✓ | ✓ | ✓ `WormIndicator` | |
 | Tooltip e menu | ✓ | ✓ | ✓ `SpotlightTour` | |
 | Tabela | ✓ | ✓ | ✓ `DataTable<T>` | |
+| Imagem | ✓ | ✓ | ✓ `ZoomImage` | |
+| Galeria | ✓ | ✓ | ✓ `LightboxPage` | |
+| Envio de arquivos | ✓ | ✓ | ✓ `UploadQueue` | |
+| Player de vídeo | ✓ | ✓ | ✓ três origens | |
+| Player de áudio | ✓ | ✓ | ✓ `WaveformView` | |
 
 Lacunas que ficam de propósito: Chart, Segmented, Skeleton, Tabs, Toast e Assinatura não têm Base porque o MAUI não tem esses controles (o Estilizado já mostra a montagem com controles nativos). O Skeleton não tem Estilizado porque o Custom já é feito só com `Border` e pulso de opacidade. Rating e OTP não têm Estilizado: o Base mostra o limite, e o Custom resolve.
 
@@ -218,14 +230,14 @@ Candidatos, priorizando os que mais aparecem nos apps de referência (Mobbin, Sc
 
 ### Mídia e documentos
 
-- [ ] **Player de vídeo**: Base com `MediaElement` do CommunityToolkit (pacote gratuito `CommunityToolkit.Maui.MediaElement` 11, o último com .NET 10) e os controles nativos; Custom com controles próprios por cima (play/pausa, barra de progresso com prévia, tela cheia, legendas) no visual do design system.
-- [ ] **Player de áudio**: `MediaElement` sem vídeo, com capa, forma de onda desenhada em Maui.Graphics, velocidade de reprodução e mini player fixo (como o "Tocando agora" do Glass).
+- [x] ~~Player de vídeo~~ (21/12/2026). Fica de fora o que o `MediaElement` não tem: legendas, miniatura ao arrastar e picture-in-picture.
+- [x] ~~Player de áudio~~ (21/12/2026). O mini player fixo (`Tocando agora`) fica para depois.
 - [ ] **Visualizador de PDF**: não há lib gratuita nativa e multiplataforma. Avaliar `WebView` com pdf.js empacotado (offline), o visualizador do sistema (`Launcher`) como Base, e citar a opção paga (Syncfusion) só como referência.
 - [ ] **Visualizador de documentos** (texto, Markdown, código): Markdown renderizado com uma lib gratuita (ex.: Markdig + `HtmlWebViewSource`, ou um renderizador nativo de Labels); prévia de arquivos por tipo com ícone e metadados.
-- [ ] **Imagem**: Base com `Image` e `Aspect`; Estilizado com placeholder, carregamento progressivo e cantos do design system; Custom com zoom por pinça, arrastar e toque duplo (`PinchGestureRecognizer` e `PanGestureRecognizer`).
-- [ ] **Galeria e lightbox**: grade de imagens que abre em tela cheia com deslizar entre fotos, contador e fechar arrastando para baixo (Custom); complementa o Carousel.
+- [x] ~~Imagem~~ (21/12/2026). Falta testar a pinça com dois dedos de verdade (o `adb` não simula multitoque).
+- [x] ~~Galeria e lightbox~~ (21/12/2026).
 - [ ] **Carrossel de mídia**: além do Carousel atual, versões com imagem de fundo e texto por cima, autoplay com pausa ao tocar e indicador de progresso por slide (no estilo dos stories).
-- [ ] **Seleção e envio de arquivos**: `FilePicker` e `MediaPicker` como Base; Custom com área de soltar (Windows), prévia, barra de progresso de envio e remover.
+- [x] ~~Seleção e envio de arquivos~~ (21/12/2026). Falta soltar arquivos de verdade no Windows, à mão (não dá para automatizar sem UI Automation).
 - [ ] **Câmera e leitor de código**: avaliar `CommunityToolkit.Maui.Camera` e ZXing.Net.Maui (gratuitos) para foto e QR code.
 
 ## 5. Design e movimento (direção "ousada")
