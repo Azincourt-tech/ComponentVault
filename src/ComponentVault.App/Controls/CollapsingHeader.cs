@@ -24,6 +24,9 @@ public sealed class CollapsingHeader
         (_stack, _collapsing, _pinned, _compactTitle, _shield, _scrolls) = (stack, collapsing, pinned, compactTitle, shield, scrolls);
         compactTitle.Opacity = 0;
         stack.SizeChanged += (_, _) => Measure();
+        // O tamanho do cabeçalho chega antes do das partes dele. Medido só uma vez, o escudo ficava com a altura
+        // do cabeçalho aberto e, com ele recolhido, engolia os toques logo abaixo das abas.
+        collapsing.SizeChanged += (_, _) => Measure();
         foreach (var scroll in scrolls)
         {
             scroll.Scrolled += (_, _) =>
@@ -38,6 +41,8 @@ public sealed class CollapsingHeader
                 if (e.PropertyName == nameof(VisualElement.IsVisible) && scroll.IsVisible) SettleTo(scroll.ScrollY);
             };
             scroll.HandlerChanged += (_, _) => Apply(_offset);
+            // Janela que muda de tamanho (tela dividida, dobrável, arrastar a borda): o recorte acompanha.
+            scroll.SizeChanged += (_, _) => Apply(_offset);
         }
     }
 
@@ -93,13 +98,18 @@ public sealed class CollapsingHeader
 /// </summary>
 internal static class EdgeClip
 {
+#if ANDROID
+    private const int Endless = 1 << 20;
+
+#endif
     public static void Top(View view, double top)
     {
 #if ANDROID
         if (view.Handler?.PlatformView is not Android.Views.View native || native.Width == 0) return;
         if (top <= 0) { native.ClipBounds = null; return; }
         var density = native.Resources?.DisplayMetrics?.Density ?? 1;
-        native.ClipBounds = new Android.Graphics.Rect(0, (int)Math.Round(top * density), native.Width, native.Height);
+        // Sem fim à direita e embaixo: com o tamanho de agora, a view que crescesse depois sairia cortada.
+        native.ClipBounds = new Android.Graphics.Rect(0, (int)Math.Round(top * density), Endless, Endless);
 #elif WINDOWS
         if (view.Handler?.PlatformView is not Microsoft.UI.Xaml.UIElement native) return;
         native.Clip = top <= 0 || view.Width <= 0

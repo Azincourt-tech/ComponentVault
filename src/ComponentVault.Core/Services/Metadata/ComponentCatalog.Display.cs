@@ -1009,5 +1009,142 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "barcode",
+            Name = "Leitor de código",
+            Icon = "ScanQrCode24",
+            Category = ComponentCategory.Display,
+            Summary = "Lê e cria QR Code e código de barras, e entende o que há dentro: link, Wi-Fi, Pix, boleto e mais.",
+            Tags = ["qr", "qrcode", "barras", "código", "leitor", "scanner", "boleto", "pix", "wifi", "ean", "nota fiscal", "estoque", "bilhete", "câmera", "gerador", "zxing"],
+            AddedOn = new DateOnly(2026, 12, 23),
+            Docs = new ComponentDocs
+            {
+                Overview = "Ler um código tem duas partes: achar o desenho na imagem e entender o texto que ele guarda. O ZXing.Net faz a primeira em C# puro, sem internet. A segunda é do app: o CodeContent reconhece quinze tipos de conteúdo, confere os dígitos e avisa quando um link é estranho. O Estilizado lê de uma foto, o Custom lê ao vivo sobre o CameraView e também cria códigos, e o nível de biblioteca usa o controle pronto do ZXing.Net.Maui.",
+                Properties =
+                [
+                    new("CodeScannerPage.OpenAsync(navegação, opções)", "Abre o leitor em tela cheia e devolve os códigos aceitos; lista vazia quando a pessoa desiste."),
+                    new("ScanOptions", "Formats, Long, Continuous, Counting, Choose, Hint e Check, a regra do app para aceitar, repetir ou recusar."),
+                    new("CodeImage.ReadAsync(imagem)", "Lê os códigos de uma foto ou de um print."),
+                    new("CodeReader.Read(quadro, todos)", "O leitor puro: recebe só o brilho dos pontos e devolve texto, tipo e posição."),
+                    new("CodeContent.Read(texto, hoje)", "O tipo, o principal, os detalhes, o que copiar e um aviso."),
+                    new("CodeWriter", "Wifi, Contact, Event e Pix montam o texto; Encode devolve os quadradinhos."),
+                    new("CodeArt.Png(código, aparência)", "O desenho com pontos, cor, degradê e marca no centro."),
+                    new("CameraBarcodeReaderView (ZXing.Net.Maui)", "Options, IsDetecting, IsTorchOn, ZoomFactor, CameraLocation e BarcodesDetected."),
+                    new("BarcodeGeneratorView (ZXing.Net.Maui)", "Format, Value, ForegroundColor, BackgroundColor, BarcodeMargin e CharacterSet."),
+                ],
+                UseCases =
+                [
+                    "Pagar com Pix ou boleto sem digitar.",
+                    "Contar estoque ou conferir uma entrega.",
+                    "Entrada de evento, com bilhete já usado recusado na hora.",
+                    "Entrar no Wi-Fi ou salvar um contato.",
+                    "Compartilhar um link, uma rede ou uma chave Pix num QR com a cara do app.",
+                ],
+                Limitations =
+                [
+                    "O leitor não paga nada: Pix e boleto são conferidos e copiados para o app do banco.",
+                    "A conferência acha números trocados, não golpes: confira sempre quem recebe.",
+                    "O nome do produto não vem no código de barras; ele precisa de um cadastro.",
+                    "Código muito torto, amassado ou com reflexo pode não ser lido: há a lanterna, o zoom e a digitação.",
+                    "No Windows, o Toolkit não entrega os quadros da câmera: o Custom tira uma foto atrás da outra, e a leitura demora um pouco mais.",
+                    "Adicionar a rede Wi-Fi com um toque só a partir do Android 11; nos outros, copia a senha.",
+                    "MaxiCode, códigos dos correios e GS1 separado em campos ficaram de fora: são de uso industrial.",
+                    "A marca no centro cobre parte do QR; ele usa a correção mais alta, que o deixa mais denso.",
+                ],
+            },
+            Variants =
+            [
+                Base("barcode.base", "Entry recebendo o leitor de mesa, que funciona como teclado.",
+                    "Sem câmera, sem permissão e sem biblioteca.") with
+                {
+                    Snippets = [Xaml("Uso", "barcode.base"), CSharp("Enter e conferência (Previews.cs)", "barcode.base.code")],
+                },
+                new()
+                {
+                    Id = "barcode.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    PackageId = "ZXing.Net",
+                    Summary = "Lê de uma foto ou da galeria e mostra um cartão com o que há no código, e o boleto digitado com conferência.",
+                    Highlights =
+                    [
+                        "Seis imagens de exemplo para ver o resultado sem precisar de um código por perto.",
+                        "O cartão muda com o conteúdo: abrir o site, salvar o contato, copiar a linha digitável.",
+                        "Avisa de link encurtado, sem conexão segura ou que esconde o site de verdade.",
+                        "O campo do boleto diz valor e vencimento, ou que há um número trocado.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "barcode.styled"),
+                        CSharp("Escolher e ler (Previews.cs)", "barcode.styled.code"),
+                        CSharp("Conferir o boleto (Previews.cs)", "barcode.styled.boleto"),
+                        CSharp("Ler de uma imagem (CodeImage.cs)", "control.codeimage"),
+                        CSharp("Cartão de resultado (CodeResultView.cs)", "control.coderesult"),
+                        CSharp("Ações de cada tipo (CodeResultView.cs)", "control.codeactions"),
+                    ],
+                },
+                new()
+                {
+                    Id = "barcode.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    PackageId = "ZXing.Net",
+                    Summary = "Leitor ao vivo com seis usos prontos e gerador de códigos com aparência própria.",
+                    Highlights =
+                    [
+                        "Os cantos da guia correm até o código achado.",
+                        "Cada uso tem a sua regra: aceita, avisa que já passou ou recusa e diz por quê, com cor, ícone e texto.",
+                        "Contagem contínua: o mesmo código só conta de novo depois de sair da imagem.",
+                        "Vários códigos na mesma imagem, numerados, para tocar no certo.",
+                        "Sem câmera, lê de uma imagem ou deixa digitar.",
+                        "O gerador faz link, Wi-Fi, contato, Pix, evento e produto, com pontos, cor e marca.",
+                        "Cada desenho é lido de volta: se não der para ler, ou o contraste for baixo, ele avisa.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "barcode.custom"),
+                        Xaml("Gerador", "barcode.custom.maker"),
+                        CSharp("Os seis usos (Previews.cs)", "barcode.custom.code"),
+                        CSharp("Tipos e cores do gerador (Previews.cs)", "barcode.custom.kinds"),
+                        CSharp("Conferir o desenho (Previews.cs)", "barcode.custom.check"),
+                        CSharp("Tela do leitor (CodeScannerPage.cs)", "control.codescannerpage"),
+                        CSharp("Guia e marcações (ScanOverlay.cs)", "control.scanoverlay"),
+                        CSharp("Quadros da câmera (CodeWatcher.cs)", "control.codewatcher"),
+                        CSharp("Achar o código (CodeReader.cs)", "control.codereader"),
+                        CSharp("Não contar duas vezes (ScanGate.cs)", "control.scangate"),
+                        CSharp("Entender o conteúdo (CodeContent.cs)", "control.codecontent"),
+                        CSharp("Dígitos de conferência (CodeDigits.cs)", "control.codedigits"),
+                        CSharp("Montar o código (CodeWriter.cs)", "control.codewriter"),
+                        CSharp("Desenhar o código (CodeArt.cs)", "control.codeart"),
+                    ],
+                },
+                new()
+                {
+                    Id = "barcode.zxing",
+                    Title = "ZXing.Net.Maui",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "ZXing.Net.Maui.Controls",
+                    Summary = "CameraBarcodeReaderView e BarcodeGeneratorView com cada opção à vista.",
+                    Highlights =
+                    [
+                        "Câmera e leitura num controle só, dentro da página.",
+                        "Tipos, vários por quadro, insistência, inversão e giro mudam com a câmera ligada.",
+                        "O gerador é uma view: basta o Value e o Format.",
+                        "Também grava em PNG e lê de um arquivo, sem nada na tela.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Leitor", "barcode.zxing.view"),
+                        Xaml("Controles", "barcode.zxing"),
+                        CSharp("Ligação e opções (ZXingPreview.cs)", "barcode.zxing.code"),
+                        CSharp("Gerar, gravar e ler (ZXingPreview.cs)", "barcode.zxing.maker"),
+                    ],
+                },
+            ],
+        },
     ];
 }

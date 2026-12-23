@@ -12,6 +12,7 @@ O que ainda falta no ComponentVault, em ordem de prioridade. Só entram itens pe
   - [ ] fluidez (no emulador, ~23 ms por quadro), bateria e o custo do fundo animado
   - [ ] gestos com o dedo de verdade (no emulador foram simulados)
   - [ ] câmera: flash, lanterna e som do vídeo
+  - [ ] leitor de código com papel de verdade: boleto impresso, lanterna, zoom e tempo de leitura
   - [ ] som da leitura em voz alta nos leitores de PDF e de documentos
   - [ ] impressão do PDF numa impressora de verdade
 - [ ] **Abertura acima de 3 s** no Release (emulador, 23/12/2026): mediana de 3,7 s com a câmera e 3,4 s no commit anterior (`b510020`), dez aberturas de cada, com muita variação. Em 21/12 eram 2,2 s, e a câmera não explica a diferença.
@@ -32,6 +33,7 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 - [ ] leitores de PDF e de documentos: cliques e "salvar como"
 - [ ] gráficos do Microcharts
 - [ ] câmera na versão Release, que só foi compilada
+- [ ] leitor de código: ler um código de verdade com a webcam (os quadros chegam, mas nenhum código foi posto na frente dela)
 - [ ] **Tela da câmera que não apareceu** por cima da página numa rodada com a webcam (23/12/2026). Não se repetiu, e a causa não foi encontrada.
 
 ### Visual
@@ -62,7 +64,6 @@ Nas telas do próprio app entra só o que resolve algo: o catálogo não precisa
 
 ### Mídia e documentos
 
-- [ ] **Leitor de código** (QR e barras): avaliar ZXing.Net.Maui (gratuito) ou ler os quadros da própria imagem ao vivo da `CameraPage`, que já resolve permissão, foco e guia.
 - [ ] **Mini player fixo** (`Tocando agora`) no player de áudio.
 - [ ] **Marca d'água com texto selecionável:** hoje a cópia do PDF vira imagem. Seria preciso uma lib que edite PDF (avaliar PDFsharp, MIT).
 
@@ -88,3 +89,31 @@ Nas telas do próprio app entra só o que resolve algo: o catálogo não precisa
 - [ ] **Desempenho**: medir a abertura do catálogo em aparelho Android modesto.
 - [ ] **PR da `develop` para a `main`**: os commits já estão na `develop` (identidade pessoal, mensagens em pt-BR); a `main` só tem o commit inicial, então o README novo ainda não aparece na página do repositório.
 - [ ] **Capturas no README** quando os componentes estiverem completos: Home nos 3 temas, Detalhe com Lado a lado, Catálogo no Vidro e o celular (390 px). Guardar em `docs/images` e atualizar os selos de contagem (componentes e variantes).
+
+## 7. Publicação na Play Store (mais para o final)
+
+Pedido do dono em 23/12/2026. **O prazo depende do tipo de conta:** conta pessoal criada depois de 13/11/2023 precisa de um teste fechado com 12 pessoas por 14 dias seguidos antes de liberar a produção. Vale criar a conta e chamar os testadores antes de o resto ficar pronto.
+
+- [ ] **Conta no Play Console** (feita pelo dono): pessoal ou de organização, com verificação de identidade.
+- [ ] **Chave de assinatura** guardada fora do repositório, com cópia de segurança, e a Assinatura de apps do Google Play ligada.
+- [ ] **Pacote AAB** no Release, assinado. Conferir as arquiteturas (arm64 e x64), o tamanho e a API alvo (a loja exige a 36).
+- [ ] **Versão:** hoje é `0.1.0`, código `1`. O código precisa subir a cada envio.
+- [ ] **Permissões:** revisar câmera, microfone e armazenamento no manifesto, e tirar o que não for usado.
+- [ ] **Política de privacidade** numa página pública, e o formulário de segurança dos dados.
+- [ ] **Página da loja:** nome, descrições, ícone de 512 px, imagem de destaque e capturas do celular.
+- [ ] **Licenças e marcas:** créditos das bibliotecas e do Big Buck Bunny dentro do app (tela "Sobre", na seção 5).
+- [ ] **Teste interno, teste fechado e produção**, nesta ordem.
+
+## 8. iOS (mais para o final)
+
+Teste de 23/12/2026, numa cópia fora do repositório: a Lib e o App compilam para `net10.0-ios` no Windows, sem erro nem aviso, só com o `AppDelegate` e o `Info.plist` a mais. Isso prova que o C# e as bibliotecas servem, não que o app abre: para rodar, assinar e publicar é preciso um Mac com Xcode (ou um serviço que alugue um).
+
+- [ ] **Ligar o alvo `net10.0-ios`** na Lib e no App, com `Platforms/iOS` e, no `Info.plist`, os textos de câmera, microfone e fotos (sem eles o iOS fecha o app). Decidir se ele entra em todo build ou só quando pedido, para não deixar o do dia a dia mais lento.
+- [ ] **O que no iOS não funciona ou fica mais simples,** porque só tem código próprio de Android e Windows:
+  - [ ] visualizador de PDF (PDFKit) e impressão
+  - [ ] quadros ao vivo do leitor de código, foco e exposição da câmera
+  - [ ] voo entre páginas (`Hero`) e recorte do cabeçalho (`EdgeClip`)
+  - [ ] campos sem borda (`Strip`) e fonte dos gráficos
+  - [ ] rolagem contra arrasto (`GestureScrollView`), tela cheia, "reduzir movimento" e salvar na galeria
+- [ ] **Compilar no CI** com um executor macOS, para o iOS não quebrar sem ninguém ver.
+- [ ] **Testar no simulador e num iPhone.**

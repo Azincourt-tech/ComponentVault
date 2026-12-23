@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.CodeScanners.BarcodeBasePreview">
+
+    <VerticalStackLayout Spacing="20">
+
+        <!-- snippet:barcode.base -->
+        <!-- O leitor de mesa (USB ou Bluetooth) funciona como teclado: digita o código e aperta Enter. -->
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Leitor de mesa ou coletor" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="CodeEntry" Placeholder="Passe o leitor aqui" ReturnType="Next" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" Completed="OnScanned" />
+            <Label x:Name="LastLabel" Text="Nada lido ainda" TextColor="{DynamicResource Ink}" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Digitar só números" Style="{StaticResource FieldLabel}" />
+            <Entry x:Name="NumberEntry" Placeholder="Código de barras do produto" Keyboard="Numeric" MaxLength="14" TextChanged="OnNumberChanged" />
+            <Label x:Name="NumberLabel" Text="O último dígito confere os outros" TextColor="{DynamicResource Ink}" />
+        </VerticalStackLayout>
+        <!-- /snippet:barcode.base -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O MAUI não tem leitor nem gerador de códigos. Mas o Entry já recebe o leitor de mesa das lojas, sem nenhuma biblioteca: basta manter o foco no campo e tratar o Enter." />
+
+    </VerticalStackLayout>
+
+</ContentView>

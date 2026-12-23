@@ -123,7 +123,7 @@ public static class PhotoLab
     }
 
     // A câmera entrega a foto como o sensor a viu, com uma anotação de como virar.
-    private static SKBitmap Upright(SKBitmap source, SKEncodedOrigin origin)
+    internal static SKBitmap Upright(SKBitmap source, SKEncodedOrigin origin)
     {
         if (origin is SKEncodedOrigin.TopLeft) return source.Copy();
         var sideways = origin is SKEncodedOrigin.LeftTop or SKEncodedOrigin.RightTop or SKEncodedOrigin.RightBottom or SKEncodedOrigin.LeftBottom;

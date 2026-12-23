@@ -109,6 +109,32 @@ public static class CameraDevice
         }
     }
 
+    /// <summary>
+    /// Pendura mais um uso (os quadros para ler códigos) na câmera que o CameraView abriu. Falso quando ainda
+    /// não deu: a câmera está abrindo ou fechou. <paramref name="wanted"/> é conferido no fim da espera.
+    /// </summary>
+    internal static async Task<bool> AttachAsync(CameraView view, AndroidX.Camera.Core.UseCase useCase, Func<bool> wanted)
+    {
+        try
+        {
+            if (await ProviderAsync() is not { } provider || !wanted()) return false;
+            if (provider.IsBound(useCase)) return true;
+            if (view.Handler is null || view.SelectedCamera is not { } selected || Platform.CurrentActivity is not AndroidX.Lifecycle.ILifecycleOwner owner) return false;
+            if (SelectorOf(provider, selected) is not { } selector) return false;
+            provider.BindToLifecycle(owner, selector, useCase);
+            return true;
+        }
+        catch (Java.Lang.Throwable)
+        {
+            return false; // o Toolkit ainda está trocando de câmera: quem chama tenta de novo
+        }
+    }
+
+    internal static async Task DetachAsync(AndroidX.Camera.Core.UseCase useCase)
+    {
+        try { (await ProviderAsync())?.Unbind(useCase); }
+        catch (Java.Lang.Throwable) { }
+    }
     // O CameraInfo do Toolkit guarda o seletor só para ele: aqui a mesma câmera é achada pelo identificador.
     private static AndroidX.Camera.Core.CameraSelector? SelectorOf(AndroidX.Camera.Lifecycle.ProcessCameraProvider provider, CameraInfo camera) =>
         provider.AvailableCameraInfos?.FirstOrDefault(i => AndroidX.Camera.Camera2.InterOp.Camera2CameraInfo.From(i)?.CameraId == camera.DeviceId)?.CameraSelector;

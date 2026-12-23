@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             xmlns:controls="clr-namespace:ComponentVault.Lib.Controls"
+             x:Class="ComponentVault.Lib.Showcase.CodeScanners.BarcodeZXingPreview">
+
+    <!-- snippet:barcode.zxing.view -->
+    <!-- A câmera liga assim que o controle entra na tela: por isso ele só é criado quando a pessoa pede. -->
+    <ContentView.Resources>
+        <DataTemplate x:Key="LiveReader">
+            <zxing:CameraBarcodeReaderView BarcodesDetected="OnBarcodesDetected" />
+        </DataTemplate>
+    </ContentView.Resources>
+    <!-- /snippet:barcode.zxing.view -->
+
+    <VerticalStackLayout Spacing="24">
+
+        <!-- snippet:barcode.zxing -->
+        <VerticalStackLayout Spacing="16">
+            <Label Text="CameraBarcodeReaderView" Style="{StaticResource FieldLabel}" />
+            <Border x:Name="LiveFrame" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="0" BackgroundColor="Black" SizeChanged="OnFrameSizeChanged">
+                <Grid>
+                    <ContentView x:Name="Live" />
+                    <Button x:Name="StartButton" Text="Ligar o leitor" Style="{StaticResource PrimaryButton}" HorizontalOptions="Center" VerticalOptions="Center" Clicked="OnStartClicked" />
+                </Grid>
+            </Border>
+            <Label x:Name="StatusLabel" Style="{StaticResource Body}" LineHeight="1.3" Text="A câmera só liga quando você pedir." />
+
+            <VerticalStackLayout x:Name="Panel" Spacing="16" IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Formats: o que ler" Style="{StaticResource FieldLabel}" />
+                    <segmented:SegmentedControl x:Name="FormatsPicker" />
+                </VerticalStackLayout>
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+                    <Label Text="IsDetecting: lendo" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
+                    <Switch x:Name="DetectingSwitch" Grid.Column="1" IsToggled="True" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
+                    <Label Grid.Row="1" Text="Multiple: vários por quadro" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
+                    <Switch x:Name="MultipleSwitch" Grid.Row="1" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
+                    <Label Grid.Row="2" Text="TryHarder: insistir mais" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
+                    <Switch x:Name="HarderSwitch" Grid.Row="2" Grid.Column="1" IsToggled="True" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
+                    <Label Grid.Row="3" Text="TryInverted: claro no escuro" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
+                    <Switch x:Name="InvertedSwitch" Grid.Row="3" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
+                    <Label Grid.Row="4" Text="AutoRotate: barras de lado" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
+                    <Switch x:Name="RotateSwitch" Grid.Row="4" Grid.Column="1" IsToggled="True" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
+                    <Label Grid.Row="5" Text="IsTorchOn: lanterna" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
+                    <Switch x:Name="TorchSwitch" Grid.Row="5" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnTorchToggled" />
+                </Grid>
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="ZoomLabel" Text="ZoomFactor: 1×" Style="{StaticResource FieldLabel}" />
+                    <Slider Minimum="1" Maximum="5" Value="1" Style="{StaticResource VaultSlider}" ValueChanged="OnZoomChanged" />
+                </VerticalStackLayout>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Text="Focar" Style="{StaticResource SecondaryButton}" Clicked="OnFocusClicked" />
+                    <Button x:Name="CameraButton" Grid.Column="1" Text="Trocar câmera" Style="{StaticResource SecondaryButton}" Clicked="OnCameraClicked" />
+                </Grid>
+                <Button Text="Desligar" Style="{StaticResource TertiaryButton}" HorizontalOptions="Start" Clicked="OnStopClicked" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="16">
+            <Label Text="BarcodeGeneratorView" Style="{StaticResource FieldLabel}" />
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 18" BackgroundColor="White" Padding="16">
+                <zxing:BarcodeGeneratorView x:Name="Generator" HeightRequest="200" Format="QrCode" Value="https://example.com"
+                                            ForegroundColor="#03071E" BackgroundColor="White" BarcodeMargin="1" CharacterSet="UTF-8" />
+            </Border>
+            <segmented:SegmentedControl x:Name="GeneratorPicker" />
+            <controls:VaultTextField x:Name="ValueField" Label="Value: o conteúdo" Text="https://example.com" TextChanged="OnValueChanged" />
+            <VerticalStackLayout Spacing="10">
+                <Label Text="ForegroundColor" Style="{StaticResource FieldLabel}" />
+                <segmented:SegmentedControl x:Name="ColorPicker" />
+            </VerticalStackLayout>
+            <Button Text="Gravar em PNG e ler de volta" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" Clicked="OnRoundTripClicked" />
+            <Label x:Name="FileLabel" Style="{StaticResource Caption}" Text="BarcodeGenerator e BarcodeReader funcionam sem nada na tela." />
+        </VerticalStackLayout>
+        <!-- /snippet:barcode.zxing -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O ZXing.Net.Maui traz a câmera e o leitor num controle só: é o caminho mais curto. Permissão, guia, conferência do conteúdo e aparência ficam por conta do app, como no Custom." />
+
+    </VerticalStackLayout>
+
+</ContentView>

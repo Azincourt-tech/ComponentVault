@@ -12,6 +12,7 @@ using ComponentVault.Core.Services.Theming;
 using ComponentVault.Core.ViewModels;
 using ComponentVault.Lib.Hosting;
 using Microsoft.Extensions.Logging;
+using ZXing.Net.Maui.Controls;
 
 namespace ComponentVault.App;
 
@@ -39,6 +40,8 @@ public static class MauiProgram
                 options.SetDefaultAndroidViewType(CommunityToolkit.Maui.Core.AndroidViewType.TextureView))
             // Câmera ao vivo (CameraView). Não abre nada aqui: só registra o controle.
             .UseMauiCommunityToolkitCamera()
+            // Leitor e gerador de códigos do ZXing.Net.Maui. Também só registra os controles.
+            .UseBarcodeReader()
             .UseVaultDesignSystem();
 
 #if ANDROID

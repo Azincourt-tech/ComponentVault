@@ -14,4 +14,14 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.Catalog, typeof(CatalogPage));
         Routing.RegisterRoute(Routes.ComponentDetail, typeof(ComponentDetailPage));
     }
+
+#if ANDROID
+    // Com teclado físico ou leitor de mesa, o foco pode cair na moldura do Shell, que ocupa a tela toda: o
+    // Android pintaria o realce de foco dele por cima do app inteiro, como um véu. Campos e botões mantêm o seu.
+    protected override void OnHandlerChanged()
+    {
+        base.OnHandlerChanged();
+        if (Handler?.PlatformView is Android.Views.View frame) frame.DefaultFocusHighlightEnabled = false;
+    }
+#endif
 }

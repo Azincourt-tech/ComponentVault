@@ -864,13 +864,13 @@ public partial class CameraPage : ContentPage
         SemanticScreenReader.Announce($"{title}. {text}");
     }
 
-    private static Label White(string text, double size, string family = "JakartaRegular") =>
+    internal static Label White(string text, double size, string family = "JakartaRegular") =>
         new() { Text = text, TextColor = Colors.White, FontSize = size, FontFamily = family, VerticalOptions = LayoutOptions.Center, HorizontalOptions = LayoutOptions.Center };
 
-    private static MauiIcon Icon(FluentIcons icon, double size = 24) =>
+    internal static MauiIcon Icon(FluentIcons icon, double size = 24) =>
         new() { Icon = icon, IconSize = size, HeightRequest = size, IconColor = Colors.White, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
 
-    private static Border Round(View content, string description, Action tapped, double side = 46, string background = "#00000000")
+    internal static Border Round(View content, string description, Action tapped, double side = 46, string background = "#00000000")
     {
         var button = new Border { WidthRequest = side, HeightRequest = side, Padding = 0, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = side / 2 }, BackgroundColor = Color.FromArgb(background), HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, Content = content };
         Motion.SetPress(button, true);

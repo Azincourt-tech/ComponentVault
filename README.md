@@ -11,8 +11,8 @@
 [![Plataformas](https://img.shields.io/badge/plataformas-Android%20%7C%20Windows-370617)](#começando)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-03071E)](LICENSE)
 
-![Componentes](https://img.shields.io/badge/componentes-48-F48C06)
-![Variantes](https://img.shields.io/badge/variantes-174-FAA307)
+![Componentes](https://img.shields.io/badge/componentes-49-F48C06)
+![Variantes](https://img.shields.io/badge/variantes-178-FAA307)
 ![Temas](https://img.shields.io/badge/temas-Claro%20%C2%B7%20Escuro%20%C2%B7%20Vidro-FFBA08)
 ![Testes](https://img.shields.io/badge/testes-xUnit%20v3-6A040F)
 
@@ -62,12 +62,10 @@ A cor de cada nível é a mesma em todo o app: no seletor de nível, nos selos, 
 | **Entradas** | Entry, Editor, SearchBar, Stepper, Código OTP, Picker, DatePicker, Assinatura, Envio de arquivos |
 | **Seleção** | Switch, CheckBox, RadioButton, Slider, Segmented control, Rating, Seletor de cor |
 | **Feedback** | Progress, Skeleton, Alert, Toast, Empty state, Tooltip e menu |
-| **Exibição** | Badge, Avatar, Ícones, Timeline, Imagem, Galeria, Player de vídeo, Player de áudio, Carrossel de mídia, Visualizador de PDF, Visualizador de documentos, Câmera |
+| **Exibição** | Badge, Avatar, Ícones, Timeline, Imagem, Galeria, Player de vídeo, Player de áudio, Carrossel de mídia, Visualizador de PDF, Visualizador de documentos, Câmera, Leitor de código |
 | **Contêineres** | Glass, Card, Expander, List, Carousel |
 | **Navegação** | Tabs, Popup, Bottom sheet, Paginação |
 | **Dados** | Chart, Tabela |
-
-O que falta de mídia (leitor de código) está no [roadmap](ROADMAP.md#mídia-e-documentos).
 
 ## Design system
 
@@ -120,6 +118,8 @@ Só entram libs **100% livres** (MIT ou equivalente, sem cadastro nem chave) e c
 | [CommunityToolkit.Maui](https://github.com/CommunityToolkit/Maui) | MIT | Avatar, Expander, Popup, Rating, Toast |
 | [CommunityToolkit.Maui.MediaElement](https://github.com/CommunityToolkit/Maui) | MIT | Players de vídeo e áudio |
 | [CommunityToolkit.Maui.Camera](https://github.com/CommunityToolkit/Maui) | MIT | Câmera (imagem ao vivo, foto e vídeo) |
+| [ZXing.Net](https://github.com/micjahn/ZXing.Net) | Apache-2.0 | Leitor de código (leitura e criação) |
+| [ZXing.Net.Maui](https://github.com/Redth/ZXing.Net.Maui) | MIT | Leitor de código (controle pronto) |
 | [Sharpnado.Tabs](https://github.com/roubachof/Sharpnado.Tabs) | MIT | Tabs, Segmented |
 | [LiveCharts2](https://github.com/beto-rodriguez/LiveCharts2) | MIT | Chart |
 | [Microcharts](https://github.com/microcharts-dotnet/Microcharts) | MIT | Chart (minigráficos) |

@@ -120,8 +120,8 @@ tests/ComponentVault.Tests xUnit v3.
 - **Extrair o máximo de cada componente** (pedido do dono em 22/12/2026): antes de desenhar, levante tudo o que o controle, a API do sistema ou a biblioteca oferece. Cada recurso que vale a pena vira um exemplo com título no preview, à vista, e não escondido num menu. O que ficar de fora vai para as limitações, com o motivo.
 - **Evitar** o padrão "pill + título enorme + CTA + cards de estatística", que o dono achou com cara de IA.
 - **Referências visuais:** Mobbin, ScreensDesign, Appshots, Loadmore, o estilo de vidro da Apple e apps populares de Android e iOS. **Não usar o Grial UI Kit** (é pago e foi descartado).
-- **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement, CommunityToolkit.Maui.Camera e Markdig (BSD-2-Clause).
-  - **Já avaliadas e fora** (NuGet, 27/11/2026): Mopups, Maui.DataGrid, Plugin.Maui.Audio, SkiaSharp.Extended, Sharpnado.CollectionView e The49.BottomSheet param no .NET 7, 8 ou 9; HorusStudio MaterialDesignControls não tem Windows; Plugin.Maui.SegmentedControl só tem Windows no .NET 11; Syncfusion paga, DevExpress e Telerik são comerciais. O MediaElement 12 e o Camera 8 já pedem .NET 11.
+- **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement, CommunityToolkit.Maui.Camera, Markdig (BSD-2-Clause), ZXing.Net (Apache-2.0) e ZXing.Net.Maui.Controls.
+  - **Já avaliadas e fora** (NuGet, 27/11/2026): Mopups, Maui.DataGrid, Plugin.Maui.Audio, SkiaSharp.Extended, Sharpnado.CollectionView e The49.BottomSheet param no .NET 7, 8 ou 9; HorusStudio MaterialDesignControls não tem Windows; Plugin.Maui.SegmentedControl só tem Windows no .NET 11; Syncfusion paga, DevExpress e Telerik são comerciais. O MediaElement 12 e o Camera 8 já pedem .NET 11. BarcodeScanning.Native.Maui é MIT, mas no Android usa o ML Kit do Google, de código fechado e com termos próprios.
 - **Níveis de cada componente** (pedido do dono em 27/11/2026): cada biblioteca que tem o componente ganha a própria aba, e todo componente que dá para desenhar à mão ganha o Custom.
   - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast e Assinatura não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10.
 
@@ -201,6 +201,22 @@ tests/ComponentVault.Tests xUnit v3.
 - **Webcam no Windows:** demorou de 1,7 a 6,5 s para ligar. Depois de meio segundo, a `CameraPage` mostra "Ligando a câmera…". Ela não informa os tamanhos de captura (lista vazia).
 - **Foto grande numa coluna `*`** alargava a coluna e empurrava os botões para fora no Windows: na revisão, as larguras são calculadas (veja `CameraPage.Review.cs`, `Arrange`).
 - **Comando assíncrono que demora** (`[RelayCommand]`): enquanto roda, o botão fica desabilitado. Se um novo toque deve valer, use `AllowConcurrentExecutions = true` (veja `CopySnippetAsync`).
+
+### Encontradas no leitor de código (23/12/2026)
+
+- **Quadros ao vivo no Android:** o `CameraView` não os entrega. O `CameraDevice.AttachAsync` pendura um `ImageAnalysis` da CameraX na mesma câmera. O Toolkit solta tudo ao abrir ou trocar de câmera, então o `CodeWatcher` confere e religa a cada 400 ms. No Windows não há quadros: ele tira fotos em sequência.
+- **ZXing.Net:**
+  - `TryHarder` vira a imagem por conta própria: leva o dobro do tempo e devolve a posição das barras em pé. A classe `Still` avisa que a imagem não pode ser virada, e o `CodeReader` vira quando quer.
+  - `DecodeMultiple` recorta a imagem de novo em volta de cada código e levava até 7 s por quadro. O `CodeReader` acha um, cobre de branco e procura o próximo.
+  - Data Matrix e Aztec só são achados perto do meio da imagem: é preciso recortar em volta deles (`Patches`).
+  - O QR de 21 × 21 visto de lado não é lido, porque não tem o quarto ponto de referência: veja `TiltedQr`.
+  - Ao vivo, uma tentativa por quadro (`ReadLive`); a que acerta se repete até falhar.
+- **`CodeReader`, `CodeContent`, `CodeDigits`, `CodeWriter`, `ScanGate` e `CodeSamples` não usam MAUI** e entram nos testes por `Compile Include` com link.
+- **Testar a câmera com um código, no emulador:** `adb emu virtualscene-image wall C:/caminho/codigo.png` põe a imagem na parede da cena, e `adb emu automation play <SDK>/emulator/resources/macros/Walk_to_image_room` anda até ela. Sem caminho, o primeiro comando volta à imagem padrão.
+- **`MauiIcon` criado sem `Icon`** não carrega a fonte, e o ícone posto depois sai como um X. Dê um ícone inicial.
+- **Véu claro sobre o app inteiro:** com teclado físico (ou leitor de mesa, que se comporta como um), o foco caía na moldura do Shell, e o Android pintava o realce de foco sobre a tela toda. O `AppShell` desliga o realce só nela.
+- **`ClipBounds` fixo no tamanho da view** corta o conteúdo quando a janela cresce (tela dividida, dobrável). O `EdgeClip` recorta só em cima e deixa o resto sem fim.
+- **O tamanho de um layout chega antes do tamanho dos filhos:** o escudo de toques do `CollapsingHeader` ficava com a altura do cabeçalho aberto e engolia os toques logo abaixo das abas. Quem mede uma parte precisa ouvir o `SizeChanged` dela.
 
 ### Gerais
 

@@ -21,6 +21,8 @@
     <PackageReference Include="CommunityToolkit.Maui" />
     <PackageReference Include="CommunityToolkit.Maui.MediaElement" />
     <PackageReference Include="CommunityToolkit.Maui.Camera" />
+    <PackageReference Include="ZXing.Net" />
+    <PackageReference Include="ZXing.Net.Maui.Controls" />
     <PackageReference Include="UraniumUI.Material" />
     <PackageReference Include="AathifMahir.Maui.MauiIcons.Fluent" />
     <PackageReference Include="LiveChartsCore.SkiaSharpView.Maui" />

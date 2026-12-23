@@ -14,6 +14,9 @@
     <PackageVersion Include="CommunityToolkit.Maui.MediaElement" Version="11.0.0" />
     <!-- Câmera ao vivo dentro do app (CameraView). A 7 é a última com .NET 10. MIT. -->
     <PackageVersion Include="CommunityToolkit.Maui.Camera" Version="7.0.0" />
+    <!-- Leitor de códigos: ZXing.Net (Apache-2.0) lê e gera em C# puro; ZXing.Net.Maui (MIT) traz a câmera pronta. -->
+    <PackageVersion Include="ZXing.Net" Version="0.16.11" />
+    <PackageVersion Include="ZXing.Net.Maui.Controls" Version="0.10.4" />
     <PackageVersion Include="UraniumUI.Material" Version="3.0.0" />
     <PackageVersion Include="AathifMahir.Maui.MauiIcons.Fluent" Version="6.0.0" />
     <PackageVersion Include="LiveChartsCore.SkiaSharpView.Maui" Version="2.2.0" />
