@@ -27,6 +27,7 @@
     <PackageReference Include="Syncfusion.Maui.Toolkit" />
     <PackageReference Include="Plugin.Maui.Calendar" />
     <PackageReference Include="Microcharts.Maui" />
+    <PackageReference Include="Markdig" />
   </ItemGroup>
 
   <!--

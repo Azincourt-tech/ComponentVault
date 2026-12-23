@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.Documents.DocumentBasePreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <!-- snippet:docviewer.base -->
+        <!-- Ler o arquivo e pôr o texto num Label: é tudo o que o MAUI oferece pronto. Só a cor é a do tema, para dar para ler no Vidro. -->
+        <Border Style="{StaticResource Card}" Padding="20">
+            <VerticalStackLayout Spacing="12">
+                <Label Style="{StaticResource FieldLabel}" Text="Texto simples (.txt)" />
+                <Label x:Name="PlainLabel" TextColor="{DynamicResource Ink}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Padding="20">
+            <VerticalStackLayout Spacing="12">
+                <Label Style="{StaticResource FieldLabel}" Text="Markdown (.md) no mesmo Label" />
+                <Label x:Name="MarkdownLabel" TextColor="{DynamicResource Ink}" MaxLines="14" LineBreakMode="TailTruncation" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Padding="20">
+            <VerticalStackLayout Spacing="12">
+                <Label Style="{StaticResource FieldLabel}" Text="Word (.docx) pelo Launcher" />
+                <Button Text="Abrir em outro app" HorizontalOptions="Start" Clicked="OnOpenClicked" />
+                <Label x:Name="StatusLabel" TextColor="{DynamicResource Ink}" Text="ata_da_reuniao.docx" />
+            </VerticalStackLayout>
+        </Border>
+        <!-- /snippet:docviewer.base -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O texto simples serve. No Markdown sobram os sinais (#, **, |) e a tabela desalinha; o Word nem é texto, então a pessoa sai do app para ler." />
+
+    </VerticalStackLayout>
+
+</ContentView>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:documents="clr-namespace:ComponentVault.Lib.Showcase.Documents"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
+             x:Class="ComponentVault.Lib.Showcase.Documents.DocumentCustomPreview">
+
+    <VerticalStackLayout Spacing="32">
+
+        <!-- snippet:docviewer.custom -->
+        <!-- Um leitor só, que se ajusta ao tipo do arquivo. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Toque para abrir no leitor" />
+            <Border Style="{StaticResource Card}" Padding="0">
+                <VerticalStackLayout x:Name="Files" />
+            </Border>
+            <Button Text="Abrir do aparelho" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" Clicked="OnPickClicked" />
+        </VerticalStackLayout>
+
+        <!-- O DocumentView também entra em qualquer tela, só com o texto em Markdown. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Títulos, ênfase e links" />
+            <Border Style="{StaticResource Card}" Padding="20">
+                <documents:DocumentView x:Name="TextSample" />
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Listas e tarefas" />
+            <Border Style="{StaticResource Card}" Padding="20">
+                <documents:DocumentView x:Name="ListSample" TasksChanged="OnTasksChanged" />
+            </Border>
+            <Label x:Name="TasksLabel" Style="{StaticResource Caption}" Text="Toque numa tarefa para marcar." />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Citação e avisos" />
+            <documents:DocumentView x:Name="AlertSample" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Tabela com alinhamento" />
+            <documents:DocumentView x:Name="TableSample" />
+        </VerticalStackLayout>
+
+        <!-- Os números ficam parados quando o código rola para os lados. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Código com cores, quebra e copiar" />
+            <documents:CodeBlock x:Name="Code" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="JSON em árvore" />
+            <Border Style="{StaticResource Card}" Padding="0">
+                <documents:JsonTree x:Name="Json" />
+            </Border>
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Abrir tudo" Style="{StaticResource SecondaryButtonSmall}" Clicked="OnExpandClicked" />
+                <Button Text="Fechar tudo" Style="{StaticResource SecondaryButtonSmall}" Clicked="OnCollapseClicked" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Planilha CSV que ordena" />
+            <Border Padding="0" StrokeThickness="1" StrokeShape="RoundRectangle 20" Stroke="{DynamicResource Hairline}" BackgroundColor="{DynamicResource SurfaceOpaque}">
+                <documents:CsvTable x:Name="Table" />
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Registro com filtro por nível" />
+            <documents:LogView x:Name="Log" />
+        </VerticalStackLayout>
+
+        <!-- Linhas que saíram e entraram, com as palavras trocadas em destaque. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="O que mudou entre duas versões" />
+            <Border Style="{StaticResource Card}" Padding="0,8">
+                <documents:DiffView x:Name="Diff" />
+            </Border>
+            <Label x:Name="DiffLabel" Style="{StaticResource Caption}" />
+        </VerticalStackLayout>
+        <!-- /snippet:docviewer.custom -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O leitor em tela cheia tem busca com destaque, sumário, tamanho e tipo de letra, papel branco, sépia ou noturno, leitura em voz alta que acompanha o texto, ver o original, copiar, compartilhar e baixar. Ele volta ao ponto em que você parou." />
+
+    </VerticalStackLayout>
+
+</ContentView>

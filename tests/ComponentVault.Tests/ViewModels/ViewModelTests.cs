@@ -136,7 +136,7 @@ public class ComponentDetailViewModelTests
         Assert.True(_vm.SelectedVariant.IsSelected);
         Assert.True(_vm.IsPreviewTab);
         Assert.Equal("<Button Text=\"Ok\" />", _vm.SnippetModels[0].Code);
-        Assert.NotEmpty(_vm.SnippetModels[0].Tokens);
+        Assert.NotEmpty(_vm.SnippetModels[0].VisibleTokens);
     }
 
     [Fact]
@@ -157,6 +157,38 @@ public class ComponentDetailViewModelTests
 
         Assert.Equal("button.styled", _vm.SelectedVariant!.Id);
         Assert.All(_vm.SnippetModels, s => Assert.True(s.IsMissing)); // não estão na fonte falsa
+    }
+
+    [Fact]
+    public void Trecho_longo_abre_so_com_o_comeco()
+    {
+        var code = string.Join('\n', Enumerable.Range(1, 100).Select(n => $"linha {n}"));
+        var colored = 0;
+        var snippet = new CodeSnippetModel("Teste", CodeLanguage.CSharp, code, text =>
+        {
+            colored = text.Split('\n').Length;
+            return [.. text.Split('\n').SelectMany((l, i) => new[] { new SyntaxToken(i > 0 ? "\n" : "", SyntaxKind.Comment), new SyntaxToken(l, SyntaxKind.Plain) }).Skip(1)];
+        });
+        string Shown() => string.Concat(snippet.VisibleTokens.Select(t => t.Text));
+
+        Assert.True(snippet.IsLong);
+        Assert.Equal("Ver tudo (100 linhas)", snippet.ExpandText);
+        Assert.Equal(CodeSnippetModel.PreviewLines, Shown().Split('\n').Length);
+        Assert.EndsWith("linha 24", Shown());
+        Assert.Equal(CodeSnippetModel.PreviewLines, colored); // o que está escondido nem é separado em cores
+
+        snippet.ToggleExpandedCommand.Execute(null);
+        Assert.Equal(code, Shown());
+        Assert.Single(snippet.VisibleTokens); // mesma cor e espaços: um pedaço só
+    }
+
+    [Fact]
+    public void Trecho_curto_aparece_inteiro()
+    {
+        var snippet = new CodeSnippetModel("Teste", CodeLanguage.CSharp, "a\nb\n", text => [new(text, SyntaxKind.Plain)]);
+
+        Assert.False(snippet.IsLong);
+        Assert.Equal("a\nb\n", snippet.VisibleTokens[0].Text);
     }
 
     // Texto e componente escondidos custam caro no celular: só são montados quando aparecem.

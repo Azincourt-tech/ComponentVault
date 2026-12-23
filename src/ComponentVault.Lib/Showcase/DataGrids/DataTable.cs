@@ -46,7 +46,7 @@ public class DataTable<T> : Grid
         this.Add(_edge, 1);
         this.Add(_more, 1);
         PaintEdge();
-        Loaded += (_, _) => ThemeColors.PaletteChanged += OnPaletteChanged;
+        Loaded += (_, _) => { ThemeColors.PaletteChanged += OnPaletteChanged; PaintEdge(); };
         Unloaded += (_, _) => ThemeColors.PaletteChanged -= OnPaletteChanged;
     }
 
@@ -63,6 +63,9 @@ public class DataTable<T> : Grid
         Build();
     }
 
+    /// <summary>Começa na ordem em que os dados vieram, até alguém tocar num cabeçalho.</summary>
+    protected void KeepOrder() => _sortColumn = -1;
+
     private void Sort(int column)
     {
         _ascending = column != _sortColumn || !_ascending;
@@ -74,7 +77,7 @@ public class DataTable<T> : Grid
 
     private void Build()
     {
-        var sorted = (_ascending
+        var sorted = _sortColumn < 0 ? [.. _items] : (_ascending
             ? _items.OrderBy(_columns[_sortColumn].SortKey)
             : _items.OrderByDescending(_columns[_sortColumn].SortKey)).ToList();
 
@@ -212,12 +215,12 @@ public class DataTable<T> : Grid
     // A sombra da coluna fixa: do tom do chão para transparente, só quando a tabela rolou.
     private void PaintEdge()
     {
-        var shade = ThemeColors.Resolve("Ink", Colors.Black).WithAlpha(0.14f);
+        var shade = ThemeColors.ResolveFrom(this, "Ink", Colors.Black).WithAlpha(0.14f);
         _edge.Background = new LinearGradientBrush(
             [new GradientStop(shade, 0), new GradientStop(shade.WithAlpha(0), 1)], new Point(0, 0.5), new Point(1, 0.5));
 
         // Esmaecimento da borda direita na cor da moldura (sólida), para as células sumirem nela.
-        var surface = ThemeColors.Resolve("SurfaceOpaque", Colors.White);
+        var surface = ThemeColors.ResolveFrom(this, "SurfaceOpaque", Colors.White);
         _more.Background = new LinearGradientBrush(
             [new GradientStop(surface.WithAlpha(0), 0), new GradientStop(surface, 0.7f)], new Point(0, 0.5), new Point(1, 0.5));
     }

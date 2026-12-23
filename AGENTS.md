@@ -115,7 +115,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Extrair o máximo de cada componente** (pedido do dono em 22/12/2026): antes de desenhar, levante tudo o que o controle, a API do sistema ou a biblioteca oferece. Cada recurso que vale a pena vira um exemplo com título no preview, à vista, e não escondido num menu. O que ficar de fora vai para as limitações, com o motivo.
 - **Evitar** o padrão "pill + título enorme + CTA + cards de estatística", que o dono achou com cara de IA.
 - **Referências visuais:** Mobbin, ScreensDesign, Appshots, Loadmore, o estilo de vidro da Apple e apps populares de Android e iOS. **Não usar o Grial UI Kit** (é pago e foi descartado).
-- **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui e CommunityToolkit.Maui.MediaElement.
+- **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement e Markdig (BSD-2-Clause).
 
 ## Armadilhas já encontradas
 
@@ -171,6 +171,16 @@ tests/ComponentVault.Tests xUnit v3.
 - **Aviso CA1416 dentro de lambda:** o analisador ignora a checagem de versão e o atributo na lambda. Ponha o código num método próprio com `[SupportedOSPlatform("android35.0")]`.
 - **XAML no Debug só falha ao abrir a tela** (propriedade que não existe, por exemplo). Abra toda variante nova pelo menos uma vez.
 - **Animação que passa sozinha** (autoplay): confira `ReducedMotion.IsOn`, pare no `Unloaded` e dê sempre um botão de pausar. O `StoryProgress` já faz as duas primeiras.
+
+- **`LineHeight` do `Label` é ignorado no Android quando há `FormattedText`:** defina `LineHeight` em cada `Span` e deixe o do `Label` em `1` (o `TextPiece.TakeLineHeight` faz isso). Com os dois definidos, trocar o texto de um `Label` que já está na tela soma as duas entrelinhas. Uma linha vazia precisa de um trecho com um espaço, senão sai mais baixa que as outras.
+- **`LineBreakMode="NoWrap"` no Android deixa o `Label` com uma linha só,** mesmo com quebras no texto. Dentro de uma rolagem horizontal, não use nada.
+- **`BackgroundColor` de `Span` pega a altura toda da linha** no Android, entrelinha incluída. Para código no meio do texto, use cor de letra.
+- **Cores só de uma página** (os papéis do leitor de documentos): ponha as chaves em `page.Resources`; o `DynamicResource` dentro dela acompanha. Em código, leia com `ThemeColors.ResolveFrom(elemento, chave, reserva)`, e não com `Resolve`, que só enxerga o tema.
+- **Leitores de arquivo** (`Lib/Showcase/Documents`: Markdown, Word, CSV, cores do código) não usam MAUI e entram no projeto de testes por `Compile Include` com link. Mantenha assim: um `using Microsoft.Maui` neles quebra o build dos testes.
+- **Texto com trechos: monte o `FormattedText` antes de pôr o `Label` na tela.** Trocar o de um `Label` já visível custa bem mais.
+- **Debug no emulador:** só o `-t:Install` leva o código novo. O `build` sem ele deixa o `*-Signed.apk` antigo na pasta.
+- **Lista de cartões pesados:** o `BindableLayout` monta tudo de uma vez e trava a tela. Use `controls:ProgressiveStack` (`App/Controls`), que monta um por vez.
+- **Duas propriedades que redesenham o mesmo controle** dobram o tempo de abrir: era o caso de `Tokens` e `FallbackText` no `CodeView`.
 
 ### Gerais
 

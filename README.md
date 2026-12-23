@@ -11,8 +11,8 @@
 [![Plataformas](https://img.shields.io/badge/plataformas-Android%20%7C%20Windows-370617)](#começando)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-03071E)](LICENSE)
 
-![Componentes](https://img.shields.io/badge/componentes-46-F48C06)
-![Variantes](https://img.shields.io/badge/variantes-166-FAA307)
+![Componentes](https://img.shields.io/badge/componentes-47-F48C06)
+![Variantes](https://img.shields.io/badge/variantes-170-FAA307)
 ![Temas](https://img.shields.io/badge/temas-Claro%20%C2%B7%20Escuro%20%C2%B7%20Vidro-FFBA08)
 ![Testes](https://img.shields.io/badge/testes-xUnit%20v3-6A040F)
 
@@ -59,15 +59,15 @@ A cor de cada nível é a mesma em todo o app: no seletor de nível, nos selos, 
 | Categoria | Componentes |
 |---|---|
 | **Ações** | Button, Chips, FAB |
-| **Entradas** | Entry, Editor, SearchBar, Stepper, Código OTP, Picker, DatePicker |
-| **Seleção** | Switch, CheckBox, RadioButton, Slider, Segmented control, Rating |
-| **Feedback** | Progress, Skeleton, Alert, Toast, Empty state |
-| **Exibição** | Badge, Avatar, Ícones |
+| **Entradas** | Entry, Editor, SearchBar, Stepper, Código OTP, Picker, DatePicker, Assinatura, Envio de arquivos |
+| **Seleção** | Switch, CheckBox, RadioButton, Slider, Segmented control, Rating, Seletor de cor |
+| **Feedback** | Progress, Skeleton, Alert, Toast, Empty state, Tooltip e menu |
+| **Exibição** | Badge, Avatar, Ícones, Timeline, Imagem, Galeria, Player de vídeo, Player de áudio, Carrossel de mídia, Visualizador de PDF, Visualizador de documentos |
 | **Contêineres** | Glass, Card, Expander, List, Carousel |
-| **Navegação** | Tabs, Popup, Bottom sheet |
-| **Dados** | Chart |
+| **Navegação** | Tabs, Popup, Bottom sheet, Paginação |
+| **Dados** | Chart, Tabela |
 
-O que falta de mídia e documentos (visualizador de documentos, câmera e leitor de código) está no [roadmap](ROADMAP.md#mídia-e-documentos).
+O que falta de mídia (câmera e leitor de código) está no [roadmap](ROADMAP.md#mídia-e-documentos).
 
 ## Design system
 
@@ -125,6 +125,7 @@ Só entram libs **100% livres** (MIT ou equivalente, sem cadastro nem chave) e c
 | [Plugin.Maui.Calendar](https://github.com/yurkinh/Plugin.Maui.Calendar) | MIT | DatePicker (agenda com eventos) |
 | [MauiIcons](https://github.com/AathifMahir/MauiIcons) | MIT | Ícones (Fluent) |
 | [SkiaSharp](https://github.com/mono/SkiaSharp) | MIT | Desenho dos níveis Custom |
+| [Markdig](https://github.com/xoofx/markdig) | BSD-2-Clause | Visualizador de documentos |
 | [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | MIT | ViewModels |
 
 > O **Syncfusion Toolkit** é o toolkit open source do Syncfusion, diferente da linha paga: não pede chave de licença.

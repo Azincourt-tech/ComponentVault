@@ -1,0 +1,10 @@
+Item;Categoria;Dia;Valor
+Passagem de ida;Transporte;2026-11-13;184,90
+Passagem de volta;Transporte;2026-11-16;184,90
+Entrada do parque;Taxas;2026-11-13;45,00
+"Cartucho de gás; 230 g";Equipamento;2026-11-12;62,50
+Aluguel da barraca;Equipamento;2026-11-12;120,00
+Comida desidratada;Comida;2026-11-12;148,30
+Jantar na vila;Comida;2026-11-15;72,00
+Pousada na vila;Hospedagem;2026-11-15;210,00
+Mapa impresso;Equipamento;2026-11-12;28,00

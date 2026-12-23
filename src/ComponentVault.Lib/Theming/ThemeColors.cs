@@ -28,6 +28,19 @@ public static class ThemeColors
         };
     }
 
+    /// <summary>
+    /// Cor do token vista de um elemento: a da página ou do painel que troca a paleta só para si (os papéis
+    /// do leitor de documentos) e, sem isso, a da paleta ativa.
+    /// </summary>
+    public static Color ResolveFrom(Element element, string key, Color fallback)
+    {
+        for (Element? e = element; e is not null; e = e.Parent)
+        {
+            if (e is VisualElement { Resources: { Count: > 0 } local } && local.TryGetValue(key, out var value) && value is Color color) return color;
+        }
+        return Resolve(key, fallback);
+    }
+
     /// <summary>Liga a propriedade ao token: a cor troca sozinha quando o tema muda.</summary>
     public static void SetThemeColor(this Element target, BindableProperty property, string key) =>
         target.SetDynamicResource(property, key);

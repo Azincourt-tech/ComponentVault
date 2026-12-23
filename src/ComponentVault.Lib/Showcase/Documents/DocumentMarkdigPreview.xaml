@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
+             x:Class="ComponentVault.Lib.Showcase.Documents.DocumentMarkdigPreview">
+
+    <VerticalStackLayout Spacing="28">
+
+        <!-- snippet:docviewer.markdig -->
+        <!-- O Markdig transforma o Markdown em HTML; a WebView mostra com as cores do tema. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Tudo o que o Markdig entende" />
+            <segmented:SegmentedControl x:Name="Mode" SelectionChanged="OnModeChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Com extensões</x:String>
+                        <x:String>Só o padrão</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+            <Border Padding="0" StrokeThickness="1" StrokeShape="RoundRectangle 16" Stroke="{DynamicResource Hairline}" BackgroundColor="{DynamicResource SurfaceOpaque}">
+                <WebView x:Name="Browser" HeightRequest="600" Navigated="OnNavigated" Navigating="OnNavigating" />
+            </Border>
+            <Label Style="{StaticResource Caption}" Text="Em Só o padrão, tabelas, notas, avisos e emojis voltam a ser texto." />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Levar o resultado" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8" theming:Fit.MaxWidth="420">
+                <Button Text="Copiar HTML" Style="{StaticResource SecondaryButton}" Clicked="OnCopyClicked" />
+                <Button Grid.Column="1" Text="Baixar HTML" Style="{StaticResource SecondaryButton}" Clicked="OnDownloadClicked" />
+            </Grid>
+            <Label x:Name="StatusLabel" Style="{StaticResource Caption}" />
+        </VerticalStackLayout>
+        <!-- /snippet:docviewer.markdig -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O Markdig cobre mais Markdown que o leitor Custom e segue o padrão CommonMark à risca. Em troca, depende de uma WebView: demora mais para aparecer e o HTML precisa de estilo próprio para combinar com o app." />
+
+    </VerticalStackLayout>
+
+</ContentView>

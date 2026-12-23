@@ -125,7 +125,8 @@ public sealed class CodeView : Label
 
     public static readonly BindableProperty FallbackTextProperty = BindableProperty.Create(
         nameof(FallbackText), typeof(string), typeof(CodeView), null,
-        propertyChanged: (b, _, _) => ((CodeView)b).Render());
+        // Com tokens, este texto não aparece: desenhar de novo dobrava o tempo de abrir a aba.
+        propertyChanged: (b, _, _) => { if (((CodeView)b).Tokens is not { Count: > 0 }) ((CodeView)b).Render(); });
 
     public IReadOnlyList<SyntaxToken>? Tokens
     {

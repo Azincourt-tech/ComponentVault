@@ -1,0 +1,16 @@
+{
+  "local": "Serra Azul",
+  "altitude": 1840,
+  "atualizado": "2026-11-13T06:00:00-03:00",
+  "alerta": null,
+  "dias": [
+    { "dia": "sexta", "min": 9, "max": 21, "chuva": 0.1, "seguro": true },
+    { "dia": "sábado", "min": 7, "max": 18, "chuva": 0.35, "seguro": true },
+    { "dia": "domingo", "min": 6, "max": 14, "chuva": 0.8, "seguro": false }
+  ],
+  "estacao": {
+    "nome": "Lajedo",
+    "sensores": ["vento", "umidade", "pressao"],
+    "ativa": true
+  }
+}

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             x:Class="ComponentVault.Lib.Showcase.Documents.DocumentStyledPreview">
+
+    <VerticalStackLayout Spacing="28">
+
+        <!-- snippet:docviewer.styled -->
+        <!-- O mesmo Label, com a letra que a pessoa escolher. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Ajustar a leitura" />
+            <Border Style="{StaticResource Card}" Padding="20">
+                <Label x:Name="Reading" Style="{StaticResource Body}" />
+            </Border>
+            <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="4">
+                <Label Style="{StaticResource BodySmall}" Text="Tamanho" VerticalOptions="Center" />
+                <Slider Grid.Column="1" x:Name="SizeSlider" Style="{StaticResource VaultSlider}" Minimum="12" Maximum="26" ValueChanged="OnSizeChanged"
+                        SemanticProperties.Description="Tamanho da letra" />
+                <Label Grid.Column="2" x:Name="SizeLabel" Style="{StaticResource BodySmall}" WidthRequest="36" HorizontalTextAlignment="End" VerticalOptions="Center" />
+                <Label Grid.Row="1" Style="{StaticResource BodySmall}" Text="Entrelinha" VerticalOptions="Center" />
+                <Slider Grid.Row="1" Grid.Column="1" x:Name="LineSlider" Style="{StaticResource VaultSlider}" Minimum="1.1" Maximum="2" ValueChanged="OnLineChanged"
+                        SemanticProperties.Description="Espaço entre as linhas" />
+                <Label Grid.Row="1" Grid.Column="2" x:Name="LineLabel" Style="{StaticResource BodySmall}" WidthRequest="36" HorizontalTextAlignment="End" VerticalOptions="Center" />
+            </Grid>
+            <segmented:SegmentedControl x:Name="FontChoice" SelectionChanged="OnFontChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Padrão</x:String>
+                        <x:String>Serifada</x:String>
+                        <x:String>Mono</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+            <segmented:SegmentedControl x:Name="AlignChoice" SelectionChanged="OnAlignChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>À esquerda</x:String>
+                        <x:String>Ao centro</x:String>
+                        <x:String>Justificado</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+        </VerticalStackLayout>
+
+        <!-- Vários estilos num parágrafo só: cada Span tem letra, cor, fundo, decoração e toque próprios. No Android, o LineHeight vai no Span, e o do Label fica em 1 para os dois não se somarem. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Estilos no mesmo parágrafo (FormattedText)" />
+            <Border Style="{StaticResource Card}" Padding="20">
+                <Label Style="{StaticResource Body}" LineHeight="{OnPlatform Android=1, Default=1.45}">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span LineHeight="1.45" Text="A saída mudou de " TextColor="{DynamicResource Ink}" />
+                            <Span LineHeight="1.45" Text="8h" TextDecorations="Strikethrough" TextColor="{DynamicResource InkTertiary}" />
+                            <Span LineHeight="1.45" Text=" para " TextColor="{DynamicResource Ink}" />
+                            <Span LineHeight="1.45" Text="6h30" FontFamily="{StaticResource FontBold}" TextColor="{DynamicResource AccentText}" />
+                            <Span LineHeight="1.45" Text=". Leve " TextColor="{DynamicResource Ink}" />
+                            <Span LineHeight="1.45" Text=" 3 litros de água " BackgroundColor="{DynamicResource WarningTint}" TextColor="{DynamicResource WarningText}" />
+                            <Span LineHeight="1.45" Text=" e avise pelo código " TextColor="{DynamicResource Ink}" />
+                            <Span LineHeight="1.45" Text="SA-42" FontFamily="{StaticResource FontMono}" TextColor="{DynamicResource Ink}" />
+                            <Span LineHeight="1.45" Text=". " TextColor="{DynamicResource Ink}" />
+                            <Span LineHeight="1.45" Text="Ver quem confirmou" TextDecorations="Underline" FontFamily="{StaticResource FontSemiBold}" TextColor="{DynamicResource AccentText}">
+                                <Span.GestureRecognizers><TapGestureRecognizer Tapped="OnSpanTapped" /></Span.GestureRecognizers>
+                            </Span>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </Border>
+            <Label x:Name="SpanStatus" Style="{StaticResource Caption}" Text="O link é um Span com toque próprio." />
+        </VerticalStackLayout>
+
+        <!-- TextType="Html": o sistema formata títulos, negrito, itálico, listas e links. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="HTML direto no Label" />
+            <Border Style="{StaticResource Card}" Padding="20">
+                <Label x:Name="HtmlLabel" Style="{StaticResource Body}" TextType="Html" />
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- MaxLines corta com reticências; tirar o limite mostra o resto. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Prévia com ler mais" />
+            <Border Style="{StaticResource Card}" Padding="20">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="Preview" Style="{StaticResource Body}" MaxLines="3" LineBreakMode="TailTruncation" />
+                    <Button x:Name="MoreButton" Text="Ler mais" Style="{StaticResource SecondaryButtonSmall}" HorizontalOptions="Start" Clicked="OnMoreClicked" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:docviewer.styled -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="Tudo aqui é o Label do MAUI. Ele resolve texto corrido, mas não tem tabela, código com cores nem lista com caixa de marcar: para isso, veja o Custom." />
+
+    </VerticalStackLayout>
+
+</ContentView>

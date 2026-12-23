@@ -18,6 +18,15 @@
     <ProjectReference Include="..\..\src\ComponentVault.Core\ComponentVault.Core.csproj" />
   </ItemGroup>
 
+  <!-- Leitores de documento da Lib, em C# puro: compilados aqui porque os testes não referenciam o MAUI. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\DocBlocks.cs" LinkBase="Documents" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\MarkdownReader.cs" LinkBase="Documents" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\WordReader.cs" LinkBase="Documents" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\CodeColors.cs" LinkBase="Documents" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\TextTools.cs" LinkBase="Documents" />
+  </ItemGroup>
+
   <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>

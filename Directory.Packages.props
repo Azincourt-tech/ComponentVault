@@ -20,6 +20,8 @@
     <PackageVersion Include="Syncfusion.Maui.Toolkit" Version="1.0.12" />
     <PackageVersion Include="Plugin.Maui.Calendar" Version="3.3.0" />
     <PackageVersion Include="Microcharts.Maui" Version="2.0.0.3" />
+    <!-- Markdown para HTML, com todas as extensões. BSD-2-Clause: livre, sem cadastro nem chave. -->
+    <PackageVersion Include="Markdig" Version="1.8.0" />
   </ItemGroup>
 
   <ItemGroup Label="Core">

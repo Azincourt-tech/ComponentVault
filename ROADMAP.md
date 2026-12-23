@@ -1,6 +1,6 @@
 # Roadmap
 
-O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 22/12/2026: 46 componentes e 166 variantes, 3 temas, rodando no Windows e no Android (emulador), builds Release dos dois sem avisos e 69 testes passando.
+O que ainda falta no ComponentVault, em ordem de prioridade. Situação em 23/12/2026: 47 componentes e 170 variantes, 3 temas, rodando no Windows e no Android (emulador), builds Release dos dois sem avisos e 110 testes passando.
 
 **Prioridade atual (decisão do dono em 17/12/2026): o mobile.** Corrigir e otimizar o Android em aspecto geral antes de voltar aos outros itens deste roadmap.
 
@@ -98,6 +98,19 @@ Primeira execução no Android (emulador Pixel 7, API 36). As 128 variantes abri
   - **No Android 15 ou mais novo:** busca com destaque, links, copiar e ouvir a página. O Windows só desenha as páginas.
 - **Pinça com dois dedos,** testada pelo console do emulador: a rolagem em volta tomava o gesto, e agora o `Drag.KeepPinch` o segura. Vale para o leitor e para o `ZoomImage` da Imagem.
 - **Falta conferir:** a leitura em voz alta (som), a impressão numa impressora de verdade e, no Windows, os cliques e o "salvar como" à mão.
+
+## Feito em 23/12/2026: visualizador de documentos
+
+- **Visualizador de documentos,** com os quatro níveis. Os sete arquivos de exemplo são fictícios e ficam em `App/Resources/Raw`.
+  - **Base:** `Label` com o texto do arquivo, e o `Launcher` para o Word.
+  - **Estilizado:** o `Label` levado ao limite: tamanho, entrelinha, letra e alinhamento ao vivo, vários estilos no mesmo parágrafo, HTML e "ler mais".
+  - **Custom:** `DocumentReaderPage` em tela cheia. Descobre o tipo do arquivo e mostra Markdown e Word formatados, código com cores, JSON em árvore, CSV em tabela que ordena e registro com filtro; o PDF vai para o `PdfReaderPage`. Tem busca sem diferenciar acentos, sumário, tamanho, letra, entrelinha e quatro papéis, leitura em voz alta, ver o original, copiar, compartilhar, baixar e volta ao ponto em que a leitura parou. O preview mostra cada peça à parte, inclusive a comparação entre duas versões de um texto.
+  - **Biblioteca:** Markdig em HTML numa WebView, com as cores do tema.
+  - Os leitores de Markdown, Word, CSV e código são C# puro e têm testes. Arquivo danificado, JSON com erro e tipo desconhecido têm aviso próprio.
+  - **Arquivos grandes:** aparecem em partes (200 linhas de código ou 100 blocos por vez). A busca conta os resultados no texto inteiro, fora da tela, e só monta até o resultado pedido. Testado com um registro de 9 mil linhas e um Markdown de 400 partes.
+- **Aba Código sem travar:** com 19 trechos longos, ela congelava o app por mais de 30 s no Debug. Agora cada trecho longo abre com 24 linhas e um "Ver tudo", e os cartões são montados um por vez (`ProgressiveStack`). Vale para todos os componentes.
+- **Falta conferir:** o som da leitura em voz alta e, no Windows, os cliques e o "salvar como" à mão.
+- **Documento muito longo:** o leitor não recicla os blocos que saem da tela. Com mais de mil montados, girar o aparelho engasga uns 4 s no Release (emulador), e a busca de um termo do fim leva uns 15 s. O próximo passo seria uma lista virtualizada (`CollectionView`).
 
 ## 1. Verificação pendente
 
@@ -249,7 +262,7 @@ Candidatos, priorizando os que mais aparecem nos apps de referência (Mobbin, Sc
 - [x] ~~Player de vídeo~~ (21/12/2026). Fica de fora o que o `MediaElement` não tem: legendas, miniatura ao arrastar e picture-in-picture.
 - [x] ~~Player de áudio~~ (21/12/2026). O mini player fixo (`Tocando agora`) fica para depois.
 - [x] ~~Visualizador de PDF~~ (22/12/2026). Ficam de fora: seleção de trechos com o dedo, formulários e anotações. A cópia com marca d'água vira imagem; para manter o texto selecionável seria preciso uma lib que edite PDF (avaliar PDFsharp, MIT).
-- [ ] **Visualizador de documentos** (texto, Markdown, código): Markdown renderizado com uma lib gratuita (ex.: Markdig + `HtmlWebViewSource`, ou um renderizador nativo de Labels); prévia de arquivos por tipo com ícone e metadados.
+- [x] ~~Visualizador de documentos~~ (23/12/2026). Ficam de fora: Excel (`.xlsx`), o `.doc` antigo, seleção de trechos com o dedo, fórmulas e diagramas.
 - [x] ~~Imagem~~ (21/12/2026). Pinça com dois dedos testada em 22/12/2026.
 - [x] ~~Galeria e lightbox~~ (21/12/2026).
 - [x] ~~Carrossel de mídia~~ (22/12/2026): Base, Estilizado e Custom (stories).

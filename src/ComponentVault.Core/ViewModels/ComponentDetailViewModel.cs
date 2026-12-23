@@ -215,7 +215,7 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
         var code = _snippets.Find(reference.SnippetId);
         return code is null
             ? CodeSnippetModel.Missing(reference)
-            : new CodeSnippetModel(reference.Title, reference.Language, code, _highlighter.Tokenize(code, reference.Language));
+            : new CodeSnippetModel(reference.Title, reference.Language, code, text => _highlighter.Tokenize(text, reference.Language));
     }
 }
 
@@ -245,14 +245,63 @@ public sealed partial class VariantOption(ComponentVariant variant) : Observable
     private bool _isSelected;
 }
 
-public sealed record CodeSnippetModel(string Title, CodeLanguage Language, string Code, IReadOnlyList<SyntaxToken> Tokens)
+/// <summary>
+/// Um trecho da aba Código. Os longos abrem só com o começo, e só o que aparece é separado em cores:
+/// montar milhares de linhas coloridas de uma vez travava o celular por dezenas de segundos.
+/// </summary>
+public sealed partial class CodeSnippetModel(string title, CodeLanguage language, string code, Func<string, IReadOnlyList<SyntaxToken>> tokenize) : ObservableObject
 {
+    public const int PreviewLines = 24;
+    private const int ShortLines = 36; // até aqui aparece inteiro: esconder meia dúzia de linhas não compensa
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(VisibleTokens), nameof(ExpandText))]
+    private bool _isExpanded;
+
+    public string Title { get; } = title;
+
+    public CodeLanguage Language { get; } = language;
+
+    public string Code { get; } = code;
+
+    public int LineCount { get; } = code.AsSpan().TrimEnd().Count((char)10) + 1;
+
+    public bool IsLong => LineCount > ShortLines;
+
+    /// <summary>O que está à vista: o começo ou tudo, com os pedaços vizinhos da mesma cor já unidos.</summary>
+    public IReadOnlyList<SyntaxToken> VisibleTokens => Join(tokenize(IsLong && !IsExpanded ? Start() : Code));
+
+    public string ExpandText => IsExpanded ? "Mostrar menos" : $"Ver tudo ({LineCount} linhas)";
+
     public bool IsMissing { get; private init; }
+
+    [RelayCommand]
+    private void ToggleExpanded() => IsExpanded = !IsExpanded;
+
+    private string Start()
+    {
+        var end = -1;
+        for (var line = 0; line < PreviewLines; line++) end = Code.IndexOf((char)10, end + 1);
+        return Code[..end].TrimEnd();
+    }
+
+    private static List<SyntaxToken> Join(IReadOnlyList<SyntaxToken> tokens)
+    {
+        var joined = new List<SyntaxToken>();
+        foreach (var token in tokens)
+        {
+            // Espaço não tem cor: entra no pedaço anterior.
+            if (joined.Count > 0 && (joined[^1].Kind == token.Kind || string.IsNullOrWhiteSpace(token.Text)))
+                joined[^1] = joined[^1] with { Text = joined[^1].Text + token.Text };
+            else joined.Add(token);
+        }
+        return joined;
+    }
 
     public string LanguageText => Language == CodeLanguage.Xaml ? "XAML" : "C#";
 
     public static CodeSnippetModel Missing(CodeSnippetRef reference) =>
-        new(reference.Title, reference.Language, $"Snippet '{reference.SnippetId}' não encontrado no código-fonte.", [])
+        new(reference.Title, reference.Language, $"Snippet '{reference.SnippetId}' não encontrado no código-fonte.", _ => [])
         {
             IsMissing = true,
         };

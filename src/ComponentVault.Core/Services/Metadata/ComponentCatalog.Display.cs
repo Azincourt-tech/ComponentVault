@@ -757,5 +757,135 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "docviewer",
+            Name = "Visualizador de documentos",
+            Icon = "DocumentText24",
+            Category = ComponentCategory.Display,
+            Summary = "Markdown, Word, código, JSON, planilha CSV, registro e texto, lidos dentro do app.",
+            Tags = ["documento", "markdown", "word", "docx", "json", "csv", "código", "log", "texto", "leitor", "sumário", "busca", "diferenças", "papel", "ouvir"],
+            AddedOn = new DateOnly(2026, 12, 22),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MAUI só mostra texto cru. Aqui cada tipo de arquivo vira a forma mais fácil de ler: Markdown e Word formatados, código com cores, JSON em árvore, CSV em tabela que ordena e registro com filtro. O Base usa o Label; o Estilizado leva o Label ao limite; o Custom é um leitor em tela cheia feito com controles do MAUI; o de biblioteca usa o Markdig numa WebView.",
+                Properties =
+                [
+                    new("DocumentReaderPage.OpenAsync(navegação, caminho)", "Descobre o tipo do arquivo e abre o leitor certo, inclusive o de PDF."),
+                    new("DocumentFile.OpenAsync(caminho)", "Lê o arquivo e resume: Kind, TypeName e Details (tempo de leitura, linhas ou colunas, e tamanho)."),
+                    new("DocumentView.Markdown / Show(blocos, aparência)", "Desenha o documento em qualquer tela. LinkTapped e TasksChanged avisam dos toques."),
+                    new("MarkdownReader.Read / WordReader.Read", "Transformam o arquivo na mesma lista de blocos, em C# puro e com testes."),
+                    new("DocLook(Size, Font, Spacing, Paper)", "Tamanho, tipo de letra, entrelinha e papel. Fica guardado entre uma leitura e outra."),
+                    new("CodeBlock.Show(código, linguagem)", "Cores, números de linha, quebra (WrapLines) e copiar."),
+                    new("JsonTree.Show(json, níveis abertos) / SetAll", "Árvore que abre ao toque; SetAll abre ou fecha tudo."),
+                    new("CsvTable.Show(csv) / Filter(texto)", "Descobre o separador, alinha e ordena números; Filter deixa só as linhas com o texto."),
+                    new("DiffView.Show(antes, depois)", "Compara duas versões por linha e por palavra."),
+                ],
+                UseCases =
+                [
+                    "Anexos que a pessoa confere sem sair do app.",
+                    "Termos de uso, novidades da versão e artigos de ajuda escritos em Markdown.",
+                    "Ferramentas internas que mostram registros, respostas de API e planilhas.",
+                    "Revisão do que mudou entre duas versões de um texto.",
+                ],
+                Limitations =
+                [
+                    "Word: só .docx, e sem o que é de página (margens, colunas, cabeçalho, rodapé), sem fórmulas e sem gráficos. O .doc antigo não abre.",
+                    "Planilha: só CSV e TSV, com as primeiras 200 linhas na tela. O Excel (.xlsx) abre em outro app.",
+                    "O Markdown do Custom não interpreta HTML, listas de definição, fórmulas nem diagramas; o Markdig cobre mais.",
+                    "Imagens de um Markdown do aparelho só aparecem se o endereço for da web ou de uma imagem do app.",
+                    "As cores do código vêm de expressões simples, não de um compilador: casos raros saem sem cor.",
+                    "O texto não pode ser selecionado com o dedo; o menu copia o documento inteiro.",
+                    "Arquivos de texto acima de 2 MB mostram só o começo (na busca, o contador ganha um +).",
+                    "A leitura em voz alta usa a voz instalada no aparelho.",
+                ],
+            },
+            Variants =
+            [
+                Base("docviewer.base", "Label com o texto do arquivo, e o Launcher para o Word.",
+                    "O Markdown aparece com os sinais, e o Word abre em outro app.") with
+                {
+                    Snippets = [Xaml("Uso", "docviewer.base"), CSharp("Ler e abrir (Previews.cs)", "docviewer.base.code")],
+                },
+                new()
+                {
+                    Id = "docviewer.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "O Label no limite: leitura ajustável, estilos no mesmo parágrafo, HTML e ler mais.",
+                    Highlights =
+                    [
+                        "Tamanho, entrelinha, tipo de letra e alinhamento mudam ao vivo, inclusive justificado.",
+                        "Vários estilos no mesmo parágrafo, com fundo, riscado e um trecho que responde ao toque.",
+                        "TextType=\"Html\" formata títulos, listas e ênfase sem WebView.",
+                        "Prévia de três linhas que abre com Ler mais.",
+                    ],
+                    Snippets = [Xaml("Uso", "docviewer.styled"), CSharp("Ajustes (Previews.cs)", "docviewer.styled.code")],
+                },
+                new()
+                {
+                    Id = "docviewer.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "Leitor em tela cheia que se ajusta ao tipo do arquivo, e cada peça dele para usar em qualquer tela.",
+                    Highlights =
+                    [
+                        "Markdown e Word viram os mesmos blocos, desenhados com controles do MAUI, sem WebView nem biblioteca.",
+                        "Tarefas que marcam ao toque, cinco tipos de aviso, tabelas com alinhamento e imagens com legenda.",
+                        "Código com cores, números de linha parados ao rolar, quebra opcional e copiar.",
+                        "JSON em árvore, planilha que ordena, registro com filtro e comparação entre versões.",
+                        "Busca sem diferenciar acentos, sumário com a parte atual e volta ao ponto em que a leitura parou.",
+                        "Tamanho, letra, entrelinha e papel (do app, branco, sépia ou noturno), guardados.",
+                        "Leitura em voz alta que rola e marca o parágrafo; ver o original, copiar, compartilhar e baixar.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "docviewer.custom"),
+                        CSharp("Exemplos e lista de arquivos (Previews.cs)", "docviewer.custom.code"),
+                        CSharp("Leitor (DocumentReaderPage.cs)", "control.documentreader"),
+                        CSharp("Busca, sumário e papel (DocumentReaderPage.Tools.cs)", "control.documentreader.tools"),
+                        CSharp("Desenho dos blocos (DocumentView.cs)", "control.documentview"),
+                        CSharp("Tipos de arquivo (DocumentFile.cs)", "control.documentfile"),
+                        CSharp("Ler Markdown (MarkdownReader.cs)", "control.markdownreader"),
+                        CSharp("Ler Word (WordReader.cs)", "control.wordreader"),
+                        CSharp("Blocos (DocBlocks.cs)", "control.docblocks"),
+                        CSharp("Aparência (DocLook.cs)", "control.doclook"),
+                        CSharp("Trechos e busca (DocLook.cs)", "control.textpiece"),
+                        CSharp("Bloco de código (CodeBlock.cs)", "control.codeblock"),
+                        CSharp("Cores do código (CodeColors.cs)", "control.codecolors"),
+                        CSharp("JSON em árvore (JsonTree.cs)", "control.jsontree"),
+                        CSharp("Planilha (CsvTable.cs)", "control.csvtable"),
+                        CSharp("Ler CSV (TextTools.cs)", "control.csvreader"),
+                        CSharp("Registro (LogView.cs)", "control.logview"),
+                        CSharp("O que mudou (DiffView.cs)", "control.diffview"),
+                        CSharp("Comparar textos (TextTools.cs)", "control.linediff"),
+                    ],
+                },
+                new()
+                {
+                    Id = "docviewer.markdig",
+                    Title = "Markdig",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "Markdig",
+                    Summary = "Markdown completo em HTML, numa WebView com as cores do tema.",
+                    Highlights =
+                    [
+                        "Segue o CommonMark e liga extensões à parte: definições, abreviações, notas, figuras e emojis.",
+                        "Comparação ao vivo entre o padrão e as extensões.",
+                        "HTML do documento desligado e scripts proibidos: um arquivo de fora não executa nada no app.",
+                        "Copiar ou baixar o HTML já com o estilo.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "docviewer.markdig"),
+                        CSharp("Converter e mostrar (MarkdigPreview.cs)", "docviewer.markdig.code"),
+                        CSharp("Documento de exemplo (MarkdigPreview.cs)", "docviewer.markdig.sample"),
+                    ],
+                },
+            ],
+        },
     ];
 }
