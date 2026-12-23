@@ -62,6 +62,11 @@ tests/ComponentVault.Tests xUnit v3.
   - **Compacta:** barra inferior em largura total, com Início, Catálogo e Tema. Tocar em Tema troca a barra pelo seletor de temas. No Detalhe, o voltar fica no topo da página.
 
   Página nova entra com `<controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" Section="..." />` num Grid `Auto,*,Auto`. No celular o conteúdo rola por baixo da barra: a barra leva `ZIndex="1"`, o conteúdo ocupa `Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"` com folga no fim (uns 100 px de `Padding`), e um `<controls:DockScrim Grid.Row="2" ZIndex="1" .../>` esmaece o que passa por trás (veja a Home).
+- **Cabeçalho do Detalhe:** recolhe com a rolagem, em todos os componentes e nas quatro abas (`App/Controls/CollapsingHeader.cs`). Saem o ícone, o título e o resumo; ficam os níveis, as abas e, na faixa compacta, o voltar com o nome pequeno.
+  - O cabeçalho fica por cima das rolagens, e cada uma começa com um `Padding` do tamanho dele. Aba nova: ponha a rolagem no Grid sem `Grid.Row`, com `x:Name`, e passe-a ao `CollapsingHeader`.
+  - O que passa por trás das abas é recortado na view nativa (`EdgeClip`), porque o fundo animado não deixa tampar com uma cor. O `Clip` do MAUI refaz a geometria a cada quadro da rolagem.
+  - O `OnNavigatedTo` ignora parâmetros repetidos: o Shell os entrega de novo quando uma modal fecha por cima da página.
+  - Não mova nem redimensione a própria rolagem enquanto ela rola: o toque treme.
 - **Responsivo pela largura, não pelo aparelho:**
   - `Lib/Theming/Adaptive.cs` define as faixas: compacta (até 600 px), média (até 1000 px) e expandida. O App atualiza a faixa quando a janela muda de tamanho.
   - No XAML, use `{adaptive:OnWidth Compact=..., Default=...}`, que muda ao vivo. Não use `OnIdiom`.
@@ -115,7 +120,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Extrair o máximo de cada componente** (pedido do dono em 22/12/2026): antes de desenhar, levante tudo o que o controle, a API do sistema ou a biblioteca oferece. Cada recurso que vale a pena vira um exemplo com título no preview, à vista, e não escondido num menu. O que ficar de fora vai para as limitações, com o motivo.
 - **Evitar** o padrão "pill + título enorme + CTA + cards de estatística", que o dono achou com cara de IA.
 - **Referências visuais:** Mobbin, ScreensDesign, Appshots, Loadmore, o estilo de vidro da Apple e apps populares de Android e iOS. **Não usar o Grial UI Kit** (é pago e foi descartado).
-- **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement e Markdig (BSD-2-Clause).
+- **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement, CommunityToolkit.Maui.Camera e Markdig (BSD-2-Clause).
 
 ## Armadilhas já encontradas
 
@@ -181,6 +186,18 @@ tests/ComponentVault.Tests xUnit v3.
 - **Debug no emulador:** só o `-t:Install` leva o código novo. O `build` sem ele deixa o `*-Signed.apk` antigo na pasta.
 - **Lista de cartões pesados:** o `BindableLayout` monta tudo de uma vez e trava a tela. Use `controls:ProgressiveStack` (`App/Controls`), que monta um por vez.
 - **Duas propriedades que redesenham o mesmo controle** dobram o tempo de abrir: era o caso de `Tokens` e `FallbackText` no `CodeView`.
+
+### Encontradas na câmera (23/12/2026)
+
+- **`CameraView`** (`CommunityToolkit.Maui.Camera` 7, o último com .NET 10): liga a câmera assim que entra na tela e não pede permissão. Crie o controle só depois da permissão, num `DataTemplate` ou no código, e ao sair chame `StopCameraPreview` e `Handler.DisconnectHandler()`. Confira se desligou com `adb shell dumpsys media.camera` ("Active Camera Clients").
+- **Enquadramento:** o padrão deixa faixas em volta e, no Android, usa `SurfaceView`, que ignora canto arredondado. O `FillCameraFrame` (`VaultHostingExtensions`) troca para `TextureView` e preenche a moldura.
+- **A foto vem deitada,** com uma anotação de como virar, e a selfie não vem espelhada. O `PhotoLab.DevelopAsync` desvira, corta no que estava na moldura e espelha. O evento `MediaCaptured` chega fora da thread da tela.
+- **O vídeo sempre tem som:** sem `RECORD_AUDIO`, a gravação falha.
+- **A orientação da foto vem do sensor,** não da tela. No emulador, gire com `adb emu rotate`; o `user_rotation` gira só a tela, e a foto sai em pé.
+- **Câmera traseira do emulador** (cena virtual): sem flash nem zoom. Para testar os dois, troque para a da frente.
+- **Webcam no Windows:** demorou de 1,7 a 6,5 s para ligar. Depois de meio segundo, a `CameraPage` mostra "Ligando a câmera…". Ela não informa os tamanhos de captura (lista vazia).
+- **Foto grande numa coluna `*`** alargava a coluna e empurrava os botões para fora no Windows: na revisão, as larguras são calculadas (veja `CameraPage.Review.cs`, `Arrange`).
+- **Comando assíncrono que demora** (`[RelayCommand]`): enquanto roda, o botão fica desabilitado. Se um novo toque deve valer, use `AllowConcurrentExecutions = true` (veja `CopySnippetAsync`).
 
 ### Gerais
 

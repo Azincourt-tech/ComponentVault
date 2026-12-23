@@ -60,6 +60,7 @@ public static class VaultHostingExtensions
         });
 
         RemoveNativeChrome();
+        FillCameraFrame();
         return builder;
     }
 
@@ -96,6 +97,19 @@ public static class VaultHostingExtensions
             return null;
         }
     }
+
+    // A câmera do Toolkit vem com faixas em volta (FitCenter). Aqui ela preenche a moldura. No Android usa
+    // TextureView: o SurfaceView padrão fica atrás da janela e não respeita cantos arredondados.
+    private static void FillCameraFrame() =>
+        CommunityToolkit.Maui.Core.Handlers.CameraViewHandler.PropertyMapper.AppendToMapping("VaultFill", (handler, _) =>
+        {
+#if ANDROID
+            if (AndroidX.Camera.View.PreviewView.ImplementationMode.Compatible is { } compatible) handler.PlatformView.SetImplementationMode(compatible);
+            if (AndroidX.Camera.View.PreviewView.ScaleType.FillCenter is { } fill) handler.PlatformView.SetScaleType(fill);
+#elif WINDOWS
+            if (handler.PlatformView is Microsoft.UI.Xaml.Controls.MediaPlayerElement player) player.Stretch = Microsoft.UI.Xaml.Media.Stretch.UniformToFill;
+#endif
+        });
 
     // Só afeta os controles Borderless*: os nativos continuam crus (é o que a variante Base mostra).
     private static void RemoveNativeChrome()

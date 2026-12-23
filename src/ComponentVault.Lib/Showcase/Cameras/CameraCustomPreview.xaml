@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.Cameras.CameraCustomPreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <!-- snippet:camera.custom -->
+        <!-- A mesma tela de câmera, com opções diferentes para cada uso. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Text="{OnPlatform WinUI='Clique para abrir a câmera', Default='Toque para abrir a câmera'}" Style="{StaticResource FieldLabel}" />
+            <Border Style="{StaticResource Card}" Padding="0">
+                <VerticalStackLayout x:Name="Uses" />
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout x:Name="Captures" Spacing="12" IsVisible="False">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Suas capturas" Style="{StaticResource FieldLabel}" />
+                <Label x:Name="CountLabel" Grid.Column="1" Style="{StaticResource Caption}" />
+            </Grid>
+            <Grid x:Name="Shots" ColumnDefinitions="*,*,*" ColumnSpacing="8" RowSpacing="8" SizeChanged="OnShotsSizeChanged" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="Salvar na galeria" Style="{StaticResource PrimaryButton}" Clicked="OnSaveClicked" />
+                <Button Grid.Column="1" Text="Compartilhar" Style="{StaticResource SecondaryButton}" Clicked="OnShareClicked" />
+            </Grid>
+            <Button Text="Apagar as capturas" Style="{StaticResource TertiaryButton}" HorizontalOptions="Start" Clicked="OnClearClicked" />
+        </VerticalStackLayout>
+        <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="Nada sai do aparelho: as capturas ficam numa pasta temporária do app." />
+        <!-- /snippet:camera.custom -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="CameraPage: a imagem ao vivo vem do CameraView do Toolkit, e todo o resto é desenhado aqui. O que aparece na moldura é exatamente o que fica guardado: a foto é cortada, desvirada e regravada sem os dados escondidos, como o local." />
+
+    </VerticalStackLayout>
+
+</ContentView>

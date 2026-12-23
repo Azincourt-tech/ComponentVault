@@ -12,6 +12,7 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
     private readonly ComponentDetailViewModel _viewModel;
     private readonly SlidingIndicator _tabIndicator;
     private readonly SlidingIndicator _tierIndicator;
+    private readonly CollapsingHeader _header;
 
     public ComponentDetailPage(ComponentDetailViewModel viewModel)
     {
@@ -32,6 +33,7 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
             TierScroller.Reveal(SelectedTierView());
         };
 
+        _header = new CollapsingHeader(HeaderStack, Header, NavRows, CompactTitle, HeaderShield, PreviewScroll, CompareScroll, DocsScroll, CodeScroll);
         viewModel.PropertyChanged += OnViewModelChanged;
 
         // Ícone e título saem da linha tocada no catálogo (ou nos recentes da Home).
@@ -46,7 +48,7 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         SizeChanged += (_, _) => ApplyHeight();
     }
 
-    // Tela baixa (celular deitado, janela achatada): o cabeçalho é fixo e, inteiro, deixava uns 30px
+    // Tela baixa (celular deitado, janela achatada): antes de rolar, o cabeçalho inteiro deixava uns 30px
     // para o componente. Sai o resumo, o espaço encolhe e, se houver largura, níveis e abas dividem
     // a mesma linha. No Apresentar, a dica sai e o palco perde a margem.
     private const double ShortHeight = 520;
@@ -201,6 +203,7 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         {
             _tierIndicator.SlideTo(SelectedTierView());
             TierScroller.Reveal(SelectedTierView());
+            _header.Restart();
         }
         else if (e.PropertyName == nameof(ComponentDetailViewModel.IsPresentationMode))
         {

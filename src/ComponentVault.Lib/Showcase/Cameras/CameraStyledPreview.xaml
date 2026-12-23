@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
+             x:Class="ComponentVault.Lib.Showcase.Cameras.CameraStyledPreview">
+
+    <VerticalStackLayout Spacing="24">
+
+        <!-- snippet:camera.styled -->
+        <!-- O mesmo MediaPicker, em três lugares onde ele costuma aparecer num app. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Text="Foto do perfil" Style="{StaticResource FieldLabel}" />
+            <Border Style="{StaticResource Card}" Padding="18">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                    <Grid WidthRequest="84" HeightRequest="84" theming:Motion.Press="True" SemanticProperties.Description="Trocar a foto do perfil">
+                        <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnAvatarTapped" /></Grid.GestureRecognizers>
+                        <Border StrokeThickness="0" StrokeShape="RoundRectangle 42" BackgroundColor="{DynamicResource SurfaceAlt}">
+                            <Grid>
+                                <Label Text="NA" FontFamily="{StaticResource FontSemiBold}" FontSize="26" TextColor="{DynamicResource InkSecondary}"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                                <Image x:Name="AvatarImage" Aspect="AspectFill" />
+                            </Grid>
+                        </Border>
+                        <Border WidthRequest="32" HeightRequest="32" StrokeThickness="2" Stroke="{DynamicResource SurfaceOpaque}" StrokeShape="RoundRectangle 16"
+                                Padding="0" BackgroundColor="{StaticResource Accent}" HorizontalOptions="End" VerticalOptions="End">
+                            <mic:MauiIcon Icon="{mi:Fluent Icon=Camera24}" IconSize="16" IconColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label Text="Nina Andrade" Style="{StaticResource CardTitle}" />
+                        <Label x:Name="AvatarLabel" Text="{OnPlatform WinUI='Clique na foto para trocar', Default='Toque na foto para trocar'}" Style="{StaticResource BodySmall}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Fotos do anúncio" Style="{StaticResource FieldLabel}" />
+                <Label x:Name="PhotosLabel" Grid.Column="1" Text="0 de 6" Style="{StaticResource Caption}" />
+            </Grid>
+            <Grid x:Name="Photos" ColumnDefinitions="*,*,*" ColumnSpacing="8" RowSpacing="8" SizeChanged="OnPhotosSizeChanged" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Text="Foto mais leve para enviar" Style="{StaticResource FieldLabel}" />
+            <segmented:SegmentedControl x:Name="QualityPicker" />
+            <Button Text="Escolher uma foto" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" Clicked="OnCompareClicked" />
+            <Border x:Name="CompareCard" Style="{StaticResource Card}" Padding="14" IsVisible="False">
+                <Grid ColumnDefinitions="72,*" ColumnSpacing="14">
+                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 12" HeightRequest="72"><Image x:Name="CompareImage" Aspect="AspectFill" /></Border>
+                    <Label x:Name="CompareLabel" Grid.Column="1" Style="{StaticResource Body}" LineHeight="1.3" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:camera.styled -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O MediaPicker também reduz o tamanho e a qualidade, desvira a foto pelo registro da câmera e limita quantas a pessoa escolhe. O resto é o design system em volta: o avatar com o botão da câmera, a grade com vagas e o X em cada foto." />
+
+    </VerticalStackLayout>
+
+</ContentView>

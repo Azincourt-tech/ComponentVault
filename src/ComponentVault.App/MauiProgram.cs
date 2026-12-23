@@ -37,6 +37,8 @@ public static class MauiProgram
             // padrão fica atrás da janela e não aparecia dentro das molduras arredondadas (via-se o fundo).
             .UseMauiCommunityToolkitMediaElement(false, options =>
                 options.SetDefaultAndroidViewType(CommunityToolkit.Maui.Core.AndroidViewType.TextureView))
+            // Câmera ao vivo (CameraView). Não abre nada aqui: só registra o controle.
+            .UseMauiCommunityToolkitCamera()
             .UseVaultDesignSystem();
 
 #if ANDROID

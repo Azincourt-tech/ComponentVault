@@ -887,5 +887,127 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "camera",
+            Name = "Câmera",
+            Icon = "Camera24",
+            Category = ComponentCategory.Display,
+            Summary = "Foto e vídeo com a câmera do sistema ou com uma tela própria, com guias, filtros e revisão.",
+            Tags = ["câmera", "foto", "vídeo", "selfie", "perfil", "documento", "vistoria", "carimbo", "filtro", "zoom", "flash", "galeria", "mediapicker", "cameraview"],
+            AddedOn = new DateOnly(2026, 12, 23),
+            Docs = new ComponentDocs
+            {
+                Overview = "Há dois caminhos. O MediaPicker, do próprio MAUI, abre o app de câmera do aparelho e devolve o arquivo: é o Base, e o Estilizado põe o design system em volta dele. O CameraView, do CommunityToolkit, mostra a imagem ao vivo dentro do app: o nível de biblioteca mostra cada comando dele, e o Custom faz com ele uma tela de câmera completa.",
+                Properties =
+                [
+                    new("CameraPage.OpenAsync(navegação, opções)", "Abre a câmera em tela cheia e devolve as capturas; lista vazia quando a pessoa desiste."),
+                    new("CameraOptions", "Photo e Video, Front, Guide (Document ou Portrait), MaxShots, MaxVideo, Stamp e Hint."),
+                    new("CameraShot", "O arquivo, o tamanho e a duração. SaveToGalleryAsync copia para a galeria."),
+                    new("PhotoLab.DevelopAsync / FinishAsync", "Desvira, corta, espelha, aplica filtro, giro e carimbo, fora da tela."),
+                    new("CameraDevice.RequestAsync(som)", "Pede a câmera e, só para vídeo, o microfone."),
+                    new("CameraDevice.FocusAsync / SetExposureAsync", "Foco no ponto tocado e claridade (Android)."),
+                    new("MediaPickerOptions", "MaximumWidth, CompressionQuality, RotateImage, PreserveMetaData e SelectionLimit."),
+                    new("CameraView (Toolkit)", "SelectedCamera, ZoomFactor, CameraFlashMode, IsTorchOn, ImageCaptureResolution e SetExtensionMode."),
+                ],
+                UseCases =
+                [
+                    "Foto do perfil, com guia e recorte prontos.",
+                    "Documento ou cartão enviado num cadastro.",
+                    "Vistoria e entrega, com data e hora gravadas na foto.",
+                    "Anúncio com várias fotos seguidas.",
+                    "Vídeo curto com limite de tempo.",
+                ],
+                Limitations =
+                [
+                    "O CameraView sempre grava vídeo com som: sem o microfone liberado, não há vídeo.",
+                    "O vídeo sai no enquadramento da câmera, que pode ser um pouco diferente do que a tela mostra, e sem filtro nem carimbo.",
+                    "Foco no toque, claridade e modos do fabricante só existem no Android; no Windows, o Toolkit não dá acesso a eles.",
+                    "O recorte do documento é pela moldura: não há detecção automática das bordas nem correção de perspectiva.",
+                    "O carimbo usa o relógio do aparelho, que a pessoa pode mudar: não serve de prova.",
+                    "Não há pausa na gravação, câmera lenta, foto em RAW nem botão de volume como disparador.",
+                    "Salvar direto na galeria, sem perguntar, só a partir do Android 10; antes disso e no Windows, abre o \"salvar como\".",
+                    "Pacote CommunityToolkit.Maui.Camera 7: o último com .NET 10.",
+                ],
+            },
+            Variants =
+            [
+                Base("camera.base", "MediaPicker: a câmera e a galeria do sistema.",
+                    "Abre outro app, e a tela dele não muda.") with
+                {
+                    Snippets = [Xaml("Uso", "camera.base"), CSharp("Abrir e ler o arquivo (Previews.cs)", "camera.base.code")],
+                },
+                new()
+                {
+                    Id = "camera.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "O mesmo MediaPicker em três usos: foto do perfil, fotos de um anúncio e foto reduzida para enviar.",
+                    Highlights =
+                    [
+                        "Uma pergunta só, câmera ou galeria, e \"Remover foto\" quando já existe uma.",
+                        "Grade com vagas: o limite do seletor acompanha quantas ainda cabem.",
+                        "Reduzir, comprimir, desvirar e tirar o local da foto são opções do próprio MediaPicker.",
+                        "Sem permissão, leva aos ajustes; sem câmera, oferece a galeria.",
+                    ],
+                    Snippets = [Xaml("Uso", "camera.styled"), CSharp("Opções e escolha (Previews.cs)", "camera.styled.code")],
+                },
+                new()
+                {
+                    Id = "camera.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    PackageId = "CommunityToolkit.Maui.Camera",
+                    Summary = "Tela de câmera completa sobre o CameraView, com seis usos prontos.",
+                    Highlights =
+                    [
+                        "Zoom por pinça e por atalhos, foco no toque com ajuste de claridade, flash e lanterna.",
+                        "Temporizador de 3 ou 10 s, grade com nível que acende quando o aparelho está reto e três proporções.",
+                        "Guias de documento e de rosto: a foto já sai cortada nelas.",
+                        "Revisão com sete filtros, vistos na própria foto, e giro.",
+                        "Vídeo com limite: o anel do disparador mostra quanto falta.",
+                        "Selfie sem flash usa a tela branca como luz e sai espelhada, como a pessoa se viu.",
+                        "A foto é regravada sem os dados escondidos, como o local.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "camera.custom"),
+                        CSharp("Os seis usos (Previews.cs)", "camera.custom.code"),
+                        CSharp("Tela da câmera (CameraPage.cs)", "control.camerapage"),
+                        CSharp("Revisão (CameraPage.Review.cs)", "control.camerareview"),
+                        CSharp("Grade, nível e guias (CameraOverlay.cs)", "control.cameraoverlay"),
+                        CSharp("Disparador (ShutterButton.cs)", "control.shutter"),
+                        CSharp("Corte, filtros e carimbo (PhotoLab.cs)", "control.photolab"),
+                        CSharp("Contas do enquadramento (PhotoFrames.cs)", "control.photoframes"),
+                        CSharp("Permissão, foco e modos (CameraDevice.cs)", "control.cameradevice"),
+                        CSharp("Arquivo e galeria (CameraShot.cs)", "control.camerashot"),
+                    ],
+                },
+                new()
+                {
+                    Id = "camera.toolkit",
+                    Title = "CommunityToolkit",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "CommunityToolkit.Maui.Camera",
+                    Summary = "O CameraView com cada propriedade à vista: câmera, zoom, flash, lanterna, tamanho e modos.",
+                    Highlights =
+                    [
+                        "Imagem ao vivo dentro da página, com o canto arredondado.",
+                        "Cada câmera informa os próprios limites de zoom, flash e tamanhos.",
+                        "Comandos prontos para ligar a um botão no XAML.",
+                        "Noite, retrato e HDR, quando o fabricante oferece a outros apps.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("CameraView", "camera.toolkit.view"),
+                        Xaml("Controles", "camera.toolkit"),
+                        CSharp("Ligação (Previews.cs)", "camera.toolkit.code"),
+                    ],
+                },
+            ],
+        },
     ];
 }

@@ -112,6 +112,20 @@ Primeira execução no Android (emulador Pixel 7, API 36). As 128 variantes abri
 - **Falta conferir:** o som da leitura em voz alta e, no Windows, os cliques e o "salvar como" à mão.
 - **Documento muito longo:** o leitor não recicla os blocos que saem da tela. Com mais de mil montados, girar o aparelho engasga uns 4 s no Release (emulador), e a busca de um termo do fim leva uns 15 s. O próximo passo seria uma lista virtualizada (`CollectionView`).
 
+## Feito em 23/12/2026: câmera e cabeçalho do Detalhe
+
+- **Câmera,** com os quatro níveis.
+  - **Base:** foto e vídeo pela câmera do sistema (`MediaPicker`).
+  - **Estilizado:** foto do perfil, galeria de anúncio com até seis fotos e foto reduzida para envio.
+  - **Custom:** `CameraPage` em tela cheia, com seis usos prontos: foto ou vídeo, documento já cortado, foto do perfil, várias de uma vez, vistoria com carimbo e vídeo curto. Tem zoom, foco no toque, claridade, flash, temporizador, grade com nível, três proporções e revisão com filtros e giro.
+  - **Biblioteca:** o `CameraView` do Toolkit.
+  - Conferido no emulador (Debug, e a foto também no Release) e com a webcam no Windows (Debug): ligar, foto, vídeo e revisão. O Release do Windows só foi compilado.
+  - **Falta conferir:** num aparelho de verdade, o flash, a lanterna e o som do vídeo; e o modo Apresentar da câmera. Na primeira rodada com a webcam, a tela da câmera não apareceu por cima da página. Não se repetiu nas seguintes, e a causa não foi encontrada.
+- **Cabeçalho que se recolhe ao rolar,** em todos os componentes e nas quatro abas (`App/Controls/CollapsingHeader.cs`). No celular em pé, a parte fixa caiu de 41% para 26% da tela. O voltar fica, com o nome do componente ao lado.
+- **Fechar uma tela cheia não desfaz mais o nível e a aba:** o Shell entrega os parâmetros do link de novo, e a página recomeçava.
+- **Copiar da aba Código:** o botão ficava parado por 2 s depois de cada cópia.
+- **Recentes da Home:** o "Novo" cobria a contagem de níveis nos nomes longos.
+
 ## 1. Verificação pendente
 
 ### Mobile (prioridade)
@@ -119,7 +133,8 @@ Primeira execução no Android (emulador Pixel 7, API 36). As 128 variantes abri
 - [ ] **Aparelho físico.** O emulador usa uma GPU traduzida, e o tempo de quadro (~23 ms) não mudou com as otimizações. Medir fluidez e bateria num Android de verdade, de preferência modesto. Conferir também os gestos com o dedo de verdade: no emulador eles foram simulados (`adb shell input swipe`).
 - [x] ~~Gestos com o dedo~~ (18/12/2026, no emulador).
 - [x] ~~Abertura em 3 s~~ (21/12/2026): medida por etapa no Release. As bibliotecas somam uns 30 ms. Pesavam a fonte do SkiaSharp (165 ms, agora carregada em segundo plano) e o JIT do app e das bibliotecas na montagem da Home. Com AOT completo no Release do Android, a abertura caiu de 3,0–3,1 s para 2,2 s no emulador, com APK de 38 MB (antes 27). O que sobra é a montagem da Home e do Shell (~1,1 s): o próximo passo seria adiar o que fica abaixo da dobra.
-- [x] ~~Fonte grande do sistema e celular deitado~~ (18/12/2026). Deitado, o Detalhe ainda é apertado: um layout próprio (níveis numa coluna ao lado) seria o próximo passo.
+- [x] ~~Fonte grande do sistema e celular deitado~~ (18/12/2026). Deitado, o Detalhe deixou de ser apertado ao rolar, com o cabeçalho que se recolhe (23/12/2026).
+- [ ] **Abertura voltou a passar de 3 s** no Release (emulador, 23/12/2026): mediana de 3,7 s com a câmera e 3,4 s no commit anterior (`b510020`), dez aberturas de cada, com muita variação. A câmera não explica a diferença para os 2,2 s de 21/12. Medir num aparelho de verdade ou com o emulador recém-criado; se continuar, comparar com a versão de 21/12.
 - [x] ~~Teclado sobre os campos~~ (18/12/2026).
 - [x] ~~Modo Apresentar: deslizar sobre componente alto~~ (18/12/2026).
 - [x] ~~Popup do Syncfusion com vão~~ (21/12/2026).
@@ -187,6 +202,7 @@ Pedido do dono em 27/11/2026: se mais de uma lib tem o componente, cada uma ganh
 | Plugin.Maui.Calendar 3.3.0 | MIT | sim | **Entra** (calendário). |
 | Microcharts.Maui 2.0.0.3 | MIT | sim (TFM `net10.0`) | **Entra** (gráficos). Conferir no Windows. |
 | CommunityToolkit.Maui.MediaElement 11.0.0 | MIT | sim | **No projeto** (players). A 12 já é .NET 11. |
+| CommunityToolkit.Maui.Camera 7.0.0 | MIT | sim | **No projeto** (câmera). A 8 já é .NET 11. |
 | UraniumUI, CommunityToolkit.Maui, Sharpnado.Tabs, LiveCharts, MauiIcons | MIT | sim | Já no projeto. |
 | Mopups, Maui.DataGrid, Plugin.Maui.Audio, SkiaSharp.Extended, Sharpnado.CollectionView, The49.BottomSheet | MIT | não | **Fora:** param no .NET 7, 8 ou 9. |
 | HorusStudio MaterialDesignControls | MIT | sem Windows | Fora. |
@@ -233,6 +249,7 @@ Pedido do dono em 27/11/2026: se mais de uma lib tem o componente, cada uma ganh
 | Envio de arquivos | ✓ | ✓ | ✓ `UploadQueue` | |
 | Player de vídeo | ✓ | ✓ | ✓ três origens | |
 | Player de áudio | ✓ | ✓ | ✓ `WaveformView` | |
+| Câmera | ✓ | ✓ | ✓ `CameraPage` | ✓ Toolkit `CameraView` |
 
 Lacunas que ficam de propósito: Chart, Segmented, Skeleton, Tabs, Toast e Assinatura não têm Base porque o MAUI não tem esses controles (o Estilizado já mostra a montagem com controles nativos). O Skeleton não tem Estilizado porque o Custom já é feito só com `Border` e pulso de opacidade. Rating e OTP não têm Estilizado: o Base mostra o limite, e o Custom resolve.
 
@@ -257,6 +274,17 @@ Candidatos, priorizando os que mais aparecem nos apps de referência (Mobbin, Sc
 - [x] ~~Tooltip e menu de contexto~~ (21/12/2026): Base, Estilizado e Custom (tour guiado).
 - [x] ~~Seletor de cor~~ (21/12/2026): Base, Estilizado e Custom.
 
+### CommunityToolkit: o que falta mostrar
+
+Levantamento de 23/12/2026. O app usa o básico do MVVM Toolkit (propriedades e comandos gerados) e, do Toolkit do MAUI, as views prontas. Falta mostrar, nesta ordem:
+
+- [ ] **Formulário completo**: máscara de CPF e telefone (`MaskedBehavior`), validação ao digitar (`ObservableValidator`, `NotifyDataErrorInfo` e os `ValidationBehavior`), botão que só habilita quando tudo está certo (`CanExecute` e `NotifyCanExecuteChangedFor`) e envio com cancelar (`IncludeCancelCommand`).
+- [ ] **Estados de tela** (`StateContainer`): carregando, vazio, erro e pronto.
+- [ ] **Toque e layouts**: `TouchBehavior`, `DockLayout` e `UniformItemsLayout`.
+- [ ] **Fala para texto** (`SpeechToText`), como campo de busca por voz.
+
+Nas telas do próprio app entra só o que resolve algo: o catálogo não precisa de `Messenger`, por exemplo. O Snackbar fica de fora porque no Windows vira notificação do sistema (ADR-007).
+
 ### Mídia e documentos
 
 - [x] ~~Player de vídeo~~ (21/12/2026). Fica de fora o que o `MediaElement` não tem: legendas, miniatura ao arrastar e picture-in-picture.
@@ -267,7 +295,8 @@ Candidatos, priorizando os que mais aparecem nos apps de referência (Mobbin, Sc
 - [x] ~~Galeria e lightbox~~ (21/12/2026).
 - [x] ~~Carrossel de mídia~~ (22/12/2026): Base, Estilizado e Custom (stories).
 - [x] ~~Seleção e envio de arquivos~~ (21/12/2026). Falta soltar arquivos de verdade no Windows, à mão (não dá para automatizar sem UI Automation).
-- [ ] **Câmera e leitor de código**: avaliar `CommunityToolkit.Maui.Camera` e ZXing.Net.Maui (gratuitos) para foto e QR code.
+- [x] ~~Câmera~~ (23/12/2026). Ficam de fora: pausa na gravação, câmera lenta, RAW, botão de volume como disparador e detecção das bordas do documento.
+- [ ] **Leitor de código** (QR e barras): avaliar ZXing.Net.Maui (gratuito) ou ler os quadros da própria imagem ao vivo da `CameraPage`, que já resolve permissão, foco e guia.
 
 ## 5. Design e movimento (direção "ousada")
 

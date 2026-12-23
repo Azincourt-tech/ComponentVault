@@ -62,12 +62,12 @@ A cor de cada nível é a mesma em todo o app: no seletor de nível, nos selos, 
 | **Entradas** | Entry, Editor, SearchBar, Stepper, Código OTP, Picker, DatePicker, Assinatura, Envio de arquivos |
 | **Seleção** | Switch, CheckBox, RadioButton, Slider, Segmented control, Rating, Seletor de cor |
 | **Feedback** | Progress, Skeleton, Alert, Toast, Empty state, Tooltip e menu |
-| **Exibição** | Badge, Avatar, Ícones, Timeline, Imagem, Galeria, Player de vídeo, Player de áudio, Carrossel de mídia, Visualizador de PDF, Visualizador de documentos |
+| **Exibição** | Badge, Avatar, Ícones, Timeline, Imagem, Galeria, Player de vídeo, Player de áudio, Carrossel de mídia, Visualizador de PDF, Visualizador de documentos, Câmera |
 | **Contêineres** | Glass, Card, Expander, List, Carousel |
 | **Navegação** | Tabs, Popup, Bottom sheet, Paginação |
 | **Dados** | Chart, Tabela |
 
-O que falta de mídia (câmera e leitor de código) está no [roadmap](ROADMAP.md#mídia-e-documentos).
+O que falta de mídia (leitor de código) está no [roadmap](ROADMAP.md#mídia-e-documentos).
 
 ## Design system
 
@@ -119,6 +119,7 @@ Só entram libs **100% livres** (MIT ou equivalente, sem cadastro nem chave) e c
 | [UraniumUI](https://github.com/enisn/UraniumUI) | MIT | Button, CheckBox, DatePicker, Entry, Picker, RadioButton, SearchBar, Tabs |
 | [CommunityToolkit.Maui](https://github.com/CommunityToolkit/Maui) | MIT | Avatar, Expander, Popup, Rating, Toast |
 | [CommunityToolkit.Maui.MediaElement](https://github.com/CommunityToolkit/Maui) | MIT | Players de vídeo e áudio |
+| [CommunityToolkit.Maui.Camera](https://github.com/CommunityToolkit/Maui) | MIT | Câmera (imagem ao vivo, foto e vídeo) |
 | [Sharpnado.Tabs](https://github.com/roubachof/Sharpnado.Tabs) | MIT | Tabs, Segmented |
 | [LiveCharts2](https://github.com/beto-rodriguez/LiveCharts2) | MIT | Chart |
 | [Microcharts](https://github.com/microcharts-dotnet/Microcharts) | MIT | Chart (minigráficos) |

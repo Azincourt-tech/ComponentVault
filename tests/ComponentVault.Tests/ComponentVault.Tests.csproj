@@ -20,6 +20,7 @@
 
   <!-- Leitores de documento da Lib, em C# puro: compilados aqui porque os testes não referenciam o MAUI. -->
   <ItemGroup>
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Cameras\PhotoFrames.cs" LinkBase="Cameras" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\DocBlocks.cs" LinkBase="Documents" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\MarkdownReader.cs" LinkBase="Documents" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\WordReader.cs" LinkBase="Documents" />

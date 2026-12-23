@@ -101,8 +101,16 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
         ? string.Empty
         : $"{IndexOf(SelectedVariant) + 1} de {Variants.Count}";
 
+    private string? _link;
+
     public void OnNavigatedTo(IReadOnlyDictionary<string, object> parameters)
     {
+        // O Shell entrega os mesmos parâmetros de novo quando uma página modal fecha por cima desta: refazer
+        // tudo desmontava o preview e desfazia o nível e a aba que a pessoa escolheu.
+        var link = string.Join("&", parameters.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => $"{p.Key}={p.Value}"));
+        if (link == _link) return;
+        _link = link;
+
         var id = parameters.TryGetValue(Routes.Params.ComponentId, out var value) ? value?.ToString() : null;
         var component = id is null ? null : _metadata.GetById(id);
         if (component is null)
@@ -183,7 +191,8 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
         return 0;
     }
 
-    [RelayCommand]
+    // O comando só termina quando o aviso some: sem isto, o botão ficaria bloqueado até lá.
+    [RelayCommand(AllowConcurrentExecutions = true)]
     private async Task CopySnippetAsync(CodeSnippetModel? snippet)
     {
         if (snippet is null || snippet.IsMissing) return;

@@ -38,19 +38,28 @@
                           IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}" />
 
         <!-- No celular o conteúdo rola por baixo da barra inferior; a folga no fim vem do Padding de cada aba. -->
-        <Grid Grid.Row="1" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}" RowDefinitions="Auto,*"
+        <Grid Grid.Row="1" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"
               IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}">
 
-        <!-- ===== Cabeçalho, níveis e abas (somem no modo apresentação) ===== -->
-        <VerticalStackLayout x:Name="HeaderStack" Padding="{adaptive:OnWidth Compact='20,12,20,0', Default='40,12,40,0'}" Spacing="18"
+        <!--
+          ===== Cabeçalho, níveis e abas (somem no modo apresentação) =====
+          Fica por cima das rolagens. Ao rolar, o ícone, o título e o resumo saem; o voltar, os níveis e as
+          abas ficam (CollapsingHeader no code-behind). O HeaderShield segura os toques nessa parte: sem ele, um
+          toque entre as abas acertaria o que está escondido atrás.
+        -->
+        <Grid x:Name="HeaderShield" ZIndex="1" VerticalOptions="Start" BackgroundColor="Transparent">
+            <Grid.GestureRecognizers><TapGestureRecognizer /></Grid.GestureRecognizers>
+        </Grid>
+        <VerticalStackLayout x:Name="HeaderStack" ZIndex="1" VerticalOptions="Start" BackgroundColor="Transparent"
+                             InputTransparent="True" CascadeInputTransparent="False" Padding="{adaptive:OnWidth Compact='20,12,20,0', Default='40,12,40,0'}" Spacing="18"
                              MaximumWidthRequest="{StaticResource ContentMaxWidth}"
                              IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}">
 
             <!--
               Celular: voltar no canto superior esquerdo, onde se espera, e Apresentar na mesma linha, à
-              direita. O cabeçalho é fixo: cada linha a menos é espaço para o componente.
+              direita. Esta linha fica ao rolar, e o nome do componente aparece nela quando o título sai.
             -->
-            <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,-4" IsVisible="{adaptive:OnWidth Compact=True, Default=False}">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Margin="0,4,0,-4" IsVisible="{adaptive:OnWidth Compact=True, Default=False}">
             <Border WidthRequest="40" HeightRequest="40" StrokeShape="RoundRectangle 20" StrokeThickness="1"
                     Stroke="{DynamicResource ChromeStroke}" BackgroundColor="{DynamicResource Chrome}"
                     HorizontalOptions="Start"
@@ -61,7 +70,10 @@
                 <mic:MauiIcon Icon="{x:Static fluent:FluentIcons.ChevronLeft24}" IconSize="18"
                               IconColor="{DynamicResource Ink}" HorizontalOptions="Center" VerticalOptions="Center" />
             </Border>
-                <Button Grid.Column="1" Text="Apresentar" Style="{StaticResource SecondaryButtonSmall}"
+                <Label x:Name="CompactTitle" Grid.Column="1" Text="{Binding Component.Name}" FontFamily="{StaticResource FontSemiBold}" FontSize="17"
+                       TextColor="{DynamicResource Ink}" LineBreakMode="TailTruncation" MaxLines="1" VerticalOptions="Center"
+                       Opacity="0" InputTransparent="True" AutomationProperties.IsInAccessibleTree="False" />
+                <Button Grid.Column="2" Text="Apresentar" Style="{StaticResource SecondaryButtonSmall}"
                         VerticalOptions="Center" Command="{Binding TogglePresentationCommand}"
                         SemanticProperties.Hint="Mostra só o componente, sem a interface ao redor" />
             </Grid>
@@ -203,7 +215,7 @@
         </VerticalStackLayout>
 
         <!-- ===== Preview (RF02) + decisões do nível ===== -->
-        <controls:GestureScrollView Grid.Row="1" IsVisible="{Binding IsPreviewTab}"
+        <controls:GestureScrollView x:Name="PreviewScroll" IsVisible="{Binding IsPreviewTab}"
                                     motion:Motion.Entrance="True" motion:Motion.Delay="340">
             <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,20,20,126', Default='40,28,40,48'}" Spacing="28"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
@@ -251,7 +263,7 @@
           percentual do FlexLayout não funciona no Windows. O espaço entre cards vem de Padding no
           item (o FlexLayout não conta Margin) e a margem negativa absorve o da última coluna.
         -->
-        <controls:GestureScrollView Grid.Row="1" IsVisible="{Binding IsCompareTab}">
+        <controls:GestureScrollView x:Name="CompareScroll" IsVisible="{Binding IsCompareTab}">
             <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,20,20,126', Default='40,28,40,48'}"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
             <FlexLayout x:Name="CompareFlex" Margin="0,0,-20,-20"
@@ -284,7 +296,7 @@
 
         <!-- ===== Docs (RF08) ===== -->
         <!-- Coluna do cabeçalho; dentro dela, o texto fica em 760px, a largura boa de leitura. -->
-        <ScrollView Grid.Row="1" IsVisible="{Binding IsDocsTab}">
+        <ScrollView x:Name="DocsScroll" IsVisible="{Binding IsDocsTab}">
             <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,24,20,126', Default='40,32,40,48'}"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
             <VerticalStackLayout Spacing="32" MaximumWidthRequest="760" HorizontalOptions="Start">
@@ -336,7 +348,7 @@
         </ScrollView>
 
         <!-- ===== Código (RF03) ===== -->
-        <ScrollView Grid.Row="1" IsVisible="{Binding IsCodeTab}">
+        <ScrollView x:Name="CodeScroll" IsVisible="{Binding IsCodeTab}">
             <controls:ProgressiveStack Padding="{adaptive:OnWidth Compact='20,24,20,126', Default='40,32,40,48'}" Spacing="20"
                                        MaximumWidthRequest="{StaticResource ContentMaxWidth}"
                                        ItemsSource="{Binding VisibleSnippets}">
@@ -372,7 +384,7 @@
         </ScrollView>
 
         <!-- Aviso de cópia: pílula em tinta, some sozinho em 2s (ADR-007) -->
-        <Border Grid.Row="1" Margin="16,0,16,28" Padding="18,12"
+        <Border ZIndex="2" Margin="16,0,16,28" Padding="18,12"
                 HorizontalOptions="Center" VerticalOptions="End"
                 StrokeThickness="0" StrokeShape="RoundRectangle 12"
                 BackgroundColor="{DynamicResource Ink}"

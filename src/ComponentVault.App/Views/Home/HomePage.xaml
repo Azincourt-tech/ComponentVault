@@ -120,20 +120,21 @@
                                                                       CommandParameter="{Binding .}" />
                                             </Grid.GestureRecognizers>
                                             <controls:ComponentThumb WidthRequest="40" HeightRequest="40" IconName="{Binding Icon}" controls:Hero.Key="thumb" />
+                                            <!-- Cada linha divide a largura por conta própria: o "Novo", mais curto que a contagem, deixa espaço para o nome -->
                                             <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                                                <HorizontalStackLayout Spacing="8">
-                                                    <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" controls:Hero.Key="title" />
-                                                    <Label Text="Novo" FontFamily="{StaticResource FontMedium}" FontSize="13"
-                                                           TextColor="{DynamicResource AccentText}"
-                                                           IsVisible="{Binding IsNew}" VerticalOptions="Center" />
-                                                </HorizontalStackLayout>
-                                                <Label Style="{StaticResource BodySmall}" Text="{Binding Summary}"
-                                                       MaxLines="1" LineBreakMode="TailTruncation" />
+                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                                    <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" MaxLines="1" LineBreakMode="TailTruncation"
+                                                           HorizontalOptions="Start" controls:Hero.Key="title" />
+                                                    <Label Grid.Column="1" Text="Novo" FontFamily="{StaticResource FontMedium}" FontSize="13" VerticalOptions="Center"
+                                                           TextColor="{DynamicResource AccentText}" IsVisible="{Binding IsNew}" />
+                                                </Grid>
+                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                                    <Label Style="{StaticResource BodySmall}" Text="{Binding Summary}"
+                                                           MaxLines="1" LineBreakMode="TailTruncation" />
+                                                    <Label Grid.Column="1" Style="{StaticResource Caption}" Text="{Binding VariantCountText}" VerticalOptions="Center" />
+                                                </Grid>
                                             </VerticalStackLayout>
-                                            <HorizontalStackLayout Grid.Column="2" Spacing="10" VerticalOptions="Center">
-                                                <Label Style="{StaticResource Caption}" Text="{Binding VariantCountText}" VerticalOptions="Center" />
-                                                <Label Style="{StaticResource Caption}" Text="›" FontSize="20" VerticalOptions="Center" />
-                                            </HorizontalStackLayout>
+                                            <Label Grid.Column="2" Style="{StaticResource Caption}" Text="›" FontSize="20" VerticalOptions="Center" />
                                         </Grid>
                                         <BoxView Style="{StaticResource Divider}" Margin="70,0,0,0" />
                                     </VerticalStackLayout>

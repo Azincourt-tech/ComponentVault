@@ -127,6 +127,22 @@ public class ComponentDetailViewModelTests
     }
 
     [Fact]
+    public void Receber_o_mesmo_link_de_novo_mantem_o_nivel_e_a_aba()
+    {
+        Open("button");
+        _vm.NextVariantCommand.Execute(null);
+        _vm.SelectTabCommand.Execute(DetailTab.Docs);
+        var chosen = _vm.SelectedVariant;
+
+        Open("button"); // o Shell repete a entrega quando uma tela cheia fecha
+
+        Assert.Same(chosen, _vm.SelectedVariant);
+        Assert.True(_vm.IsDocsTab);
+        Open("switch");
+        Assert.Equal("switch", _vm.Component!.Id);
+    }
+
+    [Fact]
     public void Abre_na_primeira_variante_e_na_aba_preview()
     {
         Open("button");
@@ -270,6 +286,26 @@ public class ComponentDetailViewModelTests
         _time.Advance(ComponentDetailViewModel.CopyFeedbackDuration);
         await copy;
 
+        Assert.False(_vm.HasCopyFeedback);
+    }
+
+    [Fact]
+    public async Task Copiar_de_novo_com_o_aviso_na_tela_funciona_e_reinicia_o_tempo()
+    {
+        Open("button");
+        var half = ComponentDetailViewModel.CopyFeedbackDuration / 2;
+        var snippet = _vm.SnippetModels[0];
+        var first = _vm.CopySnippetCommand.ExecuteAsync(snippet);
+        _time.Advance(half);
+
+        Assert.True(_vm.CopySnippetCommand.CanExecute(snippet));
+        var second = _vm.CopySnippetCommand.ExecuteAsync(snippet);
+        await first;
+        _time.Advance(half);
+        Assert.True(_vm.HasCopyFeedback);
+
+        _time.Advance(half);
+        await second;
         Assert.False(_vm.HasCopyFeedback);
     }
 

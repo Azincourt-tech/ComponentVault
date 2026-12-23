@@ -12,6 +12,8 @@
     <PackageVersion Include="CommunityToolkit.Maui" Version="16.0.0" />
     <!-- Players de vídeo e áudio. A 11 é a última com .NET 10 (a 12 já pede o .NET 11). MIT. -->
     <PackageVersion Include="CommunityToolkit.Maui.MediaElement" Version="11.0.0" />
+    <!-- Câmera ao vivo dentro do app (CameraView). A 7 é a última com .NET 10. MIT. -->
+    <PackageVersion Include="CommunityToolkit.Maui.Camera" Version="7.0.0" />
     <PackageVersion Include="UraniumUI.Material" Version="3.0.0" />
     <PackageVersion Include="AathifMahir.Maui.MauiIcons.Fluent" Version="6.0.0" />
     <PackageVersion Include="LiveChartsCore.SkiaSharpView.Maui" Version="2.2.0" />

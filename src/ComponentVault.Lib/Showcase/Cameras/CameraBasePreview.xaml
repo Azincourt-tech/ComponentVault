@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.Cameras.CameraBasePreview">
+
+    <VerticalStackLayout Spacing="20">
+
+        <!-- snippet:camera.base -->
+        <!-- O MediaPicker do MAUI abre o app de câmera do sistema e devolve o arquivo. -->
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Tirar uma foto" Style="{StaticResource FieldLabel}" />
+            <Button Text="Abrir a câmera" Clicked="OnPhotoClicked" />
+            <Image x:Name="PhotoImage" IsVisible="False" HeightRequest="220" Aspect="AspectFit" SemanticProperties.Description="A foto tirada" />
+            <Label x:Name="PhotoLabel" Text="Nenhuma foto" TextColor="{DynamicResource Ink}" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Gravar um vídeo" Style="{StaticResource FieldLabel}" />
+            <Button Text="Gravar" Clicked="OnVideoClicked" />
+            <Label x:Name="VideoLabel" Text="Nenhum vídeo" TextColor="{DynamicResource Ink}" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Escolher da galeria, até 5" Style="{StaticResource FieldLabel}" />
+            <Button Text="Escolher fotos" Clicked="OnPickClicked" />
+            <Label x:Name="PickLabel" Text="Nenhuma escolhida" TextColor="{DynamicResource Ink}" />
+        </VerticalStackLayout>
+        <!-- /snippet:camera.base -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="Quem tira a foto é o app de câmera do aparelho: ele traz tudo o que o fabricante fez, mas a pessoa sai do seu app, e não dá para mudar nada na tela dele. No Windows, abre a Câmera do sistema." />
+
+    </VerticalStackLayout>
+
+</ContentView>
