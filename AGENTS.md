@@ -121,6 +121,9 @@ tests/ComponentVault.Tests xUnit v3.
 - **Evitar** o padrão "pill + título enorme + CTA + cards de estatística", que o dono achou com cara de IA.
 - **Referências visuais:** Mobbin, ScreensDesign, Appshots, Loadmore, o estilo de vidro da Apple e apps populares de Android e iOS. **Não usar o Grial UI Kit** (é pago e foi descartado).
 - **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement, CommunityToolkit.Maui.Camera e Markdig (BSD-2-Clause).
+  - **Já avaliadas e fora** (NuGet, 27/11/2026): Mopups, Maui.DataGrid, Plugin.Maui.Audio, SkiaSharp.Extended, Sharpnado.CollectionView e The49.BottomSheet param no .NET 7, 8 ou 9; HorusStudio MaterialDesignControls não tem Windows; Plugin.Maui.SegmentedControl só tem Windows no .NET 11; Syncfusion paga, DevExpress e Telerik são comerciais. O MediaElement 12 e o Camera 8 já pedem .NET 11.
+- **Níveis de cada componente** (pedido do dono em 27/11/2026): cada biblioteca que tem o componente ganha a própria aba, e todo componente que dá para desenhar à mão ganha o Custom.
+  - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast e Assinatura não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10.
 
 ## Armadilhas já encontradas
 
@@ -280,4 +283,4 @@ Para uma revisão geral, capture todas as variantes no modo Apresentar e as pág
 
 ## Próximos passos
 
-Siga o [ROADMAP.md](ROADMAP.md). A prioridade agora é o mobile (seção "Mobile" em Verificação pendente); depois, os bugs conhecidos, os níveis, os componentes novos e a direção de movimento.
+Siga o [ROADMAP.md](ROADMAP.md). A prioridade agora é o mobile (seção "Mobile" em Verificação pendente); depois, os bugs conhecidos, os componentes novos e a direção de movimento. O ROADMAP só tem itens pendentes: ao terminar um, remova-o de lá e leve para este arquivo o que for armadilha ou decisão.

@@ -11,8 +11,8 @@
 [![Plataformas](https://img.shields.io/badge/plataformas-Android%20%7C%20Windows-370617)](#começando)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-03071E)](LICENSE)
 
-![Componentes](https://img.shields.io/badge/componentes-47-F48C06)
-![Variantes](https://img.shields.io/badge/variantes-170-FAA307)
+![Componentes](https://img.shields.io/badge/componentes-48-F48C06)
+![Variantes](https://img.shields.io/badge/variantes-174-FAA307)
 ![Temas](https://img.shields.io/badge/temas-Claro%20%C2%B7%20Escuro%20%C2%B7%20Vidro-FFBA08)
 ![Testes](https://img.shields.io/badge/testes-xUnit%20v3-6A040F)
 
@@ -188,7 +188,7 @@ No Windows, uma exceção não tratada é registrada em `%LOCALAPPDATA%\Componen
 ## Problemas conhecidos
 
 - **Windows com leitor de tela.** Com MAUI 10.0.130 e Windows App SDK 1.8 (WinUI 3.1.8), qualquer página com `ScrollView` derruba o app (access violation em `Microsoft.UI.Xaml.dll`) quando a UI Automation percorre a árvore, como faz o Narrador. Reproduz num app MAUI vazio com um `ScrollView` e um `Label`, inclusive com o Windows App SDK self-contained. É bug do framework; acompanhar as próximas versões do MAUI e do Windows App SDK.
-- **Android ainda não validado.** O build Android não coube no disco da máquina de desenvolvimento original. É o primeiro item do [roadmap](ROADMAP.md).
+- **Android só no emulador.** O app roda no Android desde 17/12/2026, mas ainda não foi conferido num aparelho físico. É o primeiro item do [roadmap](ROADMAP.md).
 
 ## Decisões (ADRs)
 
