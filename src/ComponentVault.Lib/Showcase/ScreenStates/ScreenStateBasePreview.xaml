@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:states="clr-namespace:ComponentVault.Lib.Showcase.ScreenStates"
+             x:Class="ComponentVault.Lib.Showcase.ScreenStates.ScreenStateBasePreview"
+             x:DataType="states:OrdersScreen">
+
+    <VerticalStackLayout Spacing="28">
+
+        <!-- snippet:screenstate.base -->
+        <!-- Cada bloco começa escondido, e um gatilho o mostra no estado dele. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Trocar com gatilhos (DataTrigger)" />
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Certo" Clicked="OnAsk" CommandParameter="{x:Static states:Reply.Ok}" />
+                <Button Text="Vazio" Clicked="OnAsk" CommandParameter="{x:Static states:Reply.Empty}" />
+                <Button Text="Erro" Clicked="OnAsk" CommandParameter="{x:Static states:Reply.Error}" />
+            </HorizontalStackLayout>
+            <Grid MinimumHeightRequest="110">
+                <ActivityIndicator IsVisible="False" HorizontalOptions="Center" VerticalOptions="Center">
+                    <ActivityIndicator.Triggers>
+                        <DataTrigger TargetType="ActivityIndicator" Binding="{Binding State}" Value="Loading">
+                            <Setter Property="IsVisible" Value="True" />
+                            <Setter Property="IsRunning" Value="True" />
+                        </DataTrigger>
+                    </ActivityIndicator.Triggers>
+                </ActivityIndicator>
+                <VerticalStackLayout IsVisible="False" Spacing="6" BindableLayout.ItemsSource="{Binding Items}">
+                    <VerticalStackLayout.Triggers>
+                        <DataTrigger TargetType="VerticalStackLayout" Binding="{Binding State}" Value="Ready">
+                            <Setter Property="IsVisible" Value="True" />
+                        </DataTrigger>
+                    </VerticalStackLayout.Triggers>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="states:Order"><Label Text="{Binding Title}" /></DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Label IsVisible="False" Text="Nenhum pedido." HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding State}" Value="Empty">
+                            <Setter Property="IsVisible" Value="True" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+                <VerticalStackLayout IsVisible="False" Spacing="6" HorizontalOptions="Center" VerticalOptions="Center">
+                    <VerticalStackLayout.Triggers>
+                        <DataTrigger TargetType="VerticalStackLayout" Binding="{Binding State}" Value="Failed">
+                            <Setter Property="IsVisible" Value="True" />
+                        </DataTrigger>
+                    </VerticalStackLayout.Triggers>
+                    <Label Text="Não deu para buscar." />
+                    <Button Text="Tentar de novo" Clicked="OnAsk" CommandParameter="{x:Static states:Reply.Ok}" />
+                </VerticalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Os estados ficam num lugar só, e cada um muda vários elementos pelo nome (TargetName). -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Trocar com VisualStateManager" />
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Busca" Clicked="OnVisualState" CommandParameter="Loading" />
+                <Button Text="Pronto" Clicked="OnVisualState" CommandParameter="Ready" />
+                <Button Text="Erro" Clicked="OnVisualState" CommandParameter="Failed" />
+            </HorizontalStackLayout>
+            <Grid x:Name="VisualArea" MinimumHeightRequest="60">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="Tela">
+                            <VisualState x:Name="Ready" />
+                            <VisualState x:Name="Loading">
+                                <VisualState.Setters>
+                                    <Setter TargetName="Spinner" Property="ActivityIndicator.IsRunning" Value="True" />
+                                    <Setter TargetName="Report" Property="Label.Opacity" Value="0.25" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Failed">
+                                <VisualState.Setters>
+                                    <Setter TargetName="Report" Property="Label.Text" Value="O relatório não veio. Tente mais tarde." />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+                <Label x:Name="Report" Text="Vendas de dezembro: 128 pedidos." VerticalOptions="Center" />
+                <ActivityIndicator x:Name="Spinner" HorizontalOptions="End" VerticalOptions="Center" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Puxar para atualizar, e o vazio da própria lista. No mouse não há "puxar": o botão faz o mesmo. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Lista com RefreshView e EmptyView" />
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Atualizar" Clicked="OnRefreshClicked" />
+                <Button x:Name="ClearButton" Text="Esvaziar" Clicked="OnClearClicked" />
+            </HorizontalStackLayout>
+            <RefreshView x:Name="Refresher" HeightRequest="170" Refreshing="OnRefreshing" fit:Drag.Axis="Vertical">
+                <CollectionView x:Name="Messages">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Padding="16" Spacing="4">
+                            <Label Text="Nenhuma mensagem." HorizontalTextAlignment="Center" />
+                            <Label Text="{OnPlatform WinUI='Clique em Atualizar para buscar de novo.', Default='Puxe para buscar de novo.'}" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="x:String"><Label Text="{Binding .}" Padding="4,10" /></DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </VerticalStackLayout>
+
+        <!-- Lista curta, sem rolagem própria: o BindableLayout também tem um vazio. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Lista curta com BindableLayout.EmptyView" />
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Convidar" Clicked="OnInvite" />
+                <Button Text="Tirar todos" Clicked="OnRemoveGuests" />
+            </HorizontalStackLayout>
+            <VerticalStackLayout x:Name="Guests" Spacing="6" BindableLayout.EmptyView="Ninguém foi convidado ainda.">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="x:String"><Label Text="{Binding .}" /></DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+        <!-- /snippet:screenstate.base -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O MAUI não tem um controle de estados: as peças estão prontas, mas a troca é seca, e cada tela decide sozinha quando mostrar o quê." />
+
+    </VerticalStackLayout>
+
+</ContentView>

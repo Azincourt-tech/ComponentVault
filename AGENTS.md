@@ -123,7 +123,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement, CommunityToolkit.Maui.Camera, Markdig (BSD-2-Clause), ZXing.Net (Apache-2.0) e ZXing.Net.Maui.Controls.
   - **Já avaliadas e fora** (NuGet, 27/11/2026): Mopups, Maui.DataGrid, Plugin.Maui.Audio, SkiaSharp.Extended, Sharpnado.CollectionView e The49.BottomSheet param no .NET 7, 8 ou 9; HorusStudio MaterialDesignControls não tem Windows; Plugin.Maui.SegmentedControl só tem Windows no .NET 11; Syncfusion paga, DevExpress e Telerik são comerciais. O MediaElement 12 e o Camera 8 já pedem .NET 11. BarcodeScanning.Native.Maui é MIT, mas no Android usa o ML Kit do Google, de código fechado e com termos próprios.
 - **Níveis de cada componente** (pedido do dono em 27/11/2026): cada biblioteca que tem o componente ganha a própria aba, e todo componente que dá para desenhar à mão ganha o Custom.
-  - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast e Assinatura não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10.
+  - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast e Assinatura não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10. Estados de tela não tem a aba da Syncfusion: ela não traz troca de estados, e o `SfShimmer` e o `SfPullToRefresh` já estão no Skeleton e na List.
 
 ## Armadilhas já encontradas
 
@@ -248,6 +248,22 @@ tests/ComponentVault.Tests xUnit v3.
   - Com `hw.keyboard = yes`, o Gboard mostra só uma barra flutuante, e nada é coberto. Para conferir o que o teclado esconde, use um emulador com `hw.keyboard = no`.
   - O `input text` do `adb` manda tudo em milissegundos: o `MaskedBehavior` com letras perde um caractere, o que não ocorre no ritmo de quem digita.
   - `input keyevent 66` faz o papel da tecla Próximo. Com `61` (Tab), a Syncfusion põe o foco fora do campo.
+
+### Encontradas nos estados de tela (23/12/2026)
+
+- **Quem faz o quê:** o `ScreenLoader<T>` decide o estado da tela, e o `states:ShowWhen` mostra um filho por estado (`ShowWhen.State` no layout, `ShowWhen.Is` em cada filho). Tela nova que busca dados usa os dois.
+  - Resposta em menos de 0,3 s não mostra esqueleto; o esqueleto que apareceu fica pelo menos 0,5 s; depois de 4 s, a tela avisa e deixa cancelar (`LoadTimes`).
+  - Com conteúdo na tela, atualizar não muda o estado: quem avisa são `IsRefreshing` e `RefreshFailed`.
+  - Vazio, filtro sem resultado, erro do servidor e sem rede são estados separados, cada um com o próprio texto e a própria saída.
+- **`ScreenLoader`, `AutoRetry`, `PagedList`, `ScreenSamples` e `StateFigures` não usam MAUI** e entram nos testes por `Compile Include` com link.
+- **`Measure(infinito)` num `Label` que está na tela** deixa o texto do Android montado numa linha só, e ele sai cortado na próxima vez que é redesenhado (apareceu ao trocar o tema). Chame `InvalidateMeasure()` depois (veja `AutoSkeleton.Lines`).
+- **Rótulo que nasce vazio, centralizado e escondido por `IsVisible`** não aparecia no Windows quando ganhava texto. Faça-o ocupar a área, com o texto centralizado, e esconda com `Opacity` (veja `RetryRing`).
+- **`StateContainer` do Toolkit:**
+  - Trocar o `CurrentState` durante uma animação lança `StateContainerException`: ligue o `CanStateChange` ao `CanExecute` dos botões.
+  - Todos os `StateViews` são criados junto com a tela. O que é pesado vai num `LazyView`.
+- **Letra grande em opções de largura igual:** o `SegmentedControl` limita o tamanho conforme o número de opções; sem isso, a palavra se partia no meio.
+- **Testar sem rede no emulador:** `adb shell svc wifi disable` e `adb shell svc data disable` (`enable` nos dois no fim).
+- **Cada chamada do `adb` leva mais de 1 s nesta máquina.** Para uma sequência de toques e capturas, ponha tudo num só `adb shell "..."` e traga as imagens com um `adb pull` no fim.
 
 ### Gerais
 

@@ -65,6 +65,8 @@ public class SegmentedControl : ContentView
         _labels.Clear();
 
         var items = Items ?? [];
+        // A largura é dividida por igual: a letra grande do sistema cresce até onde a palavra ainda cabe inteira.
+        var scale = Math.Min(LargeText.Scale, items.Count switch { < 3 => 2, 3 => 1.4, _ => 1.25 });
         foreach (var _ in items) _grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
 
         // O indicador vem primeiro para ficar atrás dos textos.
@@ -77,10 +79,12 @@ public class SegmentedControl : ContentView
             {
                 Text = items[i],
                 FontFamily = "JakartaMedium",
-                FontSize = 14,
+                FontSize = 14 * scale,
+                FontAutoScalingEnabled = false,
                 HorizontalTextAlignment = TextAlignment.Center,
                 VerticalTextAlignment = TextAlignment.Center,
-                Padding = new Thickness(12, 8),
+                // O texto fica no meio da coluna: com muitas opções, a folga dos lados só o faria quebrar.
+                Padding = new Thickness(items.Count > 4 || scale > 1.2 ? 2 : 12, 8),
                 MinimumHeightRequest = 36,
             };
             label.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => SelectedIndex = index) });

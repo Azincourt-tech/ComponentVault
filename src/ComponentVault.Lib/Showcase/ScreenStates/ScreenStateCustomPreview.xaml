@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             xmlns:fluent="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             xmlns:states="clr-namespace:ComponentVault.Lib.Showcase.ScreenStates"
+             x:Class="ComponentVault.Lib.Showcase.ScreenStates.ScreenStateCustomPreview"
+             x:DataType="states:ScreenStateCustomPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:screenstate.custom -->
+        <!-- Um traço só: o anel vira marca de pronto, bandeja, triângulo ou nuvem. O texto troca, e a altura acompanha. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="O desenho que vira outro" />
+            <segmented:SegmentedControl x:Name="SceneChoice" SelectionChanged="OnSceneChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Busca</x:String>
+                        <x:String>Pronto</x:String>
+                        <x:String>Vazio</x:String>
+                        <x:String>Erro</x:String>
+                        <x:String>Rede</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+            <Border Style="{StaticResource Card}" Padding="20,24">
+                <VerticalStackLayout Spacing="14">
+                    <states:StateScene State="{Binding Scene}" HorizontalOptions="Center" />
+                    <states:StateSwitcher State="{Binding Scene}">
+                        <states:StateCase When="Loading" Says="Enviando o Pix">
+                            <DataTemplate>
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Style="{StaticResource CardTitle}" HorizontalTextAlignment="Center" Text="Enviando R$ 80,00" />
+                                    <Label Style="{StaticResource BodySmall}" HorizontalTextAlignment="Center" Text="Costuma levar 2 segundos." />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </states:StateCase>
+                        <states:StateCase When="Ready" Says="Pix enviado">
+                            <DataTemplate>
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Style="{StaticResource CardTitle}" HorizontalTextAlignment="Center" Text="Pix enviado" />
+                                    <Label Style="{StaticResource BodySmall}" HorizontalTextAlignment="Center" Text="R$ 80,00 para Marina Costa, às 14:02." />
+                                    <Button Style="{StaticResource SecondaryButton}" Text="Ver o comprovante" HorizontalOptions="Center" Margin="0,10,0,0" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </states:StateCase>
+                        <states:StateCase When="Empty" Says="Nenhum contato salvo">
+                            <DataTemplate>
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Style="{StaticResource CardTitle}" HorizontalTextAlignment="Center" Text="Nenhum contato salvo" />
+                                    <Label Style="{StaticResource BodySmall}" HorizontalTextAlignment="Center" Text="Quem você pagar por Pix fica guardado aqui." />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </states:StateCase>
+                        <states:StateCase When="Failed" Says="O Pix não foi enviado">
+                            <DataTemplate>
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Style="{StaticResource CardTitle}" HorizontalTextAlignment="Center" Text="O Pix não foi enviado" />
+                                    <Label Style="{StaticResource BodySmall}" HorizontalTextAlignment="Center" Text="O banco de destino recusou. O dinheiro continua na sua conta." />
+                                    <Button Style="{StaticResource SecondaryButton}" Text="Tentar de novo" Clicked="OnSceneRetry" HorizontalOptions="Center" Margin="0,10,0,0" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </states:StateCase>
+                        <states:StateCase When="Offline" Says="Sem conexão">
+                            <DataTemplate>
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Style="{StaticResource CardTitle}" HorizontalTextAlignment="Center" Text="Sem conexão" />
+                                    <Label Style="{StaticResource BodySmall}" HorizontalTextAlignment="Center" Text="Nada foi enviado. Confira o Wi-Fi ou os dados móveis." />
+                                    <Button Style="{StaticResource SecondaryButton}" Text="Tentar de novo" Clicked="OnSceneRetry" HorizontalOptions="Center" Margin="0,10,0,0" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </states:StateCase>
+                    </states:StateSwitcher>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Nenhum osso foi desenhado à mão: o esqueleto mede o cartão de verdade. -->
+        <VerticalStackLayout Spacing="12">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Style="{StaticResource FieldLabel}" Text="Esqueleto tirado do próprio conteúdo" VerticalOptions="Center" />
+                <Button Grid.Column="1" Style="{StaticResource TertiaryButton}" Text="Repetir" Clicked="OnSkeletonReload" />
+            </Grid>
+            <Border Style="{StaticResource Card}" Padding="16">
+                <states:AutoSkeleton x:Name="Trip" IsLoading="{Binding IsTripLoading}">
+                    <VerticalStackLayout Spacing="14">
+                        <Border HeightRequest="112" StrokeThickness="0" StrokeShape="RoundRectangle 12" states:AutoSkeleton.IsBlock="True">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Offset="0" Color="#FAA307" />
+                                    <GradientStop Offset="0.55" Color="#DC2F02" />
+                                    <GradientStop Offset="1" Color="#6A040F" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Label Text="Lençóis Maranhenses" FontFamily="{StaticResource FontSemiBold}" FontSize="18" TextColor="White" Margin="16,12" VerticalOptions="End" />
+                        </Border>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <Border WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22" BackgroundColor="{DynamicResource AccentTint}" states:AutoSkeleton.IsBlock="True">
+                                <Label Text="MC" FontAutoScalingEnabled="False" FontFamily="{StaticResource FontSemiBold}" FontSize="14" TextColor="{DynamicResource AccentText}" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Style="{StaticResource Body}" LineHeight="1.2" FontFamily="{StaticResource FontMedium}" Text="Marina Costa" />
+                                <Label Style="{StaticResource BodySmall}" LineHeight="1.2" Text="Guia há 9 anos" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Style="{StaticResource CardTitle}" Text="R$ 640" VerticalOptions="Center" />
+                        </Grid>
+                        <Label Style="{StaticResource BodySmall}" Text="Três dias entre as lagoas, com saída de Barreirinhas. Inclui a jardineira, o almoço e a volta de barco pelo rio Preguiças." />
+                    </VerticalStackLayout>
+                </states:AutoSkeleton>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Sem rede, a tela não fica esperando um toque: conta o tempo e tenta sozinha. -->
+        <VerticalStackLayout x:Name="RetryArea" Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Sem rede, tenta sozinho" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <states:StateSwitcher x:Name="RetryCard">
+                    <states:StateCase When="Offline" Says="Sem conexão. Vou tentar de novo sozinho.">
+                        <DataTemplate x:DataType="states:AutoRetry">
+                            <VerticalStackLayout Spacing="12">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                                    <states:RetryRing Total="{Binding Total}" Seconds="{Binding Seconds}" IsTrying="{Binding IsTrying}" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                        <Label Style="{StaticResource CardTitle}" Text="Sem conexão" />
+                                        <Label Style="{StaticResource BodySmall}" Text="{Binding Message}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <Button Style="{StaticResource SecondaryButton}" Text="Tentar agora" Command="{Binding TryNowCommand}" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </states:StateCase>
+                    <states:StateCase When="Ready" Says="Conexão de volta">
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                <mi:MauiIcon Icon="{x:Static fluent:FluentIcons.CheckmarkCircle24}" IconSize="24" IconColor="{DynamicResource SuccessText}" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Style="{StaticResource Body}" LineHeight="1.2" Text="De volta. Tudo atualizado." VerticalOptions="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </states:StateCase>
+                </states:StateSwitcher>
+            </Border>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="44">
+                <Label Style="{StaticResource Body}" LineHeight="1.2" Text="Fingir que a rede caiu" VerticalOptions="Center" />
+                <Switch x:Name="NetDown" Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" VerticalOptions="Center" Toggled="OnNetToggled"
+                        SemanticProperties.Description="Fingir que a rede caiu" />
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:screenstate.custom -->
+
+    </VerticalStackLayout>
+
+</ContentView>

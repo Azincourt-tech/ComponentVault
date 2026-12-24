@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:layouts="clr-namespace:CommunityToolkit.Maui.Layouts;assembly=CommunityToolkit.Maui"
+             xmlns:views="clr-namespace:CommunityToolkit.Maui.Views;assembly=CommunityToolkit.Maui"
+             xmlns:fluent="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             xmlns:states="clr-namespace:ComponentVault.Lib.Showcase.ScreenStates"
+             x:Class="ComponentVault.Lib.Showcase.ScreenStates.ScreenStateToolkitPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:screenstate.toolkit -->
+        <!-- O conteúdo de sempre fica dentro do layout; os outros estados, em StateViews. Quem escolhe é um texto. -->
+        <VerticalStackLayout x:Name="Report" x:DataType="states:ReportScreen" Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="O estado vem do comando (CurrentState)" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <VerticalStackLayout MinimumHeightRequest="150" Spacing="4" layouts:StateContainer.CurrentState="{Binding CurrentState}">
+                    <layouts:StateContainer.StateViews>
+                        <VerticalStackLayout layouts:StateView.StateKey="Loading" Spacing="12" Padding="0,24">
+                            <ActivityIndicator Style="{StaticResource VaultActivityIndicator}" IsRunning="True" HorizontalOptions="Center" />
+                            <Label Style="{StaticResource BodySmall}" Text="Somando as vendas…" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                        <states:StateMessage layouts:StateView.StateKey="Failed" IsProblem="True" Icon="{x:Static fluent:FluentIcons.ErrorCircle24}"
+                                             Title="O relatório não veio" Text="O servidor falhou. Tente daqui a pouco." />
+                        <states:StateMessage layouts:StateView.StateKey="Stopped" Icon="{x:Static fluent:FluentIcons.Stop24}" Title="Busca cancelada" />
+                    </layouts:StateContainer.StateViews>
+                    <Label Style="{StaticResource BodySmall}" Text="Vendas de dezembro" />
+                    <Label Style="{StaticResource PageTitle}" Text="R$ 48.210" />
+                    <Label Style="{StaticResource BodySmall}" Text="128 pedidos, 12% a mais que em novembro." />
+                </VerticalStackLayout>
+            </Border>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Style="{StaticResource PrimaryButton}" Text="Buscar" Command="{Binding LoadCommand}" />
+                <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Text="Cancelar" Command="{Binding LoadCancelCommand}" />
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="44">
+                <Label Style="{StaticResource Body}" LineHeight="1.2" Text="Falhar na próxima busca" VerticalOptions="Center" />
+                <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="{Binding Fails}" VerticalOptions="Center"
+                        SemanticProperties.Description="Falhar na próxima busca" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Pelo código, a troca pode esmaecer. O CanStateChange desliga os botões até ela terminar: trocar no meio lança erro. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Troca com animação (ChangeStateWithAnimation)" />
+            <segmented:SegmentedControl x:Name="AnimationChoice">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Esmaecer</x:String>
+                        <x:String>Deslizar</x:String>
+                        <x:String>Crescer</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+            <Border Style="{StaticResource Card}" Padding="16">
+                <Grid x:Name="AnimatedArea" MinimumHeightRequest="130" IsClippedToBounds="True"
+                      layouts:StateContainer.CanStateChange="{Binding CanSwap, Mode=OneWayToSource}" x:DataType="states:ScreenStateToolkitPreview">
+                    <layouts:StateContainer.StateViews>
+                        <states:StateMessage layouts:StateView.StateKey="Empty" Icon="{x:Static fluent:FluentIcons.Box24}" Title="Nada por aqui" Text="A lista de desejos está vazia." />
+                        <states:StateMessage layouts:StateView.StateKey="Offline" Icon="{x:Static fluent:FluentIcons.WifiOff24}" Title="Sem conexão" Text="Confira o Wi-Fi ou os dados móveis." />
+                    </layouts:StateContainer.StateViews>
+                    <states:StateMessage Icon="{x:Static fluent:FluentIcons.CheckmarkCircle24}" Title="Tudo certo" Text="3 itens na lista de desejos." />
+                </Grid>
+            </Border>
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" fit:LargeText.Stack="True" x:DataType="states:ScreenStateToolkitPreview">
+                <Button Style="{StaticResource SecondaryButtonSmall}" Text="Pronto" Command="{Binding SwapCommand}" />
+                <Button Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Vazio" Command="{Binding SwapCommand}" CommandParameter="Empty" />
+                <Button Grid.Column="2" Style="{StaticResource SecondaryButtonSmall}" Text="Rede" Command="{Binding SwapCommand}" CommandParameter="Offline" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Todos os StateViews são criados junto com a tela. O LazyView adia o que é pesado até a primeira vez. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Montar só quando aparece (LazyView)" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <Grid x:Name="LazyArea" MinimumHeightRequest="120">
+                    <layouts:StateContainer.StateViews>
+                        <views:LazyView x:Name="Chart" x:TypeArguments="states:YearChart" layouts:StateView.StateKey="Chart" />
+                    </layouts:StateContainer.StateViews>
+                    <Label Style="{StaticResource BodySmall}" Text="O gráfico do ano tem 52 barras e ainda não existe." HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" fit:LargeText.Stack="True">
+                <Label x:Name="LazyStatus" Style="{StaticResource BodySmall}" Text="HasLazyViewLoaded: não" VerticalOptions="Center" />
+                <Button x:Name="LazyButton" Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Mostrar o gráfico" Clicked="OnLazyClicked" />
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:screenstate.toolkit -->
+
+    </VerticalStackLayout>
+
+</ContentView>

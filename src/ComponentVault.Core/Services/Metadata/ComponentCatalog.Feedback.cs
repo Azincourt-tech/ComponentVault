@@ -377,6 +377,153 @@ internal static partial class ComponentCatalog
         },
         new()
         {
+            Id = "screenstate",
+            Name = "Estados de tela",
+            Icon = "ArrowSync24",
+            Category = ComponentCategory.Feedback,
+            Summary = "Carregando, vazio, erro, sem rede e pronto: a passagem de um para o outro, sem piscar nem perder o conteúdo.",
+            Tags = ["estado", "carregando", "loading", "vazio", "erro", "offline", "sem rede", "tentar de novo", "retry", "atualizar", "refresh", "paginação", "state container", "esqueleto"],
+            AddedOn = new DateOnly(2026, 12, 23),
+            Docs = new ComponentDocs
+            {
+                Overview = "Toda tela que busca dados tem os mesmos estados, e só um vale por vez. O Skeleton e o Empty state mostram dois deles; aqui o assunto é a passagem. Quem decide é o ScreenLoader, em C# puro e com testes: resposta rápida não mostra esqueleto, esqueleto que apareceu não some num piscar, e atualizar nunca tira da tela o que já estava lá.",
+                Properties =
+                [
+                    new("StateContainer.CurrentState (Toolkit)", "Um texto escolhe o StateView. Nulo ou vazio mostra o conteúdo."),
+                    new("StateView.StateKey (Toolkit)", "O nome do estado em que aquele elemento aparece."),
+                    new("StateContainer.CanStateChange (Toolkit)", "Falso durante a animação. Ligue ao CanExecute dos botões."),
+                    new("ChangeStateWithAnimation (Toolkit)", "Troca com o esmaecer padrão ou com uma animação de saída e uma de entrada. Aceita cancelamento."),
+                    new("LazyView (Toolkit)", "LoadViewAsync monta o que é pesado só na primeira vez, e HasLazyViewLoaded diz se já montou."),
+                    new("DynamicContentView (UraniumUI)", "Value e uma lista de ValueCondition: Equal, Not, GreaterThan e LessThan, cada uma com um molde."),
+                    new("RefreshView, CollectionView.EmptyView, BindableLayout.EmptyView (MAUI)", "Puxar para atualizar e o vazio da própria lista."),
+                    new("ScreenLoader", "State, Items, IsRefreshing, RefreshFailed, IsSlow e UpdatedAt. LoadTimes define as três esperas: 0,3 s, 0,5 s e 4 s."),
+                    new("ShowWhen.State, ShowWhen.Is, ShowWhen.Says", "Mostram um filho por estado, com esmaecer, e avisam o leitor de tela."),
+                    new("StateSwitcher", "Monta cada caso só na vez dele e anima a altura."),
+                    new("AutoSkeleton.IsLoading, AutoSkeleton.IsBlock", "Tira o esqueleto do próprio conteúdo. IsBlock junta um contêiner num osso só."),
+                    new("AutoRetry", "Tenta de novo em 5, 10, 20, 40 e 60 segundos. TryNow não espera o resto."),
+                ],
+                UseCases =
+                [
+                    "Qualquer tela que busca dados da rede.",
+                    "Painel com várias partes, em que uma pode falhar sem levar as outras.",
+                    "Lista longa que carrega por páginas.",
+                    "App usado na rua, onde a rede cai e volta.",
+                ],
+                Limitations =
+                [
+                    "O servidor é de mentira: responde o que se escolher, depois de uma pausa.",
+                    "O StateContainer lança uma exceção se o estado mudar no meio de uma animação ou se não houver um StateView com aquele nome. Todos os StateViews são criados junto com a tela, mesmo os que nunca aparecem.",
+                    "O DynamicContentView cria o molde de novo a cada troca: um texto digitado dentro dele se perde.",
+                    "O AutoSkeleton mede o conteúdo de verdade. Enquanto carrega, os rótulos precisam de um texto qualquer (FallbackValue) para ter tamanho.",
+                    "Puxar para atualizar é gesto de toque. No Windows, com mouse, é preciso um botão.",
+                    "Fora dos exemplos: o Syncfusion gratuito não tem troca de estados. O SfShimmer está em Skeleton, e o SfPullToRefresh, em List.",
+                ],
+            },
+            Variants =
+            [
+                Base("screenstate.base", "Gatilhos, VisualStateManager, RefreshView e EmptyView: as peças prontas do MAUI, com troca seca.",
+                    "Quatro caminhos, sem biblioteca: DataTrigger, VisualStateManager, EmptyView e BindableLayout.EmptyView.",
+                    "O RefreshView puxa para atualizar, e o vazio da lista continua puxável.",
+                    "Cada gatilho repete o mesmo código: com cinco estados, a tela vira uma lista de condições.") with
+                {
+                    Snippets = [Xaml("Uso", "screenstate.base"), CSharp("VisualStateManager e RefreshView (Previews.cs)", "screenstate.base.code")],
+                },
+                new()
+                {
+                    Id = "screenstate.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Tela de pedidos com todos os estados, atualização que não perde o conteúdo, partes independentes e carregar mais.",
+                    Highlights =
+                    [
+                        "Resposta em menos de 0,3 s não mostra esqueleto; se ele aparece, fica pelo menos 0,5 s.",
+                        "Depois de 4 s, a tela avisa que está demorando e deixa cancelar.",
+                        "Vazio, filtro sem resultado, erro do servidor e sem rede têm textos e saídas diferentes.",
+                        "Atualizar mantém o conteúdo; se falhar, um aviso diz que o valor é o último que chegou.",
+                        "Uma parte que falha não leva as outras, e a página 2 que não veio é pedida sozinha.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("A tela inteira", "screenstate.styled"),
+                        Xaml("Tempo, atualização, partes e páginas", "screenstate.styled.timing"),
+                        CSharp("A tela (Previews.cs)", "screenstate.styled.code"),
+                        CSharp("As regras de tempo (ScreenLoader.cs)", "control.screenloader"),
+                        CSharp("Pedidos com filtro", "screenstate.orders"),
+                        CSharp("Uma parte da tela", "screenstate.parts"),
+                        CSharp("Páginas (PagedList.cs)", "control.pagedlist"),
+                        CSharp("Um filho por estado (ShowWhen.cs)", "control.showwhen"),
+                        CSharp("A mensagem (StateMessage.cs)", "control.statemessage"),
+                    ],
+                },
+                new()
+                {
+                    Id = "screenstate.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "Um desenho que se transforma de um estado no outro, esqueleto tirado do próprio conteúdo e nova tentativa automática.",
+                    Highlights =
+                    [
+                        "O anel que gira se fecha e vira marca de pronto, bandeja, triângulo ou nuvem: os pontos do traço andam.",
+                        "A altura do cartão acompanha o texto, e mudar de estado no meio da troca é permitido.",
+                        "O esqueleto mede cada texto e cada imagem: mudou o layout, ele muda junto.",
+                        "Sem rede, tenta sozinho com espera crescente, e na hora em que a conexão volta.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "screenstate.custom"),
+                        CSharp("A tela (Previews.cs)", "screenstate.custom.code"),
+                        CSharp("O desenho (StateScene.cs)", "control.statescene"),
+                        CSharp("As formas (StateFigures.cs)", "control.statefigures"),
+                        CSharp("Troca com altura (StateSwitcher.cs)", "control.stateswitcher"),
+                        CSharp("Esqueleto automático (AutoSkeleton.cs)", "control.autoskeleton"),
+                        CSharp("Nova tentativa (AutoRetry.cs)", "control.autoretry"),
+                        CSharp("Anel da contagem (RetryRing.cs)", "control.retryring"),
+                    ],
+                },
+                new()
+                {
+                    Id = "screenstate.toolkit",
+                    Title = "CommunityToolkit",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "CommunityToolkit.Maui",
+                    Summary = "StateContainer: o estado é um texto da ViewModel, com troca animada e LazyView para o que é pesado.",
+                    Highlights =
+                    [
+                        "Funciona em qualquer layout: o conteúdo de sempre fica onde está, e os outros estados entram no lugar dele.",
+                        "Três animações de troca: o esmaecer pronto e duas próprias.",
+                        "CanStateChange desliga os botões durante a animação e evita a exceção da troca no meio.",
+                        "O gráfico de 52 barras só é montado quando alguém pede para ver.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "screenstate.toolkit"),
+                        CSharp("A ViewModel", "screenstate.toolkit.vm"),
+                        CSharp("Animações e LazyView", "screenstate.toolkit.code"),
+                    ],
+                },
+                new()
+                {
+                    Id = "screenstate.uranium",
+                    Title = "UraniumUI",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "UraniumUI.Material",
+                    Summary = "DynamicContentView: condições sobre um valor, e não só um nome de estado.",
+                    Highlights =
+                    [
+                        "O molde só é criado quando a condição vale.",
+                        "Compara números: vazio, quase lá e frete grátis saem da quantidade, sem um estado a mais.",
+                        "Not serve de \"todo o resto\".",
+                    ],
+                    Snippets = [Xaml("Uso", "screenstate.uranium"), CSharp("O carrinho", "screenstate.uranium.vm")],
+                },
+            ],
+        },
+        new()
+        {
             Id = "tooltip",
             Name = "Tooltip e menu",
             Icon = "ChatBubblesQuestion24",

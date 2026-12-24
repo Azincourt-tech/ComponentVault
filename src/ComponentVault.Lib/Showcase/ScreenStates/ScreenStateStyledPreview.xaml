@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             xmlns:fluent="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             xmlns:alerts="clr-namespace:ComponentVault.Lib.Showcase.Alerts"
+             xmlns:states="clr-namespace:ComponentVault.Lib.Showcase.ScreenStates"
+             x:Class="ComponentVault.Lib.Showcase.ScreenStates.ScreenStateStyledPreview">
+
+    <ContentView.Resources>
+        <Style x:Key="Bone" TargetType="BoxView">
+            <Setter Property="Color" Value="{DynamicResource SurfaceHover}" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="HeightRequest" Value="10" />
+            <Setter Property="HorizontalOptions" Value="Start" />
+        </Style>
+        <!-- A mesma altura e o mesmo recuo da linha de verdade: nada pula quando ela chega. -->
+        <DataTemplate x:Key="BoneRow">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="16,0" HeightRequest="64">
+                <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                    <BoxView Style="{StaticResource Bone}" WidthRequest="140" HeightRequest="12" />
+                    <BoxView Style="{StaticResource Bone}" WidthRequest="190" />
+                </VerticalStackLayout>
+                <BoxView Grid.Column="1" Style="{StaticResource Bone}" WidthRequest="58" HeightRequest="12" VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+        <x:Array x:Key="ThreeRows" Type="{x:Type x:String}">
+            <x:String>1</x:String>
+            <x:String>2</x:String>
+            <x:String>3</x:String>
+        </x:Array>
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:screenstate.styled -->
+        <VerticalStackLayout x:Name="Orders" x:DataType="states:OrdersScreen" Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="A tela inteira" />
+            <!-- Só na vitrine: escolhe o que o servidor de mentira responde. -->
+            <segmented:SegmentedControl SelectionChanged="OnReplyChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Certo</x:String>
+                        <x:String>Vazio</x:String>
+                        <x:String>Erro</x:String>
+                        <x:String>Rede</x:String>
+                        <x:String>Lento</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+
+            <Border Style="{StaticResource Card}">
+                <Grid RowDefinitions="Auto,Auto,*">
+                    <Label Style="{StaticResource CardTitle}" Text="Meus pedidos" Margin="16,16,16,10" />
+                    <FlexLayout Grid.Row="1" Wrap="Wrap" Padding="16,0,8,4">
+                        <Grid Padding="0,0,8,8"><Button Style="{StaticResource SecondaryButtonSmall}" Text="Todos" Clicked="OnFilter" CommandParameter="{x:Static states:OrderFilter.All}" /></Grid>
+                        <Grid Padding="0,0,8,8"><Button Style="{StaticResource SecondaryButtonSmall}" Text="A caminho" Clicked="OnFilter" CommandParameter="{x:Static states:OrderFilter.OnTheWay}" /></Grid>
+                        <Grid Padding="0,0,8,8"><Button Style="{StaticResource SecondaryButtonSmall}" Text="Devolvidos" Clicked="OnFilter" CommandParameter="{x:Static states:OrderFilter.Returned}" /></Grid>
+                    </FlexLayout>
+
+                    <!-- Um filho por estado. A altura mínima segura o lugar: a página embaixo não sobe nem desce. -->
+                    <Grid Grid.Row="2" MinimumHeightRequest="244" states:ShowWhen.State="{Binding Shown}">
+
+                        <VerticalStackLayout states:ShowWhen.Is="Loading" states:ShowWhen.Says="Carregando os pedidos">
+                            <VerticalStackLayout BindableLayout.ItemsSource="{StaticResource ThreeRows}" BindableLayout.ItemTemplate="{StaticResource BoneRow}" />
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Padding="16,0,8,8" IsVisible="{Binding IsSlow}">
+                                <Label Style="{StaticResource BodySmall}" Text="Está demorando…" VerticalOptions="Center" />
+                                <Button Grid.Column="1" Style="{StaticResource TertiaryButton}" Text="Cancelar" Command="{Binding StopCommand}" />
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout states:ShowWhen.Is="Ready" states:ShowWhen.Says="Pedidos carregados" BindableLayout.ItemsSource="{Binding Visible}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="states:Order">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="16,8" MinimumHeightRequest="64">
+                                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                            <Label Style="{StaticResource Body}" LineHeight="1.2" FontFamily="{StaticResource FontMedium}" Text="{Binding Title}" />
+                                            <Label Style="{StaticResource BodySmall}" LineHeight="1.2" Text="{Binding Detail}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1" Style="{StaticResource BodySmall}" Text="{Binding Price}" VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+
+                        <states:StateMessage states:ShowWhen.Is="Empty" states:ShowWhen.Says="Nenhum pedido ainda"
+                                             Icon="{x:Static fluent:FluentIcons.Box24}" Title="Nenhum pedido ainda"
+                                             Text="O que você comprar aparece aqui, com a data de entrega." ActionText="Ver ofertas" ActionClicked="OnReload" />
+                        <states:StateMessage states:ShowWhen.Is="NoMatch" states:ShowWhen.Says="Nenhum pedido neste filtro"
+                                             Icon="{x:Static fluent:FluentIcons.FilterDismiss24}" Title="Nenhum pedido devolvido"
+                                             Text="Há 3 pedidos fora deste filtro." ActionText="Ver todos" Command="{Binding ClearFilterCommand}" />
+                        <states:StateMessage states:ShowWhen.Is="Failed" states:ShowWhen.Says="Não deu para buscar os pedidos" IsProblem="True"
+                                             Icon="{x:Static fluent:FluentIcons.ErrorCircle24}" Title="Não deu para buscar os pedidos"
+                                             Text="O problema é do nosso lado. Seus pedidos estão salvos." ActionText="Tentar de novo" Command="{Binding LoadCommand}" />
+                        <states:StateMessage states:ShowWhen.Is="Offline" states:ShowWhen.Says="Sem conexão"
+                                             Icon="{x:Static fluent:FluentIcons.WifiOff24}" Title="Você está sem conexão"
+                                             Text="Confira o Wi-Fi ou os dados móveis." ActionText="Tentar de novo" Command="{Binding LoadCommand}" />
+                        <states:StateMessage states:ShowWhen.Is="Stopped" states:ShowWhen.Says="Busca cancelada"
+                                             Icon="{x:Static fluent:FluentIcons.Stop24}" Title="Busca cancelada"
+                                             ActionText="Buscar de novo" Command="{Binding LoadCommand}" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:screenstate.styled -->
+
+        <!-- snippet:screenstate.styled.timing -->
+        <!-- A mesma resposta, com e sem as regras de tempo. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Sem piscar" />
+            <FlexLayout Wrap="Wrap">
+                <Grid Padding="0,0,8,8"><Button Style="{StaticResource SecondaryButtonSmall}" Text="Resposta em 0,15 s" Clicked="OnTiming" CommandParameter="0.15" /></Grid>
+                <Grid Padding="0,0,8,8"><Button Style="{StaticResource SecondaryButtonSmall}" Text="Em 0,4 s" Clicked="OnTiming" CommandParameter="0.4" /></Grid>
+                <Grid Padding="0,0,0,8"><Button Style="{StaticResource SecondaryButtonSmall}" Text="Em 2 s" Clicked="OnTiming" CommandParameter="2" /></Grid>
+            </FlexLayout>
+            <Grid x:Name="TimingArea" ColumnDefinitions="*,*" ColumnSpacing="12" />
+        </VerticalStackLayout>
+
+        <!-- Com conteúdo na tela, atualizar nunca o tira de lá. Se falhar, um aviso diz de quando ele é. -->
+        <VerticalStackLayout x:Name="Rates" x:DataType="states:RateScreen" Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Atualizar sem perder o que está na tela" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Style="{StaticResource CardTitle}" Text="{Binding Items[0], StringFormat='Dólar a {0}', FallbackValue='Dólar'}" />
+                            <Label Style="{StaticResource BodySmall}" Text="{Binding UpdatedAt, StringFormat='Atualizado às {0:HH:mm:ss}', TargetNullValue='Buscando…'}" />
+                        </VerticalStackLayout>
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Button Style="{StaticResource SecondaryButtonSmall}" Text="Atualizar" Command="{Binding LoadCommand}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsRefreshing}" Value="True">
+                                        <Setter Property="Opacity" Value="0" />
+                                        <Setter Property="InputTransparent" Value="True" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                            <ActivityIndicator Style="{StaticResource VaultActivityIndicator}" IsRunning="{Binding IsRefreshing}" IsVisible="{Binding IsRefreshing}"
+                                               WidthRequest="22" HeightRequest="22" HorizontalOptions="Center" VerticalOptions="Center"
+                                               SemanticProperties.Description="Atualizando a cotação" />
+                        </Grid>
+                    </Grid>
+                    <alerts:Callout Kind="Warning" IsDismissible="False" IsVisible="{Binding RefreshFailed}" Title="Não deu para atualizar"
+                                    Message="O valor acima é o último que chegou." ActionText="Tentar de novo" ActionClicked="OnRatesRetry" />
+                </VerticalStackLayout>
+            </Border>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="44">
+                <Label Style="{StaticResource Body}" LineHeight="1.2" Text="Derrubar a próxima atualização" VerticalOptions="Center" />
+                <Switch x:Name="RatesFail" Grid.Column="1" Style="{StaticResource VaultSwitch}" VerticalOptions="Center" Toggled="OnRatesFailToggled"
+                        SemanticProperties.Description="Derrubar a próxima atualização" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Cada cartão tem a própria busca: o que falha mostra só o próprio erro. -->
+        <VerticalStackLayout Spacing="12">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Style="{StaticResource FieldLabel}" Text="Cada parte no seu tempo" VerticalOptions="Center" />
+                <Button Grid.Column="1" Style="{StaticResource TertiaryButton}" Text="Recomeçar" Clicked="OnPartsRestart" />
+            </Grid>
+            <VerticalStackLayout x:Name="Parts" Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="states:AccountPart">
+                        <Border Style="{StaticResource Card}" Padding="16,8">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="44" fit:LargeText.Stack="True">
+                                <Label Style="{StaticResource Body}" LineHeight="1.2" Text="{Binding Name}" VerticalOptions="Center" />
+                                <Grid Grid.Column="1" VerticalOptions="Center" states:ShowWhen.State="{Binding State}">
+                                    <BoxView states:ShowWhen.Is="Waiting, Loading" Style="{StaticResource Bone}" WidthRequest="96" HeightRequest="14" HorizontalOptions="End" VerticalOptions="Center" />
+                                    <Label states:ShowWhen.Is="Ready" Style="{StaticResource CardTitle}" Text="{Binding Items[0], FallbackValue=''}" HorizontalOptions="End" />
+                                    <Button states:ShowWhen.Is="Failed" Style="{StaticResource TertiaryButton}" Text="Não veio. Repetir" Command="{Binding LoadCommand}" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <!-- O estado é só do rodapé: a página que falhou é pedida de novo, e as outras ficam. -->
+        <VerticalStackLayout x:Name="Pages" x:DataType="states:ArticlePages" Spacing="12">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Style="{StaticResource FieldLabel}" Text="Carregar mais, no fim da lista" VerticalOptions="Center" />
+                <Button Grid.Column="1" Style="{StaticResource TertiaryButton}" Text="Recomeçar" Clicked="OnPagesRestart" />
+            </Grid>
+            <Border Style="{StaticResource Card}" Padding="16,8">
+                <VerticalStackLayout>
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label Style="{StaticResource Body}" LineHeight="1.2" Text="{Binding .}" Padding="0,9" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Grid MinimumHeightRequest="52" states:ShowWhen.State="{Binding State}">
+                        <Button states:ShowWhen.Is="More" Style="{StaticResource TertiaryButton}" Text="Carregar mais" Command="{Binding LoadMoreCommand}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <HorizontalStackLayout states:ShowWhen.Is="Loading" states:ShowWhen.Says="Carregando mais itens" Spacing="10" HorizontalOptions="Center" VerticalOptions="Center">
+                            <ActivityIndicator Style="{StaticResource VaultActivityIndicator}" IsRunning="True" WidthRequest="20" HeightRequest="20" />
+                            <Label Style="{StaticResource BodySmall}" Text="Carregando…" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Button states:ShowWhen.Is="Failed" states:ShowWhen.Says="A página não veio" Style="{StaticResource TertiaryButton}" TextColor="{DynamicResource DangerText}"
+                                Text="Não veio. Repetir" Command="{Binding LoadMoreCommand}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label states:ShowWhen.Is="End" states:ShowWhen.Says="Fim da lista" Style="{StaticResource BodySmall}" Text="{Binding Summary}" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:screenstate.styled.timing -->
+
+    </VerticalStackLayout>
+
+</ContentView>
