@@ -18,6 +18,7 @@ public sealed class CollapsingHeader
     private readonly View _shield; // segura os toques na parte que fica, atrás dos botões
     private readonly ScrollView[] _scrolls; // uma visível por vez
     private double _offset;
+    private bool _isHidden;
 
     public CollapsingHeader(VerticalStackLayout stack, View collapsing, View pinned, View compactTitle, View shield, params ScrollView[] scrolls)
     {
@@ -49,6 +50,24 @@ public sealed class CollapsingHeader
     /// <summary>Quanto o cabeçalho encolhe.</summary>
     public double Distance => _collapsing.Height > 0 ? _collapsing.Height + _stack.Spacing : 0;
 
+    /// <summary>
+    /// O cabeçalho inteiro sai, inclusive os níveis e as abas (teclado aberto com o celular deitado). A folga
+    /// da rolagem fica como está, para o conteúdo não pular.
+    /// </summary>
+    public bool IsHidden
+    {
+        get => _isHidden;
+        set
+        {
+            if (_isHidden == value) return;
+            _isHidden = value;
+            // Por deslocamento: o IsVisible do cabeçalho é da página (modo Apresentar).
+            _stack.TranslationY = value ? -2 * _stack.Height : 0;
+            _shield.IsVisible = !value;
+            Measure();
+        }
+    }
+
     /// <summary>Conteúdo novo na mesma aba: volta ao começo dele, sem reabrir o cabeçalho.</summary>
     public void Restart()
     {
@@ -64,6 +83,7 @@ public sealed class CollapsingHeader
         {
             if (Math.Abs(scroll.Padding.Top - _stack.Height) > 0.5) scroll.Padding = new Thickness(0, _stack.Height, 0, 0);
             EdgeClip.InsetScrollBar(scroll, _stack.Height);
+            Reveal.SetCover(scroll, _isHidden ? 0 : _stack.Height - Distance);
         }
         Apply(_scrolls.FirstOrDefault(s => s.IsVisible)?.ScrollY ?? 0);
     }
@@ -88,7 +108,7 @@ public sealed class CollapsingHeader
         _compactTitle.Opacity = Math.Clamp((progress - 0.6) / 0.35, 0, 1);
 
         foreach (var scroll in _scrolls)
-            if (scroll.IsVisible) EdgeClip.Top(scroll, _stack.Height - _offset);
+            if (scroll.IsVisible) EdgeClip.Top(scroll, _isHidden ? 0 : _stack.Height - _offset);
     }
 }
 

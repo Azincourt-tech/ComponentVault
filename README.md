@@ -11,8 +11,8 @@
 [![Plataformas](https://img.shields.io/badge/plataformas-Android%20%7C%20Windows-370617)](#começando)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-03071E)](LICENSE)
 
-![Componentes](https://img.shields.io/badge/componentes-49-F48C06)
-![Variantes](https://img.shields.io/badge/variantes-178-FAA307)
+![Componentes](https://img.shields.io/badge/componentes-50-F48C06)
+![Variantes](https://img.shields.io/badge/variantes-185-FAA307)
 ![Temas](https://img.shields.io/badge/temas-Claro%20%C2%B7%20Escuro%20%C2%B7%20Vidro-FFBA08)
 ![Testes](https://img.shields.io/badge/testes-xUnit%20v3-6A040F)
 
@@ -59,7 +59,7 @@ A cor de cada nível é a mesma em todo o app: no seletor de nível, nos selos, 
 | Categoria | Componentes |
 |---|---|
 | **Ações** | Button, Chips, FAB |
-| **Entradas** | Entry, Editor, SearchBar, Stepper, Código OTP, Picker, DatePicker, Assinatura, Envio de arquivos |
+| **Entradas** | Entry, Editor, SearchBar, Stepper, Código OTP, Picker, DatePicker, Assinatura, Envio de arquivos, Formulário |
 | **Seleção** | Switch, CheckBox, RadioButton, Slider, Segmented control, Rating, Seletor de cor |
 | **Feedback** | Progress, Skeleton, Alert, Toast, Empty state, Tooltip e menu |
 | **Exibição** | Badge, Avatar, Ícones, Timeline, Imagem, Galeria, Player de vídeo, Player de áudio, Carrossel de mídia, Visualizador de PDF, Visualizador de documentos, Câmera, Leitor de código |
@@ -113,9 +113,9 @@ Só entram libs **100% livres** (MIT ou equivalente, sem cadastro nem chave) e c
 
 | Biblioteca | Licença | Usada em |
 |---|---|---|
-| [Syncfusion Toolkit](https://github.com/syncfusion/maui-toolkit) | MIT | Bottom sheet, Button, Card, Carousel, Chart, Chips, DatePicker, Entry, Expander e Accordion, List, OTP, Picker, Popup, Progress, Segmented, Skeleton, Stepper, Tabs |
-| [UraniumUI](https://github.com/enisn/UraniumUI) | MIT | Button, CheckBox, DatePicker, Entry, Picker, RadioButton, SearchBar, Tabs |
-| [CommunityToolkit.Maui](https://github.com/CommunityToolkit/Maui) | MIT | Avatar, Expander, Popup, Rating, Toast |
+| [Syncfusion Toolkit](https://github.com/syncfusion/maui-toolkit) | MIT | Bottom sheet, Button, Card, Carousel, Chart, Chips, DatePicker, Entry, Expander e Accordion, Formulário, List, OTP, Picker, Popup, Progress, Segmented, Skeleton, Stepper, Tabs |
+| [UraniumUI](https://github.com/enisn/UraniumUI) | MIT | Button, CheckBox, DatePicker, Entry, Formulário, Picker, RadioButton, SearchBar, Tabs |
+| [CommunityToolkit.Maui](https://github.com/CommunityToolkit/Maui) | MIT | Avatar, Expander, Popup, Rating, Toast, Formulário (máscaras e regras) |
 | [CommunityToolkit.Maui.MediaElement](https://github.com/CommunityToolkit/Maui) | MIT | Players de vídeo e áudio |
 | [CommunityToolkit.Maui.Camera](https://github.com/CommunityToolkit/Maui) | MIT | Câmera (imagem ao vivo, foto e vídeo) |
 | [ZXing.Net](https://github.com/micjahn/ZXing.Net) | Apache-2.0 | Leitor de código (leitura e criação) |
@@ -127,7 +127,7 @@ Só entram libs **100% livres** (MIT ou equivalente, sem cadastro nem chave) e c
 | [MauiIcons](https://github.com/AathifMahir/MauiIcons) | MIT | Ícones (Fluent) |
 | [SkiaSharp](https://github.com/mono/SkiaSharp) | MIT | Desenho dos níveis Custom |
 | [Markdig](https://github.com/xoofx/markdig) | BSD-2-Clause | Visualizador de documentos |
-| [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | MIT | ViewModels |
+| [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | MIT | ViewModels, Formulário (validação e comandos) |
 
 > O **Syncfusion Toolkit** é o toolkit open source do Syncfusion, diferente da linha paga: não pede chave de licença.
 

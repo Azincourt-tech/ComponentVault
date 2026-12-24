@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:uranium="clr-namespace:UraniumUI.Controls;assembly=UraniumUI"
+             xmlns:material="clr-namespace:UraniumUI.Material.Controls;assembly=UraniumUI.Material"
+             xmlns:rules="clr-namespace:InputKit.Shared.Validations;assembly=InputKit.Maui"
+             xmlns:controls="clr-namespace:ComponentVault.Lib.Controls"
+             xmlns:forms="clr-namespace:ComponentVault.Lib.Showcase.Forms"
+             x:Class="ComponentVault.Lib.Showcase.Forms.FormUraniumPreview">
+
+    <ContentView.Resources>
+        <!-- snippet:form.uranium.style -->
+        <!-- Sem isto, o que se digita sai cinza: a Uranium procura as cores do Material, que o app não tem. -->
+        <Style x:Key="FormField" TargetType="material:TextField">
+            <Setter Property="AccentColor" Value="{StaticResource Accent}" />
+            <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+        </Style>
+        <!-- O botão do AutoFormView vem com esta classe: basta dizer como ela é. -->
+        <Style TargetType="Button" Class="FilledButton" BasedOn="{StaticResource PrimaryButton}" />
+        <!-- /snippet:form.uranium.style -->
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:form.uranium -->
+        <!-- O FormView confere os campos de dentro e só chama o comando quando todos passam. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="FormView: regras no próprio campo" />
+            <uranium:FormView x:Name="SignUpView" Spacing="14">
+                <material:TextField Title="Nome" Style="{StaticResource FormField}">
+                    <material:TextField.Validations>
+                        <rules:RequiredValidation Message="Informe seu nome." />
+                        <rules:MinLengthValidation MinLength="3" Message="Use 3 letras ou mais." />
+                        <rules:LettersOnlyValidation AllowSpaces="True" Message="Só letras." />
+                    </material:TextField.Validations>
+                </material:TextField>
+                <!-- A máscara é do design system; a regra também. O campo continua o da Uranium. -->
+                <material:TextField x:Name="CpfField" Title="CPF" Keyboard="Numeric" Style="{StaticResource FormField}">
+                    <material:TextField.Validations>
+                        <rules:RequiredValidation Message="Informe o CPF." />
+                        <forms:RuleValidation Rule="Cpf" />
+                    </material:TextField.Validations>
+                </material:TextField>
+                <material:TextField Title="E-mail" Keyboard="Email" Style="{StaticResource FormField}">
+                    <material:TextField.Validations>
+                        <rules:RequiredValidation Message="Informe o e-mail." />
+                        <rules:RegexValidation Pattern="^$|^\S+@\S+\.\S{2,}$" Message="Use um endereço como ana@exemplo.com." />
+                    </material:TextField.Validations>
+                </material:TextField>
+                <!-- A caixa de seleção também tem regra: aqui, precisa estar marcada. Ela mostra só o ícone, sem a frase. -->
+                <material:CheckBox Text="Aceito os termos de uso" TextColor="{DynamicResource Ink}"
+                                   BorderColor="{DynamicResource InkSecondary}" Color="{StaticResource Accent}" ValidationColor="{DynamicResource DangerText}">
+                    <material:CheckBox.Validations>
+                        <rules:RequiredValidation />
+                    </material:CheckBox.Validations>
+                </material:CheckBox>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Style="{StaticResource PrimaryButton}" Text="Enviar" uranium:FormView.IsSubmitButton="True" />
+                    <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Text="Limpar" uranium:FormView.IsResetButton="True" />
+                </Grid>
+            </uranium:FormView>
+            <Label x:Name="SignUpStatus" Style="{StaticResource BodySmall}" Text="Toque em Enviar com tudo vazio." />
+        </VerticalStackLayout>
+        <!-- /snippet:form.uranium -->
+
+        <!-- snippet:form.uranium.server -->
+        <!-- Depois das regras dos campos, o formulário pergunta ao servidor. O erro volta para o campo certo. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Conferir no servidor, com cancelar" />
+            <uranium:FormView x:Name="ServerView" Spacing="14" ShowValidationSummary="False">
+                <material:TextField x:Name="UserField" Title="Nome de usuário (tente ana)" Style="{StaticResource FormField}"
+                                    uranium:FormView.ValidationPath="UserName">
+                    <material:TextField.Validations>
+                        <rules:RequiredValidation Message="Escolha um nome." />
+                    </material:TextField.Validations>
+                </material:TextField>
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                    <Button Style="{StaticResource PrimaryButton}" Text="Conferir e enviar" Clicked="OnServerSubmit" />
+                    <!-- Aparece sozinho enquanto a conferência roda. -->
+                    <ActivityIndicator Grid.Column="1" Style="{StaticResource VaultActivityIndicator}" WidthRequest="24" HeightRequest="24" VerticalOptions="Center"
+                                       uranium:FormView.IsBusyIndicator="True" />
+                    <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Text="Cancelar" Clicked="OnServerCancel"
+                            IsEnabled="{Binding IsBusy, Source={x:Reference ServerView}, x:DataType=uranium:FormView}" />
+                </Grid>
+            </uranium:FormView>
+            <Label x:Name="ServerStatus" Style="{StaticResource BodySmall}" Text="A resposta leva meio segundo." />
+        </VerticalStackLayout>
+        <!-- /snippet:form.uranium.server -->
+
+        <!-- snippet:form.uranium.auto -->
+        <!-- Nenhum campo no XAML: a classe TripRequest vira o formulário. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="AutoFormView: o formulário sai da classe" />
+            <uranium:AutoFormView x:Name="TripView" SubmitButtonText="Pedir a viagem" ShowResetButton="False">
+                <uranium:AutoFormView.ItemsLayout>
+                    <VerticalStackLayout Spacing="16" />
+                </uranium:AutoFormView.ItemsLayout>
+            </uranium:AutoFormView>
+            <Label x:Name="TripStatus" Style="{StaticResource BodySmall}" Text="Apague o destino e toque em Pedir a viagem." />
+        </VerticalStackLayout>
+        <!-- /snippet:form.uranium.auto -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="Aqui existe um controle de formulário de verdade: ele acha os campos, mostra os erros, espera o servidor e limpa tudo. Em troca, a regra fica na tela, e não na ViewModel." />
+
+    </VerticalStackLayout>
+
+</ContentView>

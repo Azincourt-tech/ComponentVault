@@ -19,6 +19,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" />
     <PackageReference Include="CommunityToolkit.Maui" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="CommunityToolkit.Maui.MediaElement" />
     <PackageReference Include="CommunityToolkit.Maui.Camera" />
     <PackageReference Include="ZXing.Net" />

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:entries="clr-namespace:ComponentVault.Lib.Showcase.Entries"
+             xmlns:forms="clr-namespace:ComponentVault.Lib.Showcase.Forms"
+             x:Class="ComponentVault.Lib.Showcase.Forms.FormCustomPreview">
+
+    <ContentView.Resources>
+        <Keyboard x:Key="NameKeyboard" x:FactoryMethod="Create">
+            <x:Arguments>
+                <KeyboardFlags>CapitalizeWord</KeyboardFlags>
+            </x:Arguments>
+        </Keyboard>
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="40">
+
+        <!-- snippet:form.custom -->
+        <!-- O cartão acompanha cada campo e vira na hora do código. -->
+        <VerticalStackLayout x:Name="Payment" x:DataType="forms:CardForm" Spacing="16" fit:Reveal.OnFocus="True">
+            <Label Style="{StaticResource FieldLabel}" Text="Pagamento com o cartão ao vivo" />
+            <Grid ColumnDefinitions="{fit:OnWidth Compact='*', Default='*,*'}" RowDefinitions="Auto,Auto" ColumnSpacing="28" RowSpacing="20">
+                <forms:LiveCard x:Name="Card" fit:Fit.MaxWidth="360" VerticalOptions="Start" />
+                <VerticalStackLayout Grid.Column="{fit:OnWidth Compact=0, Default=1}" Grid.Row="{fit:OnWidth Compact=1, Default=0}" Spacing="12">
+                    <entries:FloatingField x:Name="NumberField" Label="Número do cartão" Text="{Binding Number}" forms:ErrorFor.Property="Number"
+                                           Mask="Card" Keyboard="Numeric" AutofillHint="creditCardNumber" Next="{x:Reference HolderField}" />
+                    <entries:FloatingField x:Name="HolderField" Label="Nome no cartão" Text="{Binding Holder}" forms:ErrorFor.Property="Holder"
+                                           Keyboard="{StaticResource NameKeyboard}" MaxLength="26" Next="{x:Reference ExpiryField}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <entries:FloatingField x:Name="ExpiryField" Label="Validade" Text="{Binding Expiry}" forms:ErrorFor.Property="Expiry"
+                                               Mask="Expiry" Keyboard="Numeric" AutofillHint="creditCardExpirationDate" Next="{x:Reference CodeField}" />
+                        <entries:FloatingField x:Name="CodeField" Grid.Column="1" Label="Código" Text="{Binding Code}" forms:ErrorFor.Property="Code"
+                                               Keyboard="Numeric" MaxLength="4" AutofillHint="creditCardSecurityCode" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Grid>
+            <!-- Encolhe no envio, vira o cancelar e abre com o resultado. -->
+            <forms:MorphButton x:Name="PayButton" Text="Pagar R$ 149,90" DoneText="Pago" Clicked="OnPay" Cancelled="OnCancelPay" />
+            <FlexLayout Wrap="Wrap">
+                <Grid Padding="0,0,8,8"><Button Text="Visa" Style="{StaticResource SecondaryButtonSmall}" Clicked="OnSampleCard" /></Grid>
+                <Grid Padding="0,0,8,8"><Button Text="Mastercard" Style="{StaticResource SecondaryButtonSmall}" Clicked="OnSampleCard" /></Grid>
+                <Grid Padding="0,0,8,8"><Button Text="Amex" Style="{StaticResource SecondaryButtonSmall}" Clicked="OnSampleCard" /></Grid>
+                <Grid Padding="0,0,8,8"><Button Text="Elo" Style="{StaticResource SecondaryButtonSmall}" Clicked="OnSampleCard" /></Grid>
+            </FlexLayout>
+            <Label Style="{StaticResource Caption}" Text="Números de teste, publicados pelas operadoras. Nada é cobrado." />
+        </VerticalStackLayout>
+        <!-- /snippet:form.custom -->
+
+        <!-- snippet:form.custom.steps -->
+        <!-- Um assunto por vez. Continuar confere só a etapa aberta, e a revisão mostra tudo antes de enviar. -->
+        <VerticalStackLayout Spacing="16" fit:Reveal.OnFocus="True">
+            <Label Style="{StaticResource FieldLabel}" Text="Cadastro em etapas" />
+            <Border x:Name="StepsCard" x:DataType="forms:SignUpForm" Style="{StaticResource Card}" Padding="18">
+                <forms:StepForm x:Name="Wizard" FinishText="Enviar" StepOpened="OnStepOpened" Finished="OnStepsFinished">
+                    <forms:FormStep Title="Você">
+                        <VerticalStackLayout Spacing="12">
+                            <entries:FloatingField Label="Nome completo" Text="{Binding Name}" forms:ErrorFor.Property="Name"
+                                                   Keyboard="{StaticResource NameKeyboard}" Next="{x:Reference StepCpf}" />
+                            <entries:FloatingField x:Name="StepCpf" Label="CPF" Text="{Binding Cpf}" forms:ErrorFor.Property="Cpf" Mask="Cpf" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+                    </forms:FormStep>
+                    <forms:FormStep Title="Contato">
+                        <VerticalStackLayout Spacing="12">
+                            <entries:FloatingField Label="E-mail" Text="{Binding Email}" forms:ErrorFor.Property="Email" Keyboard="Email"
+                                                   AutofillHint="emailAddress" Next="{x:Reference StepMobile}" />
+                            <entries:FloatingField x:Name="StepMobile" Label="Celular" Text="{Binding Mobile}" forms:ErrorFor.Property="Mobile" Mask="Phone" Keyboard="Telephone" />
+                        </VerticalStackLayout>
+                    </forms:FormStep>
+                    <forms:FormStep Title="Revisão">
+                        <VerticalStackLayout x:Name="Summary" Spacing="0" />
+                    </forms:FormStep>
+                </forms:StepForm>
+            </Border>
+            <Label x:Name="StepsStatus" Style="{StaticResource BodySmall}" Text="Nada foi enviado ainda." />
+        </VerticalStackLayout>
+        <!-- /snippet:form.custom.steps -->
+
+        <!-- snippet:form.custom.money -->
+        <!-- Os números entram pela direita: não há vírgula para digitar nem centavo no lugar errado. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Valor em reais" />
+            <forms:MoneyField x:Name="Amount" PropertyChanged="OnAmountChanged" />
+            <Label x:Name="AmountNote" Style="{StaticResource BodySmall}" />
+            <FlexLayout Wrap="Wrap">
+                <Grid Padding="0,0,8,8"><Button Text="+ 10" Style="{StaticResource SecondaryButtonSmall}" Clicked="OnAddAmount" /></Grid>
+                <Grid Padding="0,0,8,8"><Button Text="+ 50" Style="{StaticResource SecondaryButtonSmall}" Clicked="OnAddAmount" /></Grid>
+                <Grid Padding="0,0,8,8"><Button Text="+ 100" Style="{StaticResource SecondaryButtonSmall}" Clicked="OnAddAmount" /></Grid>
+                <Grid Padding="0,0,8,8"><Button Text="Zerar" Style="{StaticResource SecondaryButtonSmall}" Clicked="OnAddAmount" /></Grid>
+            </FlexLayout>
+        </VerticalStackLayout>
+        <!-- /snippet:form.custom.money -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="Tudo desenhado à mão: o cartão, o botão que se transforma, a trilha de etapas e o campo de valor. As regras são as mesmas do nível Estilizado, porque não dependem de nenhuma tela." />
+
+    </VerticalStackLayout>
+
+</ContentView>

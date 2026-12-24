@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:threading="clr-namespace:System.Threading;assembly=System.Runtime"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             xmlns:forms="clr-namespace:ComponentVault.Lib.Showcase.Forms"
+             x:Class="ComponentVault.Lib.Showcase.Forms.FormToolkitPreview"
+             x:Name="Root">
+
+    <ContentView.Resources>
+        <toolkit:InvertedBoolConverter x:Key="Not" />
+        <!-- O comportamento troca o estilo inteiro do Entry: os dois partem do mesmo estilo base. -->
+        <Style x:Key="ToolkitEntry" TargetType="Entry">
+            <Setter Property="FontFamily" Value="{StaticResource FontRegular}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+            <Setter Property="PlaceholderColor" Value="{DynamicResource InkTertiary}" />
+        </Style>
+        <Style x:Key="WrongEntry" TargetType="Entry" BasedOn="{StaticResource ToolkitEntry}">
+            <Setter Property="TextColor" Value="{DynamicResource DangerText}" />
+        </Style>
+        <Style x:Key="ErrorText" TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource FontRegular}" />
+            <Setter Property="FontSize" Value="{StaticResource TextLabel}" />
+            <Setter Property="TextColor" Value="{DynamicResource DangerText}" />
+        </Style>
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:form.toolkit.masks -->
+        <!-- O X é o lugar de cada caractere; o resto entra sozinho. O MaxLength segura o que passa do desenho. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Máscara com MaskedBehavior" />
+            <Grid fit:LargeText.Stack="True" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="8">
+                <Entry Style="{StaticResource ToolkitEntry}" Placeholder="CPF" Keyboard="Numeric" MaxLength="14">
+                    <Entry.Behaviors>
+                        <toolkit:MaskedBehavior Mask="XXX.XXX.XXX-XX" />
+                    </Entry.Behaviors>
+                </Entry>
+                <Entry Grid.Column="1" Style="{StaticResource ToolkitEntry}" Placeholder="Celular" Keyboard="Telephone" MaxLength="15">
+                    <Entry.Behaviors>
+                        <toolkit:MaskedBehavior Mask="(XX) XXXXX-XXXX" />
+                    </Entry.Behaviors>
+                </Entry>
+                <Entry Grid.Row="1" Style="{StaticResource ToolkitEntry}" Placeholder="CEP" Keyboard="Numeric" MaxLength="9">
+                    <Entry.Behaviors>
+                        <toolkit:MaskedBehavior Mask="XXXXX-XXX" />
+                    </Entry.Behaviors>
+                </Entry>
+                <!-- Quando o X faz parte do texto, o lugar vago usa outro caractere. -->
+                <Entry Grid.Row="1" Grid.Column="1" Style="{StaticResource ToolkitEntry}" Placeholder="Pedido PX-00-00" MaxLength="8" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False">
+                    <Entry.Behaviors>
+                        <toolkit:MaskedBehavior Mask="##-##-##" UnmaskedCharacter="#" />
+                    </Entry.Behaviors>
+                </Entry>
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:form.toolkit.masks -->
+
+        <!-- snippet:form.toolkit.rules -->
+        <!-- Uma regra pronta para cada tipo de texto. O estilo muda sozinho; a frase de erro é por sua conta. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="As regras prontas" />
+            <Grid ColumnDefinitions="{fit:OnWidth Compact='*', Default='*,*'}" RowDefinitions="{fit:OnWidth Compact='Auto,Auto,Auto,Auto,Auto,Auto', Default='Auto,Auto,Auto'}"
+                  ColumnSpacing="20" RowSpacing="8">
+                <VerticalStackLayout>
+                    <Entry Style="{StaticResource ToolkitEntry}" Placeholder="E-mail" Keyboard="Email">
+                        <Entry.Behaviors>
+                            <toolkit:EmailValidationBehavior x:Name="EmailRule" Flags="ValidateOnUnfocused"
+                                                             ValidStyle="{StaticResource ToolkitEntry}" InvalidStyle="{StaticResource WrongEntry}" />
+                        </Entry.Behaviors>
+                    </Entry>
+                    <Label Style="{StaticResource ErrorText}" Text="Use um endereço como ana@exemplo.com."
+                           IsVisible="{Binding IsNotValid, Source={x:Reference EmailRule}, x:DataType=toolkit:EmailValidationBehavior}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="{fit:OnWidth Compact=0, Default=1}" Grid.Row="{fit:OnWidth Compact=1, Default=0}">
+                    <Entry Style="{StaticResource ToolkitEntry}" Placeholder="Apelido, de 3 a 12 letras">
+                        <Entry.Behaviors>
+                            <toolkit:TextValidationBehavior x:Name="TextRule" MinimumLength="3" MaximumLength="12" RegexPattern="^[a-zA-Z]*$" DecorationFlags="Trim"
+                                                            Flags="ValidateOnUnfocused" ValidStyle="{StaticResource ToolkitEntry}" InvalidStyle="{StaticResource WrongEntry}" />
+                        </Entry.Behaviors>
+                    </Entry>
+                    <Label Style="{StaticResource ErrorText}" Text="De 3 a 12 letras, sem número."
+                           IsVisible="{Binding IsNotValid, Source={x:Reference TextRule}, x:DataType=toolkit:TextValidationBehavior}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="{fit:OnWidth Compact=2, Default=1}">
+                    <Entry Style="{StaticResource ToolkitEntry}" Placeholder="Peso, de 1 a 300, até 1 casa" Keyboard="Numeric">
+                        <Entry.Behaviors>
+                            <toolkit:NumericValidationBehavior x:Name="NumberRule" MinimumValue="1" MaximumValue="300" MaximumDecimalPlaces="1"
+                                                               Flags="ValidateOnUnfocused" ValidStyle="{StaticResource ToolkitEntry}" InvalidStyle="{StaticResource WrongEntry}" />
+                        </Entry.Behaviors>
+                    </Entry>
+                    <Label Style="{StaticResource ErrorText}" Text="De 1 a 300, com até uma casa decimal."
+                           IsVisible="{Binding IsNotValid, Source={x:Reference NumberRule}, x:DataType=toolkit:NumericValidationBehavior}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="{fit:OnWidth Compact=0, Default=1}" Grid.Row="{fit:OnWidth Compact=3, Default=1}">
+                    <Entry Style="{StaticResource ToolkitEntry}" Placeholder="Site, com https://" Keyboard="Url">
+                        <Entry.Behaviors>
+                            <toolkit:UriValidationBehavior x:Name="SiteRule" UriKind="Absolute"
+                                                           Flags="ValidateOnUnfocused" ValidStyle="{StaticResource ToolkitEntry}" InvalidStyle="{StaticResource WrongEntry}" />
+                        </Entry.Behaviors>
+                    </Entry>
+                    <Label Style="{StaticResource ErrorText}" Text="Comece com https://"
+                           IsVisible="{Binding IsNotValid, Source={x:Reference SiteRule}, x:DataType=toolkit:UriValidationBehavior}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="{fit:OnWidth Compact=4, Default=2}">
+                    <Entry Style="{StaticResource ToolkitEntry}" Placeholder="Código com 2 maiúsculas ou mais">
+                        <Entry.Behaviors>
+                            <toolkit:CharactersValidationBehavior x:Name="LettersRule" CharacterType="UppercaseLetter" MinimumCharacterTypeCount="2"
+                                                                  Flags="ValidateOnUnfocused" ValidStyle="{StaticResource ToolkitEntry}" InvalidStyle="{StaticResource WrongEntry}" />
+                        </Entry.Behaviors>
+                    </Entry>
+                    <Label Style="{StaticResource ErrorText}" Text="Faltam letras maiúsculas."
+                           IsVisible="{Binding IsNotValid, Source={x:Reference LettersRule}, x:DataType=toolkit:CharactersValidationBehavior}" />
+                </VerticalStackLayout>
+                <!-- Texto exato: a trava de quem vai apagar algo que não volta. -->
+                <VerticalStackLayout Grid.Column="{fit:OnWidth Compact=0, Default=1}" Grid.Row="{fit:OnWidth Compact=5, Default=2}">
+                    <Entry Style="{StaticResource ToolkitEntry}" Placeholder="Digite EXCLUIR para confirmar">
+                        <Entry.Behaviors>
+                            <toolkit:RequiredStringValidationBehavior x:Name="ExactRule" RequiredString="EXCLUIR"
+                                                                      Flags="ValidateOnUnfocused" ValidStyle="{StaticResource ToolkitEntry}" InvalidStyle="{StaticResource WrongEntry}" />
+                        </Entry.Behaviors>
+                    </Entry>
+                    <Label Style="{StaticResource ErrorText}" Text="Digite EXCLUIR, em maiúsculas."
+                           IsVisible="{Binding IsNotValid, Source={x:Reference ExactRule}, x:DataType=toolkit:RequiredStringValidationBehavior}" />
+                </VerticalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:form.toolkit.rules -->
+
+        <!-- snippet:form.toolkit.multi -->
+        <!-- Várias regras num campo só. As que falham saem na lista Errors, com o texto de cada uma. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Senha com várias regras juntas" />
+            <Entry Style="{StaticResource ToolkitEntry}" Placeholder="Crie uma senha" IsPassword="True">
+                <Entry.Behaviors>
+                    <toolkit:MultiValidationBehavior x:Name="PasswordRules" Flags="ValidateOnAttaching,ValidateOnValueChanged"
+                                                     ValidStyle="{StaticResource ToolkitEntry}" InvalidStyle="{StaticResource ToolkitEntry}">
+                        <toolkit:TextValidationBehavior MinimumLength="8" toolkit:MultiValidationBehavior.Error="8 caracteres ou mais" />
+                        <toolkit:CharactersValidationBehavior CharacterType="UppercaseLetter" MinimumCharacterTypeCount="1" toolkit:MultiValidationBehavior.Error="Uma letra maiúscula" />
+                        <toolkit:CharactersValidationBehavior CharacterType="Digit" MinimumCharacterTypeCount="1" toolkit:MultiValidationBehavior.Error="Um número" />
+                        <toolkit:CharactersValidationBehavior CharacterType="NonAlphanumericSymbol" MinimumCharacterTypeCount="1" toolkit:MultiValidationBehavior.Error="Um símbolo" />
+                    </toolkit:MultiValidationBehavior>
+                </Entry.Behaviors>
+            </Entry>
+            <VerticalStackLayout Spacing="4" MinimumHeightRequest="84"
+                                 BindableLayout.ItemsSource="{Binding Errors, Source={x:Reference PasswordRules}, x:DataType=toolkit:MultiValidationBehavior}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="x:Object">
+                        <Label Style="{StaticResource BodySmall}" Text="{Binding ., StringFormat='Falta: {0}'}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+                <BindableLayout.EmptyView>
+                    <Label Style="{StaticResource BodySmall}" Text="Senha pronta." TextColor="{DynamicResource SuccessText}" />
+                </BindableLayout.EmptyView>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+        <!-- /snippet:form.toolkit.multi -->
+
+        <!-- snippet:form.toolkit.button -->
+        <!-- Sem ViewModel: o botão junta o IsValid de cada regra. Para isso, elas conferem desde a abertura. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Botão que espera todas as regras" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16" fit:LargeText.Stack="True">
+                <Entry Style="{StaticResource ToolkitEntry}" Placeholder="Nome">
+                    <Entry.Behaviors>
+                        <toolkit:TextValidationBehavior x:Name="GuestRule" MinimumLength="2" Flags="ValidateOnAttaching,ValidateOnValueChanged" />
+                    </Entry.Behaviors>
+                </Entry>
+                <Entry Grid.Column="1" Style="{StaticResource ToolkitEntry}" Placeholder="Lugares, de 1 a 8" Keyboard="Numeric">
+                    <Entry.Behaviors>
+                        <toolkit:NumericValidationBehavior x:Name="SeatsRule" MinimumValue="1" MaximumValue="8" MaximumDecimalPlaces="0" Flags="ValidateOnAttaching,ValidateOnValueChanged" />
+                    </Entry.Behaviors>
+                </Entry>
+            </Grid>
+            <Button x:Name="ReserveButton" Style="{StaticResource PrimaryButton}" Text="Reservar mesa" Clicked="OnReserve">
+                <Button.IsEnabled>
+                    <MultiBinding>
+                        <MultiBinding.Converter>
+                            <toolkit:VariableMultiValueConverter ConditionType="All" />
+                        </MultiBinding.Converter>
+                        <Binding Path="IsValid" Source="{x:Reference GuestRule}" x:DataType="toolkit:TextValidationBehavior" />
+                        <Binding Path="IsValid" Source="{x:Reference SeatsRule}" x:DataType="toolkit:NumericValidationBehavior" />
+                    </MultiBinding>
+                </Button.IsEnabled>
+            </Button>
+        </VerticalStackLayout>
+        <!-- /snippet:form.toolkit.button -->
+
+        <!-- snippet:form.toolkit.flags -->
+        <!-- A mesma regra em três momentos. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Quando conferir" />
+            <segmented:SegmentedControl SelectionChanged="OnMomentChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Ao sair</x:String>
+                        <x:String>Ao digitar</x:String>
+                        <x:String>Ao tocar</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+            <Entry x:Name="MomentEntry" Style="{StaticResource ToolkitEntry}" Placeholder="E-mail" Keyboard="Email">
+                <Entry.Behaviors>
+                    <toolkit:EmailValidationBehavior x:Name="MomentRule" ValidStyle="{StaticResource ToolkitEntry}" InvalidStyle="{StaticResource WrongEntry}" />
+                </Entry.Behaviors>
+            </Entry>
+            <Label Style="{StaticResource ErrorText}" Text="Confira o e-mail."
+                   IsVisible="{Binding IsNotValid, Source={x:Reference MomentRule}, x:DataType=toolkit:EmailValidationBehavior}" />
+            <!-- O comando pede um CancellationToken: sem o parâmetro, o toque não faz nada. -->
+            <Button Style="{StaticResource SecondaryButton}" Text="Conferir agora" HorizontalOptions="Start"
+                    CommandParameter="{x:Static threading:CancellationToken.None}"
+                    Command="{Binding ForceValidateCommand, Source={x:Reference MomentRule}, x:DataType=toolkit:EmailValidationBehavior}" />
+        </VerticalStackLayout>
+        <!-- /snippet:form.toolkit.flags -->
+
+        <!-- snippet:form.toolkit.typing -->
+        <!-- Só pergunta ao servidor quando a pessoa para de digitar por um instante. -->
+        <VerticalStackLayout x:DataType="forms:FormToolkitPreview" Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Esperar parar de digitar" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Entry x:Name="UserEntry" Style="{StaticResource ToolkitEntry}" Placeholder="Nome de usuário (tente ana)" TextChanged="OnUserTyping">
+                    <Entry.Behaviors>
+                        <toolkit:UserStoppedTypingBehavior Command="{Binding FindUserCommand, Source={x:Reference Root}}"
+                                                           CommandParameter="{Binding Text, Source={x:Reference UserEntry}, x:DataType=Entry}"
+                                                           StoppedTypingTimeThreshold="700" MinimumLengthThreshold="3" />
+                    </Entry.Behaviors>
+                </Entry>
+                <ActivityIndicator Grid.Column="1" Style="{StaticResource VaultActivityIndicator}" WidthRequest="20" HeightRequest="20" VerticalOptions="Center"
+                                   IsRunning="{Binding FindUserCommand.IsRunning, Source={x:Reference Root}}" />
+            </Grid>
+            <Label x:Name="UserStatus" Style="{StaticResource BodySmall}" Text="A partir de 3 letras." />
+        </VerticalStackLayout>
+        <!-- /snippet:form.toolkit.typing -->
+
+        <!-- snippet:form.toolkit.focus -->
+        <!-- Encheu, pula. A tecla Próximo também leva adiante, e entrar num campo cheio seleciona tudo. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Pular sozinho para o próximo" />
+            <Grid ColumnDefinitions="2*,2*,3*" ColumnSpacing="12">
+                <Entry x:Name="AgencyEntry" Style="{StaticResource ToolkitEntry}" Placeholder="Agência" Keyboard="Numeric" MaxLength="4" ReturnType="Next"
+                       toolkit:SetFocusOnEntryCompletedBehavior.NextElement="{x:Reference AccountEntry}">
+                    <Entry.Behaviors>
+                        <toolkit:MaxLengthReachedBehavior MaxLengthReached="OnAgencyFull" />
+                        <toolkit:SelectAllTextBehavior />
+                    </Entry.Behaviors>
+                </Entry>
+                <Entry x:Name="AccountEntry" Grid.Column="1" Style="{StaticResource ToolkitEntry}" Placeholder="Conta" Keyboard="Numeric" MaxLength="6" ReturnType="Next"
+                       toolkit:SetFocusOnEntryCompletedBehavior.NextElement="{x:Reference OwnerEntry}">
+                    <Entry.Behaviors>
+                        <toolkit:MaxLengthReachedBehavior MaxLengthReached="OnAccountFull" />
+                        <toolkit:SelectAllTextBehavior />
+                    </Entry.Behaviors>
+                </Entry>
+                <!-- No último, encher fecha o teclado. -->
+                <Entry x:Name="OwnerEntry" Grid.Column="2" Style="{StaticResource ToolkitEntry}" Placeholder="CPF" Keyboard="Numeric" MaxLength="11" ReturnType="Done">
+                    <Entry.Behaviors>
+                        <toolkit:MaxLengthReachedBehavior ShouldDismissKeyboardAutomatically="True" />
+                        <toolkit:SelectAllTextBehavior />
+                    </Entry.Behaviors>
+                </Entry>
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:form.toolkit.focus -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="Os comportamentos se penduram no Entry comum e não pedem ViewModel. Eles dizem se o texto vale ou não vale, mas não dizem o motivo: a frase de erro é escrita à mão, uma para cada campo." />
+
+    </VerticalStackLayout>
+
+</ContentView>

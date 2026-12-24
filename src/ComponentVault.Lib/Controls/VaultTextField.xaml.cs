@@ -12,10 +12,11 @@ public enum FieldState
 }
 
 /// <summary>Campo de texto do design system: rótulo acima, ícone, botão de limpar, dica e estados de validação.</summary>
-public partial class VaultTextField : ContentView
+public partial class VaultTextField : ContentView, IFormField
 {
     public static readonly BindableProperty LabelProperty = BindableProperty.Create(
-        nameof(Label), typeof(string), typeof(VaultTextField));
+        nameof(Label), typeof(string), typeof(VaultTextField), null,
+        propertyChanged: (b, _, _) => ((VaultTextField)b).UpdateVisuals());
 
     public static readonly BindableProperty TextProperty = BindableProperty.Create(
         nameof(Text), typeof(string), typeof(VaultTextField), null, BindingMode.TwoWay,
@@ -25,7 +26,31 @@ public partial class VaultTextField : ContentView
         nameof(Placeholder), typeof(string), typeof(VaultTextField));
 
     public static readonly BindableProperty HintProperty = BindableProperty.Create(
-        nameof(Hint), typeof(string), typeof(VaultTextField));
+        nameof(Hint), typeof(string), typeof(VaultTextField), null,
+        propertyChanged: (b, _, _) => ((VaultTextField)b).UpdateVisuals());
+
+    public static readonly BindableProperty ErrorProperty = BindableProperty.Create(
+        nameof(Error), typeof(string), typeof(VaultTextField), null,
+        propertyChanged: (b, _, _) => ((VaultTextField)b).UpdateVisuals());
+
+    public static readonly BindableProperty IsApprovedProperty = BindableProperty.Create(
+        nameof(IsApproved), typeof(bool), typeof(VaultTextField), false,
+        propertyChanged: (b, _, _) => ((VaultTextField)b).UpdateApproved());
+
+    public static readonly BindableProperty MaskProperty = BindableProperty.Create(
+        nameof(Mask), typeof(TextMask), typeof(VaultTextField), null,
+        propertyChanged: (b, _, n) => Masked.SetMask(((VaultTextField)b).Input, (TextMask?)n));
+
+    public static readonly BindableProperty MaxLengthProperty = BindableProperty.Create(
+        nameof(MaxLength), typeof(int), typeof(VaultTextField), int.MaxValue);
+
+    public static readonly BindableProperty AutofillHintProperty = BindableProperty.Create(
+        nameof(AutofillHint), typeof(string), typeof(VaultTextField), null,
+        propertyChanged: (b, _, n) => Autofill.SetHint(((VaultTextField)b).Input, (string?)n));
+
+    public static readonly BindableProperty NextProperty = BindableProperty.Create(
+        nameof(Next), typeof(VisualElement), typeof(VaultTextField), null,
+        propertyChanged: (b, _, n) => { if (n is not null && b is VaultTextField { ReturnType: ReturnType.Default } field) field.ReturnType = ReturnType.Next; });
 
     public static readonly BindableProperty IconDataProperty = BindableProperty.Create(
         nameof(IconData), typeof(Geometry), typeof(VaultTextField));
@@ -84,6 +109,9 @@ public partial class VaultTextField : ContentView
     /// <summary>A pessoa confirmou pelo teclado (Enter, Ir, Concluir).</summary>
     public event EventHandler? Completed;
 
+    /// <summary>O foco entrou ou saiu da caixa de texto (o Focused do ContentView não dispara).</summary>
+    public event EventHandler<FocusEventArgs>? InputFocusChanged;
+
     public string? Label { get => (string?)GetValue(LabelProperty); set => SetValue(LabelProperty, value); }
 
     public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
@@ -96,6 +124,26 @@ public partial class VaultTextField : ContentView
     [System.ComponentModel.TypeConverter(typeof(PathGeometryConverter))]
     public Geometry? IconData { get => (Geometry?)GetValue(IconDataProperty); set => SetValue(IconDataProperty, value); }
 
+    /// <summary>Mensagem de erro: toma o lugar da dica e pinta a moldura, sem mexer no <see cref="State"/>.</summary>
+    public string? Error { get => (string?)GetValue(ErrorProperty); set => SetValue(ErrorProperty, value); }
+
+    /// <summary>Marca de campo certo, no lugar do botão de limpar.</summary>
+    public bool IsApproved { get => (bool)GetValue(IsApprovedProperty); set => SetValue(IsApprovedProperty, value); }
+
+    /// <summary>Máscara: um nome pronto ("Cpf", "Phone") ou um desenho ("AAA-0*00").</summary>
+    [System.ComponentModel.TypeConverter(typeof(TextMaskConverter))]
+    public TextMask? Mask { get => (TextMask?)GetValue(MaskProperty); set => SetValue(MaskProperty, value); }
+
+    public int MaxLength { get => (int)GetValue(MaxLengthProperty); set => SetValue(MaxLengthProperty, value); }
+
+    /// <summary>O que o preenchimento automático do Android deve oferecer (ex.: "emailAddress").</summary>
+    public string? AutofillHint { get => (string?)GetValue(AutofillHintProperty); set => SetValue(AutofillHintProperty, value); }
+
+    /// <summary>Campo que recebe o foco pela tecla do teclado. Com ele, a tecla vira "Próximo".</summary>
+    public VisualElement? Next { get => (VisualElement?)GetValue(NextProperty); set => SetValue(NextProperty, value); }
+
+    public bool IsInputFocused => Input.IsFocused;
+
     public Keyboard Keyboard { get => (Keyboard)GetValue(KeyboardProperty); set => SetValue(KeyboardProperty, value); }
 
     public bool IsPassword { get => (bool)GetValue(IsPasswordProperty); set => SetValue(IsPasswordProperty, value); }
@@ -106,15 +154,34 @@ public partial class VaultTextField : ContentView
 
     public FieldState State { get => (FieldState)GetValue(StateProperty); set => SetValue(StateProperty, value); }
 
-    public new void Focus() => Input.Focus();
+    public new void Focus() => FocusInput();
+
+    public void FocusInput()
+    {
+        // Quem chega pela tecla Próximo continua do fim do texto.
+        if (!Input.IsFocused) Input.CursorPosition = Input.Text?.Length ?? 0;
+        Input.Focus();
+    }
 
     private void OnTextChanged(string? oldValue, string? newValue)
     {
         UpdateClearButton();
+        // Texto que chegou pelo código: sem isto, um texto comprido mostra o fim, e não o começo.
+        if (!Input.IsFocused && !string.IsNullOrEmpty(newValue)) Dispatcher.Dispatch(ShowStart);
         TextChanged?.Invoke(this, new TextChangedEventArgs(oldValue, newValue));
     }
 
-    private void OnInputCompleted(object? sender, EventArgs e) => Completed?.Invoke(this, EventArgs.Empty);
+    private void ShowStart()
+    {
+        if (!Input.IsFocused) Input.CursorPosition = 0;
+    }
+
+    private void OnInputCompleted(object? sender, EventArgs e)
+    {
+        Completed?.Invoke(this, EventArgs.Empty);
+        if (Next is IFormField field) field.FocusInput();
+        else Next?.Focus();
+    }
 
     private void OnRevealTapped(object? sender, TappedEventArgs e)
     {
@@ -149,15 +216,33 @@ public partial class VaultTextField : ContentView
         if (!e.IsFocused && Keyboard == Keyboard.Url) Input.CursorPosition = 0;
 
         UpdateVisuals();
+        InputFocusChanged?.Invoke(this, e);
     }
 
     private void UpdateClearButton() =>
-        ClearButton.IsVisible = ShowClearButton && !IsPassword && !string.IsNullOrEmpty(Text);
+        ClearButton.IsVisible = ShowClearButton && !IsPassword && !IsApproved && !string.IsNullOrEmpty(Text);
+
+    private void UpdateApproved()
+    {
+        UpdateClearButton();
+        ApprovedMark.CancelAnimations();
+        ApprovedMark.IsVisible = IsApproved;
+        (ApprovedMark.Scale, ApprovedMark.Opacity) = (1, 1);
+        if (!IsApproved || Handler is null || ReducedMotion.IsOn) return;
+        (ApprovedMark.Scale, ApprovedMark.Opacity) = (0.5, 0);
+        _ = ApprovedMark.FadeToAsync(1, 120);
+        _ = ApprovedMark.ScaleToAsync(1, 180, Easing.CubicOut);
+    }
 
     private void UpdateVisuals()
     {
         // Erro e sucesso vencem o foco, para o feedback de validação não sumir ao digitar.
-        var (stateKey, hintKey) = State switch
+        var message = string.IsNullOrEmpty(Error) ? Hint : Error;
+        HintLabel.Text = message;
+        HintLabel.IsVisible = !string.IsNullOrEmpty(message);
+        SemanticProperties.SetHint(Input, string.Join(". ", new[] { Label, message }.Where(part => !string.IsNullOrEmpty(part))));
+
+        var (stateKey, hintKey) = (string.IsNullOrEmpty(Error) ? State : FieldState.Error) switch
         {
             FieldState.Error => ("Danger", "DangerText"),
             FieldState.Success => ("Success", "SuccessText"),

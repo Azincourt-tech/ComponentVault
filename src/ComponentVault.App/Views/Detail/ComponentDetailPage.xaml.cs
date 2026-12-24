@@ -41,17 +41,25 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         {
             Hero.PlayInto(Header);
             AttachKeyboard();
+            SoftKeyboard.VisibilityChanged += OnSoftKeyboardChanged;
             // Aberto direto em apresentação (link com present=true): agora há janela para a tela cheia.
             if (_viewModel.IsPresentationMode) OnPresentationChanged(true);
         };
-        Unloaded += (_, _) => DetachKeyboard();
+        Unloaded += (_, _) =>
+        {
+            DetachKeyboard();
+            SoftKeyboard.VisibilityChanged -= OnSoftKeyboardChanged;
+        };
         SizeChanged += (_, _) => ApplyHeight();
     }
 
     // Tela baixa (celular deitado, janela achatada): antes de rolar, o cabeçalho inteiro deixava uns 30px
     // para o componente. Sai o resumo, o espaço encolhe e, se houver largura, níveis e abas dividem
     // a mesma linha. No Apresentar, a dica sai e o palco perde a margem.
-    private const double ShortHeight = 520;
+    private const double ShortHeight = SoftKeyboard.ShortHeight;
+
+    // Deitado e com o teclado aberto, o cabeçalho e o teclado quase se encontravam, e o campo ficava sem lugar.
+    private void OnSoftKeyboardChanged(object? sender, EventArgs e) => Dispatcher.Dispatch(() => _header.IsHidden = SoftKeyboard.CrowdsScreen(this));
 
     private void ApplyHeight()
     {
@@ -85,8 +93,38 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         }
         if (_viewModel.IsPresentationMode) _viewModel.ExitPresentationCommand.Execute(null);
         Hero.CaptureReturn(Header);
+        AcceptFocus(false);
         base.OnDisappearing();
     }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        AcceptFocus(true);
+    }
+
+    // O campo da UraniumUI derruba o app se perde o foco com a página já desmontada: ele sobe até a página
+    // para saber o sentido da leitura e não acha mais a view dela. Só tirar o foco não basta: com teclado
+    // físico, o Android o passa na hora para outro campo da mesma página.
+    private void AcceptFocus(bool accept)
+    {
+#if ANDROID
+        if (Handler?.PlatformView is not Android.Views.ViewGroup page) return;
+        if (accept)
+        {
+            if (_focusability is { } original) page.DescendantFocusability = original;
+            _focusability = null;
+            return;
+        }
+        _focusability ??= page.DescendantFocusability;
+        page.DescendantFocusability = Android.Views.DescendantFocusability.BlockDescendants;
+        page.FindFocus()?.ClearFocus();
+#endif
+    }
+
+#if ANDROID
+    private Android.Views.DescendantFocusability? _focusability;
+#endif
 
     private void OnBackTapped(object? sender, TappedEventArgs e) => _ = Shell.Current?.GoToAsync("..");
 

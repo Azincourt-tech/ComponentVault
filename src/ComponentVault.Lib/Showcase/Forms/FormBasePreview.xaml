@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ComponentVault.Lib.Showcase.Forms.FormBasePreview">
+
+    <VerticalStackLayout Spacing="28">
+
+        <!-- snippet:form.base -->
+        <!-- Um teclado para cada campo, e a tecla "Próximo" leva ao seguinte. O erro fica embaixo do campo dele. -->
+        <VerticalStackLayout Spacing="4">
+            <Label Style="{StaticResource FieldLabel}" Text="Cadastro com os controles crus" Margin="0,0,0,8" />
+
+            <Entry x:Name="NameEntry" Placeholder="Nome completo" ReturnType="Next" Completed="OnNext">
+                <Entry.Keyboard>
+                    <Keyboard x:FactoryMethod="Create">
+                        <x:Arguments>
+                            <KeyboardFlags>CapitalizeWord</KeyboardFlags>
+                        </x:Arguments>
+                    </Keyboard>
+                </Entry.Keyboard>
+            </Entry>
+            <Label x:Name="NameError" TextColor="{DynamicResource DangerText}" IsVisible="False" />
+
+            <Entry x:Name="CpfEntry" Placeholder="CPF, só números" Keyboard="Numeric" MaxLength="11" ReturnType="Next" Completed="OnNext" />
+            <Label x:Name="CpfError" TextColor="{DynamicResource DangerText}" IsVisible="False" />
+
+            <Entry x:Name="EmailEntry" Placeholder="E-mail" Keyboard="Email" ReturnType="Next" Completed="OnNext" />
+            <Label x:Name="EmailError" TextColor="{DynamicResource DangerText}" IsVisible="False" />
+
+            <Entry x:Name="MobileEntry" Placeholder="Celular com DDD" Keyboard="Telephone" MaxLength="11" ReturnType="Done" />
+            <Label x:Name="MobileError" TextColor="{DynamicResource DangerText}" IsVisible="False" />
+
+            <Picker x:Name="PlanPicker" Title="Plano" />
+            <Label x:Name="PlanError" TextColor="{DynamicResource DangerText}" IsVisible="False" />
+
+            <HorizontalStackLayout Spacing="4">
+                <CheckBox x:Name="TermsBox" SemanticProperties.Description="Aceito os termos de uso" />
+                <Label Text="Aceito os termos de uso" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <Label x:Name="TermsError" TextColor="{DynamicResource DangerText}" IsVisible="False" />
+
+            <Button Text="Enviar" Clicked="OnSend" HorizontalOptions="Start" Margin="0,8,0,0" />
+            <Label x:Name="StatusLabel" IsVisible="False" />
+        </VerticalStackLayout>
+
+        <!--
+          Sem código: enquanto um campo estiver vazio, um gatilho desabilita o botão. O gatilho só compara
+          igualdade, então ele vê se tem texto, e não se o e-mail está certo.
+        -->
+        <VerticalStackLayout Spacing="4">
+            <Label Style="{StaticResource FieldLabel}" Text="Botão que habilita só com XAML" Margin="0,0,0,8" />
+            <Entry x:Name="LoginEntry" Text="" Placeholder="E-mail" Keyboard="Email" ReturnType="Next" />
+            <Entry x:Name="PasswordEntry" Text="" Placeholder="Senha" IsPassword="True" ReturnType="Go" />
+            <Button Text="Entrar" HorizontalOptions="Start" Margin="0,8,0,0">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button" x:DataType="Entry" Binding="{Binding Text.Length, Source={x:Reference LoginEntry}}" Value="0">
+                        <Setter Property="IsEnabled" Value="False" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Button" x:DataType="Entry" Binding="{Binding Text.Length, Source={x:Reference PasswordEntry}}" Value="0">
+                        <Setter Property="IsEnabled" Value="False" />
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+        </VerticalStackLayout>
+
+        <!-- O MAUI não expõe o aviso de erro de cada sistema, mas dá para chegar nele pelo Handler. -->
+        <VerticalStackLayout Spacing="4">
+            <Label Style="{StaticResource FieldLabel}" Text="O aviso de erro do próprio sistema" Margin="0,0,0,8" />
+            <Entry x:Name="NativeEntry" Placeholder="CEP" Keyboard="Numeric" MaxLength="8" />
+            <Button Text="Conferir" Clicked="OnNativeCheck" HorizontalOptions="Start" Margin="0,8,0,0" />
+        </VerticalStackLayout>
+        <!-- /snippet:form.base -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O MAUI não tem um controle de formulário nem validação: são campos soltos, e o código confere um por um. Já vêm prontos o teclado de cada campo, a tecla Próximo, o tamanho máximo e os gatilhos. No Android, o aviso do sistema é um balão com ícone; no Windows, uma frase embaixo da caixa." />
+
+    </VerticalStackLayout>
+
+</ContentView>

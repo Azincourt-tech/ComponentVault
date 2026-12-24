@@ -190,7 +190,6 @@ public sealed class NavDock : ContentView
         var compact = IsCompact;
         VerticalOptions = compact ? LayoutOptions.End : LayoutOptions.Start;
         HorizontalOptions = compact ? LayoutOptions.Fill : LayoutOptions.Center;
-        Margin = compact ? new Thickness(12, 6, 12, 12) : new Thickness(16, 14, 16, 6);
 
         View target = compact ? _mobileBar : _capsule;
         if (!ReferenceEquals(Content, target))
@@ -201,13 +200,14 @@ public sealed class NavDock : ContentView
         ApplyKeyboard();
     }
 
-    // Celular com o teclado aberto: a barra sai e a linha dela fecha, liberando a tela para o campo.
+    // Celular com o teclado aberto: a barra sai e a linha dela fecha, liberando a tela para o campo. Deitado,
+    // é a cápsula do topo que sai.
     // Mexe no conteúdo e na margem, e não no IsVisible, que as páginas usam (modo Apresentar).
     private void ApplyKeyboard()
     {
-        var hidden = IsCompact && SoftKeyboard.IsVisible;
-        _mobileBar.IsVisible = !hidden;
-        if (IsCompact) Margin = hidden ? Thickness.Zero : new Thickness(12, 6, 12, 12);
+        var hidden = IsCompact ? SoftKeyboard.IsVisible : SoftKeyboard.CrowdsScreen(this);
+        _mobileBar.IsVisible = _capsule.IsVisible = !hidden;
+        Margin = hidden ? Thickness.Zero : IsCompact ? new Thickness(12, 6, 12, 12) : new Thickness(16, 14, 16, 6);
     }
 
     private void OnKeyboardChanged(object? sender, EventArgs e) => Dispatcher.Dispatch(ApplyKeyboard);

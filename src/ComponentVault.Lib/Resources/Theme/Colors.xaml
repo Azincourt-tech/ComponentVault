@@ -37,6 +37,10 @@
     <Color x:Key="TierCustom">#14A394</Color>
     <Color x:Key="TierLibrary">#FFBA08</Color>
 
+    <!-- UraniumUI: a frase e o ícone de erro dos campos usam estas chaves. Sem elas, saem em vermelho puro. -->
+    <Color x:Key="Error">#9D0208</Color>
+    <Color x:Key="ErrorDark">#FF9A8F</Color>
+
     <!--
       Syncfusion Toolkit: os controles Sf* usam estas chaves globais para foco, seleção e hover. O padrão
       é o roxo do Material 3; aqui vira o Cayenne da marca, para nenhum controle da lib sair violeta.

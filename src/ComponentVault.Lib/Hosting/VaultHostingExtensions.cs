@@ -45,6 +45,9 @@ public static class VaultHostingExtensions
             // Microcharts (MIT): gráficos simples desenhados com SkiaSharp.
             .UseMicrocharts();
 
+        // O AutoFormView da Uranium cria os campos pela classe, mas ignora as regras dela: aqui elas entram.
+        builder.Services.Configure<UraniumUI.Options.AutoFormViewOptions>(Showcase.Forms.UraniumForms.Configure);
+
         // A LiveCharts desenha texto com SkiaSharp e não enxerga as fontes do MAUI: sem isto,
         // eixos e dicas saem na fonte do sistema e destoam do resto do app. A fonte carrega fora da
         // abertura (levava uns 165 ms no Android, só para os gráficos): quem desenha pede Typeface,

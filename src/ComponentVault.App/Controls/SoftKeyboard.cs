@@ -9,6 +9,12 @@ public static class SoftKeyboard
 {
     public static bool IsVisible { get; private set; }
 
+    /// <summary>Celular deitado com o teclado aberto: sobram uns 170 px, e o campo precisa de todos.</summary>
+    public static bool CrowdsScreen(VisualElement view) => IsVisible && view.Window is { Height: > 0 and < ShortHeight };
+
+    /// <summary>Abaixo disto, a tela é baixa: celular deitado ou janela achatada.</summary>
+    public const double ShortHeight = 520;
+
     public static event EventHandler? VisibilityChanged;
 
     internal static void Report(bool visible)

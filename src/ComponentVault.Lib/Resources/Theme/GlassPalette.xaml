@@ -42,6 +42,8 @@
 
     <!-- Texto em destaque: Amber Flame, o tom mais claro da paleta, legível sobre o vidro -->
     <Color x:Key="AccentText">#FFBA08</Color>
+    <!-- Rótulo do campo da Syncfusion em foco: sem esta chave, ele sai no lilás do Material 3. -->
+    <Color x:Key="SfTextInputLayoutFocusedHintTextColor">#FFBA08</Color>
     <Color x:Key="AccentTint">#40E85D04</Color>
     <Color x:Key="SuccessText">#7BE8B8</Color>
     <Color x:Key="WarningText">#FFD27A</Color>

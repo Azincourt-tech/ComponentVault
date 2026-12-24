@@ -711,5 +711,235 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "form",
+            Name = "Formulário",
+            Icon = "Form24",
+            Category = ComponentCategory.Inputs,
+            Summary = "Cadastro inteiro: máscara, erro na hora certa, botão que espera tudo e envio que dá para cancelar.",
+            Tags = ["cadastro", "validação", "máscara", "cpf", "cnpj", "telefone", "cep", "cartão", "pagamento", "senha", "etapas", "wizard", "erro", "obrigatório", "mvvm", "behavior", "dinheiro"],
+            AddedOn = new DateOnly(2026, 12, 23),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MAUI não tem um controle de formulário: ele tem os campos. Um formulário completo junta quatro partes. A máscara dá forma ao que se digita, a regra diz o que está errado, a tela decide quando mostrar e o comando envia. Aqui as regras são C# puro, com testes, e servem a todos os níveis: muda só quem desenha e quem confere.",
+                Properties =
+                [
+                    new("[ObservableProperty], [NotifyDataErrorInfo] (Mvvm)", "A propriedade confere as próprias regras a cada mudança."),
+                    new("[NotifyCanExecuteChangedFor] (Mvvm)", "Avisa o comando para perguntar de novo se o botão pode habilitar."),
+                    new("[RelayCommand(IncludeCancelCommand = true)] (Mvvm)", "Gera o comando de enviar e o de cancelar. IsRunning diz se está no meio."),
+                    new("ObservableValidator (Mvvm)", "ValidateAllProperties, ValidateProperty, TrySetProperty, ClearErrors, GetErrors e HasErrors."),
+                    new("MaskedBehavior (Toolkit)", "Mask e UnmaskedCharacter, o caractere que marca o lugar vago."),
+                    new("ValidationBehavior (Toolkit)", "Flags (quando conferir), IsValid, ValidStyle, InvalidStyle e ForceValidateCommand. Há seis prontos e o MultiValidationBehavior, que junta vários."),
+                    new("UserStoppedTypingBehavior (Toolkit)", "Command, StoppedTypingTimeThreshold e MinimumLengthThreshold."),
+                    new("FormView (UraniumUI)", "SubmitCommand, IsSubmitButton, IsResetButton, ValidationHandler, ValidationPath e IsBusyIndicator."),
+                    new("SfTextInputLayout (Syncfusion)", "HasError, ErrorText, HelperText e CharMaxLength."),
+                    new("VaultTextField", "Mask, Error, IsApproved, Next, MaxLength e AutofillHint, além do rótulo e da dica."),
+                    new("ErrorFor.Property, ErrorFor.Timing", "Ligam um campo ao erro de uma propriedade e dizem quando mostrar: OnLeave, OnTyping ou OnSubmit."),
+                    new("Reveal.OnFocus, Reveal.Until", "Rola até o campo com foco caber inteiro, com a mensagem de erro, acima do teclado. Until inclui o que vem embaixo, como a força da senha."),
+                    new("LargeText.Stack", "Com a letra do sistema grande, põe um embaixo do outro os campos que estavam lado a lado."),
+                ],
+                UseCases =
+                [
+                    "Cadastro com CPF, celular e endereço pelo CEP.",
+                    "Pagamento com cartão.",
+                    "Cadastro longo dividido em etapas, com revisão.",
+                    "Valor de Pix, transferência ou meta.",
+                    "Nome de usuário ou e-mail que só o servidor sabe se está livre.",
+                ],
+                Limitations =
+                [
+                    "As regras conferem a conta dos dígitos, e não se o CPF, o CNPJ ou o cartão existe: isso só um serviço sabe.",
+                    "O servidor é de mentira: o envio, o CEP e o nome de usuário respondem depois de uma pausa. Só três CEPs trazem a rua; os outros, a capital do estado.",
+                    "O MaskedBehavior aceita letras num campo de números, não troca de desenho entre telefone fixo e celular e não aceita um dígito fixo na máscara, como o +55. No Android, texto com letras que chega de uma vez só, como o de um leitor de mesa, pode perder um caractere. Para isso existe a TextMask.",
+                    "O ForceValidateCommand (Toolkit) só executa com um CancellationToken no CommandParameter. Sem ele, o toque não faz nada.",
+                    "Os ValidationBehavior dizem se vale ou não vale, sem o motivo, e usam reflexão: o Toolkit avisa que podem falhar com o corte total de código (TrimMode=full).",
+                    "O [EmailAddress] do .NET aceita ana@gmail, e o [Phone] aceita um número só: por isso há regras próprias.",
+                    "O FormView confere os campos na tela, e não a ViewModel. O botão IsSubmitButton não cancela: para isso, chame o SubmitAsync com um CancellationToken. A caixa de seleção mostra só o ícone de erro, sem a frase.",
+                    "A Syncfusion gratuita não tem DataForm nem MaskedEntry; os dois são da versão paga.",
+                    "Com o celular deitado, o Android abre um editor em tela cheia nos campos crus e nos das bibliotecas, e o rótulo e o erro só voltam ao fechar o teclado. O VaultTextField e o FloatingField desligam isso.",
+                    "O rótulo, a ajuda e os números da Syncfusion não crescem com a letra do sistema.",
+                    "O preenchimento automático só existe no Android, e depende do serviço que a pessoa escolheu nele.",
+                    "Fora dos exemplos: ObservableRecipient e Messenger, que trocam mensagens entre telas, e EventToCommandBehavior, que serve a qualquer controle.",
+                ],
+            },
+            Variants =
+            [
+                Base("form.base", "Entry, Picker e CheckBox crus, com a conferência no envio.",
+                    "Teclado certo para cada campo e a tecla Próximo levando ao seguinte.",
+                    "Botão que habilita só com gatilhos no XAML.",
+                    "O aviso de erro do próprio Android e do Windows, pelo Handler.") with
+                {
+                    Snippets = [Xaml("Uso", "form.base"), CSharp("Conferir no envio (Previews.cs)", "form.base.code"), CSharp("Regras (FormRules.cs)", "form.rules")],
+                },
+                new()
+                {
+                    Id = "form.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    PackageId = "CommunityToolkit.Mvvm",
+                    Summary = "Cadastro completo com doze campos obrigatórios, do nome ao aceite dos termos.",
+                    Highlights =
+                    [
+                        "O erro aparece ao sair do campo e some assim que é corrigido.",
+                        "A frase diz o que falta: \"Faltam 3 números\", e não \"CPF inválido\".",
+                        "O botão aceita o toque com campo faltando e leva ao primeiro erro.",
+                        "O CEP traz rua e cidade, e o foco pula para o número.",
+                        "\"ana@gmial.com\" ganha uma sugestão, em vez de passar calado.",
+                        "O e-mail recusado pelo servidor vira erro do campo, e o que foi digitado continua.",
+                        "Máscara que vira CNPJ na primeira letra e aceita texto colado de qualquer jeito.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Cadastro", "form.styled"),
+                        CSharp("Cadastro, a tela (FormStyledPreview.xaml.cs)", "form.styled.code"),
+                        CSharp("Cadastro, a ViewModel (SignUpForm.cs)", "form.signup.viewmodel"),
+                        CSharp("Regras (FormRules.cs)", "form.rules"),
+                        CSharp("Regras como atributos (FormRuleAttributes.cs)", "form.attributes"),
+                        CSharp("Quando mostrar o erro (ErrorFor.cs)", "form.errorfor"),
+                        CSharp("Máscara (TextMask.cs)", "control.textmask"),
+                        CSharp("Máscara em qualquer campo (Masked.cs)", "control.masked"),
+                        Xaml("Máscaras que se adaptam", "form.styled.masks"),
+                        CSharp("Campo inteiro acima do teclado (Reveal.cs)", "theming.reveal"),
+                        CSharp("Preenchimento automático (Autofill.cs)", "control.autofill"),
+                        CSharp("Força da senha (PasswordMeter.cs)", "form.passwordmeter"),
+                        CSharp("Servidor de mentira (SignUpForm.cs)", "form.signup.server"),
+                    ],
+                },
+                new()
+                {
+                    Id = "form.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    PackageId = "CommunityToolkit.Mvvm",
+                    Summary = "Pagamento com cartão ao vivo, cadastro em etapas e valor em reais, tudo desenhado à mão.",
+                    Highlights =
+                    [
+                        "O cartão se preenche junto, muda de cor com a bandeira e vira na hora do código.",
+                        "O botão encolhe até virar um anel com o X de cancelar e abre com o resultado.",
+                        "Cada etapa confere só os próprios campos, e a revisão mostra tudo antes do envio.",
+                        "O valor entra pela direita, como na maquininha: não há vírgula para errar.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Pagamento", "form.custom"),
+                        CSharp("Pagar e cancelar (FormCustomPreview.xaml.cs)", "form.custom.code"),
+                        CSharp("Pagamento, a ViewModel (FormSamples.cs)", "form.card.viewmodel"),
+                        CSharp("Regras do cartão (CardRules.cs)", "form.card.rules"),
+                        CSharp("Cartão ao vivo (LiveCard.cs)", "control.livecard"),
+                        CSharp("Botão que se transforma (MorphButton.cs)", "control.morphbutton"),
+                        Xaml("Etapas", "form.custom.steps"),
+                        CSharp("Etapas (StepForm.cs)", "control.stepform"),
+                        Xaml("Valor em reais", "form.custom.money"),
+                        CSharp("Valor em reais (MoneyField.cs)", "control.moneyfield"),
+                    ],
+                },
+                new()
+                {
+                    Id = "form.mvvm",
+                    Title = "MVVM Toolkit",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "CommunityToolkit.Mvvm",
+                    Summary = "As regras e os erros na ViewModel, com o código repetido escrito pelos geradores.",
+                    Highlights =
+                    [
+                        "Conferir enquanto digita, com todos os erros de uma vez.",
+                        "Botão que só habilita com tudo certo.",
+                        "Envio com cancelar e com nova tentativa quando a rede cai.",
+                        "Regra que olha dois campos, valor errado recusado e conferência de tudo numa chamada.",
+                        "Um laboratório para ver o que cada atributo do .NET aceita.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "form.mvvm"),
+                        CSharp("Conferir enquanto digita", "form.mvvm.typing"),
+                        CSharp("Botão que só habilita com tudo certo", "form.mvvm.canexecute"),
+                        CSharp("Enviar com cancelar", "form.mvvm.cancel"),
+                        CSharp("Regra que olha dois campos", "form.mvvm.cross"),
+                        CSharp("Recusar o valor errado", "form.mvvm.tryset"),
+                        CSharp("Conferir tudo e apagar os erros", "form.mvvm.all"),
+                        CSharp("Atributos do .NET", "form.mvvm.annotations"),
+                    ],
+                },
+                new()
+                {
+                    Id = "form.toolkit",
+                    Title = "CommunityToolkit",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "CommunityToolkit.Maui",
+                    Summary = "Máscaras, regras e foco como comportamentos no Entry comum, sem ViewModel.",
+                    Highlights =
+                    [
+                        "MaskedBehavior para CPF, celular, CEP e um código com letras.",
+                        "As seis regras prontas e várias delas juntas numa senha.",
+                        "Botão que junta o IsValid de cada regra, só no XAML.",
+                        "Busca que espera a pessoa parar de digitar.",
+                        "Campo cheio pula para o próximo, e o último fecha o teclado.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Máscaras", "form.toolkit.masks"),
+                        Xaml("Regras prontas", "form.toolkit.rules"),
+                        Xaml("Várias regras juntas", "form.toolkit.multi"),
+                        Xaml("Botão que espera todas", "form.toolkit.button"),
+                        Xaml("Quando conferir", "form.toolkit.flags"),
+                        Xaml("Esperar parar de digitar", "form.toolkit.typing"),
+                        Xaml("Pular para o próximo", "form.toolkit.focus"),
+                        CSharp("Código (FormToolkitPreview.xaml.cs)", "form.toolkit.code"),
+                    ],
+                },
+                new()
+                {
+                    Id = "form.uranium",
+                    Title = "UraniumUI",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "UraniumUI.Material",
+                    Summary = "Um controle de formulário de verdade, e outro que cria os campos a partir de uma classe.",
+                    Highlights =
+                    [
+                        "O FormView acha os campos de dentro, mostra os erros e só envia com tudo certo.",
+                        "Regras prontas e uma própria no mesmo campo.",
+                        "A resposta do servidor volta para o campo certo pelo ValidationPath.",
+                        "O AutoFormView monta o formulário inteiro com os atributos da classe.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("FormView", "form.uranium"),
+                        Xaml("Estilos do campo e do botão", "form.uranium.style"),
+                        Xaml("Conferir no servidor", "form.uranium.server"),
+                        Xaml("AutoFormView", "form.uranium.auto"),
+                        CSharp("A classe que vira formulário (UraniumRules.cs)", "form.uranium.model"),
+                        CSharp("Código (FormUraniumPreview.xaml.cs)", "form.uranium.code"),
+                        CSharp("Regras próprias (UraniumRules.cs)", "form.uranium.rules"),
+                    ],
+                },
+                new()
+                {
+                    Id = "form.syncfusion",
+                    Title = "Syncfusion Toolkit",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.Syncfusion,
+                    PackageId = "Syncfusion.Maui.Toolkit",
+                    Summary = "O campo da Syncfusion com as regras do MVVM Toolkit, e números com limite.",
+                    Highlights =
+                    [
+                        "O erro da ViewModel toma o lugar da ajuda, na borda e no texto.",
+                        "Orçamento em reais e quantidade que não saem da faixa.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Erro da ViewModel", "form.syncfusion"),
+                        Xaml("Números com limite", "form.syncfusion.numbers"),
+                        CSharp("Código (FormSyncfusionPreview.xaml.cs)", "form.syncfusion.code"),
+                        CSharp("A ViewModel (FormSamples.cs)", "form.mvvm.canexecute"),
+                    ],
+                },
+            ],
+        },
     ];
 }

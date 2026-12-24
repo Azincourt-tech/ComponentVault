@@ -35,6 +35,7 @@ internal sealed class GestureScrollViewHandler : ScrollViewHandler
 internal sealed class GestureAwareScrollView : MauiScrollView
 {
     private const float SwipeDistanceDp = 48;
+    private const float LabelRoomDp = 44; // o rótulo que fica em cima do campo, e um respiro
 
     private readonly int _slop;
     private readonly float _density;
@@ -53,19 +54,24 @@ internal sealed class GestureAwareScrollView : MauiScrollView
 
     // O teclado abriu e a rolagem encolheu: o Android só garante que o campo apareça, rente à borda de
     // baixo, e a dica e a força da senha logo abaixo dele ficavam escondidas. Leva o campo focado para
-    // o terço de cima da área que sobrou.
+    // o terço de cima da área que sobrou, sem deixá-lo por trás de um cabeçalho que fica por cima dela.
     protected override void OnSizeChanged(int w, int h, int oldw, int oldh)
     {
         base.OnSizeChanged(w, h, oldw, oldh);
         if (w != oldw || oldh - h < 100 * _density) return;
         if (FindFocus() is not { } focused || ReferenceEquals(focused, this)) return;
+        if (Owner?.Invoke() is { } form && Reveal.IsFollowing(form)) return; // o formulário rola só o necessário
 
         Post(() =>
         {
             var rect = new Android.Graphics.Rect();
             focused.GetDrawingRect(rect);
             OffsetDescendantRectToMyCoords(focused, rect);
-            SmoothScrollTo(0, Math.Max(0, rect.Top - Height / 3));
+            var cover = Owner?.Invoke() is { } owner ? Math.Max(0, Reveal.GetCover(owner)) : 0;
+            var lead = Math.Max(Height / 3, (int)((cover + LabelRoomDp) * _density));
+            // Celular deitado: o cabeçalho e o teclado quase se encontram. O campo tem a preferência.
+            lead = Math.Min(lead, Math.Max(0, Height - rect.Height()));
+            SmoothScrollTo(0, Math.Max(0, rect.Top - lead));
         });
     }
 

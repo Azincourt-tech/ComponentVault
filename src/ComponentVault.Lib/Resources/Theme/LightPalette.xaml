@@ -44,6 +44,8 @@
 
     <!-- Texto em destaque: Oxblood (contraste alto sobre branco) -->
     <Color x:Key="AccentText">#9D0208</Color>
+    <!-- Rótulo do campo da Syncfusion em foco: sem esta chave, ele sai no lilás do Material 3. -->
+    <Color x:Key="SfTextInputLayoutFocusedHintTextColor">#9D0208</Color>
     <Color x:Key="AccentTint">#1FE85D04</Color>
     <Color x:Key="SuccessText">#18704A</Color>
     <Color x:Key="WarningText">#9A4A00</Color>

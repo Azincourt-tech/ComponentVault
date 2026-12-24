@@ -10,6 +10,8 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit.v3" />
+    <!-- Direto, e não só pelo Core: os geradores de código do pacote não passam por ProjectReference. -->
+    <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="ZXing.Net" />
     <PackageReference Include="xunit.runner.visualstudio" />
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
@@ -28,6 +30,12 @@
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\CodeScanners\CodeWriter.cs" LinkBase="CodeScanners" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\CodeScanners\CodeSamples.cs" LinkBase="CodeScanners" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\CodeScanners\ScanGate.cs" LinkBase="CodeScanners" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Controls\TextMask.cs" LinkBase="Forms" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Forms\CardRules.cs" LinkBase="Forms" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Forms\FormRuleAttributes.cs" LinkBase="Forms" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Forms\FormRules.cs" LinkBase="Forms" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Forms\FormSamples.cs" LinkBase="Forms" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Forms\SignUpForm.cs" LinkBase="Forms" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\DocBlocks.cs" LinkBase="Documents" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\MarkdownReader.cs" LinkBase="Documents" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\WordReader.cs" LinkBase="Documents" />

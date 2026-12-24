@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:controls="clr-namespace:ComponentVault.Lib.Controls"
+             xmlns:til="clr-namespace:Syncfusion.Maui.Toolkit.TextInputLayout;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:num="clr-namespace:Syncfusion.Maui.Toolkit.NumericEntry;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:updown="clr-namespace:Syncfusion.Maui.Toolkit.NumericUpDown;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:forms="clr-namespace:ComponentVault.Lib.Showcase.Forms"
+             x:Class="ComponentVault.Lib.Showcase.Forms.FormSyncfusionPreview">
+
+    <ContentView.Resources>
+        <!-- Contorno do design system; no erro, a borda e o texto vão para a cor de erro do tema. -->
+        <Style x:Key="FormLayout" TargetType="til:SfTextInputLayout">
+            <Setter Property="ContainerType" Value="Outlined" />
+            <Setter Property="OutlineCornerRadius" Value="14" />
+            <Setter Property="ContainerBackground" Value="Transparent" />
+            <Setter Property="Stroke" Value="{DynamicResource HairlineStrong}" />
+            <Setter Property="UnfocusedStrokeThickness" Value="1" />
+            <Setter Property="FocusedStrokeThickness" Value="2" />
+            <Style.Triggers>
+                <Trigger TargetType="til:SfTextInputLayout" Property="HasError" Value="True">
+                    <Setter Property="Stroke" Value="{DynamicResource DangerText}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="FormText" TargetType="Entry">
+            <Setter Property="FontFamily" Value="{StaticResource FontRegular}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+        </Style>
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:form.syncfusion -->
+        <!-- A Syncfusion desenha o campo; as regras vêm da mesma ViewModel dos outros níveis. -->
+        <VerticalStackLayout x:Name="Contact" x:DataType="forms:ContactForm" Spacing="12">
+            <VerticalStackLayout.BindingContext>
+                <forms:ContactForm />
+            </VerticalStackLayout.BindingContext>
+            <Label Style="{StaticResource FieldLabel}" Text="Erro da ViewModel no SfTextInputLayout" />
+            <Grid ColumnDefinitions="{fit:OnWidth Compact='*', Default='*,*'}" RowDefinitions="Auto,Auto" ColumnSpacing="20" RowSpacing="8">
+                <til:SfTextInputLayout Style="{StaticResource FormLayout}" Hint="CPF" HelperText="Só números, ou cole com pontuação" forms:ErrorFor.Property="Cpf">
+                    <til:SfTextInputLayout.ErrorLabelStyle>
+                        <til:LabelStyle TextColor="{DynamicResource DangerText}" FontFamily="JakartaRegular" FontSize="13" />
+                    </til:SfTextInputLayout.ErrorLabelStyle>
+                    <Entry x:Name="CpfEntry" Style="{StaticResource FormText}" Text="{Binding Cpf}" controls:Masked.Mask="Cpf" Keyboard="Numeric" ReturnType="Next" Completed="OnCpfCompleted" />
+                </til:SfTextInputLayout>
+                <til:SfTextInputLayout Grid.Column="{fit:OnWidth Compact=0, Default=1}" Grid.Row="{fit:OnWidth Compact=1, Default=0}"
+                                       Style="{StaticResource FormLayout}" Hint="Celular" HelperText="Com DDD" forms:ErrorFor.Property="Mobile">
+                    <til:SfTextInputLayout.ErrorLabelStyle>
+                        <til:LabelStyle TextColor="{DynamicResource DangerText}" FontFamily="JakartaRegular" FontSize="13" />
+                    </til:SfTextInputLayout.ErrorLabelStyle>
+                    <Entry x:Name="MobileEntry" Style="{StaticResource FormText}" Text="{Binding Mobile}" controls:Masked.Mask="Phone" Keyboard="Telephone" ReturnType="Done" />
+                </til:SfTextInputLayout>
+            </Grid>
+            <Button Style="{StaticResource PrimaryButton}" Text="Salvar contato" Command="{Binding SaveCommand}" />
+            <Label Style="{StaticResource BodySmall}" Text="{Binding Status}" />
+        </VerticalStackLayout>
+        <!-- /snippet:form.syncfusion -->
+
+        <!-- snippet:form.syncfusion.numbers -->
+        <!-- Número que não sai do limite: ao deixar o campo, o valor volta para dentro da faixa. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Números com limite e formato" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Style="{StaticResource BodySmall}" Text="Orçamento, até 5.000" />
+                    <num:SfNumericEntry x:Name="BudgetEntry" CustomFormat="C2" Minimum="0" Maximum="5000" Value="350" MaximumNumberDecimalDigits="2"
+                                        TextColor="{DynamicResource Ink}" Stroke="{DynamicResource HairlineStrong}" HeightRequest="48" ValueChanged="OnNumbersChanged" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                    <Label Style="{StaticResource BodySmall}" Text="Pessoas, de 1 a 8" />
+                    <updown:SfNumericUpDown x:Name="PeopleEntry" CustomFormat="0" Minimum="1" Maximum="8" Value="2" UpDownPlacementMode="Inline"
+                                            UpDownButtonColor="{DynamicResource Ink}" TextColor="{DynamicResource Ink}" Stroke="{DynamicResource HairlineStrong}"
+                                            HeightRequest="48" ValueChanged="OnNumbersChanged" />
+                </VerticalStackLayout>
+            </Grid>
+            <Label x:Name="NumbersNote" Style="{StaticResource BodySmall}" />
+        </VerticalStackLayout>
+        <!-- /snippet:form.syncfusion.numbers -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="A parte gratuita da Syncfusion tem o campo com rótulo, ajuda, erro e contador, mas não tem formulário pronto nem máscara: o DataForm e o MaskedEntry são da versão paga. Por isso a regra vem do MVVM Toolkit, e a máscara, do design system." />
+
+    </VerticalStackLayout>
+
+</ContentView>

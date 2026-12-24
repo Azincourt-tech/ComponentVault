@@ -55,7 +55,6 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
 Levantamento de 23/12/2026. O app usa o básico do MVVM Toolkit (propriedades e comandos gerados) e, do Toolkit do MAUI, as views prontas. Falta mostrar, nesta ordem:
 
-- [ ] **Formulário completo**: máscara de CPF e telefone (`MaskedBehavior`), validação ao digitar (`ObservableValidator`, `NotifyDataErrorInfo` e os `ValidationBehavior`), botão que só habilita quando tudo está certo (`CanExecute` e `NotifyCanExecuteChangedFor`) e envio com cancelar (`IncludeCancelCommand`).
 - [ ] **Estados de tela** (`StateContainer`): carregando, vazio, erro e pronto.
 - [ ] **Toque e layouts**: `TouchBehavior`, `DockLayout` e `UniformItemsLayout`.
 - [ ] **Fala para texto** (`SpeechToText`), como campo de busca por voz.

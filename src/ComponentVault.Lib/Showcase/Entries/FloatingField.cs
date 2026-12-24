@@ -9,7 +9,7 @@ namespace ComponentVault.Lib.Showcase.Entries;
 /// preencher, ele sobe e encolhe (160ms) e passa a ser o título do campo, sem sumir como um
 /// placeholder. <see cref="ShowError"/> pinta o campo de erro e dá uma sacudida curta.
 /// </summary>
-public class FloatingField : ContentView
+public class FloatingField : ContentView, IFormField
 {
     public static readonly BindableProperty LabelProperty = BindableProperty.Create(
         nameof(Label), typeof(string), typeof(FloatingField), "", propertyChanged: (b, _, n) => ((FloatingField)b)._title.Text = (string)n);
@@ -25,6 +25,19 @@ public class FloatingField : ContentView
     public static readonly BindableProperty MaxLengthProperty = BindableProperty.Create(
         nameof(MaxLength), typeof(int), typeof(FloatingField), int.MaxValue,
         propertyChanged: (b, _, n) => ((FloatingField)b)._input.MaxLength = (int)n);
+
+    public static readonly BindableProperty ErrorProperty = BindableProperty.Create(
+        nameof(Error), typeof(string), typeof(FloatingField), null, propertyChanged: (b, _, n) => ((FloatingField)b).OnErrorChanged((string?)n));
+
+    public static readonly BindableProperty MaskProperty = BindableProperty.Create(
+        nameof(Mask), typeof(TextMask), typeof(FloatingField), null, propertyChanged: (b, _, n) => Masked.SetMask(((FloatingField)b)._input, (TextMask?)n));
+
+    public static readonly BindableProperty AutofillHintProperty = BindableProperty.Create(
+        nameof(AutofillHint), typeof(string), typeof(FloatingField), null, propertyChanged: (b, _, n) => Autofill.SetHint(((FloatingField)b)._input, (string?)n));
+
+    public static readonly BindableProperty NextProperty = BindableProperty.Create(
+        nameof(Next), typeof(VisualElement), typeof(FloatingField), null,
+        propertyChanged: (b, _, n) => ((FloatingField)b)._input.ReturnType = n is null ? ReturnType.Done : ReturnType.Next);
 
     private const string FloatAnimation = "FloatLabel";
     private readonly Border _frame;
@@ -49,13 +62,15 @@ public class FloatingField : ContentView
             FontFamily = "JakartaRegular",
             FontSize = 16,
             VerticalOptions = LayoutOptions.End,
-            Margin = new Thickness(0, 0, 0, 2),
+            Margin = new Thickness(0, 0, 0, 6),
             BackgroundColor = Colors.Transparent,
+            ReturnType = ReturnType.Done,
         };
         _input.SetThemeColor(Entry.TextColorProperty, "Ink");
         _input.SetBinding(Entry.TextProperty, new Binding(nameof(Text), BindingMode.TwoWay, source: this));
-        _input.Focused += (_, _) => UpdateVisuals(animated: true);
-        _input.Unfocused += (_, _) => UpdateVisuals(animated: true);
+        _input.Focused += OnFocusChanged;
+        _input.Unfocused += OnFocusChanged;
+        _input.Completed += (_, _) => { if (Next is IFormField field) field.FocusInput(); else Next?.Focus(); };
 
         _frame = new Border { HeightRequest = 58, Content = new Grid { Children = { _input, _title } } };
         _frame.SetDynamicResource(StyleProperty, "FieldFrame");
@@ -72,6 +87,8 @@ public class FloatingField : ContentView
         Unloaded += (_, _) => ThemeColors.PaletteChanged -= OnPaletteChanged;
     }
 
+    public event EventHandler<FocusEventArgs>? InputFocusChanged;
+
     public string Label { get => (string)GetValue(LabelProperty); set => SetValue(LabelProperty, value); }
 
     public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
@@ -79,6 +96,36 @@ public class FloatingField : ContentView
     public Keyboard Keyboard { get => (Keyboard)GetValue(KeyboardProperty); set => SetValue(KeyboardProperty, value); }
 
     public int MaxLength { get => (int)GetValue(MaxLengthProperty); set => SetValue(MaxLengthProperty, value); }
+
+    /// <summary>O mesmo erro, por ligação de dados: enquanto tiver texto, o campo continua marcado.</summary>
+    public string? Error { get => (string?)GetValue(ErrorProperty); set => SetValue(ErrorProperty, value); }
+
+    [System.ComponentModel.TypeConverter(typeof(TextMaskConverter))]
+    public TextMask? Mask { get => (TextMask?)GetValue(MaskProperty); set => SetValue(MaskProperty, value); }
+
+    public string? AutofillHint { get => (string?)GetValue(AutofillHintProperty); set => SetValue(AutofillHintProperty, value); }
+
+    /// <summary>Campo que recebe o foco pela tecla "Próximo" do teclado.</summary>
+    public VisualElement? Next { get => (VisualElement?)GetValue(NextProperty); set => SetValue(NextProperty, value); }
+
+    public bool IsInputFocused => _input.IsFocused;
+
+    public bool IsApproved { get; set; }
+
+    public void FocusInput() => _input.Focus();
+
+    private void OnFocusChanged(object? sender, FocusEventArgs e)
+    {
+        UpdateVisuals(animated: true);
+        InputFocusChanged?.Invoke(this, e);
+    }
+
+    private void OnErrorChanged(string? error)
+    {
+        if (string.IsNullOrEmpty(error)) ClearError();
+        else if (_hasError) _message.Text = error; // só a frase mudou ("faltam 3", "faltam 2"): não sacode de novo
+        else ShowError(error);
+    }
 
     /// <summary>Mostra a mensagem de erro embaixo, pinta o campo e sacode de leve.</summary>
     public async void ShowError(string message)
@@ -88,6 +135,7 @@ public class FloatingField : ContentView
         _message.IsVisible = true;
         UpdateVisuals(animated: true);
         SemanticScreenReader.Announce(message);
+        if (ReducedMotion.IsOn) return;
         // Sacudida curta (6px, 4 vezes, ~240ms): chama atenção sem depender só da cor.
         foreach (var x in new[] { -6d, 6, -4, 4, 0 }) await _frame.TranslateToAsync(x, 0, 48, Easing.Linear);
     }
@@ -102,7 +150,7 @@ public class FloatingField : ContentView
 
     private void OnTextChanged()
     {
-        ClearError();
+        if (string.IsNullOrEmpty(Error)) ClearError();
         UpdateVisuals(animated: _input?.IsFocused == true);
     }
 

@@ -44,6 +44,8 @@
 
     <!-- Texto em destaque: Orange (contraste alto sobre o Ink Black) -->
     <Color x:Key="AccentText">#FAA307</Color>
+    <!-- Rótulo do campo da Syncfusion em foco: sem esta chave, ele sai no lilás do Material 3. -->
+    <Color x:Key="SfTextInputLayoutFocusedHintTextColor">#FAA307</Color>
     <Color x:Key="AccentTint">#33E85D04</Color>
     <Color x:Key="SuccessText">#4CC38A</Color>
     <Color x:Key="WarningText">#FFBA08</Color>

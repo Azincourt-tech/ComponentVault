@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:controls="clr-namespace:ComponentVault.Lib.Controls"
+             xmlns:forms="clr-namespace:ComponentVault.Lib.Showcase.Forms"
+             x:Class="ComponentVault.Lib.Showcase.Forms.FormMvvmPreview">
+
+    <VerticalStackLayout Spacing="36" fit:Reveal.OnFocus="True">
+
+        <!-- snippet:form.mvvm -->
+        <!-- Uma propriedade, várias regras: todas as que falham aparecem juntas. -->
+        <VerticalStackLayout x:DataType="forms:UserNameForm" Spacing="12">
+            <VerticalStackLayout.BindingContext>
+                <forms:UserNameForm />
+            </VerticalStackLayout.BindingContext>
+            <Label Style="{StaticResource FieldLabel}" Text="Conferir enquanto digita" />
+            <controls:VaultTextField Label="Nome de usuário" Text="{Binding UserName}" Error="{Binding Problems, Mode=OneWay}"
+                                     Placeholder="Tente Ana, ana_1 e admin" Keyboard="Plain" ReturnType="Done" />
+        </VerticalStackLayout>
+
+        <!-- O comando pergunta de novo se pode rodar a cada campo que muda. -->
+        <VerticalStackLayout x:DataType="forms:ContactForm" Spacing="12">
+            <VerticalStackLayout.BindingContext>
+                <forms:ContactForm />
+            </VerticalStackLayout.BindingContext>
+            <Label Style="{StaticResource FieldLabel}" Text="Botão que só habilita com tudo certo" />
+            <Grid ColumnDefinitions="{fit:OnWidth Compact='*', Default='*,*'}" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="16">
+                <controls:VaultTextField Label="CPF" Text="{Binding Cpf}" forms:ErrorFor.Property="Cpf" Mask="Cpf" Placeholder="529.982.247-25"
+                                         Keyboard="Numeric" Next="{x:Reference MobileField}" />
+                <controls:VaultTextField x:Name="MobileField" Grid.Column="{fit:OnWidth Compact=0, Default=1}" Grid.Row="{fit:OnWidth Compact=1, Default=0}"
+                                         Label="Celular" Text="{Binding Mobile}" forms:ErrorFor.Property="Mobile" Mask="Phone" Placeholder="(11) 98765-4321"
+                                         Keyboard="Telephone" ReturnType="Done" />
+            </Grid>
+            <Button Style="{StaticResource PrimaryButton}" Text="Salvar contato" Command="{Binding SaveCommand}" />
+            <Label Style="{StaticResource BodySmall}" Text="{Binding Status}" />
+        </VerticalStackLayout>
+
+        <!-- O comando de cancelar vem pronto e só habilita durante o envio. -->
+        <VerticalStackLayout x:DataType="forms:UploadForm" Spacing="12">
+            <VerticalStackLayout.BindingContext>
+                <forms:UploadForm />
+            </VerticalStackLayout.BindingContext>
+            <Label Style="{StaticResource FieldLabel}" Text="Enviar com cancelar" />
+            <ProgressBar Style="{StaticResource VaultProgressBar}" Progress="{Binding Progress}" SemanticProperties.Description="Progresso do envio" />
+            <Label Style="{StaticResource BodySmall}" Text="{Binding Status}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Style="{StaticResource PrimaryButton}" Text="Enviar" Command="{Binding SendCommand}" />
+                <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Text="Cancelar" Command="{Binding SendCancelCommand}" />
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="44">
+                <Label Style="{StaticResource Body}" LineHeight="1.2" Text="Cair no meio da primeira tentativa" VerticalOptions="Center" />
+                <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="{Binding FailsFirst}" VerticalOptions="Center"
+                        SemanticProperties.Description="Cair no meio da primeira tentativa" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Mudar um campo confere o outro: o erro aparece nos dois e some dos dois. -->
+        <VerticalStackLayout x:DataType="forms:PriceRangeForm" Spacing="12">
+            <VerticalStackLayout.BindingContext>
+                <forms:PriceRangeForm />
+            </VerticalStackLayout.BindingContext>
+            <Label Style="{StaticResource FieldLabel}" Text="Regra que olha dois campos" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                <controls:VaultTextField Label="Preço mínimo" Text="{Binding Minimum}" forms:ErrorFor.Property="Minimum" forms:ErrorFor.Timing="OnTyping"
+                                         Keyboard="Numeric" MaxLength="6" Next="{x:Reference MaximumField}" />
+                <controls:VaultTextField x:Name="MaximumField" Grid.Column="1" Label="Preço máximo" Text="{Binding Maximum}" forms:ErrorFor.Property="Maximum"
+                                         forms:ErrorFor.Timing="OnTyping" Keyboard="Numeric" MaxLength="6" ReturnType="Done" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- O valor errado não entra: a quantidade continua a última que valia. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Recusar o valor errado" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                <controls:VaultTextField x:Name="QuantityField" Label="Quantidade" Text="2" Keyboard="Numeric" MaxLength="3" ReturnType="Done" TextChanged="OnQuantityChanged" />
+                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                    <Label Style="{StaticResource FieldLabel}" Text="No carrinho" />
+                    <Label x:Name="QuantityLabel" Text="2" Style="{StaticResource PageTitle}" />
+                </VerticalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Sem conferir ao digitar: uma chamada confere tudo, outra apaga os erros. -->
+        <VerticalStackLayout x:Name="Review" x:DataType="forms:ReviewForm" Spacing="12">
+            <VerticalStackLayout.BindingContext>
+                <forms:ReviewForm />
+            </VerticalStackLayout.BindingContext>
+            <Label Style="{StaticResource FieldLabel}" Text="Conferir tudo e apagar os erros" />
+            <Grid ColumnDefinitions="{fit:OnWidth Compact='*', Default='*,*'}" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="16">
+                <controls:VaultTextField Label="Nome da lista" Text="{Binding Title}" forms:ErrorFor.Property="Title" forms:ErrorFor.Timing="OnTyping" Next="{x:Reference ReviewEmail}" />
+                <controls:VaultTextField x:Name="ReviewEmail" Grid.Column="{fit:OnWidth Compact=0, Default=1}" Grid.Row="{fit:OnWidth Compact=1, Default=0}"
+                                         Label="E-mail" Text="{Binding Email}" forms:ErrorFor.Property="Email" forms:ErrorFor.Timing="OnTyping" Keyboard="Email" ReturnType="Done" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Style="{StaticResource SecondaryButton}" Text="Conferir" Clicked="OnReview" />
+                <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Text="Apagar erros" Command="{Binding ForgetCommand}" />
+            </Grid>
+            <Label Style="{StaticResource BodySmall}" Text="{Binding Status}" />
+        </VerticalStackLayout>
+        <!-- /snippet:form.mvvm -->
+
+        <!-- snippet:form.mvvm.lab -->
+        <!-- As regras que já vêm no .NET, para testar antes de confiar nelas. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="O que cada atributo do .NET aceita" />
+            <Border Style="{StaticResource FieldFrame}">
+                <controls:BorderlessPicker x:Name="RulePicker" Style="{StaticResource VaultPicker}" Title="Atributo" SelectedIndexChanged="OnRuleChanged"
+                                           ItemDisplayBinding="{Binding Code, x:DataType=forms:AnnotationSample}" />
+            </Border>
+            <controls:VaultTextField x:Name="RuleField" Label="Valor" TextChanged="OnRuleTextChanged" Keyboard="Plain" ReturnType="Done" />
+            <Label x:Name="RuleNote" Style="{StaticResource BodySmall}" />
+        </VerticalStackLayout>
+        <!-- /snippet:form.mvvm.lab -->
+
+        <Label Style="{StaticResource BodySmall}"
+               Text="O CommunityToolkit.Mvvm não desenha nada: ele guarda as regras e os erros na ViewModel, e os geradores de código escrevem o resto. Por isso as mesmas classes rodam nos testes, sem abrir o app." />
+
+    </VerticalStackLayout>
+
+</ContentView>

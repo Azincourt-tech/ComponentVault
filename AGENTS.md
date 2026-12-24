@@ -218,6 +218,37 @@ tests/ComponentVault.Tests xUnit v3.
 - **`ClipBounds` fixo no tamanho da view** corta o conteúdo quando a janela cresce (tela dividida, dobrável). O `EdgeClip` recorta só em cima e deixa o resto sem fim.
 - **O tamanho de um layout chega antes do tamanho dos filhos:** o escudo de toques do `CollapsingHeader` ficava com a altura do cabeçalho aberto e engolia os toques logo abaixo das abas. Quem mede uma parte precisa ouvir o `SizeChanged` dela.
 
+### Encontradas no formulário (23/12/2026)
+
+- **Quem faz o quê:** a ViewModel (`ObservableValidator`) confere sempre; o `forms:ErrorFor.Property` liga um campo ao erro de uma propriedade e decide quando mostrar (ao sair do campo, por padrão, e o erro some assim que é corrigido). As regras são funções que devolvem a frase do problema ou nulo (`FormRules`, `CardRules`), e os atributos do `ObservableValidator` só as chamam.
+- **Campo novo de formulário** implementa `IFormField` (`Lib/Controls`): é o que o `ErrorFor`, o `Next` e o `Reveal` usam. No `VaultTextField` e no `FloatingField`, use `Error` para a mensagem, `Next` para a tecla Próximo e `Mask` para a máscara.
+- **Máscara:** `TextMask` é C# puro (`0` número, `A` letra, `*` os dois) e já traz CPF, CNPJ com letras, CEP, data, telefone e cartão; `controls:Masked.Mask` a liga a qualquer `Entry`. O `MaskedBehavior` do Toolkit aplica a máscara depois da tecla, deixa passar letra num campo de números e não troca entre telefone fixo e celular.
+- **Teclado e rolagem:**
+  - `theming:Reveal.OnFocus="True"` no contêiner do formulário rola o mínimo para o campo caber inteiro, com a mensagem de erro. A rolagem do Android mostra só a linha do texto. `Reveal.Until` inclui o que vem embaixo do campo, como a força da senha.
+  - Só um cuida da rolagem: com um campo desses em foco, a `GestureScrollView` nativa não age (`Reveal.IsFollowing`). Nos outros campos, ela leva o campo ao terço de cima da área que sobrou.
+  - O cabeçalho que recolhe fica por cima da rolagem e informa quanto cobre (`Reveal.Cover`). Sem descontar isso, o campo parava atrás dele com o teclado aberto.
+- **Celular deitado com o teclado aberto** deixa uns 170 px de tela. O `SoftKeyboard.CrowdsScreen` avisa, e a `NavDock` e o cabeçalho do Detalhe saem até o teclado fechar.
+- **Editor em tela cheia do Android:** deitado, o sistema troca a tela por um editor dele, sem rótulo, erro nem máscara. O `BorderlessEntry` desliga isso (`NoFullscreen` e `NoExtractUi`). A marca só pega depois que o MAUI aplica as propriedades: no `AppendToMapping`, o mapeamento do próprio `Entry` entra depois e a substitui, e o `OnHandlerChanged` chega cedo demais (use `Dispatcher.Dispatch`). Os campos crus e os das bibliotecas continuam com o editor do sistema.
+- **Letra grande:** `theming:LargeText.Stack="True"` num `Grid` põe os campos lado a lado um embaixo do outro a partir de 1,3. Para o que não pode crescer sem limite, use `LargeText.Scale`.
+- **`FormRules`, `CardRules`, `FormRuleAttributes`, `SignUpForm`, `FormSamples` e `TextMask` não usam MAUI** e entram nos testes por `Compile Include` com link. O projeto de testes referencia o `CommunityToolkit.Mvvm` direto: os geradores de código não passam por `ProjectReference`.
+- **`[NotifyDataErrorInfo]` confere só a própria propriedade.** Numa regra que olha dois campos, confira o outro no `On<Nome>Changed` com `ValidateProperty`. O `ObservableValidator` nasce sem erros: chame `ValidateAllProperties` antes de confiar em `HasErrors`.
+- **`field` é palavra reservada dentro de propriedade no C# 14:** usar como nome de parâmetro de lambda ali não compila (CS9273).
+- **`ValidationBehavior` do Toolkit:**
+  - O `IsValid` começa verdadeiro. Para um botão que espera por ele, use `Flags="ValidateOnAttaching,ValidateOnValueChanged"`.
+  - O `ForceValidateCommand` só executa com `CommandParameter="{x:Static threading:CancellationToken.None}"`.
+  - No `VariableMultiValueConverter`, a condição "todas" se chama `All`. Um valor que não existe só falha ao abrir a tela.
+- **UraniumUI:**
+  - O `AutoFormView` ignora `[Required]` e `[Range]` sem um `ValidationFactory` nas opções (`UraniumForms.Configure`), e o botão dele pega o estilo de classe `FilledButton`.
+  - Os campos nascem com cores do Material que o app não tem: texto cinza no Claro, caixa de seleção invisível no Escuro. O `SelectionView` escolhe a cor do texto sem olhar a transparência do fundo.
+  - A cor do erro vem das chaves `Error` e `ErrorDark` (`Colors.xaml`); na caixa de seleção, de `ValidationColor`.
+  - **Campo com foco numa página que sai pode derrubar o app** ("Unable to convert ComponentDetailPage to Android.Views.View"): ele procura a página já desmontada. O Detalhe solta e bloqueia o foco no `OnDisappearing` (`AcceptFocus`). Página nova com campo da UraniumUI precisa do mesmo.
+- **Rótulo da Syncfusion em foco** usa a chave `SfTextInputLayoutFocusedHintTextColor`, nas três paletas. Sem ela, sai no lilás do Material 3.
+- **Texto posto pelo código num `Entry` sem foco** mostra o fim quando não cabe (Android). O `VaultTextField` volta o cursor para o começo.
+- **Testar o teclado no emulador:**
+  - Com `hw.keyboard = yes`, o Gboard mostra só uma barra flutuante, e nada é coberto. Para conferir o que o teclado esconde, use um emulador com `hw.keyboard = no`.
+  - O `input text` do `adb` manda tudo em milissegundos: o `MaskedBehavior` com letras perde um caractere, o que não ocorre no ritmo de quem digita.
+  - `input keyevent 66` faz o papel da tecla Próximo. Com `61` (Tab), a Syncfusion põe o foco fora do campo.
+
 ### Gerais
 
 

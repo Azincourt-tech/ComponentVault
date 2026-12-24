@@ -18,7 +18,7 @@
         <!-- Moldura própria: a cor e a espessura mudam com foco e estado (UpdateVisuals). -->
         <Border x:Name="FieldBorder" Style="{StaticResource FieldFrame}">
             <!-- Espaço por Margin, não ColumnSpacing: o espaçamento entre colunas fica mesmo com o ícone escondido. -->
-            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
                 <Path x:Name="IconPath"
                       Data="{Binding IconData, Source={x:Reference Root}}"
                       IsVisible="{Binding IconData, Source={x:Reference Root}, Converter={toolkit:IsNotNullConverter}}"
@@ -37,6 +37,7 @@
                                           Placeholder="{Binding Placeholder, Source={x:Reference Root}}"
                                           Keyboard="{Binding Keyboard, Source={x:Reference Root}}"
                                           ReturnType="{Binding ReturnType, Source={x:Reference Root}}"
+                                          MaxLength="{Binding MaxLength, Source={x:Reference Root}}"
                                           VerticalOptions="Center"
                                           Focused="OnInputFocusChanged"
                                           Unfocused="OnInputFocusChanged"
@@ -57,9 +58,19 @@
                           StrokeLineCap="Round" WidthRequest="9" HeightRequest="9" Aspect="Uniform"
                           HorizontalOptions="Center" VerticalOptions="Center" />
                 </Border>
+                <!-- Campo certo: a marca toma o lugar do botão de limpar, sem pintar a moldura de verde. -->
+                <Path x:Name="ApprovedMark"
+                      Grid.Column="3"
+                      IsVisible="False"
+                      Data="M1.5 6.5L5 10L12.5 2"
+                      Stroke="{DynamicResource SuccessText}" StrokeThickness="2"
+                      StrokeLineCap="Round" StrokeLineJoin="Round"
+                      WidthRequest="14" HeightRequest="12" Aspect="Uniform" Margin="10,0,2,0"
+                      VerticalOptions="Center"
+                      SemanticProperties.Description="Campo certo" />
                 <!-- Mostrar/ocultar senha: só em campo de senha. Conferir o que digitou evita erro no cadastro. -->
                 <Grid x:Name="RevealButton"
-                      Grid.Column="3"
+                      Grid.Column="4"
                       IsVisible="False"
                       WidthRequest="32" HeightRequest="32" Margin="8,0,-6,0"
                       VerticalOptions="Center"
@@ -75,9 +86,9 @@
             </Grid>
         </Border>
 
+        <!-- A dica ou, quando existe, o erro: um toma o lugar do outro, colado no campo (UpdateVisuals). -->
         <Label x:Name="HintLabel"
-               Text="{Binding Hint, Source={x:Reference Root}}"
-               IsVisible="{Binding Hint, Source={x:Reference Root}, Converter={toolkit:IsStringNotNullOrEmptyConverter}}"
+               IsVisible="False"
                FontFamily="{StaticResource FontRegular}"
                FontSize="{StaticResource TextLabel}" />
 
