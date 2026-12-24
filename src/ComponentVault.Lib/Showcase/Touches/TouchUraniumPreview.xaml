@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:uranium="clr-namespace:UraniumUI.Views;assembly=UraniumUI"
+             x:Class="ComponentVault.Lib.Showcase.Touches.TouchUraniumPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:touch.uranium -->
+        <!-- O StatefulContentView transforma qualquer conteúdo em botão: um comando para cada momento do toque. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Um comando por momento" />
+            <uranium:StatefulContentView x:Name="Card" CommandParameter="Trilha da Pedra Alta">
+                <Border Style="{StaticResource Card}" Padding="16">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Style="{StaticResource CardTitle}" Text="Trilha da Pedra Alta" />
+                        <Label x:Name="CardText" Style="{StaticResource BodySmall}" Text="{OnPlatform WinUI='Clique ou segure', Default='Toque ou segure'}" />
+                    </VerticalStackLayout>
+                </Border>
+            </uranium:StatefulContentView>
+            <Label x:Name="Log" Style="{StaticResource CodeText}" Text="—" />
+        </VerticalStackLayout>
+
+        <!-- Os estados Pressed e PointerOver são os mesmos nomes do Button do MAUI. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Aparência por estado (VisualStateManager)" />
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" fit:LargeText.Stack="True">
+                <Grid.Resources>
+                    <Style x:Key="StateTile" TargetType="uranium:StatefulContentView">
+                        <Setter Property="VisualStateManager.VisualStateGroups">
+                            <VisualStateGroupList>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="Scale" Value="1" />
+                                            <Setter Property="Opacity" Value="1" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Property="Scale" Value="1.03" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <VisualState.Setters>
+                                            <Setter Property="Scale" Value="0.94" />
+                                            <Setter Property="Opacity" Value="0.7" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateGroupList>
+                        </Setter>
+                    </Style>
+                </Grid.Resources>
+                <uranium:StatefulContentView x:Name="WalkTile" Style="{StaticResource StateTile}" CommandParameter="A pé">
+                    <Border Style="{StaticResource Card}" Padding="8,18">
+                        <Label Style="{StaticResource BodySmall}" Text="A pé" HorizontalTextAlignment="Center" />
+                    </Border>
+                </uranium:StatefulContentView>
+                <uranium:StatefulContentView x:Name="BikeTile" Grid.Column="1" Style="{StaticResource StateTile}" CommandParameter="De bicicleta">
+                    <Border Style="{StaticResource Card}" Padding="8,18">
+                        <Label Style="{StaticResource BodySmall}" Text="Bicicleta" HorizontalTextAlignment="Center" />
+                    </Border>
+                </uranium:StatefulContentView>
+                <uranium:StatefulContentView x:Name="CarTile" Grid.Column="2" Style="{StaticResource StateTile}" CommandParameter="De carro">
+                    <Border Style="{StaticResource Card}" Padding="8,18">
+                        <Label Style="{StaticResource BodySmall}" Text="Carro" HorizontalTextAlignment="Center" />
+                    </Border>
+                </uranium:StatefulContentView>
+            </Grid>
+            <Label x:Name="TileText" Style="{StaticResource BodySmall}" Text="Como você vai?" />
+        </VerticalStackLayout>
+
+        <!-- IsFocusable: o Tab chega até o cartão, e Enter ou espaço o acionam. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Teclado (IsFocusable)" />
+            <uranium:StatefulContentView x:Name="FocusCard" IsFocusable="True" Focused="OnFocusChanged" Unfocused="OnFocusChanged">
+                <Border x:Name="FocusFrame" Style="{StaticResource Card}" Padding="16">
+                    <Label x:Name="FocusText" Style="{StaticResource Body}" LineHeight="1.2" Text="Com um teclado, use Tab e depois Enter." />
+                </Border>
+            </uranium:StatefulContentView>
+        </VerticalStackLayout>
+        <!-- /snippet:touch.uranium -->
+
+    </VerticalStackLayout>
+
+</ContentView>

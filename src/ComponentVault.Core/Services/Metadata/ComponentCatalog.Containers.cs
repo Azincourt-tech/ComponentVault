@@ -429,5 +429,132 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "layout",
+            Name = "Layouts",
+            Icon = "Grid24",
+            Category = ComponentCategory.Containers,
+            Summary = "Como dividir a tela: pilha, grade, fila que quebra, bordas, células iguais, mural e roda.",
+            Tags = ["layout", "grid", "grade", "flex", "stack", "absolute", "dock", "uniform", "mural", "masonry", "colunas", "responsivo", "radial"],
+            AddedOn = new DateOnly(2026, 12, 24),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MAUI traz quatro formas de posicionar: em pilha, em grade, em fila que quebra e em posições exatas. O Grid resolve quase tudo, desde que as linhas e as colunas sejam conhecidas. Para o resto, o CommunityToolkit tem o DockLayout e o UniformItemsLayout, e um layout próprio é uma classe com dois métodos: medir e posicionar.",
+                Properties =
+                [
+                    new("Grid.ColumnDefinitions, RowDefinitions (MAUI)", "Número é fixo, Auto é o tamanho do conteúdo, e * divide o que sobra."),
+                    new("FlexLayout.Wrap, JustifyContent, Grow, Order (MAUI)", "Quebra a linha, reparte a sobra, estica um item e muda a ordem."),
+                    new("AbsoluteLayout.LayoutBounds, LayoutFlags (MAUI)", "Posição e tamanho em pontos ou de 0 a 1 em relação ao pai."),
+                    new("DockLayout.DockPosition (Toolkit)", "Top, Bottom, Left, Right ou None. A ordem dos filhos decide quem fica com o canto."),
+                    new("DockLayout.ShouldExpandLastChild, HorizontalSpacing, VerticalSpacing (Toolkit)", "O último filho ocupa o resto, e o vão entre os elementos."),
+                    new("UniformItemsLayout.MaxColumns, MaxRows (Toolkit)", "Limita as colunas e as linhas. As células têm todas o tamanho da maior."),
+                    new("GridLayout.ColumnCount, RowCount, ColumnGridLength, RowGridLength (UraniumUI)", "Um Grid que recebe quantidades no lugar da lista de definições."),
+                    new("AutoColumns.MinWidth, AutoColumns.Max", "Num Grid, usa quantas colunas couberem na largura dele."),
+                    new("MasonryLayout.MinColumnWidth, FlowLayout.MaxLines, RadialLayout.Turn", "Os layouts próprios: mural, fila com limite de linhas e roda."),
+                ],
+                UseCases =
+                [
+                    "Moldura de um app com barra no topo, lateral e rodapé: DockLayout.",
+                    "Teclado numérico, calendário e paleta de cores: UniformItemsLayout.",
+                    "Filtros e etiquetas de tamanhos variados: FlowLayout.",
+                    "Fotos e recados de alturas diferentes: MasonryLayout.",
+                ],
+                Limitations =
+                [
+                    "Nenhum destes reaproveita elementos: para listas longas, use o CollectionView.",
+                    "O UniformItemsLayout não tem vão entre as células. Cada item traz a própria folga.",
+                    "O FlexLayout usa a margem dos itens como vão, e ela não entra na conta da altura.",
+                    "O GridLayout da UraniumUI não move os itens quando o ColumnCount muda: sem refazer as posições, eles se empilham.",
+                    "O mural não mantém a ordem de leitura: o próximo item vai para a coluna mais curta, e não para o lado.",
+                    "Fora dos exemplos: o SfCardLayout da Syncfusion é uma pilha de cartões, e está em Card.",
+                ],
+            },
+            Variants =
+            [
+                Base("layout.base", "Os quatro layouts do MAUI, com blocos de cor no lugar do conteúdo.",
+                    "Pilha para uma direção, Grid para linhas e colunas, Flex para o que quebra e Absolute para posições exatas.",
+                    "O JustifyContent do FlexLayout muda ao vivo.",
+                    "O HorizontalStackLayout corta o que não cabe."),
+                new()
+                {
+                    Id = "layout.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Só com Grid: colunas que cabem na largura, foto sobre a capa, valores alinhados e tela que se rearruma.",
+                    Highlights =
+                    [
+                        "O painel conta as colunas pela própria largura, e não pela da janela.",
+                        "Com letra grande, a coluna mínima cresce junto, e o número de colunas diminui.",
+                        "A foto fica sobre a capa com RowSpan, sem margem negativa.",
+                        "No celular, a imagem fica em cima do texto; daí para cima, ao lado.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "layout.styled"),
+                        CSharp("O controle da largura (Previews.cs)", "layout.styled.code"),
+                        CSharp("Colunas automáticas (AutoColumns.cs)", "control.autocolumns"),
+                    ],
+                },
+                new()
+                {
+                    Id = "layout.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "Três layouts próprios: mural, fila que quebra com limite de linhas e roda, com itens que deslizam ao mudar de lugar.",
+                    Highlights =
+                    [
+                        "Embaralhar, somar e tirar deslizam cada recado até o lugar novo.",
+                        "A fila tem um vão só nas duas direções e diz quantos itens ficaram de fora.",
+                        "A roda gira com o dedo, encaixa no item mais próximo e vibra a cada troca.",
+                        "Girar só desloca os itens, sem refazer o layout a cada quadro.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "layout.custom"),
+                        CSharp("A tela (Previews.cs)", "layout.custom.code"),
+                        CSharp("Medir, posicionar e deslizar (GlidingLayout.cs)", "control.glidinglayout"),
+                        CSharp("Mural", "control.masonry"),
+                        CSharp("Fila que quebra", "control.flow"),
+                        CSharp("Roda", "control.radial"),
+                        CSharp("Roda de escolha (RadialDial.cs)", "control.radialdial"),
+                        CSharp("As contas (LayoutPlans.cs)", "control.layoutplans"),
+                    ],
+                },
+                new()
+                {
+                    Id = "layout.toolkit",
+                    Title = "CommunityToolkit",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "CommunityToolkit.Maui",
+                    Summary = "DockLayout encosta cada elemento numa borda, e UniformItemsLayout dá a todas as células o mesmo tamanho.",
+                    Highlights =
+                    [
+                        "A moldura de um app em quatro elementos, sem definir linhas nem colunas.",
+                        "Mudar a ordem dos filhos muda quem fica com o canto.",
+                        "O teclado numérico não diz a linha nem a coluna de nenhuma tecla.",
+                    ],
+                    Snippets = [Xaml("Uso", "layout.toolkit"), CSharp("Bordas, vão e teclas", "layout.toolkit.code")],
+                },
+                new()
+                {
+                    Id = "layout.uranium",
+                    Title = "UraniumUI",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "UraniumUI",
+                    Summary = "GridLayout: um Grid que recebe o número de linhas e de colunas.",
+                    Highlights =
+                    [
+                        "24 lugares sem escrever uma definição de linha ou de coluna.",
+                        "Os itens entram em ordem, sem dizer a linha nem a coluna de cada um.",
+                    ],
+                    Snippets = [Xaml("Uso", "layout.uranium"), CSharp("Os itens", "layout.uranium.code"), CSharp("Mudar as colunas", "layout.uranium.columns")],
+                },
+            ],
+        },
     ];
 }

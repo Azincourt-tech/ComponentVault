@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:touches="clr-namespace:ComponentVault.Lib.Showcase.Touches"
+             x:Class="ComponentVault.Lib.Showcase.Touches.TouchBasePreview">
+
+    <VerticalStackLayout Spacing="28">
+
+        <!-- snippet:touch.base -->
+        <!-- Um reconhecedor por gesto, em qualquer elemento. Nenhum deles muda o visual: a resposta é por sua conta. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Toque, toque duplo e botão direito (TapGestureRecognizer)" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Border Stroke="Gray" Padding="12,20">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTapped" />
+                        <TapGestureRecognizer Buttons="Secondary" Tapped="OnSecondaryTapped" />
+                    </Border.GestureRecognizers>
+                    <Label Text="{OnPlatform WinUI='Clique com os dois botões', Default='Toque aqui'}" HorizontalTextAlignment="Center" />
+                </Border>
+                <Border Grid.Column="1" Stroke="Gray" Padding="12,20">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="OnDoubleTapped" />
+                    </Border.GestureRecognizers>
+                    <Label Text="{OnPlatform WinUI='Clique duas vezes', Default='Toque duas vezes'}" HorizontalTextAlignment="Center" />
+                </Border>
+            </Grid>
+            <Label x:Name="TapStatus" Text="Nenhum toque ainda." />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Ponteiro (PointerGestureRecognizer)" />
+            <Border Stroke="Gray" HeightRequest="100">
+                <Border.GestureRecognizers>
+                    <PointerGestureRecognizer PointerEntered="OnPointerEntered" PointerExited="OnPointerExited" PointerMoved="OnPointerMoved"
+                                              PointerPressed="OnPointerPressed" PointerReleased="OnPointerReleased" />
+                </Border.GestureRecognizers>
+                <Label x:Name="PointerStatus" Text="Encoste e solte" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Deslizar (SwipeGestureRecognizer)" />
+            <Border Stroke="Gray" HeightRequest="100">
+                <Border.GestureRecognizers>
+                    <SwipeGestureRecognizer Direction="Left,Right" Threshold="60" Swiped="OnSwiped" />
+                </Border.GestureRecognizers>
+                <Label x:Name="SwipeStatus" Text="← deslize para os lados →" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- O gesto fica na área parada, e não na caixa: medido em algo que se move, o arrasto treme. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Arrastar (PanGestureRecognizer)" />
+            <Border x:Name="PanArea" Stroke="Gray" HeightRequest="140">
+                <Border.GestureRecognizers>
+                    <PanGestureRecognizer PanUpdated="OnPanUpdated" />
+                </Border.GestureRecognizers>
+                <BoxView x:Name="PanBox" Color="SteelBlue" WidthRequest="56" HeightRequest="56" HorizontalOptions="Start" VerticalOptions="Start" InputTransparent="True" />
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Pinça (PinchGestureRecognizer)" />
+            <Border x:Name="PinchArea" Stroke="Gray" HeightRequest="160">
+                <Border.GestureRecognizers>
+                    <PinchGestureRecognizer PinchUpdated="OnPinchUpdated" />
+                </Border.GestureRecognizers>
+                <Label x:Name="PinchText" Text="Aa" FontSize="40" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Arrastar e soltar (Drag e DropGestureRecognizer)" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Border Stroke="Gray" Padding="12,20">
+                    <Border.GestureRecognizers>
+                        <DragGestureRecognizer DragStarting="OnDragStarting" />
+                    </Border.GestureRecognizers>
+                    <Label Text="{OnPlatform WinUI='Arraste este texto', Default='Segure e arraste'}" HorizontalTextAlignment="Center" />
+                </Border>
+                <Border Grid.Column="1" Stroke="Gray" Padding="12,20">
+                    <Border.GestureRecognizers>
+                        <DropGestureRecognizer AllowDrop="True" DragOver="OnDragOver" DragLeave="OnDragLeave" Drop="OnDrop" />
+                    </Border.GestureRecognizers>
+                    <Label x:Name="DropStatus" Text="Solte aqui" HorizontalTextAlignment="Center" />
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:touch.base -->
+
+    </VerticalStackLayout>
+
+</ContentView>

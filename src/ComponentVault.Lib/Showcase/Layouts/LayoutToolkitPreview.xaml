@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             xmlns:tk="clr-namespace:CommunityToolkit.Maui.Layouts;assembly=CommunityToolkit.Maui"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             x:Class="ComponentVault.Lib.Showcase.Layouts.LayoutToolkitPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:layout.toolkit -->
+        <!-- Cada filho encosta numa borda do que ainda está livre, e o último fica com o resto. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="A moldura de um app (DockLayout)" />
+            <Border Style="{StaticResource Card}">
+                <tk:DockLayout HeightRequest="280">
+                    <Grid tk:DockLayout.DockPosition="Top" HeightRequest="48" Padding="16,0" BackgroundColor="{DynamicResource SurfaceAlt}">
+                        <Label Style="{StaticResource CardTitle}" Text="Mapa da serra" VerticalOptions="Center" />
+                    </Grid>
+                    <Grid tk:DockLayout.DockPosition="Bottom" HeightRequest="36" Padding="16,0" BackgroundColor="{DynamicResource SurfaceAlt}">
+                        <Label Style="{StaticResource BodySmall}" LineHeight="1" Text="1.240 m de altitude" VerticalOptions="Center" />
+                    </Grid>
+                    <VerticalStackLayout tk:DockLayout.DockPosition="Left" WidthRequest="52" Padding="0,14" Spacing="20" BackgroundColor="{DynamicResource FieldFill}">
+                        <mic:MauiIcon Icon="{mi:Fluent Icon=ZoomIn24}" IconSize="22" HeightRequest="24" IconColor="{DynamicResource InkSecondary}" HorizontalOptions="Center" />
+                        <mic:MauiIcon Icon="{mi:Fluent Icon=ZoomOut24}" IconSize="22" HeightRequest="24" IconColor="{DynamicResource InkSecondary}" HorizontalOptions="Center" />
+                        <mic:MauiIcon Icon="{mi:Fluent Icon=Location24}" IconSize="22" HeightRequest="24" IconColor="{StaticResource Accent}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <Image Source="cena_serra.jpg" Aspect="AspectFill" SemanticProperties.Description="A serra vista de cima" />
+                </tk:DockLayout>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Quem vem primeiro na marcação fica com a borda inteira. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="A ordem decide quem fica com o canto" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <VerticalStackLayout Spacing="6">
+                    <tk:DockLayout HeightRequest="110" HorizontalSpacing="4" VerticalSpacing="4">
+                        <BoxView tk:DockLayout.DockPosition="Top" HeightRequest="26" CornerRadius="6" Color="{StaticResource Accent}" />
+                        <BoxView tk:DockLayout.DockPosition="Left" WidthRequest="34" CornerRadius="6" Color="{DynamicResource InkTertiary}" />
+                        <BoxView CornerRadius="6" Color="{DynamicResource SurfaceAlt}" />
+                    </tk:DockLayout>
+                    <Label Style="{StaticResource BodySmall}" Text="Topo primeiro" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                    <tk:DockLayout HeightRequest="110" HorizontalSpacing="4" VerticalSpacing="4">
+                        <BoxView tk:DockLayout.DockPosition="Left" WidthRequest="34" CornerRadius="6" Color="{DynamicResource InkTertiary}" />
+                        <BoxView tk:DockLayout.DockPosition="Top" HeightRequest="26" CornerRadius="6" Color="{StaticResource Accent}" />
+                        <BoxView CornerRadius="6" Color="{DynamicResource SurfaceAlt}" />
+                    </tk:DockLayout>
+                    <Label Style="{StaticResource BodySmall}" Text="Lateral primeiro" />
+                </VerticalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Mudar a borda ao vivo (SetDockPosition)" />
+            <segmented:SegmentedControl x:Name="BarSide" SelectionChanged="OnBarSideChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Topo</x:String>
+                        <x:String>Base</x:String>
+                        <x:String>Esquerda</x:String>
+                        <x:String>Direita</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+            <Border Style="{StaticResource Card}" Padding="8">
+                <tk:DockLayout x:Name="Dock" HeightRequest="170" HorizontalSpacing="8" VerticalSpacing="8">
+                    <Border x:Name="Bar" tk:DockLayout.DockPosition="Top" MinimumHeightRequest="40" MinimumWidthRequest="84" StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{StaticResource Accent}">
+                        <Label Text="Barra" TextColor="White" FontFamily="{StaticResource FontSemiBold}" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{DynamicResource SurfaceAlt}" Padding="12">
+                        <Label Style="{StaticResource BodySmall}" Text="Conteúdo" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </tk:DockLayout>
+            </Border>
+            <Label x:Name="GapText" Style="{StaticResource BodySmall}" Text="Vão: 8" />
+            <Slider Style="{StaticResource VaultSlider}" Minimum="0" Maximum="32" Value="8" ValueChanged="OnGapChanged" SemanticProperties.Description="Vão entre os elementos" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="44">
+                <Label Style="{StaticResource Body}" LineHeight="1.2" Text="O último ocupa o resto (ShouldExpandLastChild)" VerticalOptions="Center" />
+                <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" Toggled="OnExpandToggled" VerticalOptions="Center"
+                        SemanticProperties.Description="O último ocupa o resto" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Todas as células do tamanho da maior, em ordem, sem dizer linha nem coluna. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Teclado numérico (UniformItemsLayout)" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="Typed" Style="{StaticResource PageTitle}" Text="0" HorizontalTextAlignment="End" />
+                    <tk:UniformItemsLayout x:Name="Keys" MaxColumns="3" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Limitar as colunas (MaxColumns)" />
+            <segmented:SegmentedControl x:Name="ColumnLimit" SelectedIndex="1" SelectionChanged="OnColumnLimitChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>2</x:String>
+                        <x:String>3</x:String>
+                        <x:String>4</x:String>
+                        <x:String>Livre</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+            <tk:UniformItemsLayout x:Name="Tiles" MaxColumns="3" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Style="{StaticResource SecondaryButtonSmall}" Text="Somar" Clicked="OnAddTileClicked" />
+                <Button Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Tirar" Clicked="OnRemoveTileClicked" />
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:layout.toolkit -->
+
+    </VerticalStackLayout>
+
+</ContentView>

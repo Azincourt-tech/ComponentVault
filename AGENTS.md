@@ -123,7 +123,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement, CommunityToolkit.Maui.Camera, Markdig (BSD-2-Clause), ZXing.Net (Apache-2.0) e ZXing.Net.Maui.Controls.
   - **Já avaliadas e fora** (NuGet, 27/11/2026): Mopups, Maui.DataGrid, Plugin.Maui.Audio, SkiaSharp.Extended, Sharpnado.CollectionView e The49.BottomSheet param no .NET 7, 8 ou 9; HorusStudio MaterialDesignControls não tem Windows; Plugin.Maui.SegmentedControl só tem Windows no .NET 11; Syncfusion paga, DevExpress e Telerik são comerciais. O MediaElement 12 e o Camera 8 já pedem .NET 11. BarcodeScanning.Native.Maui é MIT, mas no Android usa o ML Kit do Google, de código fechado e com termos próprios.
 - **Níveis de cada componente** (pedido do dono em 27/11/2026): cada biblioteca que tem o componente ganha a própria aba, e todo componente que dá para desenhar à mão ganha o Custom.
-  - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast e Assinatura não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10. Estados de tela não tem a aba da Syncfusion: ela não traz troca de estados, e o `SfShimmer` e o `SfPullToRefresh` já estão no Skeleton e na List.
+  - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast e Assinatura não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10. Estados de tela não tem a aba da Syncfusion: ela não traz troca de estados, e o `SfShimmer` e o `SfPullToRefresh` já estão no Skeleton e na List. Layouts também não tem a da Syncfusion: ela não traz um layout próprio, e o `SfCardLayout` já está no Card.
 
 ## Armadilhas já encontradas
 
@@ -276,6 +276,22 @@ tests/ComponentVault.Tests xUnit v3.
   - O que fica abaixo da dobra na Home vai num `controls:DeferredView` (`App/Controls`), que monta o conteúdo depois do primeiro quadro.
   - A `NavDock` monta só a forma que a largura pede, e o seletor de temas do celular quando é aberto.
   - O `VaultThemeManager.Apply` não refaz os recursos quando a paleta pedida já está no ar.
+
+### Encontradas no toque e nos layouts (24/12/2026)
+
+- **Regras em C# puro:** `TouchReader`, `TouchMath` e `LayoutPlans` não usam MAUI e entram nos testes por `Compile Include` com link. Os layouts próprios só medem os filhos e aplicam o plano.
+- **Toque longo:** o MAUI não tem. Use `touches:LongPress.Held` (com `Tapped` no mesmo elemento): cancela quando o dedo anda, e a página continua rolando por cima da lista.
+- **`IDispatcherTimer` no Android:** chamar `Start` dentro do próprio `Tick` não faz nada. Para esperas que mudam a cada volta, deixe `IsRepeating` ligado e troque o `Interval` (veja `HoldStepper`).
+- **Giro em 3D no Android** (`RotationX`/`RotationY`): de perto, a borda passa do espaço do elemento e é cortada. Aumente a distância com `SetCameraDistance` na view nativa (veja `TiltCard`) ou reduza a escala junto.
+- **Elemento com tamanho zero num layout próprio** ainda desenha o contorno como um ponto no Android. Quem o plano deixa de fora fica com `Opacity` 0 (veja `GlidingLayout`).
+- **`TouchBehavior` do Toolkit:**
+  - Não está na árvore da tela: `DynamicResource` e o `BindingContext` da página não chegam até ele. Cores e comandos entram pelo código.
+  - No Windows, não vê o clique num `Button`: use o `Command` do botão.
+- **`SfEffectsView`:** a lib clareia a cor da seleção. Passe a cor cheia em `SelectionBackground`; com um tom claro, a seleção some.
+- **`StatefulContentView` da UraniumUI:** no Android, soltar depois do toque longo chama também o `TappedCommand`.
+- **`GridLayout` da UraniumUI:** mudar o `ColumnCount` refaz só as colunas. Os itens ficam onde entraram e se empilham: refaça `Grid.Row` e `Grid.Column`.
+- **`DockLayout`:** trocar a borda com `SetDockPosition` não refaz o layout sozinho. Chame `((IView)dock).InvalidateMeasure()`.
+- **`SegmentedControl` com 4 opções** usa a folga lateral pequena, senão "Esquerda" se partia.
 
 ### Gerais
 

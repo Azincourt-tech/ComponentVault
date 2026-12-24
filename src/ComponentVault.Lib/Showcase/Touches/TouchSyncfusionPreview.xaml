@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:effects="clr-namespace:Syncfusion.Maui.Toolkit.EffectsView;assembly=Syncfusion.Maui.Toolkit"
+             x:Class="ComponentVault.Lib.Showcase.Touches.TouchSyncfusionPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:touch.syncfusion -->
+        <!-- O SfEffectsView envolve o conteúdo, e cada momento do toque tem o próprio efeito. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Um efeito por vez" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Border Style="{StaticResource Card}">
+                    <effects:SfEffectsView TouchDownEffects="Ripple" RippleBackground="{StaticResource Accent}">
+                        <Label Style="{StaticResource BodySmall}" Text="Onda (Ripple)" Padding="8,24" HorizontalTextAlignment="Center" />
+                    </effects:SfEffectsView>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}">
+                    <effects:SfEffectsView TouchDownEffects="Highlight" HighlightBackground="{StaticResource Accent}">
+                        <Label Style="{StaticResource BodySmall}" Text="Realce (Highlight)" Padding="8,24" HorizontalTextAlignment="Center" />
+                    </effects:SfEffectsView>
+                </Border>
+                <effects:SfEffectsView Grid.Row="1" TouchDownEffects="Scale" ScaleFactor="0.88" ScaleAnimationDuration="140">
+                    <Border Style="{StaticResource Card}">
+                        <Label Style="{StaticResource BodySmall}" Text="Tamanho (Scale)" Padding="8,24" HorizontalTextAlignment="Center" />
+                    </Border>
+                </effects:SfEffectsView>
+                <effects:SfEffectsView x:Name="Spinner" Grid.Row="1" Grid.Column="1" TouchDownEffects="None" TouchUpEffects="Rotation" Angle="180" RotationAnimationDuration="380" AnimationCompleted="OnSpun">
+                    <Border Style="{StaticResource Card}">
+                        <Label Style="{StaticResource BodySmall}" Text="Giro (Rotation)" Padding="8,24" HorizontalTextAlignment="Center" />
+                    </Border>
+                </effects:SfEffectsView>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- O tamanho inicial, a duração e o esmaecer mudam o caráter da onda. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Regular a onda" />
+            <Border Style="{StaticResource Card}">
+                <effects:SfEffectsView x:Name="Wave" TouchDownEffects="Ripple" RippleBackground="{StaticResource Accent}" RippleAnimationDuration="600" InitialRippleFactor="0.1" FadeOutRipple="True">
+                    <Label Style="{StaticResource CardTitle}" Text="{OnPlatform WinUI='Clique em pontos diferentes', Default='Toque em pontos diferentes'}" Padding="16,40" HorizontalTextAlignment="Center" />
+                </effects:SfEffectsView>
+            </Border>
+            <Label x:Name="WaveText" Style="{StaticResource BodySmall}" Text="Duração: 600 ms" />
+            <Slider Style="{StaticResource VaultSlider}" Minimum="150" Maximum="1500" Value="600" ValueChanged="OnWaveTimeChanged" SemanticProperties.Description="Duração da onda" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="44">
+                <Label Style="{StaticResource Body}" LineHeight="1.2" Text="Esmaecer enquanto cresce (FadeOutRipple)" VerticalOptions="Center" />
+                <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="{Binding FadeOutRipple, Source={x:Reference Wave}, x:DataType=effects:SfEffectsView}" VerticalOptions="Center"
+                        SemanticProperties.Description="Esmaecer enquanto cresce" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Os efeitos se somam: onda ao encostar e seleção ao segurar. A lib clareia a cor: passe a cor cheia, e não um tom claro. -->
+        <VerticalStackLayout Spacing="12">
+            <Label x:Name="SelectionText" Style="{StaticResource FieldLabel}" Text="Segurar seleciona (LongPressEffects)" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout>
+                    <effects:SfEffectsView x:Name="FirstPlace" TouchDownEffects="Ripple" LongPressEffects="Selection" SelectionBackground="{StaticResource Accent}" SelectionChanged="OnSelectionChanged">
+                        <Label Style="{StaticResource Body}" LineHeight="1" Text="Cachoeira do Vale" Padding="16,18" />
+                    </effects:SfEffectsView>
+                    <BoxView Style="{StaticResource Divider}" />
+                    <effects:SfEffectsView x:Name="SecondPlace" TouchDownEffects="Ripple" LongPressEffects="Selection" SelectionBackground="{StaticResource Accent}" SelectionChanged="OnSelectionChanged">
+                        <Label Style="{StaticResource Body}" LineHeight="1" Text="Mirante do Sol" Padding="16,18" />
+                    </effects:SfEffectsView>
+                    <BoxView Style="{StaticResource Divider}" />
+                    <effects:SfEffectsView x:Name="ThirdPlace" TouchDownEffects="Ripple" LongPressEffects="Selection" SelectionBackground="{StaticResource Accent}" SelectionChanged="OnSelectionChanged">
+                        <Label Style="{StaticResource Body}" LineHeight="1" Text="Gruta Azul" Padding="16,18" />
+                    </effects:SfEffectsView>
+                </VerticalStackLayout>
+            </Border>
+            <Button Style="{StaticResource SecondaryButtonSmall}" HorizontalOptions="Start" Text="Limpar seleção" Clicked="OnClearClicked" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Eventos, e ignorar toques" />
+            <Border Style="{StaticResource Card}">
+                <effects:SfEffectsView x:Name="Events" TouchDownEffects="Highlight,Ripple" TouchDown="OnDown" TouchUp="OnUp" LongPressed="OnLong">
+                    <Label x:Name="EventText" Style="{StaticResource CardTitle}" Text="{OnPlatform WinUI='Clique ou segure', Default='Toque ou segure'}" Padding="16,28" HorizontalTextAlignment="Center" />
+                </effects:SfEffectsView>
+            </Border>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="44">
+                <Label Style="{StaticResource Body}" LineHeight="1.2" Text="Ignorar toques (ShouldIgnoreTouches)" VerticalOptions="Center" />
+                <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="{Binding ShouldIgnoreTouches, Source={x:Reference Events}, x:DataType=effects:SfEffectsView}" VerticalOptions="Center"
+                        SemanticProperties.Description="Ignorar toques" />
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:touch.syncfusion -->
+
+    </VerticalStackLayout>
+
+</ContentView>

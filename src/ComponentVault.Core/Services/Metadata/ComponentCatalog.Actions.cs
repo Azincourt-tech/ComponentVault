@@ -264,5 +264,162 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "touch",
+            Name = "Toque",
+            Icon = "TapSingle24",
+            Category = ComponentCategory.Actions,
+            Summary = "Tudo o que um elemento pode responder ao dedo e ao mouse: tocar, segurar, deslizar, arrastar e inclinar.",
+            Tags = ["toque", "gesto", "toque longo", "segurar", "long press", "toque duplo", "deslizar", "arrastar", "soltar", "drag and drop", "pinça", "hover", "ripple", "onda", "touch behavior"],
+            AddedOn = new DateOnly(2026, 12, 24),
+            Docs = new ComponentDocs
+            {
+                Overview = "Um botão já vem com resposta ao toque; um cartão, uma foto ou uma linha de lista, não. No MAUI, os reconhecedores de gesto dizem o que aconteceu, e o visual fica por sua conta. Faltam nele o toque longo e a resposta visual, e é isso que as três bibliotecas trazem, cada uma de um jeito.",
+                Properties =
+                [
+                    new("TapGestureRecognizer (MAUI)", "NumberOfTapsRequired para o toque duplo, Buttons para o botão direito e GetPosition para o ponto."),
+                    new("PointerGestureRecognizer (MAUI)", "Entrou, saiu, andou, pressionou e soltou, com a posição."),
+                    new("SwipeGestureRecognizer, PanGestureRecognizer, PinchGestureRecognizer (MAUI)", "Deslizar com Direction e Threshold, arrastar com TotalX e TotalY, e pinça com Scale."),
+                    new("DragGestureRecognizer, DropGestureRecognizer (MAUI)", "Arrastar e soltar com o visual do sistema, até entre apps."),
+                    new("TouchBehavior.Default*, Hovered*, Pressed* (Toolkit)", "Opacity, Scale, TranslationX/Y, Rotation, RotationX/Y e BackgroundColor de cada estado, com duração e curva próprias."),
+                    new("TouchBehavior.Command, LongPressCommand, LongPressDuration (Toolkit)", "Toque e toque longo. Com LongPressCommand definido, o toque longo não dispara o Command."),
+                    new("TouchBehavior.DisallowTouchThreshold (Toolkit)", "Quanto o dedo pode andar antes de o toque deixar de valer. 0 não limita."),
+                    new("ImageTouchBehavior (Toolkit)", "Uma imagem e um Aspect para cada estado."),
+                    new("SfEffectsView.TouchDownEffects, TouchUpEffects, LongPressEffects (Syncfusion)", "Ripple, Highlight, Scale, Rotation e Selection, sozinhos ou somados."),
+                    new("StatefulContentView (UraniumUI)", "PressedCommand, TappedCommand, LongPressCommand, HoverCommand e HoverExitCommand. IsFocusable aceita o teclado."),
+                    new("LongPress.Held, LongPress.Tapped", "Toque e toque longo em MAUI puro, para qualquer elemento."),
+                    new("TouchReader", "Dá nome ao gesto a partir de encostar, andar e soltar. Folga de 10 pontos, 0,5 s para segurar e 0,3 s entre dois toques."),
+                    new("TiltCard.MaxTilt, RippleTile.IsOn, HoldStepper.Value", "Os três controles desenhados à mão."),
+                ],
+                UseCases =
+                [
+                    "Cartão, foto ou linha de lista que abre algo.",
+                    "Escolher vários itens de uma lista, segurando o primeiro.",
+                    "Organizar tarefas em colunas.",
+                    "Aumentar um número sem tocar cem vezes.",
+                ],
+                Limitations =
+                [
+                    "Gesto é atalho, e não o único caminho: quem usa leitor de tela, teclado ou só uma mão precisa de um botão que faça o mesmo.",
+                    "Passar o mouse por cima não existe no celular. O que importa não pode depender disso.",
+                    "O toque simples também dispara no toque duplo. Com os dois no mesmo elemento, o simples precisa esperar.",
+                    "No Android, a rolagem da página toma o arrasto. Quem arrasta precisa avisar (Drag.SetAxis).",
+                    "No Windows, o TouchBehavior não vê o clique num Button: use o Command do próprio botão.",
+                    "No Android, o StatefulContentView chama também o TappedCommand ao soltar depois do toque longo.",
+                    "Fora dos exemplos: o AutoResetEffects da Syncfusion repete os mesmos efeitos do TouchDownEffects, e a posição do ponteiro em relação à janela é o mesmo GetPosition com nulo.",
+                ],
+            },
+            Variants =
+            [
+                Base("touch.base", "Os sete reconhecedores de gesto do MAUI, sem nenhuma resposta visual.",
+                    "Toque, toque duplo, botão direito, ponteiro, deslizar, arrastar, pinça e arrastar e soltar.",
+                    "Funcionam em qualquer elemento, mas nada muda na tela por conta própria.",
+                    "Não há reconhecedor de toque longo.") with
+                {
+                    Snippets = [Xaml("Uso", "touch.base"), CSharp("Os eventos (Previews.cs)", "touch.base.code")],
+                },
+                new()
+                {
+                    Id = "touch.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Cartão que responde, foto que se curte com dois toques, lista com seleção e tarefas que se arrastam.",
+                    Highlights =
+                    [
+                        "O cartão encolhe em 90 ms: a resposta chega antes de a ação terminar.",
+                        "Todo gesto tem um botão que faz o mesmo: Curtir, Selecionar e a seta que troca de coluna.",
+                        "O toque duplo só curte. Tocar rápido demais não desfaz sem querer.",
+                        "Segurar vibra na hora em que passa a valer, com o dedo ainda em cima.",
+                        "A coluna que vai receber a tarefa acende enquanto se arrasta.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "touch.styled"),
+                        CSharp("Curtir com dois toques", "touch.styled.like"),
+                        CSharp("Selecionar na lista", "touch.styled.select"),
+                        CSharp("Arrastar entre colunas", "touch.styled.drag"),
+                        CSharp("Toque longo (LongPress.cs)", "control.longpress"),
+                        CSharp("Entrada e toque (Motion.cs)", "control.motion"),
+                    ],
+                },
+                new()
+                {
+                    Id = "touch.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "Área que reconhece o gesto e desenha o caminho do dedo, cor que nasce no ponto tocado, cartão que inclina e número que acelera.",
+                    Highlights =
+                    [
+                        "Um anel se fecha em volta do dedo parado até virar toque longo.",
+                        "A onda não é enfeite: ela é a troca de ligado para desligado.",
+                        "O ingresso inclina para o dedo, e o reflexo anda junto. No Windows, basta passar o mouse.",
+                        "Segurar o + acelera e passa a andar de 5 em 5 e de 10 em 10, sempre em número redondo.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "touch.custom"),
+                        CSharp("O nome do gesto (Previews.cs)", "touch.custom.code"),
+                        CSharp("As regras do gesto (TouchReader.cs)", "control.touchreader"),
+                        CSharp("O desenho (TouchPad.cs)", "control.touchpad"),
+                        CSharp("Bloco com onda (RippleTile.cs)", "control.rippletile"),
+                        CSharp("Cartão que inclina (TiltCard.cs)", "control.tiltcard"),
+                        CSharp("Segurar acelera (HoldStepper.cs)", "control.holdstepper"),
+                        CSharp("As contas (TouchMath.cs)", "control.touchmath"),
+                    ],
+                },
+                new()
+                {
+                    Id = "touch.toolkit",
+                    Title = "CommunityToolkit",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "CommunityToolkit.Maui",
+                    Summary = "TouchBehavior: um valor para cada estado do toque, com toque longo e imagem que troca.",
+                    Highlights =
+                    [
+                        "Tamanho, opacidade, cor, posição e giro, cada um com um valor em repouso, com o mouse e pressionado.",
+                        "Duração e curva por estado: entra rápido e volta com calma.",
+                        "O toque longo tem comando e tempo próprios.",
+                        "Usa os estados Unpressed, Hovered e Pressed, que mudam até o que está dentro do elemento.",
+                    ],
+                    Snippets = [Xaml("Uso", "touch.toolkit"), CSharp("Os comandos", "touch.toolkit.code")],
+                },
+                new()
+                {
+                    Id = "touch.syncfusion",
+                    Title = "Syncfusion",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.Syncfusion,
+                    PackageId = "Syncfusion.Maui.Toolkit",
+                    Summary = "SfEffectsView: onda, realce, tamanho, giro e seleção em volta de qualquer conteúdo.",
+                    Highlights =
+                    [
+                        "Efeitos separados para encostar, soltar e segurar, que podem se somar.",
+                        "A onda sai do ponto tocado, com tamanho inicial, duração e esmaecer ajustáveis.",
+                        "Selection guarda o estado em IsSelected, para listas com escolha.",
+                    ],
+                    Snippets = [Xaml("Uso", "touch.syncfusion"), CSharp("Os eventos", "touch.syncfusion.code")],
+                },
+                new()
+                {
+                    Id = "touch.uranium",
+                    Title = "UraniumUI",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "UraniumUI",
+                    Summary = "StatefulContentView: qualquer conteúdo vira botão, com um comando por momento do toque.",
+                    Highlights =
+                    [
+                        "Cinco comandos: pressionou, tocou, segurou, entrou e saiu.",
+                        "Os estados visuais têm os nomes do Button: Normal, PointerOver e Pressed.",
+                        "É o único dos três que também recebe o foco do teclado.",
+                    ],
+                    Snippets = [Xaml("Uso", "touch.uranium"), CSharp("Os comandos", "touch.uranium.code")],
+                },
+            ],
+        },
     ];
 }

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:uranium="clr-namespace:UraniumUI.Layouts;assembly=UraniumUI"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             x:Class="ComponentVault.Lib.Showcase.Layouts.LayoutUraniumPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:layout.uranium -->
+        <!-- Um Grid com o número de linhas e colunas no lugar da lista de definições. Os filhos entram em ordem. -->
+        <VerticalStackLayout Spacing="12">
+            <Label x:Name="SeatTitle" Style="{StaticResource FieldLabel}" Text="Escolher lugares (GridLayout)" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <uranium:GridLayout x:Name="Seats" ColumnCount="6" RowCount="4" ColumnGridLength="*" RowGridLength="44" ColumnSpacing="8" RowSpacing="8" />
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Mudar o número de colunas (ColumnCount)" />
+            <segmented:SegmentedControl x:Name="Columns" SelectedIndex="1" SelectionChanged="OnColumnsChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>2</x:String>
+                        <x:String>3</x:String>
+                        <x:String>6</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+            <uranium:GridLayout x:Name="Swatches" ColumnCount="3" RowCount="2" ColumnGridLength="*" RowGridLength="56" ColumnSpacing="8" RowSpacing="8" />
+        </VerticalStackLayout>
+        <!-- /snippet:layout.uranium -->
+
+    </VerticalStackLayout>
+
+</ContentView>

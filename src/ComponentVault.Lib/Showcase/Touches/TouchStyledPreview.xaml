@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             xmlns:touches="clr-namespace:ComponentVault.Lib.Showcase.Touches"
+             x:Class="ComponentVault.Lib.Showcase.Touches.TouchStyledPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:touch.styled -->
+        <!-- A linha sobe com o mouse e encolhe com o dedo: a resposta vem antes de a ação terminar. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Cartão que responde" />
+            <Border Style="{StaticResource InteractiveCard}" Padding="16" fit:Motion.Press="True"
+                    SemanticProperties.Hint="Toque para guardar a trilha">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCardTapped" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Style="{StaticResource CardTitle}" Text="Trilha da Pedra Alta" />
+                        <Label x:Name="CardStatus" Style="{StaticResource BodySmall}" Text="7,4 km, 3 horas" />
+                    </VerticalStackLayout>
+                    <mic:MauiIcon x:Name="CardIcon" Grid.Column="1" Icon="{mi:Fluent Icon=Bookmark24}" IconSize="24" HeightRequest="26"
+                                 IconColor="{DynamicResource InkSecondary}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- O toque duplo é um atalho: o botão ao lado faz a mesma coisa para quem não conhece o gesto. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="{OnPlatform WinUI='Clique duas vezes para curtir', Default='Toque duplo para curtir'}" />
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 20">
+                <Grid x:Name="Photo" HeightRequest="220">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="OnPhotoDoubleTapped" />
+                    </Grid.GestureRecognizers>
+                    <Image Source="cena_mar.jpg" Aspect="AspectFill" SemanticProperties.Description="Ilustração do mar ao entardecer" />
+                    <mic:MauiIcon x:Name="Burst" Icon="{mi:Fluent Icon=Heart24}" IconSize="84" IconColor="White" Opacity="0"
+                                 WidthRequest="96" HeightRequest="96" HorizontalOptions="Start" VerticalOptions="Start" InputTransparent="True" />
+                </Grid>
+            </Border>
+            <Button x:Name="LikeButton" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" Text="Curtir" Clicked="OnLikeClicked" />
+        </VerticalStackLayout>
+
+        <!-- Segurar uma mensagem começa a seleção; daí em diante, um toque basta. "Selecionar" faz o mesmo sem segurar. -->
+        <VerticalStackLayout Spacing="12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label x:Name="MailTitle" Style="{StaticResource FieldLabel}" Text="Segurar para selecionar" VerticalOptions="Center" />
+                <Button x:Name="MailButton" Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Selecionar" Clicked="OnMailButtonClicked" />
+            </Grid>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout x:Name="MailList" Padding="6" Spacing="2" />
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- No celular o arrasto começa ao segurar, para não disputar com a rolagem. A seta move sem arrastar. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Arrastar para organizar" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Border x:Name="TodoColumn" Style="{StaticResource Card}" Padding="10">
+                    <Border.GestureRecognizers>
+                        <DropGestureRecognizer AllowDrop="True" DragOver="OnTaskOver" DragLeave="OnTaskLeave" Drop="OnTaskDrop" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout x:Name="Todo" Spacing="8" MinimumHeightRequest="190">
+                        <Label Style="{StaticResource FieldLabel}" Text="A fazer" Margin="4,2,0,2" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border x:Name="DoneColumn" Grid.Column="1" Style="{StaticResource Card}" Padding="10">
+                    <Border.GestureRecognizers>
+                        <DropGestureRecognizer AllowDrop="True" DragOver="OnTaskOver" DragLeave="OnTaskLeave" Drop="OnTaskDrop" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout x:Name="Done" Spacing="8" MinimumHeightRequest="190">
+                        <Label Style="{StaticResource FieldLabel}" Text="Pronto" Margin="4,2,0,2" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:touch.styled -->
+
+    </VerticalStackLayout>
+
+</ContentView>

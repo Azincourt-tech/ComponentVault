@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             x:Class="ComponentVault.Lib.Showcase.Layouts.LayoutStyledPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:layout.styled -->
+        <!-- O painel olha a própria largura, e não a da janela: o mesmo código serve na tela cheia e num canto dela. -->
+        <VerticalStackLayout Spacing="12">
+            <Label x:Name="PanelTitle" Style="{StaticResource FieldLabel}" Text="Colunas que cabem na largura" />
+            <Slider x:Name="PanelWidth" Style="{StaticResource VaultSlider}" Minimum="0.35" Maximum="1" Value="1" ValueChanged="OnPanelWidthChanged"
+                    SemanticProperties.Description="Largura do painel" />
+            <Grid x:Name="PanelArea" SizeChanged="OnPanelAreaSizeChanged">
+                <Grid x:Name="Panel" fit:AutoColumns.MinWidth="96" ColumnSpacing="10" RowSpacing="10" HorizontalOptions="Start" SizeChanged="OnPanelSizeChanged">
+                    <Border Style="{StaticResource Card}" Padding="14"><VerticalStackLayout Spacing="10"><mic:MauiIcon Icon="{mi:Fluent Icon=Map24}" IconSize="22" HeightRequest="24" IconColor="{DynamicResource AccentText}" HorizontalOptions="Start" /><Label Style="{StaticResource BodySmall}" TextColor="{DynamicResource Ink}" Text="Trilhas" /></VerticalStackLayout></Border>
+                    <Border Style="{StaticResource Card}" Padding="14"><VerticalStackLayout Spacing="10"><mic:MauiIcon Icon="{mi:Fluent Icon=WeatherSunny24}" IconSize="22" HeightRequest="24" IconColor="{DynamicResource AccentText}" HorizontalOptions="Start" /><Label Style="{StaticResource BodySmall}" TextColor="{DynamicResource Ink}" Text="Tempo" /></VerticalStackLayout></Border>
+                    <Border Style="{StaticResource Card}" Padding="14"><VerticalStackLayout Spacing="10"><mic:MauiIcon Icon="{mi:Fluent Icon=People24}" IconSize="22" HeightRequest="24" IconColor="{DynamicResource AccentText}" HorizontalOptions="Start" /><Label Style="{StaticResource BodySmall}" TextColor="{DynamicResource Ink}" Text="Grupo" /></VerticalStackLayout></Border>
+                    <Border Style="{StaticResource Card}" Padding="14"><VerticalStackLayout Spacing="10"><mic:MauiIcon Icon="{mi:Fluent Icon=Image24}" IconSize="22" HeightRequest="24" IconColor="{DynamicResource AccentText}" HorizontalOptions="Start" /><Label Style="{StaticResource BodySmall}" TextColor="{DynamicResource Ink}" Text="Fotos" /></VerticalStackLayout></Border>
+                    <Border Style="{StaticResource Card}" Padding="14"><VerticalStackLayout Spacing="10"><mic:MauiIcon Icon="{mi:Fluent Icon=Bookmark24}" IconSize="22" HeightRequest="24" IconColor="{DynamicResource AccentText}" HorizontalOptions="Start" /><Label Style="{StaticResource BodySmall}" TextColor="{DynamicResource Ink}" Text="Guardadas" /></VerticalStackLayout></Border>
+                    <Border Style="{StaticResource Card}" Padding="14"><VerticalStackLayout Spacing="10"><mic:MauiIcon Icon="{mi:Fluent Icon=Backpack24}" IconSize="22" HeightRequest="24" IconColor="{DynamicResource AccentText}" HorizontalOptions="Start" /><Label Style="{StaticResource BodySmall}" TextColor="{DynamicResource Ink}" Text="Mochila" /></VerticalStackLayout></Border>
+                </Grid>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- A foto ocupa a linha da capa e a de baixo. Margem negativa daria no mesmo desenho, mas o Border a recorta no Android. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Um elemento sobre dois (RowSpan)" />
+            <Border Style="{StaticResource Card}">
+                <Grid RowDefinitions="110,36,Auto" ColumnDefinitions="Auto,*">
+                    <Image Grid.ColumnSpan="2" Source="cena_serra.jpg" Aspect="AspectFill" SemanticProperties.Description="Capa com a serra" />
+                    <Border Grid.RowSpan="2" WidthRequest="76" HeightRequest="76" Margin="16,0,0,0" VerticalOptions="End" StrokeThickness="4" Stroke="{DynamicResource SurfaceOpaque}"
+                            StrokeShape="RoundRectangle 38" BackgroundColor="{StaticResource Accent}">
+                        <Label Text="CS" TextColor="White" FontFamily="{StaticResource FontBold}" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Row="2" Grid.ColumnSpan="2" Padding="16,10,16,16" Spacing="2">
+                        <Label Style="{StaticResource CardTitle}" Text="Clube da Serra" />
+                        <Label Style="{StaticResource BodySmall}" Text="Caminhadas aos sábados, desde 1998" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Auto numa coluna alinha todas as linhas pelo valor mais largo. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Valores alinhados (coluna Auto)" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+                    <Label Style="{StaticResource BodySmall}" Text="Inscrição" />
+                    <Label Grid.Column="1" Style="{StaticResource BodySmall}" Text="R$ 120,00" HorizontalTextAlignment="End" />
+                    <Label Grid.Row="1" Style="{StaticResource BodySmall}" Text="Transporte de ida e volta" />
+                    <Label Grid.Row="1" Grid.Column="1" Style="{StaticResource BodySmall}" Text="R$ 45,50" HorizontalTextAlignment="End" />
+                    <Label Grid.Row="2" Style="{StaticResource BodySmall}" Text="Desconto de sócio" />
+                    <Label Grid.Row="2" Grid.Column="1" Style="{StaticResource BodySmall}" Text="− R$ 24,00" HorizontalTextAlignment="End" />
+                    <BoxView Grid.Row="3" Grid.ColumnSpan="2" Style="{StaticResource Divider}" />
+                    <Label Grid.Row="4" Style="{StaticResource CardTitle}" Text="Total" />
+                    <Label Grid.Row="4" Grid.Column="1" Style="{StaticResource CardTitle}" Text="R$ 141,50" HorizontalTextAlignment="End" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- OnWidth olha a janela: a foto fica em cima no celular e ao lado do texto daí para cima. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Empilhar quando é estreito (OnWidth)" />
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="{fit:OnWidth Compact='*', Default='2*,3*'}" RowDefinitions="{fit:OnWidth Compact='150,Auto', Default='Auto'}">
+                    <Image Source="cena_por_do_sol.jpg" Aspect="AspectFill" SemanticProperties.Description="Pôr do sol na serra" />
+                    <VerticalStackLayout Grid.Column="{fit:OnWidth Compact=0, Default=1}" Grid.Row="{fit:OnWidth Compact=1, Default=0}" Padding="16,16,16,18" Spacing="6">
+                        <Label Style="{StaticResource CardTitle}" Text="Mirante do Sol" />
+                        <Label Style="{StaticResource BodySmall}" Text="Subida curta, de 40 minutos. Leve lanterna: a volta é no escuro." />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:layout.styled -->
+
+    </VerticalStackLayout>
+
+</ContentView>

@@ -51,9 +51,8 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
 ### CommunityToolkit: o que falta mostrar
 
-Levantamento de 23/12/2026. O app usa o básico do MVVM Toolkit (propriedades e comandos gerados) e, do Toolkit do MAUI, as views prontas. Falta mostrar, nesta ordem:
+Levantamento de 23/12/2026. O app usa o básico do MVVM Toolkit (propriedades e comandos gerados) e, do Toolkit do MAUI, as views prontas. Falta mostrar:
 
-- [ ] **Toque e layouts**: `TouchBehavior`, `DockLayout` e `UniformItemsLayout`.
 - [ ] **Fala para texto** (`SpeechToText`), como campo de busca por voz.
 
 Nas telas do próprio app entra só o que resolve algo: o catálogo não precisa de `Messenger`, por exemplo. O Snackbar fica de fora porque no Windows vira notificação do sistema (ADR-007).

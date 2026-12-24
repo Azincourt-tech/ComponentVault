@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             xmlns:layouts="clr-namespace:ComponentVault.Lib.Showcase.Layouts"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             x:Class="ComponentVault.Lib.Showcase.Layouts.LayoutCustomPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:layout.custom -->
+        <!-- Cada recado tem a própria altura e entra na coluna mais curta. Ao mudar a ordem, eles deslizam. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Mural (MasonryLayout)" />
+            <layouts:MasonryLayout x:Name="Wall" MinColumnWidth="140" Spacing="10" />
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" fit:LargeText.Stack="True">
+                <Button Style="{StaticResource SecondaryButtonSmall}" Text="Embaralhar" Clicked="OnShuffleClicked" />
+                <Button Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Somar" Clicked="OnAddNoteClicked" />
+                <Button Grid.Column="2" Style="{StaticResource SecondaryButtonSmall}" Text="Tirar" Clicked="OnRemoveNoteClicked" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Um vão só, nas duas direções. Com MaxLines, o que não coube vira um "Mais 6". -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Fila que quebra (FlowLayout)" />
+            <segmented:SegmentedControl x:Name="FlowAlign" SelectionChanged="OnFlowAlignChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Começo</x:String>
+                        <x:String>Meio</x:String>
+                        <x:String>Fim</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+            <layouts:FlowLayout x:Name="Flow" Spacing="8" MaxLines="2" HiddenChanged="OnHiddenChanged" />
+            <Button x:Name="FlowMore" Style="{StaticResource SecondaryButtonSmall}" HorizontalOptions="Start" IsVisible="False" Clicked="OnFlowMoreClicked" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Roda (RadialLayout)" />
+            <layouts:RadialDial x:Name="Dial" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Style="{StaticResource SecondaryButtonSmall}" Text="Anterior" Clicked="OnDialBackClicked" />
+                <Button Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Próxima" Clicked="OnDialNextClicked" />
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:layout.custom -->
+
+    </VerticalStackLayout>
+
+</ContentView>

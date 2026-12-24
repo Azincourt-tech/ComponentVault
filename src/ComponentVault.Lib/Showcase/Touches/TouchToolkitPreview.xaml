@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             xmlns:behaviors="clr-namespace:CommunityToolkit.Maui.Behaviors;assembly=CommunityToolkit.Maui"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             x:Class="ComponentVault.Lib.Showcase.Touches.TouchToolkitPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:touch.toolkit -->
+        <!-- Um valor por estado: em repouso (Default), com o mouse em cima (Hovered) e pressionado (Pressed). -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Tamanho, opacidade e cor" />
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" fit:LargeText.Stack="True">
+                <Border Style="{StaticResource Card}" Padding="8,22">
+                    <Border.Behaviors>
+                        <behaviors:TouchBehavior DefaultScale="1" HoveredScale="1.03" PressedScale="0.92"
+                                                 DefaultAnimationDuration="220" DefaultAnimationEasing="{x:Static Easing.SpringOut}" PressedAnimationDuration="90" />
+                    </Border.Behaviors>
+                    <Label Style="{StaticResource BodySmall}" Text="Tamanho" HorizontalTextAlignment="Center" />
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}" Padding="8,22">
+                    <Border.Behaviors>
+                        <behaviors:TouchBehavior DefaultOpacity="1" HoveredOpacity="0.8" PressedOpacity="0.45" DefaultAnimationDuration="220" PressedAnimationDuration="90" />
+                    </Border.Behaviors>
+                    <Label Style="{StaticResource BodySmall}" Text="Opacidade" HorizontalTextAlignment="Center" />
+                </Border>
+                <!-- Sem DefaultBackgroundColor, ao soltar volta a cor do próprio elemento, que segue o tema. -->
+                <Border Grid.Column="2" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="8,22" BackgroundColor="{DynamicResource SurfaceAlt}">
+                    <Border.Behaviors>
+                        <behaviors:TouchBehavior x:Name="Tint"
+                                                 DefaultAnimationDuration="260" PressedAnimationDuration="120" />
+                    </Border.Behaviors>
+                    <Label Style="{StaticResource BodySmall}" Text="Cor" HorizontalTextAlignment="Center" />
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Posição e giro" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10" fit:LargeText.Stack="True">
+                <Border Style="{StaticResource Card}" Padding="8,22">
+                    <Border.Behaviors>
+                        <behaviors:TouchBehavior DefaultTranslationY="0" HoveredTranslationY="-3" PressedTranslationY="6" DefaultAnimationDuration="200" PressedAnimationDuration="90" />
+                    </Border.Behaviors>
+                    <Label Style="{StaticResource BodySmall}" Text="TranslationY" HorizontalTextAlignment="Center" />
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}" Padding="8,22">
+                    <Border.Behaviors>
+                        <behaviors:TouchBehavior DefaultRotation="0" PressedRotation="-4" DefaultAnimationDuration="420" DefaultAnimationEasing="{x:Static Easing.SpringOut}" PressedAnimationDuration="120" />
+                    </Border.Behaviors>
+                    <Label Style="{StaticResource BodySmall}" Text="Rotation" HorizontalTextAlignment="Center" />
+                </Border>
+                <Border Grid.Row="1" Style="{StaticResource Card}" Padding="8,22">
+                    <Border.Behaviors>
+                        <behaviors:TouchBehavior DefaultRotationX="0" PressedRotationX="24" DefaultScale="1" PressedScale="0.94" DefaultAnimationDuration="260" PressedAnimationDuration="140" />
+                    </Border.Behaviors>
+                    <Label Style="{StaticResource BodySmall}" Text="RotationX" HorizontalTextAlignment="Center" />
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Padding="8,22">
+                    <Border.Behaviors>
+                        <behaviors:TouchBehavior DefaultRotationY="0" PressedRotationY="24" DefaultScale="1" PressedScale="0.94" DefaultAnimationDuration="260" PressedAnimationDuration="140" />
+                    </Border.Behaviors>
+                    <Label Style="{StaticResource BodySmall}" Text="RotationY" HorizontalTextAlignment="Center" />
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Com LongPressCommand definido, o toque longo não dispara o Command. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Toque, toque longo e o que está acontecendo" />
+            <segmented:SegmentedControl x:Name="HoldTime" SelectedIndex="1" SelectionChanged="OnHoldTimeChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>0,3 s</x:String>
+                        <x:String>0,5 s</x:String>
+                        <x:String>1 s</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+            <Border Style="{StaticResource Card}" Padding="16,28" SemanticProperties.Hint="Toque ou segure">
+                <Border.Behaviors>
+                    <behaviors:TouchBehavior x:Name="Live" LongPressDuration="500" DefaultScale="1" PressedScale="0.97" DefaultAnimationDuration="160" PressedAnimationDuration="90"
+                                             CurrentTouchStatusChanged="OnLiveChanged" CurrentTouchStateChanged="OnLiveChanged"
+                                             HoverStatusChanged="OnLiveChanged" InteractionStatusChanged="OnLiveChanged" />
+                </Border.Behaviors>
+                <Label x:Name="LiveResult" Style="{StaticResource CardTitle}" Text="{OnPlatform WinUI='Clique ou segure', Default='Toque ou segure'}" HorizontalTextAlignment="Center" />
+            </Border>
+            <Label x:Name="LiveStatus" Style="{StaticResource CodeText}" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="44">
+                <Label Style="{StaticResource Body}" LineHeight="1.2" Text="Comportamento ligado (IsEnabled)" VerticalOptions="Center" />
+                <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" Toggled="OnLiveToggled" VerticalOptions="Center"
+                        SemanticProperties.Description="Comportamento ligado" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Toque sem querer: o dedo andou, o toque deixa de valer. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Cancelar quando o dedo anda (DisallowTouchThreshold)" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" fit:LargeText.Stack="True">
+                <Border Style="{StaticResource Card}" Padding="8,22">
+                    <Border.Behaviors>
+                        <behaviors:TouchBehavior DefaultOpacity="1" PressedOpacity="0.6" TouchGestureCompleted="OnLooseCompleted" />
+                    </Border.Behaviors>
+                    <Label x:Name="LooseText" Style="{StaticResource BodySmall}" Text="Sem limite" HorizontalTextAlignment="Center" />
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}" Padding="8,22">
+                    <Border.Behaviors>
+                        <behaviors:TouchBehavior DefaultOpacity="1" PressedOpacity="0.6" DisallowTouchThreshold="12" TouchGestureCompleted="OnStrictCompleted" />
+                    </Border.Behaviors>
+                    <Label x:Name="StrictText" Style="{StaticResource BodySmall}" Text="Até 12 pontos" HorizontalTextAlignment="Center" />
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- O elemento usa os estados visuais Unpressed, Pressed e Hovered, e cada um muda o que está dentro pelo nome. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Mudar o que está dentro (VisualStateManager)" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <Border.Behaviors>
+                    <behaviors:TouchBehavior />
+                </Border.Behaviors>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Unpressed" />
+                            <VisualState x:Name="Hovered">
+                                <VisualState.Setters>
+                                    <Setter TargetName="StateArrow" Property="mic:MauiIcon.TranslationX" Value="6" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter TargetName="StateArrow" Property="mic:MauiIcon.TranslationX" Value="12" />
+                                    <Setter TargetName="StateText" Property="Label.Text" Value="Solte para abrir" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+                <Grid ColumnDefinitions="*,Auto" Padding="0,0,12,0">
+                    <Label x:Name="StateText" Style="{StaticResource CardTitle}" Text="Abrir o mapa" VerticalOptions="Center" />
+                    <mic:MauiIcon x:Name="StateArrow" Grid.Column="1" Icon="{mi:Fluent Icon=ArrowRight24}" IconSize="22" HeightRequest="24" IconColor="{StaticResource Accent}" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- ImageTouchBehavior: a foto também é um estado. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Trocar a imagem (ImageTouchBehavior)" />
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 20">
+                <Image HeightRequest="190" Aspect="AspectFill" SemanticProperties.Description="A serra de dia; à noite enquanto está pressionada">
+                    <Image.Behaviors>
+                        <behaviors:ImageTouchBehavior DefaultImageSource="cena_serra.jpg" PressedImageSource="cena_noite.jpg"
+                                                      DefaultImageAspect="AspectFill" PressedImageAspect="AspectFill" />
+                    </Image.Behaviors>
+                </Image>
+            </Border>
+            <Label Style="{StaticResource BodySmall}" Text="Mantenha pressionado para ver à noite." />
+        </VerticalStackLayout>
+
+        <!-- Por padrão o comportamento fica com todos os toques. Desligado, o botão de dentro responde sozinho. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Botão dentro do cartão (ShouldMakeChildrenInputTransparent)" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <Border.Behaviors>
+                    <behaviors:TouchBehavior ShouldMakeChildrenInputTransparent="False" DefaultScale="1" PressedScale="0.98" TouchGestureCompleted="OnOuterCompleted" />
+                </Border.Behaviors>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <Label x:Name="NestedText" Style="{StaticResource Body}" LineHeight="1.2" Text="{OnPlatform WinUI='Clique no cartão ou no botão', Default='Toque no cartão ou no botão'}" VerticalOptions="Center" InputTransparent="True" />
+                    <Button Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Seguir" Clicked="OnInnerClicked" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:touch.toolkit -->
+
+    </VerticalStackLayout>
+
+</ContentView>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             x:Class="ComponentVault.Lib.Showcase.Layouts.LayoutBasePreview">
+
+    <VerticalStackLayout Spacing="28">
+
+        <!-- snippet:layout.base -->
+        <!-- Uma direção só. O HorizontalStackLayout não quebra a linha nem divide o espaço: o que não cabe é cortado. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Em pilha (VerticalStackLayout e HorizontalStackLayout)" />
+            <VerticalStackLayout Spacing="6">
+                <BoxView Color="SteelBlue" HeightRequest="24" />
+                <BoxView Color="SeaGreen" HeightRequest="24" />
+            </VerticalStackLayout>
+            <HorizontalStackLayout Spacing="6">
+                <BoxView Color="SteelBlue" WidthRequest="70" HeightRequest="40" />
+                <BoxView Color="SeaGreen" WidthRequest="40" HeightRequest="40" />
+                <BoxView Color="IndianRed" WidthRequest="100" HeightRequest="40" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <!-- 80 é fixo, Auto é o tamanho do conteúdo, e o que sobra se divide em * (1 parte) e 2* (2 partes). -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Em linhas e colunas (Grid)" />
+            <Grid ColumnDefinitions="80,*,2*" RowDefinitions="Auto,44,44" ColumnSpacing="6" RowSpacing="6">
+                <Label Text="80" HorizontalTextAlignment="Center" />
+                <Label Grid.Column="1" Text="*" HorizontalTextAlignment="Center" />
+                <Label Grid.Column="2" Text="2*" HorizontalTextAlignment="Center" />
+                <BoxView Grid.Row="1" Grid.RowSpan="2" Color="SteelBlue" />
+                <BoxView Grid.Row="1" Grid.Column="1" Color="SeaGreen" />
+                <BoxView Grid.Row="1" Grid.Column="2" Color="IndianRed" />
+                <BoxView Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Color="Goldenrod" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Wrap passa para a linha de baixo, e JustifyContent reparte a sobra. O vão é a margem de cada item. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Que quebra a linha (FlexLayout)" />
+            <Picker x:Name="Justify" Title="JustifyContent" SelectedIndexChanged="OnJustifyChanged" />
+            <FlexLayout x:Name="Flex" Wrap="Wrap" JustifyContent="Start">
+                <BoxView Color="SteelBlue" WidthRequest="90" HeightRequest="40" Margin="0,0,6,6" />
+                <BoxView Color="SeaGreen" WidthRequest="60" HeightRequest="40" Margin="0,0,6,6" />
+                <BoxView Color="IndianRed" WidthRequest="120" HeightRequest="40" Margin="0,0,6,6" />
+                <BoxView Color="Goldenrod" WidthRequest="80" HeightRequest="40" Margin="0,0,6,6" />
+                <BoxView Color="SlateGray" WidthRequest="50" HeightRequest="40" Margin="0,0,6,6" />
+            </FlexLayout>
+            <!-- Grow fica com a sobra, e Order muda a ordem sem mexer na marcação. -->
+            <FlexLayout HeightRequest="40">
+                <BoxView Color="SteelBlue" WidthRequest="60" Margin="0,0,6,0" />
+                <BoxView Color="SeaGreen" FlexLayout.Grow="1" Margin="0,0,6,0" />
+                <BoxView Color="IndianRed" WidthRequest="60" Margin="0,0,6,0" FlexLayout.Order="-1" />
+            </FlexLayout>
+        </VerticalStackLayout>
+
+        <!-- De 0 a 1 em relação ao pai: 1,0 é o canto de cima à direita, sem passar da borda. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Em posições exatas (AbsoluteLayout)" />
+            <AbsoluteLayout HeightRequest="140" BackgroundColor="Gainsboro">
+                <BoxView Color="SteelBlue" AbsoluteLayout.LayoutBounds="0.5,0.5,0.5,0.5" AbsoluteLayout.LayoutFlags="All" />
+                <BoxView Color="IndianRed" AbsoluteLayout.LayoutBounds="1,0,36,36" AbsoluteLayout.LayoutFlags="PositionProportional" />
+                <BoxView Color="SeaGreen" AbsoluteLayout.LayoutBounds="0,1,1,16" AbsoluteLayout.LayoutFlags="PositionProportional,WidthProportional" />
+            </AbsoluteLayout>
+        </VerticalStackLayout>
+        <!-- /snippet:layout.base -->
+
+    </VerticalStackLayout>
+
+</ContentView>

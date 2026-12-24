@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:touches="clr-namespace:ComponentVault.Lib.Showcase.Touches"
+             x:Class="ComponentVault.Lib.Showcase.Touches.TouchCustomPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:touch.custom -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Que gesto foi esse?" />
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <!-- No alto, para o dedo não cobrir o nome. -->
+                    <VerticalStackLayout Padding="16,18" VerticalOptions="Start" Spacing="4" InputTransparent="True">
+                        <Label x:Name="GestureName" Style="{StaticResource PageTitle}" Text="Experimente" HorizontalTextAlignment="Center" />
+                        <Label x:Name="GestureDetail" Style="{StaticResource BodySmall}" Text="{OnPlatform WinUI='clique, segure, deslize, arraste', Default='toque, segure, deslize, arraste'}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                    <touches:TouchPad Read="OnRead" SemanticProperties.Description="Área que reconhece gestos" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="A cor nasce no ponto tocado" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10" fit:LargeText.Stack="True">
+                <touches:RippleTile Title="Sala" Icon="{x:Static mi:FluentIcons.Lightbulb24}" IsOn="True" />
+                <touches:RippleTile Grid.Column="1" Title="Varanda" Icon="{x:Static mi:FluentIcons.WeatherMoon24}" />
+                <touches:RippleTile Grid.Row="1" Title="Ventilador" Icon="{x:Static mi:FluentIcons.ArrowSync24}" OnText="Ligado" OffText="Desligado" />
+                <touches:RippleTile Grid.Row="1" Grid.Column="1" Title="Portão" Icon="{x:Static mi:FluentIcons.LockClosed24}" OnText="Aberto" OffText="Fechado" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="{OnPlatform WinUI='Passe o mouse no ingresso', Default='Arraste o dedo no ingresso'}" />
+            <touches:TiltCard HeightRequest="200" MaxTilt="14" SemanticProperties.Description="Ingresso do Festival da Serra, 14 de fevereiro, setor B, cadeira 27">
+                <Grid Padding="22,20" RowDefinitions="Auto,*,Auto">
+                    <Grid.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#E85D04" Offset="0" />
+                            <GradientStop Color="#9D0208" Offset="0.55" />
+                            <GradientStop Color="#370617" Offset="1" />
+                        </LinearGradientBrush>
+                    </Grid.Background>
+                    <Label Text="Festival da Serra" TextColor="White" FontFamily="{StaticResource FontBold}" FontSize="24" />
+                    <Label Grid.Row="1" Text="14 de fevereiro, às 20h" TextColor="White" FontFamily="{StaticResource FontRegular}" FontSize="15" Margin="0,4,0,0" />
+                    <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                        <Label Text="Setor B, cadeira 27" TextColor="White" FontFamily="{StaticResource FontSemiBold}" FontSize="16" />
+                        <Label Grid.Column="1" Text="Nº 04417" TextColor="White" FontFamily="{StaticResource FontMono}" FontSize="14" VerticalOptions="End" />
+                    </Grid>
+                </Grid>
+            </touches:TiltCard>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Segurar acelera" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <touches:HoldStepper Value="12" Maximum="500" />
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:touch.custom -->
+
+    </VerticalStackLayout>
+
+</ContentView>

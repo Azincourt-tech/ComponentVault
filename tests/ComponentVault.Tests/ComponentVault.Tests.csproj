@@ -41,6 +41,9 @@
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\ScreenStates\ScreenLoader.cs" LinkBase="ScreenStates" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\ScreenStates\ScreenSamples.cs" LinkBase="ScreenStates" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\ScreenStates\StateFigures.cs" LinkBase="ScreenStates" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Touches\TouchReader.cs" LinkBase="Touches" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Touches\TouchMath.cs" LinkBase="Touches" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Layouts\LayoutPlans.cs" LinkBase="Layouts" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\DocBlocks.cs" LinkBase="Documents" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\MarkdownReader.cs" LinkBase="Documents" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\WordReader.cs" LinkBase="Documents" />
