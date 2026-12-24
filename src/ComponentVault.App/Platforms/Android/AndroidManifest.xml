@@ -7,7 +7,7 @@
 	<!-- Salvar arquivos (FileSaver) até o Android 12; do 13 em diante não precisa de permissão. -->
 	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-	<!-- Câmera ao vivo e vídeo com som. O sistema só pergunta quando a pessoa abre a câmera ou o modo vídeo. -->
+	<!-- Câmera ao vivo e vídeo com som. O sistema só pergunta quando a pessoa abre a câmera ou o modo vídeo, ou toca no microfone para falar. -->
 	<uses-permission android:name="android.permission.CAMERA" />
 	<uses-permission android:name="android.permission.RECORD_AUDIO" />
 	<uses-feature android:name="android.hardware.camera" android:required="false" />
@@ -17,5 +17,7 @@
 	<queries>
 		<intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
 		<intent><action android:name="android.media.action.VIDEO_CAPTURE" /></intent>
+		<!-- Fala para texto: sem isto, o app não enxerga o serviço de fala e diz que o aparelho não tem um. -->
+		<intent><action android:name="android.speech.RecognitionService" /></intent>
 	</queries>
 </manifest>

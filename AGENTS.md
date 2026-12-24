@@ -123,7 +123,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement, CommunityToolkit.Maui.Camera, Markdig (BSD-2-Clause), ZXing.Net (Apache-2.0) e ZXing.Net.Maui.Controls.
   - **Já avaliadas e fora** (NuGet, 27/11/2026): Mopups, Maui.DataGrid, Plugin.Maui.Audio, SkiaSharp.Extended, Sharpnado.CollectionView e The49.BottomSheet param no .NET 7, 8 ou 9; HorusStudio MaterialDesignControls não tem Windows; Plugin.Maui.SegmentedControl só tem Windows no .NET 11; Syncfusion paga, DevExpress e Telerik são comerciais. O MediaElement 12 e o Camera 8 já pedem .NET 11. BarcodeScanning.Native.Maui é MIT, mas no Android usa o ML Kit do Google, de código fechado e com termos próprios.
 - **Níveis de cada componente** (pedido do dono em 27/11/2026): cada biblioteca que tem o componente ganha a própria aba, e todo componente que dá para desenhar à mão ganha o Custom.
-  - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast e Assinatura não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10. Estados de tela não tem a aba da Syncfusion: ela não traz troca de estados, e o `SfShimmer` e o `SfPullToRefresh` já estão no Skeleton e na List. Layouts também não tem a da Syncfusion: ela não traz um layout próprio, e o `SfCardLayout` já está no Card.
+  - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast, Assinatura e Fala para texto não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10. Estados de tela não tem a aba da Syncfusion: ela não traz troca de estados, e o `SfShimmer` e o `SfPullToRefresh` já estão no Skeleton e na List. Layouts também não tem a da Syncfusion: ela não traz um layout próprio, e o `SfCardLayout` já está no Card.
 
 ## Armadilhas já encontradas
 
@@ -292,6 +292,26 @@ tests/ComponentVault.Tests xUnit v3.
 - **`GridLayout` da UraniumUI:** mudar o `ColumnCount` refaz só as colunas. Os itens ficam onde entraram e se empilham: refaça `Grid.Row` e `Grid.Column`.
 - **`DockLayout`:** trocar a borda com `SetDockPosition` não refaz o layout sozinho. Chame `((IView)dock).InvalidateMeasure()`.
 - **`SegmentedControl` com 4 opções** usa a folga lateral pequena, senão "Esquerda" se partia.
+
+### Encontradas na fala para texto (24/12/2026)
+
+- **Quem faz o quê:** a `VoiceEar` cuida da escuta do começo ao fim (permissão, prazos, erros, um microfone por vez) e não sabe quem entende a fala; os motores (`ToolkitEngine`, `SystemEngine`, `SampleEngine`) implementam `ISpeechEngine`. Tela nova usa `VoiceEars.For(this, () => motor)`, que também para de ouvir quando a tela sai ou o app vai para segundo plano.
+- **`SpokenWords`, `Dictation`, `SpokenOrders`, `SpokenSearch`, `EarTrouble`, `VoiceEar` e `WavFile` não usam MAUI** e entram nos testes por `Compile Include` com link.
+- **`SpeechToText` do Toolkit:**
+  - Se ninguém fala, ele pode ficar ouvindo sem fim, sem avisar (visto no emulador). A `VoiceEar` encerra depois de 7 s.
+  - O texto final ainda chega depois do `StopListenAsync`, ou não chega: a `VoiceEar` espera 2 s e fica com o que ouviu.
+  - No Android, cada aviso traz a frase inteira; no Windows, só o pedaço novo, e o texto final junta os pedaços sem espaço.
+  - Não informa o volume nem os outros palpites. O `SystemEngine` dá os palpites nos dois sistemas e o volume só no Android: o Windows avisa apenas que percebeu voz.
+  - Há um só para o app inteiro: quem assina os eventos precisa se desligar no fim (o `ToolkitEngine` faz isso no `DisposeAsync`), senão ouve a escuta seguinte.
+- **No Windows, só o idioma de fala instalado funciona:** os outros lançam `COMException` 0x800455BC ao criar o reconhecedor. O `EarTroubles.From` transforma em aviso.
+- **Manifesto do Android:** sem o `<queries>` de `android.speech.RecognitionService`, o app não enxerga o serviço de fala do Android 11 em diante.
+- **O reconhecedor escreve do jeito dele:** "às oito da noite" chega como "às 8:00 da noite". Regra nova que lê a frase aceita os dois.
+- **Ação dentro de um campo:** `VaultTextField.Trailing` põe um botão à direita, depois do de limpar.
+- **Testar voz no emulador:**
+  - Um WAV resolve: a voz do Windows gera a fala (`System.Speech`, 16 kHz, mono), `adb push` leva para `/sdcard/Download`, e "Transcrever uma gravação" passa pelo reconhecedor de verdade.
+  - Não abra o emulador com `-grpc <porta>` para injetar áudio: a porta fica aberta para a rede inteira, sem senha, e o emulador caiu.
+  - "Só no aparelho" pede para baixar o idioma (uns 45 MB) na primeira vez; quem pergunta é o Android.
+- **Fora do catálogo:** o app não precisa do `Messenger` do MVVM Toolkit; nas telas do próprio app entra só o que resolve algo.
 
 ### Gerais
 

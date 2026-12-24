@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:speeches="clr-namespace:ComponentVault.Lib.Showcase.Speeches"
+             xmlns:touches="clr-namespace:ComponentVault.Lib.Showcase.Touches"
+             x:Class="ComponentVault.Lib.Showcase.Speeches.SpeechCustomPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:speech.custom -->
+        <!-- A esfera se agita com o volume da voz, e os outros palpites do aparelho ficam a um toque. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Esfera que ouve" />
+            <speeches:VoiceOrb x:Name="Orb" />
+            <Label x:Name="OrbText" Style="{StaticResource CardTitle}" FontSize="20" HorizontalTextAlignment="Center" MinimumHeightRequest="56" />
+            <speeches:EarNotice x:Name="OrbNotice" />
+            <VerticalStackLayout x:Name="GuessBlock" Spacing="8" IsVisible="False">
+                <Label Style="{StaticResource BodySmall}" Text="Também pode ter sido" />
+                <FlexLayout x:Name="Guesses" Wrap="Wrap" AlignItems="Start" />
+            </VerticalStackLayout>
+            <speeches:SayThis x:Name="OrbPhrases" Margin="0,8,0,0" />
+        </VerticalStackLayout>
+
+        <!-- Uma frase preenche três campos. A frase seguinte só troca o que ela menciona. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Reservar falando" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Style="{StaticResource CardTitle}" Text="Reservar uma mesa" />
+                            <Label x:Name="TableStatus" Style="{StaticResource BodySmall}" />
+                        </VerticalStackLayout>
+                        <speeches:MicButton x:Name="TableMic" Grid.Column="1" Description="Dizer a reserva" VerticalOptions="Center" />
+                    </Grid>
+                    <Grid x:Name="Slots" ColumnDefinitions="*,*,*" RowDefinitions="Auto" ColumnSpacing="8" fit:LargeText.Stack="True" />
+                    <Button x:Name="TableButton" Style="{StaticResource PrimaryButton}" Text="Reservar" IsEnabled="False" Clicked="OnReserve" />
+                </VerticalStackLayout>
+            </Border>
+            <speeches:EarNotice x:Name="TableNotice" />
+            <speeches:SayThis x:Name="TablePhrases" />
+        </VerticalStackLayout>
+
+        <!-- Várias ordens numa frase só. Os nomes dos cômodos vão para o reconhecedor, que passa a esperar por eles. -->
+        <VerticalStackLayout Spacing="12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                    <Label Style="{StaticResource FieldLabel}" Text="Comandar a casa" />
+                    <Label x:Name="HomeStatus" Style="{StaticResource BodySmall}" />
+                </VerticalStackLayout>
+                <speeches:MicButton x:Name="HomeMic" Grid.Column="1" Description="Dizer um comando" VerticalOptions="Center" />
+            </Grid>
+            <Grid x:Name="Rooms" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <touches:RippleTile Title="Sala" Icon="{x:Static mi:FluentIcons.Lightbulb24}" OnText="Acesa" OffText="Apagada" />
+                <touches:RippleTile Grid.Column="1" Title="Varanda" Icon="{x:Static mi:FluentIcons.Lightbulb24}" OnText="Acesa" OffText="Apagada" />
+                <touches:RippleTile Grid.Row="1" Title="Música" Icon="{x:Static mi:FluentIcons.MusicNote224}" OnText="Tocando" OffText="Parada" />
+                <touches:RippleTile Grid.Row="1" Grid.Column="1" Title="Portão" Icon="{x:Static mi:FluentIcons.Key24}" OnText="Aberto" OffText="Fechado" />
+            </Grid>
+            <speeches:EarNotice x:Name="HomeNotice" />
+            <speeches:SayThis x:Name="HomePhrases" />
+        </VerticalStackLayout>
+
+        <!-- Ouve enquanto o dedo está no botão; soltar envia, deslizar para a esquerda desiste. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Segurar para falar" />
+            <Border Style="{StaticResource Card}" Padding="14">
+                <VerticalStackLayout Spacing="10">
+                    <VerticalStackLayout x:Name="Chat" Spacing="8" MinimumHeightRequest="96" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Label x:Name="ChatStatus" Style="{StaticResource BodySmall}" VerticalOptions="Center" />
+                        <speeches:HoldToTalk x:Name="Hold" Grid.Column="1" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            <speeches:EarNotice x:Name="ChatNotice" />
+        </VerticalStackLayout>
+        <!-- Um áudio já gravado no lugar do microfone. Só onde o sistema aceita. -->
+        <VerticalStackLayout x:Name="TapeBlock" Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Transcrever uma gravação" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="TapeText" Style="{StaticResource Body}" Text="Escolha um áudio em WAV, e o texto aparece aqui." />
+                    <Label x:Name="TapeStatus" Style="{StaticResource BodySmall}" IsVisible="False" />
+                    <Button x:Name="TapeButton" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" Text="Escolher áudio" Clicked="OnChooseTape" />
+                </VerticalStackLayout>
+            </Border>
+            <speeches:EarNotice x:Name="TapeNotice" />
+        </VerticalStackLayout>
+        <!-- /snippet:speech.custom -->
+
+    </VerticalStackLayout>
+</ContentView>

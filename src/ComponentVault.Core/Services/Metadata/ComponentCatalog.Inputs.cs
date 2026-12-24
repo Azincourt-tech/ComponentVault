@@ -233,6 +233,118 @@ internal static partial class ComponentCatalog
         },
         new()
         {
+            Id = "speech",
+            Name = "Fala para texto",
+            Icon = "Mic24",
+            Category = ComponentCategory.Inputs,
+            Summary = "Falar em vez de digitar: busca, ditado, reserva e comandos por voz.",
+            Tags = ["voz", "fala", "microfone", "ditado", "speech to text", "busca por voz", "comando", "acessibilidade"],
+            AddedOn = new DateOnly(2026, 12, 24),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MAUI não tem reconhecimento de fala. O CommunityToolkit.Maui traz o SpeechToText, que usa o serviço do sistema, e o OfflineSpeechToText, que não manda o áudio para fora do aparelho. O Custom fala direto com o Android e o Windows para ter o que o Toolkit não repassa: o volume da voz, os outros palpites e a lista de palavras esperadas.",
+                Properties =
+                [
+                    new("StartListenAsync / StopListenAsync (Toolkit)", "Começa e termina. No Android, o começo precisa ser na thread da tela, e o texto ainda chega depois de parar."),
+                    new("RecognitionResultUpdated (Toolkit)", "O texto enquanto a pessoa fala: a frase inteira no Android, só o pedaço novo no Windows."),
+                    new("RecognitionResultCompleted (Toolkit)", "O texto final ou o erro."),
+                    new("SpeechToTextOptions (Toolkit)", "Idioma, texto enquanto fala e quanto silêncio encerra."),
+                    new("RequestPermissions (Toolkit)", "Pede o microfone. Chame quando a pessoa tocar nele, e não ao abrir a tela."),
+                    new("Toggle / Cancel / KeepsListening (VoiceEar)", "Ouvir ou terminar, desistir, e continuar ouvindo de uma frase para a outra."),
+                    new("Hearing / Heard / Level (VoiceEar)", "O texto provisório, a frase pronta com os palpites e o volume da voz."),
+                    new("recording (SystemEngine)", "Uma gravação no lugar do microfone, com o mesmo resultado."),
+                    new("Trouble (VoiceEar)", "Por que não deu para ouvir, com a frase e o botão certos para cada motivo."),
+                ],
+                UseCases =
+                [
+                    "Buscar com as mãos ocupadas ou com um nome difícil de digitar.",
+                    "Ditar um recado, uma observação ou um laudo.",
+                    "Preencher vários campos com uma frase só.",
+                    "Dar acesso a quem tem dificuldade com o teclado.",
+                ],
+                Limitations =
+                [
+                    "O texto precisa poder ser corrigido: nenhum reconhecedor acerta tudo, e nomes próprios erram mais.",
+                    "Não dê à voz o que não pode ser desfeito, como pagar ou apagar, sem uma confirmação na tela.",
+                    "O serviço do sistema pode mandar o áudio pela internet: diga isso na política de privacidade do app.",
+                    "O modo só no aparelho pede Android 14 e o idioma baixado; no Windows, o idioma de fala instalado.",
+                    "No Android, o silêncio que encerra é um pedido: cada serviço de fala decide se obedece.",
+                    "O volume da voz só existe no Android. No Windows, a esfera reage quando o sistema percebe que alguém fala.",
+                    "As palavras esperadas e a transcrição de uma gravação só valem no Android 13 ou mais novo, e a gravação precisa ser um WAV de 16 bits.",
+                    "Palavra de ativação (\"Ei, app\") fica de fora: exige o microfone sempre ligado, e isso é do assistente do sistema.",
+                ],
+            },
+            Variants =
+            [
+                new()
+                {
+                    Id = "speech.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "Campo de busca com microfone e um recado ditado com pontuação, nos campos do design system.",
+                    Highlights =
+                    [
+                        "O texto aparece no campo enquanto se fala, e a lista já filtra; digitar cancela a voz.",
+                        "\"Quero ver a pedra alta\" vira só \"pedra alta\", e uma letra trocada não atrapalha a busca.",
+                        "No ditado, \"vírgula\", \"ponto final\" e \"nova linha\" viram pontuação, e \"apaga isso\" tira a última fala.",
+                        "O que ainda pode mudar aparece mais claro que o texto já firme.",
+                        "Sem voz, sem rede ou sem permissão, cada motivo tem a própria frase e o próprio botão.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "speech.styled"), CSharp("Busca (Previews.cs)", "speech.styled.search"), CSharp("Ditado (Previews.cs)", "speech.styled.dictation"),
+                        CSharp("Escuta (VoiceEar.cs)", "control.voiceear"), CSharp("Ligação com a tela (VoiceEars.cs)", "control.voiceears"), CSharp("Motor do Toolkit (ToolkitEngine.cs)", "control.toolkitengine"),
+                        CSharp("Texto ditado (Dictation.cs)", "control.dictation"), CSharp("Busca falada (SpokenSearch.cs)", "control.spokensearch"),
+                        CSharp("Botão (MicButton.cs)", "control.micbutton"), CSharp("Motivos (EarTrouble.cs)", "control.eartrouble"), CSharp("Aviso (EarNotice.cs)", "control.earnotice"),
+                    ],
+                },
+                new()
+                {
+                    Id = "speech.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "Esfera que se agita com a voz, reserva preenchida por uma frase, comandos da casa e segurar para falar.",
+                    Highlights =
+                    [
+                        "Os contornos da esfera acompanham o volume da voz, que vem direto do sistema.",
+                        "Os outros palpites para a mesma frase ficam a um toque.",
+                        "\"Mesa para quatro, sexta às oito da noite\" preenche três campos; a frase seguinte só troca o que menciona.",
+                        "\"Acende a sala e desliga a música\" são duas ordens numa frase.",
+                        "Segurar ouve, soltar envia e deslizar para a esquerda desiste; um toque curto dispensa segurar.",
+                        "As frases de exemplo mostram o que dá para dizer e funcionam sem microfone.",
+                        "Uma gravação em WAV também vira texto, no Android 13 ou mais novo.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "speech.custom"), CSharp("Palpites (Previews.cs)", "speech.custom.guesses"), CSharp("Reserva (Previews.cs)", "speech.custom.booking"), CSharp("Comandos (Previews.cs)", "speech.custom.home"), CSharp("Gravação (Previews.cs)", "speech.custom.tape"),
+                        CSharp("Esfera (VoiceOrb.cs)", "control.voiceorb"), CSharp("Segurar para falar (HoldToTalk.cs)", "control.holdtotalk"), CSharp("Frases de exemplo (SayThis.cs)", "control.saythis"),
+                        CSharp("Motor do sistema (SystemEngine.cs)", "control.systemengine"), CSharp("No Android (SystemEngine.Android.cs)", "control.systemengine.android"), CSharp("No Windows (SystemEngine.Windows.cs)", "control.systemengine.windows"),
+                        CSharp("Ler a reserva (SpokenOrders.cs)", "control.spokenbooking"), CSharp("Ler as ordens (SpokenOrders.cs)", "control.spokencommands"), CSharp("Palavras (SpokenWords.cs)", "control.spokenwords"), CSharp("Ler o WAV (WavFile.cs)", "control.wavfile"), CSharp("Motor de exemplo (VoiceEar.cs)", "control.sampleengine"),
+                    ],
+                },
+                new()
+                {
+                    Id = "speech.toolkit",
+                    Title = "Toolkit SpeechToText",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "CommunityToolkit.Maui",
+                    Summary = "SpeechToText e OfflineSpeechToText com todas as opções à vista e os avisos na ordem em que chegam.",
+                    Highlights =
+                    [
+                        "As duas versões têm a mesma interface: trocar uma pela outra é uma linha.",
+                        "Idioma, texto enquanto fala e silêncio que encerra, para mudar e ouvir de novo.",
+                        "A lista de avisos mostra como o aparelho se comporta: o que chega, quando e em que estado.",
+                        "Os erros vêm como texto do motor; aqui eles viram uma frase com saída.",
+                    ],
+                    Snippets = [Xaml("Uso", "speech.toolkit"), CSharp("Ouvir (Previews.cs)", "speech.toolkit.code")],
+                },
+            ],
+        },
+        new()
+        {
             Id = "stepper",
             Name = "Stepper",
             Icon = "NumberSymbol24",

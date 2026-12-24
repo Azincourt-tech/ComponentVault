@@ -18,7 +18,7 @@
         <!-- Moldura própria: a cor e a espessura mudam com foco e estado (UpdateVisuals). -->
         <Border x:Name="FieldBorder" Style="{StaticResource FieldFrame}">
             <!-- Espaço por Margin, não ColumnSpacing: o espaçamento entre colunas fica mesmo com o ícone escondido. -->
-            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto">
                 <Path x:Name="IconPath"
                       Data="{Binding IconData, Source={x:Reference Root}}"
                       IsVisible="{Binding IconData, Source={x:Reference Root}, Converter={toolkit:IsNotNullConverter}}"
@@ -83,6 +83,12 @@
                           WidthRequest="18" HeightRequest="18" Aspect="Uniform"
                           HorizontalOptions="Center" VerticalOptions="Center" />
                 </Grid>
+                <!-- Uma ação da tela dentro do campo, como o microfone da busca por voz. -->
+                <ContentView Grid.Column="5"
+                             IsVisible="{Binding Trailing, Source={x:Reference Root}, Converter={toolkit:IsNotNullConverter}}"
+                             Content="{Binding Trailing, Source={x:Reference Root}}"
+                             Margin="8,0,0,0"
+                             VerticalOptions="Center" />
             </Grid>
         </Border>
 

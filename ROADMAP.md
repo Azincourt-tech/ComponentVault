@@ -14,6 +14,7 @@ O que ainda falta no ComponentVault, em ordem de prioridade. Só entram itens pe
   - [ ] câmera: flash, lanterna e som do vídeo
   - [ ] leitor de código com papel de verdade: boleto impresso, lanterna, zoom e tempo de leitura
   - [ ] som da leitura em voz alta nos leitores de PDF e de documentos
+  - [ ] fala para texto com a voz ao vivo: volume na esfera, palpites e ditado seguido (no emulador, só gravação e frases de exemplo)
   - [ ] impressão do PDF numa impressora de verdade
   - [ ] tempo de abertura no Release: o do emulador muda com a velocidade da máquina e só serve para comparar versões
 - [ ] **Modo Apresentar da câmera.**
@@ -32,6 +33,7 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 - [ ] gráficos do Microcharts
 - [ ] câmera na versão Release, que só foi compilada
 - [ ] leitor de código: ler um código de verdade com a webcam (os quadros chegam, mas nenhum código foi posto na frente dela)
+- [ ] fala para texto: tocar no microfone e falar (o reconhecedor em português está instalado, mas nenhuma fala passou por ele)
 - [ ] **Tela da câmera que não apareceu** por cima da página numa rodada com a webcam (23/12/2026). Não se repetiu, e a causa não foi encontrada.
 
 ### Visual
@@ -48,14 +50,6 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
 - [ ] **Menu lateral** (navigation drawer): o Syncfusion Toolkit tem o `SfNavigationDrawer`.
 - [ ] **Animação Lottie / vetorial**: o SkiaSharp.Extended parou no .NET 9; reavaliar quando sair versão para .NET 10.
-
-### CommunityToolkit: o que falta mostrar
-
-Levantamento de 23/12/2026. O app usa o básico do MVVM Toolkit (propriedades e comandos gerados) e, do Toolkit do MAUI, as views prontas. Falta mostrar:
-
-- [ ] **Fala para texto** (`SpeechToText`), como campo de busca por voz.
-
-Nas telas do próprio app entra só o que resolve algo: o catálogo não precisa de `Messenger`, por exemplo. O Snackbar fica de fora porque no Windows vira notificação do sistema (ADR-007).
 
 ### Mídia e documentos
 

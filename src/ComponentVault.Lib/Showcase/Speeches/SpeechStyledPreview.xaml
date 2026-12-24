@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ComponentVault.Lib.Controls"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:speeches="clr-namespace:ComponentVault.Lib.Showcase.Speeches"
+             x:Class="ComponentVault.Lib.Showcase.Speeches.SpeechStyledPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:speech.styled -->
+        <!-- O texto aparece no próprio campo enquanto se fala, e a lista já filtra. Digitar continua valendo. -->
+        <VerticalStackLayout x:Name="SearchBlock" Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Buscar por voz" />
+            <controls:VaultTextField x:Name="SearchField" Placeholder="Busque uma trilha" ReturnType="Search" TextChanged="OnSearchChanged"
+                                     IconData="M11 5a6 6 0 1 1 -12 0a6 6 0 1 1 12 0M9.5 9.5L14 14">
+                <controls:VaultTextField.Trailing>
+                    <speeches:MicButton x:Name="SearchMic" Description="Buscar por voz" />
+                </controls:VaultTextField.Trailing>
+            </controls:VaultTextField>
+            <Label x:Name="SearchStatus" Style="{StaticResource BodySmall}" />
+            <speeches:EarNotice x:Name="SearchNotice" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout x:Name="SearchResults" Padding="16,6" />
+            </Border>
+            <speeches:SayThis x:Name="SearchPhrases" />
+        </VerticalStackLayout>
+
+        <!-- Ouve uma frase atrás da outra. O que ainda pode mudar fica mais claro; ao parar, o texto volta a ser editável. -->
+        <VerticalStackLayout x:Name="NoteBlock" Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Ditar um recado" />
+            <Border x:Name="NoteFrame" Style="{StaticResource FieldFrame}" Padding="14,10">
+                <Grid RowDefinitions="*,Auto" RowSpacing="8">
+                    <controls:BorderlessEditor x:Name="NoteEditor" Style="{StaticResource BareEditor}" AutoSize="TextChanges" MinimumHeightRequest="110"
+                            Placeholder="Escreva ou toque no microfone" Focused="OnNoteFocus" Unfocused="OnNoteFocus" TextChanged="OnNoteTyped" />
+                    <Label x:Name="NoteLive" IsVisible="False" MinimumHeightRequest="110" FontFamily="{StaticResource FontRegular}" FontSize="16" LineHeight="1" />
+                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                        <Label x:Name="NoteStatus" Style="{StaticResource BodySmall}" VerticalOptions="Center" />
+                        <Button x:Name="NoteUndo" Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Desfazer" IsVisible="False" Clicked="OnNoteUndo" VerticalOptions="Center"
+                                SemanticProperties.Hint="Apaga a última fala" />
+                        <speeches:MicButton x:Name="NoteMic" Grid.Column="2" Description="Ditar o recado" />
+                    </Grid>
+                </Grid>
+            </Border>
+            <speeches:EarNotice x:Name="NoteNotice" />
+            <speeches:SayThis x:Name="NotePhrases" />
+        </VerticalStackLayout>
+        <!-- /snippet:speech.styled -->
+
+    </VerticalStackLayout>
+</ContentView>

@@ -55,6 +55,9 @@ public partial class VaultTextField : ContentView, IFormField
     public static readonly BindableProperty IconDataProperty = BindableProperty.Create(
         nameof(IconData), typeof(Geometry), typeof(VaultTextField));
 
+    public static readonly BindableProperty TrailingProperty = BindableProperty.Create(
+        nameof(Trailing), typeof(View), typeof(VaultTextField));
+
     public static readonly BindableProperty KeyboardProperty = BindableProperty.Create(
         nameof(Keyboard), typeof(Keyboard), typeof(VaultTextField), Keyboard.Default);
 
@@ -143,6 +146,9 @@ public partial class VaultTextField : ContentView, IFormField
     public VisualElement? Next { get => (VisualElement?)GetValue(NextProperty); set => SetValue(NextProperty, value); }
 
     public bool IsInputFocused => Input.IsFocused;
+
+    /// <summary>Um botão da tela dentro do campo, depois do de limpar.</summary>
+    public View? Trailing { get => (View?)GetValue(TrailingProperty); set => SetValue(TrailingProperty, value); }
 
     public Keyboard Keyboard { get => (Keyboard)GetValue(KeyboardProperty); set => SetValue(KeyboardProperty, value); }
 
