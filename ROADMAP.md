@@ -15,9 +15,7 @@ O que ainda falta no ComponentVault, em ordem de prioridade. Só entram itens pe
   - [ ] leitor de código com papel de verdade: boleto impresso, lanterna, zoom e tempo de leitura
   - [ ] som da leitura em voz alta nos leitores de PDF e de documentos
   - [ ] impressão do PDF numa impressora de verdade
-- [ ] **Abertura acima de 3 s** no Release (emulador, 23/12/2026): mediana de 3,7 s com a câmera e 3,4 s no commit anterior (`b510020`), dez aberturas de cada, com muita variação. Em 21/12 eram 2,2 s, e a câmera não explica a diferença.
-  - Medir num aparelho de verdade ou com o emulador recém-criado. Se continuar, comparar com a versão de 21/12.
-  - Para ganhar tempo: adiar a montagem do que fica abaixo da dobra na Home (Home e Shell somavam ~1,1 s).
+  - [ ] tempo de abertura no Release: o do emulador muda com a velocidade da máquina e só serve para comparar versões
 - [ ] **Modo Apresentar da câmera.**
 - [ ] **Documento muito longo:** o leitor não recicla os blocos que saem da tela. Com mais de mil montados, girar o aparelho engasga uns 4 s no Release (emulador), e a busca de um termo do fim leva uns 15 s. O próximo passo seria uma lista virtualizada (`CollectionView`).
 

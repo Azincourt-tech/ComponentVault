@@ -265,6 +265,18 @@ tests/ComponentVault.Tests xUnit v3.
 - **Testar sem rede no emulador:** `adb shell svc wifi disable` e `adb shell svc data disable` (`enable` nos dois no fim).
 - **Cada chamada do `adb` leva mais de 1 s nesta máquina.** Para uma sequência de toques e capturas, ponha tudo num só `adb shell "..."` e traga as imagens com um `adb pull` no fim.
 
+### Encontradas na abertura do app (24/12/2026)
+
+- **Medir a abertura no emulador:** a mesma versão levou de 2,2 a 7,6 s no mesmo dia, porque a velocidade do processador da máquina oscila mais de duas vezes. Um número solto, ou de outro dia, não prova nada.
+  - Compare versões **alternadas na mesma sessão** e olhe a razão de cada par. Para instalar duas lado a lado, compile uma com `-p:ApplicationId=tech.azincourt.componentvault.novo`.
+  - Depois de instalar, deixe o app aberto uns 10 s antes de medir: o Android guarda os shaders compilados só depois de alguns segundos, e sem eles a abertura leva uns 0,25 s a mais.
+  - Logo depois de ligar o emulador, o Google Play se atualiza e chega a dobrar os tempos. Espere a carga baixar ou desligue a rede (`adb shell svc wifi disable` e `svc data disable`).
+  - Para ver o primeiro quadro por dentro: `adb shell atrace -b 32768 -t 6 view gfx am`.
+- **O que pesa na abertura:** registrar as bibliotecas no `MauiProgram` custa uns 60 ms ao todo. O caro é montar e desenhar a primeira tela: cada `Border` com canto arredondado vira uma camada na GPU, mesmo fora da área visível.
+  - O que fica abaixo da dobra na Home vai num `controls:DeferredView` (`App/Controls`), que monta o conteúdo depois do primeiro quadro.
+  - A `NavDock` monta só a forma que a largura pede, e o seletor de temas do celular quando é aberto.
+  - O `VaultThemeManager.Apply` não refaz os recursos quando a paleta pedida já está no ar.
+
 ### Gerais
 
 

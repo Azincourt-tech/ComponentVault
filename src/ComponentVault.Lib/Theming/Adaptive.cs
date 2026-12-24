@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.ComponentModel;
 using System.Globalization;
 
@@ -92,11 +93,18 @@ public sealed class OnWidthExtension : IMarkupExtension<BindingBase>
 
     object IMarkupExtension.ProvideValue(IServiceProvider serviceProvider) => ProvideValue(serviceProvider);
 
+    // A busca abaixo é por reflexão, e uma tela usa o OnWidth dezenas de vezes nas mesmas propriedades:
+    // o conversor (que não guarda estado) fica lembrado por propriedade.
+    private static readonly ConcurrentDictionary<BindableProperty, TypeConverter> s_converters = new();
+
+    private static TypeConverter ConverterFor(BindableProperty? property, Type type) =>
+        property is null ? TypeDescriptor.GetConverter(type) : s_converters.GetOrAdd(property, p => FindConverter(p, type));
+
     // O MAUI declara alguns conversores na propriedade e não no tipo (Grid.ColumnDefinitions e
     // RowDefinitions, por exemplo): procura primeiro na propriedade CLR, depois no tipo.
-    private static TypeConverter ConverterFor(BindableProperty? property, Type type)
+    private static TypeConverter FindConverter(BindableProperty property, Type type)
     {
-        var attribute = property?.DeclaringType
+        var attribute = property.DeclaringType
             .GetProperty(property.PropertyName)?
             .GetCustomAttributes(typeof(TypeConverterAttribute), inherit: true)
             .OfType<TypeConverterAttribute>()

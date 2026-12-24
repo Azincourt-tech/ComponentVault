@@ -49,11 +49,14 @@ public sealed class NavDock : ContentView
     private static bool IsCompact => Adaptive.Current.IsCompact;
 
     private readonly AppearanceViewModel? _appearance;
-    private readonly Border _capsule;
-    private readonly SlidingIndicator _navSlider;
-    private readonly SlidingIndicator _themeSlider;
-    private readonly View _back;
-    private readonly View _backDivider;
+
+    // Cada forma só é montada quando a largura pede, e o seletor de temas do celular, quando é aberto: com
+    // tudo montado de saída, metade do trabalho da barra na abertura do app ia para o que ninguém via.
+    private Border? _capsule;
+    private SlidingIndicator? _navSlider;
+    private SlidingIndicator? _themeSlider;
+    private View? _back;
+    private View? _backDivider;
     private readonly List<(NavSection Section, HorizontalStackLayout View, MauiIcon Icon, Label Label)> _navItems = [];
     private readonly List<(ThemeOption Option, Grid View, MauiIcon Icon)> _themeItems = [];
     private bool _placed;
@@ -61,11 +64,11 @@ public sealed class NavDock : ContentView
     // Barra inferior da faixa compacta.
     private const double MobileItemHeight = 54;
     private const uint MorphLength = 220;
-    private readonly Border _mobileBar;
-    private readonly Grid _mobileNav;
-    private readonly Grid _mobileThemes;
-    private readonly SlidingIndicator _mobileNavSlider;
-    private readonly SlidingIndicator _mobileThemeSlider;
+    private Border? _mobileBar;
+    private Grid? _mobileNav;
+    private Grid? _mobileThemes;
+    private SlidingIndicator? _mobileNavSlider;
+    private SlidingIndicator? _mobileThemeSlider;
     private readonly List<(NavSection Section, View View, MauiIcon Icon, Label Label)> _mobileNavItems = [];
     private readonly List<(ThemeOption Option, View View, MauiIcon Icon, Label Label)> _mobileThemeItems = [];
     private readonly MauiIcon _mobileThemeIcon = new() { IconSize = 22, IconAutoScaling = false, HorizontalOptions = LayoutOptions.Center };
@@ -74,13 +77,23 @@ public sealed class NavDock : ContentView
     public NavDock()
     {
         _appearance = IPlatformApplication.Current?.Services.GetService<AppearanceViewModel>();
+        ApplyWidthClass();
+
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
+    }
+
+    // Média e expandida: cápsula com voltar, seções e temas.
+    private Border Capsule()
+    {
+        if (_capsule is not null) return _capsule;
         var itemHeight = IsTouch ? 44d : 40d;
 
         // Voltar (só no detalhe)
         _back = IconButton(FluentIcons.ChevronLeft24, "Voltar", itemHeight, OnBackTapped);
-        _back.IsVisible = false;
+        _back.IsVisible = ShowBack;
         _backDivider = Divider();
-        _backDivider.IsVisible = false;
+        _backDivider.IsVisible = ShowBack;
 
         // Seções
         var navIndicator = Indicator("Accent", itemHeight);
@@ -119,8 +132,17 @@ public sealed class NavDock : ContentView
         _capsule.SetThemeColor(BackgroundColorProperty, "Chrome");
         _capsule.SetThemeColor(Border.StrokeProperty, "ChromeStroke");
 
-        // ===== Barra inferior (compacta) =====
-        // Navegação: três colunas iguais; a pílula de tinta marca a seção ativa e desliza.
+        UpdateNavItems();
+        UpdateThemeItems();
+        _themeSlider.JumpTo(SelectedThemeView());
+        return _capsule;
+    }
+
+    // Compacta: barra inferior. Três colunas iguais; a pílula de tinta marca a seção ativa e desliza.
+    private Border MobileBar()
+    {
+        if (_mobileBar is not null) return _mobileBar;
+
         var mobileNavIndicator = Indicator("Accent", MobileItemHeight, radius: 18);
         var mobileNavRow = new Grid { ColumnDefinitions = [new(GridLength.Star), new(GridLength.Star), new(GridLength.Star)] };
         AddMobileNavItem(mobileNavRow, 0, NavSection.Home, FluentIcons.Home24, "Início");
@@ -130,7 +152,27 @@ public sealed class NavDock : ContentView
         _mobileNavSlider = new SlidingIndicator(mobileNavIndicator, mobileNavRow);
         _mobileNavSlider.Measured += (_, _) => { if (_mobileNavSlider.Target is null) _mobileNavSlider.JumpTo(SelectedMobileNavView()); };
 
-        // Seletor de tema: a mesma barra, com Claro, Escuro, Vidro e fechar.
+        _mobileBar = new Border
+        {
+            Padding = 6,
+            StrokeThickness = 1,
+            StrokeShape = new RoundRectangle { CornerRadius = 24 },
+            Shadow = new Shadow { Brush = Colors.Black, Opacity = 0.22f, Radius = 30, Offset = new Point(0, 10) },
+            Content = new Grid { Children = { _mobileNav } },
+        };
+        _mobileBar.SetThemeColor(BackgroundColorProperty, "Chrome");
+        _mobileBar.SetThemeColor(Border.StrokeProperty, "ChromeStroke");
+
+        UpdateNavItems();
+        UpdateThemeItems();
+        return _mobileBar;
+    }
+
+    // Seletor de tema: a mesma barra, com Claro, Escuro, Vidro e fechar.
+    private void BuildMobileThemes()
+    {
+        if (_mobileThemes is not null || _mobileBar?.Content is not Grid bar) return;
+
         var mobileThemeIndicator = Indicator("SurfaceHover", MobileItemHeight, radius: 18);
         mobileThemeIndicator.SetThemeColor(Border.StrokeProperty, "ChromeStroke");
         mobileThemeIndicator.StrokeThickness = 1;
@@ -149,24 +191,8 @@ public sealed class NavDock : ContentView
         _mobileThemeSlider = new SlidingIndicator(mobileThemeIndicator, mobileThemeRow);
         _mobileThemeSlider.Measured += (_, _) => { if (_mobileThemeSlider.Target is null) _mobileThemeSlider.JumpTo(SelectedMobileThemeView()); };
 
-        _mobileBar = new Border
-        {
-            Padding = 6,
-            StrokeThickness = 1,
-            StrokeShape = new RoundRectangle { CornerRadius = 24 },
-            Shadow = new Shadow { Brush = Colors.Black, Opacity = 0.22f, Radius = 30, Offset = new Point(0, 10) },
-            Content = new Grid { Children = { _mobileNav, _mobileThemes } },
-        };
-        _mobileBar.SetThemeColor(BackgroundColorProperty, "Chrome");
-        _mobileBar.SetThemeColor(Border.StrokeProperty, "ChromeStroke");
-
-        ApplyWidthClass();
-        UpdateNavItems();
         UpdateThemeItems();
-        _themeSlider.JumpTo(SelectedThemeView());
-
-        Loaded += OnLoaded;
-        Unloaded += OnUnloaded;
+        bar.Add(_mobileThemes);
     }
 
     /// <summary>Seção desta página. No detalhe é descoberta pela rota (Início ou Catálogo).</summary>
@@ -191,7 +217,7 @@ public sealed class NavDock : ContentView
         VerticalOptions = compact ? LayoutOptions.End : LayoutOptions.Start;
         HorizontalOptions = compact ? LayoutOptions.Fill : LayoutOptions.Center;
 
-        View target = compact ? _mobileBar : _capsule;
+        View target = compact ? MobileBar() : Capsule();
         if (!ReferenceEquals(Content, target))
         {
             if (!compact) SetThemesOpen(false, animated: false);
@@ -206,7 +232,8 @@ public sealed class NavDock : ContentView
     private void ApplyKeyboard()
     {
         var hidden = IsCompact ? SoftKeyboard.IsVisible : SoftKeyboard.CrowdsScreen(this);
-        _mobileBar.IsVisible = _capsule.IsVisible = !hidden;
+        if (_mobileBar is not null) _mobileBar.IsVisible = !hidden;
+        if (_capsule is not null) _capsule.IsVisible = !hidden;
         Margin = hidden ? Thickness.Zero : IsCompact ? new Thickness(12, 6, 12, 12) : new Thickness(16, 14, 16, 6);
     }
 
@@ -223,6 +250,8 @@ public sealed class NavDock : ContentView
     {
         if (_themesOpen == open && animated) return;
         _themesOpen = open;
+        if (open) BuildMobileThemes();
+        if (_mobileNav is null || _mobileThemes is null) return;
         var (show, hide) = open ? (_mobileThemes, _mobileNav) : (_mobileNav, _mobileThemes);
 
         if (!animated)
@@ -250,7 +279,7 @@ public sealed class NavDock : ContentView
                 hide.TranslationY = 0;
             }));
 
-        if (open) Dispatcher.Dispatch(() => _mobileThemeSlider.JumpTo(SelectedMobileThemeView()));
+        if (open) Dispatcher.Dispatch(() => _mobileThemeSlider?.JumpTo(SelectedMobileThemeView()));
     }
 
     private void OnLoaded(object? sender, EventArgs e)
@@ -261,7 +290,7 @@ public sealed class NavDock : ContentView
         UpdateNavItems();
         if (_appearance is not null) _appearance.PropertyChanged += OnAppearanceChanged;
         UpdateThemeItems();
-        _themeSlider.JumpTo(SelectedThemeView());
+        _themeSlider?.JumpTo(SelectedThemeView());
 
         if (ShowBack)
         {
@@ -307,28 +336,28 @@ public sealed class NavDock : ContentView
         void Apply()
         {
             UpdateThemeItems();
-            _themeSlider.SlideTo(SelectedThemeView());
-            _mobileThemeSlider.SlideTo(SelectedMobileThemeView());
+            _themeSlider?.SlideTo(SelectedThemeView());
+            _mobileThemeSlider?.SlideTo(SelectedMobileThemeView());
         }
     }
 
     private void OnSectionChanged()
     {
         UpdateNavItems();
-        if (_placed) _navSlider.SlideTo(SelectedNavView());
-        _mobileNavSlider.SlideTo(SelectedMobileNavView());
+        if (_placed) _navSlider?.SlideTo(SelectedNavView());
+        _mobileNavSlider?.SlideTo(SelectedMobileNavView());
     }
 
     private void OnShowBackChanged(bool show)
     {
-        _back.IsVisible = show;
-        _backDivider.IsVisible = show;
+        if (_back is not null) _back.IsVisible = show;
+        if (_backDivider is not null) _backDivider.IsVisible = show;
     }
 
     // Primeira medição: a pílula da seção parte da posição que tinha na página anterior.
     private void PlaceOnce()
     {
-        if (_placed) return;
+        if (_placed || _navSlider is null) return;
         var current = SelectedNavView();
         if (current is null || current.Width <= 0) return;
 

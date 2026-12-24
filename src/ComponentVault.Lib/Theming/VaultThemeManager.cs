@@ -27,7 +27,25 @@ public static class VaultThemeManager
     {
         if (Application.Current is not { } app) return;
 
+        // Controles nativos (Switch, Picker, barra de título) seguem claro/escuro;
+        // o Vidro é um tema escuro.
+        var native = followSystem
+            ? AppTheme.Unspecified
+            : palette == VaultPalette.Light ? AppTheme.Light : AppTheme.Dark;
+
         var merged = app.Resources.MergedDictionaries;
+
+        // A paleta pedida já está no ar. Acontece em toda abertura: a do sistema entra antes da primeira
+        // tela, e a preferência salva costuma ser a mesma. Refazer os dicionários recalcularia todos os
+        // recursos com a Home já montada.
+        if (palette == Current && merged.Any(IsPalette))
+        {
+            if (app.UserAppTheme == native) return;
+            app.UserAppTheme = native;
+            ThemeColors.RaisePaletteChanged(palette == VaultPalette.Light ? AppTheme.Light : AppTheme.Dark);
+            return;
+        }
+
         foreach (var old in merged.Where(IsPalette).ToArray()) merged.Remove(old);
         merged.Add(Create(palette));
 
@@ -43,11 +61,7 @@ public static class VaultThemeManager
         });
         foreach (var dictionary in ours) merged.Add(dictionary);
 
-        // Controles nativos (Switch, Picker, barra de título) seguem claro/escuro;
-        // o Vidro é um tema escuro.
-        app.UserAppTheme = followSystem
-            ? AppTheme.Unspecified
-            : palette == VaultPalette.Light ? AppTheme.Light : AppTheme.Dark;
+        app.UserAppTheme = native;
         Current = palette;
         ThemeColors.RaisePaletteChanged(palette == VaultPalette.Light ? AppTheme.Light : AppTheme.Dark);
     }

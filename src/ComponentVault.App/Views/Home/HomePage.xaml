@@ -100,73 +100,81 @@
                     </Border>
                 </VerticalStackLayout>
 
-                <!-- Recentes (RF09) -->
-                <VerticalStackLayout Spacing="16" motion:Motion.Entrance="True" motion:Motion.Delay="380">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Style="{StaticResource SectionHeader}" Text="Adicionados recentemente" VerticalOptions="Center" />
-                        <Button Grid.Column="1" Text="Ver todos" Style="{StaticResource TertiaryButton}"
-                                Command="{Binding OpenCatalogCommand}" />
-                    </Grid>
-                    <Border Style="{StaticResource Card}">
-                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Recent}">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="vm:ComponentCardModel">
-                                    <VerticalStackLayout>
-                                        <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto"
-                                              motion:Motion.Press="True" controls:Hero.Source="True"
-                                              SemanticProperties.Description="{Binding Name}">
-                                            <Grid.GestureRecognizers>
-                                                <TapGestureRecognizer Command="{Binding OpenComponentCommand, Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, x:DataType=vm:HomeViewModel}"
-                                                                      CommandParameter="{Binding .}" />
-                                            </Grid.GestureRecognizers>
-                                            <controls:ComponentThumb WidthRequest="40" HeightRequest="40" IconName="{Binding Icon}" controls:Hero.Key="thumb" />
-                                            <!-- Cada linha divide a largura por conta própria: o "Novo", mais curto que a contagem, deixa espaço para o nome -->
-                                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
-                                                    <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" MaxLines="1" LineBreakMode="TailTruncation"
-                                                           HorizontalOptions="Start" controls:Hero.Key="title" />
-                                                    <Label Grid.Column="1" Text="Novo" FontFamily="{StaticResource FontMedium}" FontSize="13" VerticalOptions="Center"
-                                                           TextColor="{DynamicResource AccentText}" IsVisible="{Binding IsNew}" />
+                <!-- Recentes (RF09). Daqui para baixo, só depois do primeiro quadro: fica abaixo da dobra no celular. -->
+                <controls:DeferredView>
+                    <DataTemplate x:DataType="vm:HomeViewModel">
+                        <VerticalStackLayout Spacing="16" motion:Motion.Entrance="True" motion:Motion.Delay="60">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Style="{StaticResource SectionHeader}" Text="Adicionados recentemente" VerticalOptions="Center" />
+                                <Button Grid.Column="1" Text="Ver todos" Style="{StaticResource TertiaryButton}"
+                                        Command="{Binding OpenCatalogCommand}" />
+                            </Grid>
+                            <Border Style="{StaticResource Card}">
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Recent}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ComponentCardModel">
+                                            <VerticalStackLayout>
+                                                <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto"
+                                                      motion:Motion.Press="True" controls:Hero.Source="True"
+                                                      SemanticProperties.Description="{Binding Name}">
+                                                    <Grid.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding OpenComponentCommand, Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, x:DataType=vm:HomeViewModel}"
+                                                                              CommandParameter="{Binding .}" />
+                                                    </Grid.GestureRecognizers>
+                                                    <controls:ComponentThumb WidthRequest="40" HeightRequest="40" IconName="{Binding Icon}" controls:Hero.Key="thumb" />
+                                                    <!-- Cada linha divide a largura por conta própria: o "Novo", mais curto que a contagem, deixa espaço para o nome -->
+                                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                                            <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" MaxLines="1" LineBreakMode="TailTruncation"
+                                                                   HorizontalOptions="Start" controls:Hero.Key="title" />
+                                                            <Label Grid.Column="1" Text="Novo" FontFamily="{StaticResource FontMedium}" FontSize="13" VerticalOptions="Center"
+                                                                   TextColor="{DynamicResource AccentText}" IsVisible="{Binding IsNew}" />
+                                                        </Grid>
+                                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                                            <Label Style="{StaticResource BodySmall}" Text="{Binding Summary}"
+                                                                   MaxLines="1" LineBreakMode="TailTruncation" />
+                                                            <Label Grid.Column="1" Style="{StaticResource Caption}" Text="{Binding VariantCountText}" VerticalOptions="Center" />
+                                                        </Grid>
+                                                    </VerticalStackLayout>
+                                                    <Label Grid.Column="2" Style="{StaticResource Caption}" Text="›" FontSize="20" VerticalOptions="Center" />
                                                 </Grid>
-                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-                                                    <Label Style="{StaticResource BodySmall}" Text="{Binding Summary}"
-                                                           MaxLines="1" LineBreakMode="TailTruncation" />
-                                                    <Label Grid.Column="1" Style="{StaticResource Caption}" Text="{Binding VariantCountText}" VerticalOptions="Center" />
-                                                </Grid>
+                                                <BoxView Style="{StaticResource Divider}" Margin="70,0,0,0" />
                                             </VerticalStackLayout>
-                                            <Label Grid.Column="2" Style="{StaticResource Caption}" Text="›" FontSize="20" VerticalOptions="Center" />
-                                        </Grid>
-                                        <BoxView Style="{StaticResource Divider}" Margin="70,0,0,0" />
-                                    </VerticalStackLayout>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </Border>
                         </VerticalStackLayout>
-                    </Border>
-                </VerticalStackLayout>
+                    </DataTemplate>
+                </controls:DeferredView>
 
                 <!-- Legenda dos níveis -->
-                <VerticalStackLayout Spacing="16" Margin="0,0,0,32" motion:Motion.Entrance="True" motion:Motion.Delay="440">
-                    <Label Style="{StaticResource SectionHeader}" Text="Como ler os níveis" />
-                    <Grid ColumnDefinitions="{adaptive:OnWidth Compact='*', Default='*,*'}" ColumnSpacing="32" RowSpacing="18"
-                          RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto,Auto,Auto', Default='Auto,Auto'}">
-                        <VerticalStackLayout Spacing="6">
-                            <lib:OriginBadge Kind="{Binding Tiers[0].Tier, Converter={StaticResource TierBadge}}" Text="{Binding Tiers[0].Title}" />
-                            <Label Style="{StaticResource BodySmall}" Text="{Binding Tiers[0].Description}" />
+                <controls:DeferredView Wait="160">
+                    <DataTemplate x:DataType="vm:HomeViewModel">
+                        <VerticalStackLayout Spacing="16" Margin="0,0,0,32" motion:Motion.Entrance="True" motion:Motion.Delay="60">
+                            <Label Style="{StaticResource SectionHeader}" Text="Como ler os níveis" />
+                            <Grid ColumnDefinitions="{adaptive:OnWidth Compact='*', Default='*,*'}" ColumnSpacing="32" RowSpacing="18"
+                                  RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto,Auto,Auto', Default='Auto,Auto'}">
+                                <VerticalStackLayout Spacing="6">
+                                    <lib:OriginBadge Kind="{Binding Tiers[0].Tier, Converter={StaticResource TierBadge}}" Text="{Binding Tiers[0].Title}" />
+                                    <Label Style="{StaticResource BodySmall}" Text="{Binding Tiers[0].Description}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="{adaptive:OnWidth Compact=0, Default=1}" Grid.Row="{adaptive:OnWidth Compact=1, Default=0}" Spacing="6">
+                                    <lib:OriginBadge Kind="{Binding Tiers[1].Tier, Converter={StaticResource TierBadge}}" Text="{Binding Tiers[1].Title}" />
+                                    <Label Style="{StaticResource BodySmall}" Text="{Binding Tiers[1].Description}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Row="{adaptive:OnWidth Compact=2, Default=1}" Spacing="6">
+                                    <lib:OriginBadge Kind="{Binding Tiers[2].Tier, Converter={StaticResource TierBadge}}" Text="{Binding Tiers[2].Title}" />
+                                    <Label Style="{StaticResource BodySmall}" Text="{Binding Tiers[2].Description}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="{adaptive:OnWidth Compact=0, Default=1}" Grid.Row="{adaptive:OnWidth Compact=3, Default=1}" Spacing="6">
+                                    <lib:OriginBadge Kind="{Binding Tiers[3].Tier, Converter={StaticResource TierBadge}}" Text="{Binding Tiers[3].Title}" />
+                                    <Label Style="{StaticResource BodySmall}" Text="{Binding Tiers[3].Description}" />
+                                </VerticalStackLayout>
+                            </Grid>
                         </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="{adaptive:OnWidth Compact=0, Default=1}" Grid.Row="{adaptive:OnWidth Compact=1, Default=0}" Spacing="6">
-                            <lib:OriginBadge Kind="{Binding Tiers[1].Tier, Converter={StaticResource TierBadge}}" Text="{Binding Tiers[1].Title}" />
-                            <Label Style="{StaticResource BodySmall}" Text="{Binding Tiers[1].Description}" />
-                        </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Row="{adaptive:OnWidth Compact=2, Default=1}" Spacing="6">
-                            <lib:OriginBadge Kind="{Binding Tiers[2].Tier, Converter={StaticResource TierBadge}}" Text="{Binding Tiers[2].Title}" />
-                            <Label Style="{StaticResource BodySmall}" Text="{Binding Tiers[2].Description}" />
-                        </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="{adaptive:OnWidth Compact=0, Default=1}" Grid.Row="{adaptive:OnWidth Compact=3, Default=1}" Spacing="6">
-                            <lib:OriginBadge Kind="{Binding Tiers[3].Tier, Converter={StaticResource TierBadge}}" Text="{Binding Tiers[3].Title}" />
-                            <Label Style="{StaticResource BodySmall}" Text="{Binding Tiers[3].Description}" />
-                        </VerticalStackLayout>
-                    </Grid>
-                </VerticalStackLayout>
+                    </DataTemplate>
+                </controls:DeferredView>
 
             </VerticalStackLayout>
         </ScrollView>
