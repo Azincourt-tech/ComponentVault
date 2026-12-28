@@ -103,6 +103,49 @@ public sealed class PdfMarkTests : IDisposable
         Assert.Single(forms);
     }
 
+    [Fact]
+    public void Marking_a_marked_file_again_keeps_the_first_mark()
+    {
+        var triangle = new MarkOutline("0 0 m 200 0 l 100 70 l h\n", 200);
+        var (once, twice) = (Path.Combine(_folder, "uma.pdf"), Path.Combine(_folder, "duas.pdf"));
+        PdfStamp.Apply(Make("limpo.pdf", pages: 2), once, Square, Red, tiled: false);
+        PdfStamp.Apply(once, twice, triangle, Red, tiled: false);
+
+        using var copy = PdfReader.Open(twice, PdfDocumentOpenMode.Import);
+        foreach (var page in copy.Pages.Cast<PdfPage>())
+        {
+            var used = Regex.Matches(Content(page), @"(/MarcaDagua\d*) Do").Select(m => m.Groups[1].Value).ToList();
+            Assert.Equal(2, used.Count);
+            Assert.Contains(Square.Path, Drawing(page, used[0]));
+            Assert.Contains(triangle.Path, Drawing(page, used[1]));
+        }
+    }
+
+    [Fact]
+    public void Pages_that_share_resources_share_the_mark_too()
+    {
+        var source = Path.Combine(_folder, "dividido.pdf");
+        using (var document = new PdfDocument())
+        {
+            var shared = new PdfDictionary(document);
+            document.Internals.AddObject(shared);
+            for (var i = 0; i < 3; i++) document.AddPage().Elements["/Resources"] = shared.Reference;
+            document.Save(source);
+        }
+        var target = Path.Combine(_folder, "dividido_marcado.pdf");
+        PdfStamp.Apply(source, target, Square, Red, tiled: false);
+
+        using var copy = PdfReader.Open(target, PdfDocumentOpenMode.Import);
+        Assert.All(copy.Pages.Cast<PdfPage>(), page =>
+        {
+            Assert.Single(page.Resources.Elements.GetDictionary("/XObject")!.Elements.Keys);
+            Assert.Single(Regex.Matches(Content(page), "/MarcaDagua Do"));
+        });
+    }
+
+    private static string Drawing(PdfPage page, string name) =>
+        Encoding.ASCII.GetString(page.Resources.Elements.GetDictionary("/XObject")!.Elements.GetDictionary(name)!.Stream.UnfilteredValue);
+
     [Theory]
     [InlineData(0)]
     [InlineData(90)]

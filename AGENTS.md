@@ -353,6 +353,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Quem faz o quê:** o `PdfMarkPlan` calcula onde a marca vai, em pixels na tela e em pontos no arquivo; o `PdfStamp` grava no PDF; o `PdfExport` escolhe entre manter o texto e virar imagem. `PdfMarkPlan` e `PdfStamp` não usam MAUI e entram nos testes por `Compile Include` com link.
 - **A marca é contorno de letra, e não texto:** o `SKFont.GetTextPath` vira comandos de desenho do PDF. Assim ela não aparece na busca, na cópia nem na leitura em voz alta, e o PDFsharp não precisa de fonte (no Android ele exige um `IFontResolver`).
 - **Página girada, recortada ou que não começa no zero:** a conta parte do que se vê (`/CropBox` dentro da `/MediaBox`, e `/Rotate`). O que a página já tinha fica entre `q` e `Q`, para a escala dela não chegar à marca.
+- **PDF que já foi marcado:** cada marca tem o próprio nome nos recursos da página (`MarcaDagua`, `MarcaDagua2`...). Com um nome só, a segunda tomava o lugar da primeira e aparecia duas vezes.
 - **PDF com senha ou com restrições não se deixa editar:** a cópia sai em imagem, e a tela diz o motivo. Antes de entregar a cópia com texto, o `PdfExport` a abre no leitor do sistema.
 - **A troca entre as duas cópias aparece para quem usa:** com o texto, a marca pode ser retirada num editor de PDF; em imagem, não.
 - **Conferir um PDF fora do app:** o `Windows.Data.Pdf` desenha a página pelo PowerShell 5.1, sem instalar nada.

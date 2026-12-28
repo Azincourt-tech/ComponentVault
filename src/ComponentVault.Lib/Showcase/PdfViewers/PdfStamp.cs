@@ -55,7 +55,7 @@ public static class PdfStamp
     {
         var objects = page.Resources.Elements.GetDictionary("/XObject");
         if (objects is null) page.Resources.Elements["/XObject"] = objects = new PdfDictionary(document);
-        objects.Elements[Name] = form.Reference;
+        var name = Register(objects, form);
 
         // A página pode começar fora do zero, ter um recorte e estar girada: a marca segue o que se vê.
         var media = page.MediaBox;
@@ -71,8 +71,18 @@ public static class PdfStamp
         var draw = new StringBuilder("\nQ\nq\n").Append(ViewMatrix(turn, left, bottom, width, height));
         var (sin, cos) = Math.SinCos(plan.Angle * Math.PI / 180);
         draw.Append($"{N(cos)} {N(sin)} {N(-sin)} {N(cos)} {N(seenWidth / 2)} {N(seenHeight / 2)} cm\n");
-        foreach (var spot in plan.Spots) draw.Append($"q {N(plan.Size / 100)} 0 0 {N(plan.Size / 100)} {N(spot.X)} {N(-spot.Y)} cm {Name} Do Q\n");
+        foreach (var spot in plan.Spots) draw.Append($"q {N(plan.Size / 100)} 0 0 {N(plan.Size / 100)} {N(spot.X)} {N(-spot.Y)} cm {name} Do Q\n");
         page.Contents.AppendContent().CreateStream(Encoding.ASCII.GetBytes(draw.Append("Q\n").ToString()));
+    }
+
+    // Um PDF que já foi marcado tem a marca dele com este nome: a nova ganha outro, senão tomaria o lugar da antiga.
+    // O mesmo nome só se repete para a mesma marca, quando as páginas dividem os recursos.
+    private static string Register(PdfDictionary objects, PdfDictionary form)
+    {
+        var name = Name;
+        for (var next = 2; objects.Elements.ContainsKey(name) && !ReferenceEquals(objects.Elements[name], form.Reference); next++) name = $"{Name}{next}";
+        objects.Elements[name] = form.Reference;
+        return name;
     }
 
     /// <summary>Leva do canto de baixo, à esquerda, da página como ela é vista para as medidas do arquivo.</summary>
