@@ -17,7 +17,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 25),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI não tem desfoque de fundo multiplataforma. O efeito de vidro sai de três camadas: algo vivo atrás (gradientes radiais), uma superfície branca translúcida e uma aresta com brilho no topo. É a mesma técnica do tema Vidro do app.",
+                Overview = "O MAUI não tem desfoque de fundo multiplataforma. O efeito de vidro sai de três camadas: algo vivo atrás (gradientes radiais), uma superfície branca translúcida e uma aresta com brilho no topo. O tema Vidro do app usa a mesma técnica, com vidro fumê: um azul-noite translúcido, que escurece a luz atrás do texto.",
                 Properties =
                 [
                     new("BackgroundColor (#2EFFFFFF)", "Branco com ~18% de opacidade: deixa a cor de trás atravessar."),
@@ -62,7 +62,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Nenhuma cor fixa: Surface e CardStroke vêm da paleta ativa.",
-                        "No tema Vidro, Surface vira branco translúcido e CardStroke vira a aresta de luz.",
+                        "No tema Vidro, Surface vira vidro fumê e CardStroke vira a aresta de luz. O fumê escurece a luz atrás do texto; o vidro branco a clareava.",
                         "O fundo vivo é o AmbientBackground do app, não uma cena própria do componente.",
                         "É assim que o app inteiro vira vidro: troca de paleta, não de marcação.",
                     ],
@@ -86,6 +86,7 @@ internal static partial class ComponentCatalog
                     [
                         Xaml("Uso", "glass.custom"),
                         CSharp("Luz ambiente (AmbientBackground.cs)", "control.ambient"),
+                        CSharp("Caminho das manchas (AmbientScene.cs)", "control.ambientscene"),
                         CSharp("Luz que pende para o toque (AmbientPull.cs)", "control.ambientpull"),
                     ],
                 },

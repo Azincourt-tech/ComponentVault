@@ -63,7 +63,7 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
 ## 5. Qualidade e entrega
 
-- [ ] **Acessibilidade**: `SemanticProperties` nos controles Custom, contraste do Vidro (medido em 28/12/2026: com a luz por trás, a legenda dos cards cai para 1,3 a 1,9:1 no pior ponto, e o mínimo do AA é 4,5:1) e ordem de foco.
+- [ ] **Acessibilidade**: `SemanticProperties` nos controles Custom, contraste do texto terciário direto no fundo, no Claro e no Escuro (2,7 e 2,6:1 no pior ponto da luz; o mínimo do AA é 4,5:1, e o Vidro já está acima) e ordem de foco.
 - [ ] **Testes de UI** (Appium) para os fluxos principais, quando o bug de UIA do Windows for corrigido.
 - [ ] **CI**: o workflow atual compila e testa. Adicionar os artefatos Windows e Android (APK) e o build com `TreatWarningsAsErrors`.
 - [ ] **Desempenho**: medir a abertura do catálogo em aparelho Android modesto.

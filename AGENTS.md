@@ -78,7 +78,9 @@ tests/ComponentVault.Tests xUnit v3.
 
 - **Três temas:** Claro "Pérola", Escuro "Titânio" e Vidro.
   - **Claro e Escuro são metalizados.** Os cards usam um degradê de cima para baixo (`CardFill`) e uma aresta com brilho em cima e sombra embaixo (`CardStroke`): bronze claro no Claro, metal noturno no Escuro. A luz ambiente é de pôr do sol: suave no Claro (açafrão, ocre e âmbar) e de brasa no Escuro (Oxblood, Cayenne e açafrão).
-  - **Vidro:** superfícies translúcidas sobre luzes Red Ochre, Deep Saffron e Oxblood. As chaves `AmbientBlue/Teal/Rose` mantêm o nome antigo, mas as cores são as da paleta.
+  - **Vidro:** superfícies de vidro fumê (azul-noite translúcido, `CardFill`, `Surface*`) sobre luzes Red Ochre, Deep Saffron e Oxblood. As chaves `AmbientBlue/Teal/Rose` mantêm o nome antigo, mas as cores são as da paleta.
+    - **Todo texto fica em 4,5:1 ou mais no pior ponto da luz,** e o `ThemeContrastTests` confere. Não volte ao vidro branco: ele clareia a luz justamente atrás do texto (a legenda chegava a 1,3:1).
+    - **Para a luz ficar mais viva,** aumente o vermelho, que é vivo e escuro ao mesmo tempo. Laranja e amarelo clareiam muito o fundo e só cabem em dose baixa.
   - No Escuro, `SurfaceAlt` precisa ser mais claro que o topo do `CardFill`, senão selos e chips somem dentro dos cards.
   - No Vidro, `Surface`, `SurfaceRaised` e `CardFill` são translúcidas. O que fica por cima de outro conteúdo (pilha de cartões, folha inferior, ações que abrem sobre a lista, popup) usa `SurfaceOpaque`: igual ao `SurfaceRaised` no Claro e no Escuro, um azul-noite sólido no Vidro (com 95% de opacidade, o texto de trás ainda aparecia no Windows).
   - As cores trocáveis ficam em `Lib/Resources/Theme/LightPalette.xaml`, `DarkPalette.xaml` e `GlassPalette.xaml`. As três têm exatamente as mesmas chaves, e o `ResourceKeyTests` garante isso.
@@ -358,6 +360,13 @@ tests/ComponentVault.Tests xUnit v3.
 - **A troca entre as duas cópias aparece para quem usa:** com o texto, a marca pode ser retirada num editor de PDF; em imagem, não.
 - **Conferir um PDF fora do app:** o `Windows.Data.Pdf` desenha a página pelo PowerShell 5.1, sem instalar nada.
 - **No Windows, o `PdfDocument` do sistema segura o arquivo aberto até ser recolhido,** mesmo depois do `Dispose` do `PdfPages`. Nunca grave por cima de um PDF que o app abriu: o `PdfExport` põe cada cópia na própria pasta. O erro ("seção mapeada pelo usuário") só aparece na segunda vez.
+
+### Encontradas no contraste do Vidro (28/12/2026)
+
+- **O fundo é calculado, não medido na tela:** o `AmbientScene` tem o caminho das manchas em C# puro, usado pelo app e pelo teste. O `ThemeLight` (nos testes) percorre o ciclo inteiro, as 8 categorias e o dedo em 12 pontos, no celular e na janela larga, e acha a cor mais clara que pode aparecer atrás de um texto. Mexeu na luz, no movimento ou na paleta, rode o `ThemeContrastTests`: ele diz qual texto falhou, sobre qual fundo e por quanto.
+- **Superfície nova em que se escreve** entra em `s_places`; fundo de estado, em `s_states`.
+- **Claro e Escuro ainda não chegam a 4,5:1** no texto terciário direto no fundo, onde as manchas se cruzam (2,7 e 2,6). O teste só impede que piorem.
+- **`[math]::Max($m, 0.17)` no PowerShell** com `$m` inteiro devolve 0: declare `[double]$m`.
 
 ### Encontradas no fundo que reage e no botão copiar (28/12/2026)
 

@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
   Tema Vidro (inspirado no Liquid Glass da Apple, paleta Fiery Red Sunset): fundo Ink Black com
-  manchas de luz de pôr do sol (Red Ochre, Deep Saffron e Oxblood) e superfícies translúcidas com
-  brilho na borda superior. Sem desfoque real no MAUI multiplataforma, é a translucidez sobre luz
+  manchas de luz de pôr do sol (Oxblood, Red Ochre e Deep Saffron) e superfícies de vidro fumê com
+  brilho na borda superior.
+
+  Todo texto fica em 4,5:1 ou mais, no pior ponto da animação (ThemeContrastTests). Duas coisas garantem:
+  - o vidro é azul-noite, e não branco: sobre a luz, ele escurece o fundo; no escuro, ainda aparece;
+  - quem brilha é o vermelho, vivo mesmo sendo escuro. Laranja e amarelo clareiam muito: ficam em dose baixa.
+  Sem desfoque real no MAUI multiplataforma, é a translucidez sobre luz
   difusa que dá a leitura de vidro. Os controles nativos ficam no modo escuro.
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -12,21 +17,21 @@
     <Color x:Key="Ink">#FBF6F2</Color>
     <Color x:Key="InkHover">#EADFD8</Color>
     <Color x:Key="OnInk">#03071E</Color>
-    <Color x:Key="InkSecondary">#D2C6C2</Color>
-    <Color x:Key="InkTertiary">#A79C9C</Color>
+    <Color x:Key="InkSecondary">#E8E0DC</Color>
+    <Color x:Key="InkTertiary">#DAD1CE</Color>
 
     <Color x:Key="Ground">#03071E</Color>
-    <!-- Vidro: branco com pouca opacidade sobre o fundo de luz -->
-    <Color x:Key="Surface">#17FFFFFF</Color>
-    <Color x:Key="SurfaceRaised">#24FFFFFF</Color>
+    <!-- Vidro fumê: azul-noite translúcido sobre o fundo de luz -->
+    <Color x:Key="Surface">#472A3264</Color>
+    <Color x:Key="SurfaceRaised">#73343C70</Color>
     <!-- Superfície que não deixa ver o que está atrás: pilhas de cartões e folhas inferiores. No Vidro, as superfícies comuns são translúcidas e o texto de trás aparecia. -->
     <Color x:Key="SurfaceOpaque">#161A35</Color>
-    <Color x:Key="SurfaceAlt">#12FFFFFF</Color>
-    <Color x:Key="SurfaceHover">#2BFFFFFF</Color>
+    <Color x:Key="SurfaceAlt">#4D3A4276</Color>
+    <Color x:Key="SurfaceHover">#8C444C84</Color>
     <Color x:Key="Hairline">#1FFFFFFF</Color>
     <Color x:Key="HairlineStrong">#38FFFFFF</Color>
     <!-- Campo preenchido: vidro mais escuro que o card, para o texto ganhar contraste -->
-    <Color x:Key="FieldFill">#33000000</Color>
+    <Color x:Key="FieldFill">#66050A20</Color>
     <Color x:Key="FieldStroke">#29FFFFFF</Color>
     <!-- Borda com brilho em cima e quase nada embaixo: a "aresta" do vidro -->
     <LinearGradientBrush x:Key="CardStroke" StartPoint="0,0" EndPoint="0,1">
@@ -34,20 +39,20 @@
         <GradientStop Color="#1AFFFFFF" Offset="0.35" />
         <GradientStop Color="#0DFFFFFF" Offset="1" />
     </LinearGradientBrush>
-    <!-- Vidro: preenchimento translúcido liso (o "metal" fica para o Claro e o Escuro) -->
-    <SolidColorBrush x:Key="CardFill" Color="#17FFFFFF" />
+    <!-- Vidro fumê liso (o "metal" fica para o Claro e o Escuro) -->
+    <SolidColorBrush x:Key="CardFill" Color="#472A3264" />
     <!-- Barra flutuante: vidro fumê, mais denso que os cards para continuar legível sobre o conteúdo -->
     <Color x:Key="Chrome">#E60B0F27</Color>
     <Color x:Key="ChromeStroke">#40FFFFFF</Color>
 
-    <!-- Texto em destaque: Amber Flame, o tom mais claro da paleta, legível sobre o vidro -->
-    <Color x:Key="AccentText">#FFBA08</Color>
+    <!-- Texto em destaque: Amber Flame um passo mais claro. O tom puro (#FFBA08) não chegava a 4,5:1 sobre a luz. -->
+    <Color x:Key="AccentText">#FFCE4A</Color>
     <!-- Rótulo do campo da Syncfusion em foco: sem esta chave, ele sai no lilás do Material 3. -->
-    <Color x:Key="SfTextInputLayoutFocusedHintTextColor">#FFBA08</Color>
+    <Color x:Key="SfTextInputLayoutFocusedHintTextColor">#FFCE4A</Color>
     <Color x:Key="AccentTint">#40E85D04</Color>
     <Color x:Key="SuccessText">#7BE8B8</Color>
     <Color x:Key="WarningText">#FFD27A</Color>
-    <Color x:Key="DangerText">#FF9A8F</Color>
+    <Color x:Key="DangerText">#FFC4BC</Color>
     <Color x:Key="SuccessTint">#2934D399</Color>
     <Color x:Key="WarningTint">#29FAA307</Color>
     <Color x:Key="DangerTint">#29D00000</Color>
@@ -58,25 +63,26 @@
     <Color x:Key="SyntaxType">#6FE3D6</Color>
     <Color x:Key="SyntaxString">#8AE6B0</Color>
     <Color x:Key="SyntaxNumber">#FFD27A</Color>
-    <Color x:Key="SyntaxComment">#8E8790</Color>
+    <Color x:Key="SyntaxComment">#B8B1BB</Color>
     <Color x:Key="SyntaxElement">#FFBA08</Color>
-    <Color x:Key="SyntaxAttribute">#FF9A8F</Color>
-    <Color x:Key="SyntaxPunctuation">#9A929A</Color>
+    <Color x:Key="SyntaxAttribute">#FFB8AF</Color>
+    <Color x:Key="SyntaxPunctuation">#C3BCC5</Color>
 
-    <!-- Luz de pôr do sol: Red Ochre, Deep Saffron e Oxblood (as chaves mantêm o nome antigo) -->
+    <!-- Luz de pôr do sol: Red Ochre, Deep Saffron e Oxblood (as chaves mantêm o nome antigo). As opacidades vêm de uma
+         busca: a luz mais viva que ainda deixa ler o texto onde as manchas se cruzam. -->
     <RadialGradientBrush x:Key="AmbientBlue" Center="0.5,0.5" Radius="0.5">
-        <GradientStop Color="#B3DC2F02" Offset="0" />
-        <GradientStop Color="#40DC2F02" Offset="0.5" />
+        <GradientStop Color="#5CDC2F02" Offset="0" />
+        <GradientStop Color="#32DC2F02" Offset="0.5" />
         <GradientStop Color="#00DC2F02" Offset="1" />
     </RadialGradientBrush>
     <RadialGradientBrush x:Key="AmbientTeal" Center="0.5,0.5" Radius="0.5">
-        <GradientStop Color="#99F48C06" Offset="0" />
-        <GradientStop Color="#33F48C06" Offset="0.5" />
+        <GradientStop Color="#3BF48C06" Offset="0" />
+        <GradientStop Color="#20F48C06" Offset="0.5" />
         <GradientStop Color="#00F48C06" Offset="1" />
     </RadialGradientBrush>
     <RadialGradientBrush x:Key="AmbientRose" Center="0.5,0.5" Radius="0.5">
-        <GradientStop Color="#A69D0208" Offset="0" />
-        <GradientStop Color="#389D0208" Offset="0.5" />
+        <GradientStop Color="#B49D0208" Offset="0" />
+        <GradientStop Color="#619D0208" Offset="0.5" />
         <GradientStop Color="#009D0208" Offset="1" />
     </RadialGradientBrush>
 
