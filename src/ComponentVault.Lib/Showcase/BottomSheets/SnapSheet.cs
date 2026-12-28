@@ -141,8 +141,10 @@ public class SnapSheet : Grid
         _sheet.TranslationY = offset;
         var half = OffsetFor(SheetStop.Half);
         var progress = half <= 0 ? 0 : Math.Clamp(1 - (offset / half), 0, 1);
-        _scrim.Opacity = 0.4 * progress;
+        // Nesta ordem: no Android, mudar InputTransparent troca a view por baixo e perde a opacidade posta antes. Sem
+        // animações, não há um quadro seguinte para corrigir, e o fundo ficava preto sólido.
         _scrim.InputTransparent = progress < 0.5;
+        _scrim.Opacity = 0.4 * progress;
     }
 
     private void OnPanUpdated(object? sender, PanUpdatedEventArgs e)

@@ -28,6 +28,9 @@ public sealed class CollapsingHeader
         // O tamanho do cabeçalho chega antes do das partes dele. Medido só uma vez, o escudo ficava com a altura
         // do cabeçalho aberto e, com ele recolhido, engolia os toques logo abaixo das abas.
         collapsing.SizeChanged += (_, _) => Measure();
+        // Um layout novo sem mudança de tamanho (sair do Apresentar) apaga o recorte, e a parte que saiu reaparecia
+        // por trás do título pequeno.
+        collapsing.HandlerChanged += (_, _) => EdgeClip.AfterLayout(collapsing, () => EdgeClip.Top(collapsing, _offset));
         foreach (var scroll in scrolls)
         {
             scroll.Scrolled += (_, _) =>
@@ -135,6 +138,14 @@ internal static class EdgeClip
         native.Clip = top <= 0 || view.Width <= 0
             ? null
             : new Microsoft.UI.Xaml.Media.RectangleGeometry { Rect = new Windows.Foundation.Rect(0, top, view.Width, Math.Max(0, view.Height - top)) };
+#endif
+    }
+
+    /// <summary>Chama a cada layout da view nativa: o do MAUI zera o recorte de todo Grid ou pilha que não corta o conteúdo.</summary>
+    public static void AfterLayout(View view, Action clip)
+    {
+#if ANDROID
+        if (view.Handler?.PlatformView is Android.Views.View native) native.LayoutChange += (_, _) => clip();
 #endif
     }
 
