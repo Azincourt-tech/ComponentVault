@@ -36,6 +36,7 @@ public class VideoFullScreenPage : ContentPage
         var controls = new VideoControls { Player = _player, IsFullScreen = true };
         controls.FullScreenClosing += async (_, _) => await Close();
         Content = new Grid { Children = { _player, controls } };
+        SoundOff.WhenAway(this, _player.Pause);
         // Girar a tela traz as barras do sistema de volta: esconde de novo depois de cada giro.
         SizeChanged += (_, _) => { if (!_closing) SetImmersive(true); };
     }

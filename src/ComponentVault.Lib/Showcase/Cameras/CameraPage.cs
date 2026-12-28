@@ -331,6 +331,9 @@ public partial class CameraPage : ContentPage
     {
         _countdown?.Cancel();
         if (_recording) _ = StopRecordingAsync();
+        // Na revisão, o vídeo gravado toca em repetição: fora do app, o som dele seguiria sem botão para parar.
+        _replays = _player?.CurrentState == CommunityToolkit.Maui.Core.MediaElementState.Playing;
+        if (OperatingSystem.IsAndroid()) _player?.Pause();
     }
 
     // Voltou dos ajustes: tenta de novo com a permissão que a pessoa acabou de dar.
@@ -338,6 +341,7 @@ public partial class CameraPage : ContentPage
     {
         Immersive.Set(true);
         if (_camera is null && _notice.IsVisible) _ = StartAsync();
+        if (_replays) _player?.Play();
     }
 
     private async Task CancelAsync()

@@ -155,7 +155,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **MediaElement** (`CommunityToolkit.Maui.MediaElement` 11, o último com .NET 10): registrado com `UseMauiCommunityToolkitMediaElement(false, ...)` no `MauiProgram`, sem o serviço em primeiro plano do Android.
   - **No Android, use `TextureView`** (`SetDefaultAndroidViewType`). O `SurfaceView` padrão fica atrás da janela: dentro de moldura arredondada só aparecia o fundo.
   - Mídia do app fica em `App/Resources/Raw` (`MauiAsset` com `LogicalName`) e entra como `embed://arquivo` ou `MediaSource.FromResource`. Crédito do clipe: Big Buck Bunny © Blender Foundation, CC BY 3.0.
-  - No `Unloaded`, chame `Pause`, não `Stop`: o `Stop` volta ao início.
+  - No `Unloaded`, chame `Pause`, não `Stop`: o `Stop` volta ao início. O `SoundOff.WhenAway` já faz isso.
 - **Página modal no Android:** ela fica numa janela própria (um diálogo), e a página de baixo é descarregada (`Unloaded`) enquanto a modal está aberta.
   - A página de baixo recebe `OnDisappearing` antes de a modal entrar na `ModalStack`. Abra modais com `Modal.PushAsync` (`Lib/Theming/Modal.cs`) e confira `Modal.IsOpen` (o Detalhe saía do Apresentar e desmontava o preview).
   - Para esconder as barras do sistema numa modal, use `Immersive.Set` (`Lib/Theming/Immersive.cs`), que acha a janela do diálogo. Girar a tela traz as barras de volta: esconda de novo no `SizeChanged`.
@@ -341,7 +341,10 @@ tests/ComponentVault.Tests xUnit v3.
 - **`MediaElement`:**
   - `MetadataTitle` e `MetadataArtist` vêm antes da `Source`. No Windows eles chegam aos controles de mídia do sistema.
   - Tecla de mídia e fone pausam por fora: o botão precisa ouvir o `CurrentState` (`PlayIntent`), mas sem piscar enquanto a faixa carrega.
-  - No Android, o som **continua** quando se sai do app, sem nenhum botão à vista para parar, porque o serviço em primeiro plano está desligado. Use `SoundOff.WhenAway`.
+  - No Android, o som **continua** quando se sai do app, sem nenhum botão à vista para parar, porque o serviço em primeiro plano está desligado. Toda tela com `MediaElement` chama `SoundOff.WhenAway` (`Lib/Theming/SoundOff.cs`), inclusive as de tela cheia: a página modal tem o próprio player. A revisão da câmera é a exceção: pausa no `OnAppStopped` e retoma na volta.
+  - A pausa chega de 1,3 a 1,7 s depois de sair, junto com o `Window.Stopped`. Ao testar, espere uns 2,5 s.
+  - O YouTube embutido se cala sozinho fora do app.
+  - O clipe do catálogo não tem som: para testar, use um vídeo do aparelho e veja o estado com `adb shell dumpsys audio`.
 - **Faixas do player:** `faixa_chuva_fina.wav` e `faixa_ultimo_trem.wav` foram sintetizadas por código para o catálogo, sem direitos de terceiros.
 
 ### Gerais

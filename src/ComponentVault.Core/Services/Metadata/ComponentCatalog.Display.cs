@@ -466,8 +466,9 @@ internal static partial class ComponentCatalog
                         "Velocidade (0,5× a 2×), repetir, encaixar ou preencher, som e volume (na janela larga).",
                         "Tela cheia que deita a tela e esconde as barras do sistema; na volta, o vídeo segue do mesmo ponto.",
                         "Carregando, erro e tela sempre ligada enquanto toca; tocando, os controles somem em 2,5 s.",
+                        "Sair do app pausa no Android: o som não segue sem um botão à vista para parar.",
                     ],
-                    Snippets = [Xaml("Uso", "video.styled"), CSharp("Controles (VideoControls.cs)", "control.videocontrols")],
+                    Snippets = [Xaml("Uso", "video.styled"), CSharp("Controles (VideoControls.cs)", "control.videocontrols"), CSharp("Pausar ao sair (SoundOff.cs)", "control.soundoff")],
                 },
                 new()
                 {

@@ -23,7 +23,7 @@ public partial class VideoBasePreview : ContentView
     public VideoBasePreview()
     {
         InitializeComponent();
-        Unloaded += (_, _) => Player.Pause(); // saiu da tela (ou uma modal cobriu): pausa e guarda a posição
+        SoundOff.WhenAway(this, Player.Pause); // saiu da tela (ou uma modal cobriu) ou do app: pausa e guarda a posição
     }
 
     private void OnFrameSizeChanged(object? sender, EventArgs e) => VideoFrames.Fit(VideoFrame);
@@ -35,7 +35,7 @@ public partial class VideoStyledPreview : ContentView
     public VideoStyledPreview()
     {
         InitializeComponent();
-        Unloaded += (_, _) => Player.Pause();
+        SoundOff.WhenAway(this, Player.Pause);
     }
 
     private void OnFrameSizeChanged(object? sender, EventArgs e) => VideoFrames.Fit(VideoFrame);
@@ -86,11 +86,11 @@ public partial class VideoCustomPreview : ContentView
         InitializeComponent();
         LinkEntry.Text = "youtu.be/UqdOZmMQfSk";
         foreach (var (key, title) in new[] { ("app", "Do app"), ("device", "Do aparelho"), ("link", "Link") }) AddChip(key, title);
-        // Saiu da tela: pausa o vídeo e descarrega o player embutido (senão o YouTube seguia tocando);
-        // na volta, o link aberto carrega de novo.
+        SoundOff.WhenAway(this, Player.Pause);
+        // Saiu da tela: descarrega o player embutido (senão o YouTube seguia tocando); na volta, o link aberto carrega
+        // de novo. Fora do app, ele se cala sozinho.
         Unloaded += (_, _) =>
         {
-            Player.Pause();
             _embedded = Embed.Source;
             if (Embed.IsVisible) Embed.Source = null;
         };

@@ -1,14 +1,16 @@
-namespace ComponentVault.Lib.Showcase.Audios;
+namespace ComponentVault.Lib.Theming;
 
 // snippet:control.soundoff
 /// <summary>
-/// Pausa quando a pessoa sai da tela e, no Android, também quando sai do app. Sem o serviço em primeiro plano do
-/// MediaElement não há notificação de mídia: a música seguiria tocando sem nenhum botão à vista para parar. No Windows
-/// ela continua com a janela minimizada, como se espera, e as teclas de mídia a controlam.
+/// Pausa o som ou o vídeo quando a pessoa sai da tela e, no Android, também quando sai do app. Sem o serviço em
+/// primeiro plano do MediaElement não há notificação de mídia: o som seguiria sem nenhum botão à vista para parar. No
+/// Windows ele continua com a janela minimizada, como se espera, e as teclas de mídia o controlam.
 /// </summary>
 public static class SoundOff
 {
-    public static void WhenAway(View owner, Action pause)
+    /// <param name="owner">A tela ou a parte dela que toca.</param>
+    /// <param name="pause">O que pausar. Chamado também com tudo já parado.</param>
+    public static void WhenAway(VisualElement owner, Action pause)
     {
         Window? window = null;
         void OnStopped(object? sender, EventArgs e) => pause();

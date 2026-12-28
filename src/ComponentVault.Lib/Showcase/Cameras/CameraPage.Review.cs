@@ -16,6 +16,7 @@ public partial class CameraPage
     private ScrollView? _filters;
     private Image? _photo;
     private MediaElement? _player;
+    private bool _replays; // tocava quando o app saiu da frente
     private CameraShot? _shot; // como saiu da câmera
     private CameraShot? _edited; // com filtro, giro e carimbo
     private PhotoFilter _filter = PhotoFilter.None;
