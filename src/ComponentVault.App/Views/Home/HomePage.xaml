@@ -13,6 +13,29 @@
 
     <ContentPage.Resources>
         <controls:TierToBadgeKindConverter x:Key="TierBadge" />
+        <controls:TierToBrushConverter x:Key="TierBrush" />
+
+        <!-- Peça das faixas: vistos por último e favoritos -->
+        <DataTemplate x:Key="ShelfTile" x:DataType="vm:ShelfTileModel">
+            <Border Style="{StaticResource Card}" WidthRequest="148" Padding="14" motion:Motion.Press="True" controls:Hero.Source="True"
+                    SemanticProperties.Description="{Binding Name}" SemanticProperties.Hint="{Binding Caption}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenTileCommand, Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, x:DataType=vm:HomeViewModel}"
+                                          CommandParameter="{Binding .}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="3">
+                    <controls:ComponentThumb WidthRequest="36" HeightRequest="36" IconSize="18" IconName="{Binding Icon}"
+                                             HorizontalOptions="Start" Margin="0,0,0,9" controls:Hero.Key="thumb" />
+                    <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" MaxLines="1" LineBreakMode="TailTruncation"
+                           HorizontalOptions="Start" controls:Hero.Key="title" />
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Ellipse WidthRequest="7" HeightRequest="7" VerticalOptions="Center" Margin="0,0,6,0" IsVisible="{Binding HasTier}"
+                                 Fill="{Binding Tier, Converter={StaticResource TierBrush}}" />
+                        <Label Grid.Column="1" Style="{StaticResource Caption}" Text="{Binding Caption}" MaxLines="1" LineBreakMode="TailTruncation" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </DataTemplate>
     </ContentPage.Resources>
 
     <Grid x:Name="Root" RowDefinitions="Auto,*,Auto" Padding="{DynamicResource TitleBarInset}">
@@ -100,7 +123,41 @@
                     </Border>
                 </VerticalStackLayout>
 
-                <!-- Recentes (RF09). Daqui para baixo, só depois do primeiro quadro: fica abaixo da dobra no celular. -->
+                <!--
+                  Vistos por último e favoritos: só aparecem quando há o que mostrar. Daqui para baixo, tudo é montado
+                  depois do primeiro quadro: fica abaixo da dobra no celular.
+                -->
+                <controls:DeferredView IsVisible="{Binding HasSeen}">
+                    <DataTemplate x:DataType="vm:HomeViewModel">
+                        <VerticalStackLayout Spacing="16" motion:Motion.Entrance="True">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Style="{StaticResource SectionHeader}" Text="Vistos por último" VerticalOptions="Center" />
+                                <Button Grid.Column="1" Text="Limpar" Style="{StaticResource TertiaryButton}" Command="{Binding ClearSeenCommand}"
+                                        SemanticProperties.Description="Limpar os vistos por último" />
+                            </Grid>
+                            <controls:OverflowScroller>
+                                <controls:ProgressiveStack Orientation="Horizontal" Spacing="12" First="3" ItemTemplate="{StaticResource ShelfTile}" ItemsSource="{Binding Seen}" />
+                            </controls:OverflowScroller>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </controls:DeferredView>
+
+                <controls:DeferredView Wait="60" IsVisible="{Binding HasFavorites}">
+                    <DataTemplate x:DataType="vm:HomeViewModel">
+                        <VerticalStackLayout Spacing="16" motion:Motion.Entrance="True">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Style="{StaticResource SectionHeader}" Text="Favoritos" VerticalOptions="Center" />
+                                <Button Grid.Column="1" Text="Ver todos" Style="{StaticResource TertiaryButton}" Command="{Binding OpenFavoritesCommand}"
+                                        SemanticProperties.Description="Ver todos os favoritos" />
+                            </Grid>
+                            <controls:OverflowScroller>
+                                <controls:ProgressiveStack Orientation="Horizontal" Spacing="12" First="3" ItemTemplate="{StaticResource ShelfTile}" ItemsSource="{Binding Favorites}" />
+                            </controls:OverflowScroller>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </controls:DeferredView>
+
+                <!-- Recentes (RF09) -->
                 <controls:DeferredView>
                     <DataTemplate x:DataType="vm:HomeViewModel">
                         <VerticalStackLayout Spacing="16" motion:Motion.Entrance="True" motion:Motion.Delay="60">

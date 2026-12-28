@@ -5,10 +5,12 @@ namespace ComponentVault.App.Views.Home;
 
 public partial class HomePage : ContentPage
 {
+    private readonly HomeViewModel _viewModel;
+
     public HomePage(HomeViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = viewModel;
+        BindingContext = _viewModel = viewModel;
         Dock.FoldWith(this, DockFade, PageScroll);
     }
 
@@ -17,5 +19,6 @@ public partial class HomePage : ContentPage
     {
         base.OnAppearing();
         Hero.PlayReturn(Root);
+        Dispatcher.DispatchDelayed(Hero.ReturnLength, _viewModel.Appeared);
     }
 }

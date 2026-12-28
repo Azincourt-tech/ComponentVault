@@ -5,52 +5,75 @@ using ComponentVault.Core.Models;
 using ComponentVault.Core.Navigation;
 using ComponentVault.Core.Presentation;
 using ComponentVault.Core.Services.Metadata;
+using ComponentVault.Core.Services.Shelf;
 
 namespace ComponentVault.Core.ViewModels;
 
-public sealed partial class CatalogViewModel : BaseViewModel
+public sealed partial class CatalogViewModel : BaseViewModel, INavigationAware
 {
     private readonly IComponentMetadataService _metadata;
     private readonly INavigationService _navigation;
+    private readonly IComponentShelf _shelf;
+    private bool _favoritesChanged;
 
     [ObservableProperty]
     private string _searchText = string.Empty;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsEmpty), nameof(ResultSummary))]
+    [NotifyPropertyChangedFor(nameof(IsEmpty), nameof(ResultSummary), nameof(EmptyTitle), nameof(EmptyText))]
     private IReadOnlyList<ComponentCardModel> _results = [];
 
     /// <summary>Resultados agrupados por categoria, na ordem do enum (para a CollectionView agrupada).</summary>
     [ObservableProperty]
     private IReadOnlyList<ComponentGroup> _groups = [];
 
-    public CatalogViewModel(IComponentMetadataService metadata, INavigationService navigation)
+    public CatalogViewModel(IComponentMetadataService metadata, INavigationService navigation, IComponentShelf shelf)
     {
         _metadata = metadata;
         _navigation = navigation;
+        _shelf = shelf;
         Title = "Catálogo";
 
         Filters =
         [
             new OriginFilterOption(null, "Todos") { IsSelected = true },
+            new OriginFilterOption(null, "Favoritos", isFavorites: true),
             .. Enum.GetValues<ComponentOrigin>()
                 .Where(o => metadata.GetAll().Any(i => i.Origins.Contains(o)))
                 .Select(o => new OriginFilterOption(o, Labels.Origin(o))),
         ];
 
+        // A estante e esta ViewModel vivem o app inteiro: não há de quem se desligar.
+        shelf.Changed += (_, id) => OnShelfChanged(id);
         ApplyFilter();
     }
 
-    /// <summary>Chips de origem. Só aparecem origens que existem no catálogo.</summary>
+    /// <summary>Todos, favoritos e origens. Só aparecem origens que existem no catálogo.</summary>
     public IReadOnlyList<OriginFilterOption> Filters { get; }
 
     public ComponentOrigin? SelectedOrigin => Filters.First(f => f.IsSelected).Origin;
 
+    /// <summary>A lista mostra só os favoritos.</summary>
+    public bool ShowsFavorites => Filters.First(f => f.IsSelected).IsFavorites;
+
     public bool IsEmpty => Results.Count == 0;
 
-    public string ResultSummary => IsEmpty
-        ? "Nenhum componente encontrado"
-        : Labels.Count(Results.Count, "componente", "componentes");
+    /// <summary>Sem nenhum favorito ainda, a lista vazia ensina a marcar, em vez de dizer que nada foi achado.</summary>
+    private bool HasNoFavoritesYet => ShowsFavorites && _shelf.Favorites.Count == 0;
+
+    public string EmptyTitle => HasNoFavoritesYet ? "Nenhum favorito ainda" : "Nada encontrado";
+
+    public string EmptyText => HasNoFavoritesYet
+        ? "Toque na estrela de um componente para guardá-lo aqui."
+        : ShowsFavorites ? "Nenhum favorito casa com a busca." : "Nenhum componente casa com a busca e o filtro.";
+
+    public string ResultSummary => (IsEmpty, ShowsFavorites) switch
+    {
+        (true, true) => "Nenhum favorito",
+        (true, false) => "Nenhum componente encontrado",
+        (_, true) => Labels.Count(Results.Count, "favorito", "favoritos"),
+        _ => Labels.Count(Results.Count, "componente", "componentes"),
+    };
 
     // Filtra a cada tecla, sem botão de confirmar (RF04). O catálogo é pequeno e em memória.
     partial void OnSearchTextChanged(string value) => ApplyFilter();
@@ -62,7 +85,39 @@ public sealed partial class CatalogViewModel : BaseViewModel
 
         foreach (var filter in Filters) filter.IsSelected = ReferenceEquals(filter, option);
         OnPropertyChanged(nameof(SelectedOrigin));
+        OnPropertyChanged(nameof(ShowsFavorites));
         ApplyFilter();
+    }
+
+    // Sem isto, a estrela ficaria desabilitada enquanto grava: perderia um segundo toque, e o foco pularia para a busca.
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task ToggleFavoriteAsync(ComponentCardModel? card) =>
+        card is null ? Task.CompletedTask : _shelf.SetFavoriteAsync(card.Id, !card.IsFavorite);
+
+    /// <summary>
+    /// A página apareceu de novo. No filtro de favoritos, quem perdeu a estrela só sai da lista agora: sumir na hora
+    /// do toque não deixaria desfazer um toque errado.
+    /// </summary>
+    public void Refresh()
+    {
+        if (_favoritesChanged && ShowsFavorites) ApplyFilter();
+    }
+
+    public void OnNavigatedTo(IReadOnlyDictionary<string, object> parameters)
+    {
+        if (parameters.TryGetValue(Routes.Params.Filter, out var filter) && filter?.ToString() == Routes.Params.Favorites)
+        {
+            SearchText = string.Empty;
+            SelectFilter(Filters.First(f => f.IsFavorites));
+        }
+    }
+
+    private void OnShelfChanged(string? id)
+    {
+        foreach (var card in Results)
+            if (id is null || card.Id == id) card.IsFavorite = _shelf.IsFavorite(card.Id);
+        _favoritesChanged = true;
+        if (id is null) Refresh(); // a leitura inicial chegou: ninguém tocou em nada
     }
 
     [RelayCommand]
@@ -80,8 +135,10 @@ public sealed partial class CatalogViewModel : BaseViewModel
 
     private void ApplyFilter()
     {
+        _favoritesChanged = false;
         Results = _metadata.Search(SearchText, SelectedOrigin)
-            .Select(i => new ComponentCardModel(i, _metadata.IsNew(i)))
+            .Where(i => !ShowsFavorites || _shelf.IsFavorite(i.Id))
+            .Select(i => new ComponentCardModel(i, _metadata.IsNew(i)) { IsFavorite = _shelf.IsFavorite(i.Id) })
             .ToArray();
 
         Groups = Results
@@ -100,8 +157,10 @@ public sealed class ComponentGroup(string title, IReadOnlyList<ComponentCardMode
     public string CountText => Labels.Count(Count, "componente", "componentes");
 }
 
-public sealed partial class OriginFilterOption(ComponentOrigin? origin, string label) : ObservableObject
+public sealed partial class OriginFilterOption(ComponentOrigin? origin, string label, bool isFavorites = false) : ObservableObject
 {
+    public bool IsFavorites { get; } = isFavorites;
+
     public ComponentOrigin? Origin { get; } = origin;
 
     public string Label { get; } = label;

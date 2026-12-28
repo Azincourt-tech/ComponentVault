@@ -6,6 +6,7 @@ using ComponentVault.Core.Navigation;
 using ComponentVault.Core.Presentation;
 using ComponentVault.Core.Services.Highlighting;
 using ComponentVault.Core.Services.Metadata;
+using ComponentVault.Core.Services.Shelf;
 using ComponentVault.Core.Services.Snippets;
 
 namespace ComponentVault.Core.ViewModels;
@@ -19,6 +20,7 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
     private readonly ISyntaxHighlighter _highlighter;
     private readonly IClipboardService _clipboard;
     private readonly TimeProvider _time;
+    private readonly IComponentShelf _shelf;
     private CancellationTokenSource? _feedbackCts;
     private CodeSnippetModel? _copied;
 
@@ -49,18 +51,23 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
     [NotifyPropertyChangedFor(nameof(PresentVariantId))]
     private bool _isPresentationMode;
 
+    [ObservableProperty]
+    private bool _isFavorite;
+
     public ComponentDetailViewModel(
         IComponentMetadataService metadata,
         ISnippetRepository snippets,
         ISyntaxHighlighter highlighter,
         IClipboardService clipboard,
-        TimeProvider time)
+        TimeProvider time,
+        IComponentShelf shelf)
     {
         _metadata = metadata;
         _snippets = snippets;
         _highlighter = highlighter;
         _clipboard = clipboard;
         _time = time;
+        _shelf = shelf;
     }
 
     public bool IsLoaded => Component is not null;
@@ -122,6 +129,7 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
 
         ErrorMessage = null;
         Component = component;
+        IsFavorite = _shelf.IsFavorite(component.Id);
         Title = component.Name;
         Variants = component.Variants.Select(v => new VariantOption(v)).ToArray();
 
@@ -151,8 +159,17 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
         foreach (var variant in Variants) variant.IsSelected = ReferenceEquals(variant, option);
         _snippetModels = null;
         SelectedVariant = option;
+        if (Component is not null) _ = _shelf.MarkSeenAsync(Component.Id, option.Variant.Id); // a volta pelo histórico abre neste nível
         OnPropertyChanged(nameof(SnippetModels));
         OnPropertyChanged(nameof(VisibleSnippets));
+    }
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task ToggleFavoriteAsync()
+    {
+        if (Component is null) return Task.CompletedTask;
+        IsFavorite = !IsFavorite;
+        return _shelf.SetFavoriteAsync(Component.Id, IsFavorite);
     }
 
     [RelayCommand]

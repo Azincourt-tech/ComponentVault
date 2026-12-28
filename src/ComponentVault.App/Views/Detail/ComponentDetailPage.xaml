@@ -73,9 +73,13 @@
                 <Label x:Name="CompactTitle" Grid.Column="1" Text="{Binding Component.Name}" FontFamily="{StaticResource FontSemiBold}" FontSize="17"
                        TextColor="{DynamicResource Ink}" LineBreakMode="TailTruncation" MaxLines="1" VerticalOptions="Center"
                        Opacity="0" InputTransparent="True" AutomationProperties.IsInAccessibleTree="False" />
-                <Button Grid.Column="2" Text="Apresentar" Style="{StaticResource SecondaryButtonSmall}"
-                        VerticalOptions="Center" Command="{Binding TogglePresentationCommand}"
-                        SemanticProperties.Hint="Mostra só o componente, sem a interface ao redor" />
+                <HorizontalStackLayout Grid.Column="2" Spacing="6">
+                    <controls:FavoriteButton HasFrame="True" IsFavorite="{Binding IsFavorite}" ItemName="{Binding Component.Name}"
+                                             Command="{Binding ToggleFavoriteCommand}" />
+                    <Button Text="Apresentar" Style="{StaticResource SecondaryButtonSmall}"
+                            VerticalOptions="Center" Command="{Binding TogglePresentationCommand}"
+                            SemanticProperties.Hint="Mostra só o componente, sem a interface ao redor" />
+                </HorizontalStackLayout>
             </Grid>
 
             <!-- Ícone e título vêm voando da linha tocada no catálogo (Hero) -->
@@ -98,11 +102,15 @@
                     <Label Style="{StaticResource Body}" TextColor="{DynamicResource DangerText}"
                            Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" />
                 </VerticalStackLayout>
-                <Button Grid.Column="2" IsVisible="{adaptive:OnWidth Compact=False, Default=True}"
-                        Text="Apresentar" Style="{StaticResource SecondaryButtonSmall}"
-                        motion:Motion.Entrance="True" motion:Motion.Delay="200"
-                        HorizontalOptions="Start" VerticalOptions="Start" Command="{Binding TogglePresentationCommand}"
-                        SemanticProperties.Hint="Mostra só o componente, sem a interface ao redor" />
+                <HorizontalStackLayout Grid.Column="2" IsVisible="{adaptive:OnWidth Compact=False, Default=True}" Spacing="8"
+                                       HorizontalOptions="Start" VerticalOptions="Start"
+                                       motion:Motion.Entrance="True" motion:Motion.Delay="200">
+                    <controls:FavoriteButton HasFrame="True" IsFavorite="{Binding IsFavorite}" ItemName="{Binding Component.Name}"
+                                             Command="{Binding ToggleFavoriteCommand}" />
+                    <Button Text="Apresentar" Style="{StaticResource SecondaryButtonSmall}"
+                            VerticalOptions="Center" Command="{Binding TogglePresentationCommand}"
+                            SemanticProperties.Hint="Mostra só o componente, sem a interface ao redor" />
+                </HorizontalStackLayout>
             </Grid>
 
             <!--

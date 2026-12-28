@@ -7,7 +7,9 @@ using ComponentVault.Core.Abstractions;
 using ComponentVault.Core.Services.Highlighting;
 using ComponentVault.Core.Services.Metadata;
 using ComponentVault.Core.Services.Preferences;
+using ComponentVault.Core.Services.Shelf;
 using ComponentVault.Core.Services.Snippets;
+using ComponentVault.Core.Services.Storage;
 using ComponentVault.Core.Services.Theming;
 using ComponentVault.Core.ViewModels;
 using ComponentVault.Lib.Hosting;
@@ -61,7 +63,10 @@ public static class MauiProgram
         services.AddSingleton<ISnippetSource, EmbeddedSnippetSource>();
         services.AddSingleton<ISnippetRepository, SnippetRepository>();
         services.AddSingleton<ISyntaxHighlighter, ColorCodeHighlighter>();
+        services.AddSingleton<AppDatabase>();
         services.AddSingleton<IPreferenceStore, SqlitePreferenceStore>();
+        services.AddSingleton<IShelfStore, SqliteShelfStore>();
+        services.AddSingleton<IComponentShelf, ComponentShelf>();
         services.AddSingleton<IThemeService, ThemeService>();
 
         // Implementações MAUI das abstrações do Core

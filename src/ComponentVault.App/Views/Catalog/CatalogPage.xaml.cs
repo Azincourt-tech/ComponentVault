@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using ComponentVault.App.Controls;
 using ComponentVault.Core.ViewModels;
@@ -5,7 +6,7 @@ using ComponentVault.Lib.Theming;
 
 namespace ComponentVault.App.Views.Catalog;
 
-public partial class CatalogPage : ContentPage
+public partial class CatalogPage : ContentPage, IQueryAttributable
 {
     // 800px de conteúdo do cabeçalho (880 menos 40 de cada lado) + 8px de cada lado, que é o
     // recuo interno das linhas: assim os ícones da lista alinham com a busca e os filtros.
@@ -29,9 +30,15 @@ public partial class CatalogPage : ContentPage
         base.OnAppearing();
         if (!_appeared) Cascade.Begin();
         else Hero.PlayReturn(Root);
+        // Depois da animação de volta, que pousa na linha tocada: a lista não pode mudar antes.
+        Dispatcher.DispatchDelayed(Hero.ReturnLength, _viewModel.Refresh);
         _appeared = true;
         _viewModel.PropertyChanged += OnViewModelChanged;
     }
+
+    // Só repassa: IQueryAttributable é do MAUI e a ViewModel não pode conhecê-lo (RNF 7.1).
+    public void ApplyQueryAttributes(IDictionary<string, object> query) =>
+        _viewModel.OnNavigatedTo(new ReadOnlyDictionary<string, object>(query));
 
     protected override void OnDisappearing()
     {

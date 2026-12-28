@@ -1,6 +1,7 @@
 using ComponentVault.Core.Abstractions;
 using ComponentVault.Core.Models;
 using ComponentVault.Core.Services.Preferences;
+using ComponentVault.Core.Services.Shelf;
 
 namespace ComponentVault.Tests.Fakes;
 
@@ -56,6 +57,37 @@ internal sealed class InMemoryPreferenceStore : IPreferenceStore
     {
         Values[key] = value;
         return Task.CompletedTask;
+    }
+}
+
+internal sealed class InMemoryShelfStore : IShelfStore
+{
+    public Dictionary<string, ShelfItem> Rows { get; } = [];
+
+    /// <summary>Segura a leitura até o teste soltar, como um disco lento na abertura.</summary>
+    public TaskCompletionSource? Loading { get; init; }
+
+    /// <summary>O mesmo para a gravação.</summary>
+    public TaskCompletionSource? Saving { get; init; }
+
+    public bool Fails { get; set; }
+
+    public async Task<IReadOnlyList<ShelfItem>> LoadAsync()
+    {
+        ShelfItem[] rows = [.. Rows.Values];
+        if (Loading is not null) await Loading.Task;
+        return Fails ? throw new IOException("disco cheio") : rows;
+    }
+
+    public async Task SaveAsync(IReadOnlyCollection<ShelfItem> items)
+    {
+        if (Fails) throw new IOException("disco cheio");
+        if (Saving is not null) await Saving.Task;
+        foreach (var item in items)
+        {
+            if (item.IsEmpty) Rows.Remove(item.Id);
+            else Rows[item.Id] = item;
+        }
     }
 }
 

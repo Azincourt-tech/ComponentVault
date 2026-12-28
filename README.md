@@ -43,6 +43,8 @@ Cada componente tem quatro abas:
 
 E um modo **Apresentar**, em tela cheia, que troca de nível com as setas do teclado ou deslizando o dedo.
 
+A estrela guarda os **favoritos**, que têm filtro próprio no Catálogo, e a tela Início mostra os **vistos por último**, cada um no nível em que você parou. Tudo fica só no aparelho.
+
 ## Os quatro níveis
 
 | | Nível | O que mostra |
@@ -193,7 +195,7 @@ No Windows, uma exceção não tratada é registrada em `%LOCALAPPDATA%\Componen
 
 ## Decisões (ADRs)
 
-As decisões do PRD valem (CommunityToolkit.Mvvm, Lib separada, SQLite para preferências, Shell e `.resx`), com estes acréscimos:
+As decisões do PRD valem (CommunityToolkit.Mvvm, Lib separada, SQLite para preferências, favoritos e vistos, Shell e `.resx`), com estes acréscimos:
 
 | ADR | Decisão |
 |---|---|

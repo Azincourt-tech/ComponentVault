@@ -27,6 +27,9 @@ public static class Hero
     private static readonly TimeSpan MaxAge = TimeSpan.FromSeconds(2);
     private const uint Length = 460;
 
+    /// <summary>Quanto esperar, depois de a página reaparecer, para a volta ter pousado.</summary>
+    public static TimeSpan ReturnLength => TimeSpan.FromMilliseconds(Length + 120);
+
     private static Dictionary<string, Rect>? s_origin;
     private static DateTime s_capturedAt;
 

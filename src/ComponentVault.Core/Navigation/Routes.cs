@@ -21,5 +21,10 @@ public static class Routes
 
         /// <summary>Aba inicial do detalhe: preview, compare, docs ou code.</summary>
         public const string Tab = "tab";
+
+        /// <summary>Filtro inicial do catálogo; por enquanto, só <see cref="Favorites"/>.</summary>
+        public const string Filter = "filter";
+
+        public const string Favorites = "favorites";
     }
 }

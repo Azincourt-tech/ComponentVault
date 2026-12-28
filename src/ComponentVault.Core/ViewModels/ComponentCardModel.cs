@@ -1,11 +1,15 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using ComponentVault.Core.Models;
 using ComponentVault.Core.Presentation;
 
 namespace ComponentVault.Core.ViewModels;
 
 /// <summary>Projeção de um componente para cards e linhas de lista (Home e Catálogo).</summary>
-public sealed class ComponentCardModel(ComponentItem item, bool isNew)
+public sealed partial class ComponentCardModel(ComponentItem item, bool isNew) : ObservableObject
 {
+    [ObservableProperty]
+    private bool _isFavorite;
+
     public ComponentItem Item { get; } = item;
 
     public string Id => Item.Id;

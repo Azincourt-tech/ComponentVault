@@ -3,6 +3,7 @@ using ComponentVault.Core.Models;
 using ComponentVault.Core.Navigation;
 using ComponentVault.Core.Services.Highlighting;
 using ComponentVault.Core.Services.Metadata;
+using ComponentVault.Core.Services.Shelf;
 using ComponentVault.Core.Services.Snippets;
 using ComponentVault.Core.Services.Theming;
 using ComponentVault.Core.ViewModels;
@@ -17,11 +18,12 @@ public class CatalogViewModelTests
     private readonly CatalogViewModel _vm;
 
     private readonly ComponentMetadataService _metadata;
+    private readonly ComponentShelf _shelf = new(new InMemoryShelfStore(), new FakeTimeProvider());
 
     public CatalogViewModelTests()
     {
         _metadata = new ComponentMetadataService(new FakeTimeProvider(new DateTimeOffset(2026, 11, 25, 0, 0, 0, TimeSpan.Zero)));
-        _vm = new CatalogViewModel(_metadata, _navigation);
+        _vm = new CatalogViewModel(_metadata, _navigation, _shelf);
     }
 
     [Fact]
@@ -105,10 +107,12 @@ public class ComponentDetailViewModelTests
 {
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 11, 25, 0, 0, 0, TimeSpan.Zero));
     private readonly FakeClipboard _clipboard = new();
+    private readonly ComponentShelf _shelf;
     private readonly ComponentDetailViewModel _vm;
 
     public ComponentDetailViewModelTests()
     {
+        _shelf = new ComponentShelf(new InMemoryShelfStore(), _time);
         var snippets = new SnippetRepository(
         [
             new FakeSnippetSource(
@@ -116,7 +120,7 @@ public class ComponentDetailViewModelTests
         ]);
 
         _vm = new ComponentDetailViewModel(
-            new ComponentMetadataService(_time), snippets, new ColorCodeHighlighter(), _clipboard, _time);
+            new ComponentMetadataService(_time), snippets, new ColorCodeHighlighter(), _clipboard, _time, _shelf);
     }
 
     private void Open(string id, string? variant = null)
@@ -434,7 +438,7 @@ public class HomeViewModelTests
     public void Mostra_recentes_e_estatisticas_do_catalogo()
     {
         var metadata = new ComponentMetadataService(new FakeTimeProvider(new DateTimeOffset(2026, 11, 25, 0, 0, 0, TimeSpan.Zero)));
-        var vm = new HomeViewModel(metadata, new FakeNavigation());
+        var vm = new HomeViewModel(metadata, new FakeNavigation(), new ComponentShelf(new InMemoryShelfStore(), TimeProvider.System));
 
         Assert.Equal(HomeViewModel.RecentCount, vm.Recent.Count);
         Assert.Equal(metadata.GetAll().Count, vm.Stats[0].Value);

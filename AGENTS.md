@@ -361,6 +361,21 @@ tests/ComponentVault.Tests xUnit v3.
 - **Conferir um PDF fora do app:** o `Windows.Data.Pdf` desenha a página pelo PowerShell 5.1, sem instalar nada.
 - **No Windows, o `PdfDocument` do sistema segura o arquivo aberto até ser recolhido,** mesmo depois do `Dispose` do `PdfPages`. Nunca grave por cima de um PDF que o app abriu: o `PdfExport` põe cada cópia na própria pasta. O erro ("seção mapeada pelo usuário") só aparece na segunda vez.
 
+### Encontradas nos favoritos e vistos (28/12/2026)
+
+- **Quem faz o quê:** a `ComponentShelf` (Core) guarda favoritos e vistos em memória, avisa pelo `Changed` e grava depois; o `SqliteShelfStore` lê e grava; o `AppDatabase` é a única conexão com o SQLite, e cada tabela nova pede a sua com `ForAsync<Linha>()`. Dado novo para guardar entra assim, sem abrir outra conexão.
+- **O que se faz antes de a leitura terminar vale mais que o salvo,** e cada gravação leva o estado de agora: toques seguidos na estrela terminam no último. A gravação espera a leitura: antes dela, a memória não sabe tudo o que está na linha e apagaria o resto.
+- **O banco abre com `FullMutex` e WAL** (`AppDatabase`): é o que o sqlite-net recomenda para uma conexão só, e gravar não segura quem lê. Na abertura do app, o tema é lido primeiro, porque muda o que se vê; os favoritos, só depois da primeira tela.
+- **Só ViewModel que vive o app inteiro assina o `Changed`** (Catálogo e Início). A do Detalhe é criada a cada visita: assinada, nunca seria solta. Ela lê a estante ao abrir.
+- **A lista não muda embaixo da animação de volta:** o Hero pousa na linha tocada, e reordenar antes a tiraria do lugar. O Início e o Catálogo só se atualizam depois de `Hero.ReturnLength`.
+- **No filtro de favoritos, tirar a estrela não tira a linha na hora:** ela sai na próxima vez que a página aparece ou o filtro muda. Assim dá para desfazer um toque errado.
+- **Controle que se repete em cada linha de uma lista** precisa ser leve. A primeira estrela era um `Button`, um `Path` e mais invólucros: o pior quadro da rolagem dobrou, de 43 para 97 ms. Agora é uma `GraphicsView` só, com o `TapGestureRecognizer` nela mesma, que fica com o toque sem abrir a linha. No Windows há um `Button` transparente por cima, para o teclado e o foco.
+- **Lista curta que muda de ordem** (`ProgressiveStack`): quem continua na lista mantém a própria view. O `BindableLayout` refaz todas.
+- **Medir no emulador:** instalar um APK dispara a compilação do Android em segundo plano. Espere uns 20 s, desligue a rede (a Google Play se atualiza sozinha) e não rode duas medições ao mesmo tempo. Se tudo ficar lento, reinicie o emulador.
+- **Comando assíncrono num botão que não deve apagar** (`AllowConcurrentExecutions = true`): no Windows, o botão que se desabilita perde o foco para o próximo campo, e a busca acendia sozinha.
+- **`Shape.Fill` nulo no Android** não redesenha: a cor antiga fica. Use um pincel transparente.
+- **As capturas por link também contam como visto** (`COMPONENTVAULT_START` no Windows, `--es start` no Android). No Windows, copie antes o `%LOCALAPPDATA%\User Name\tech.azincourt.componentvault\Data\componentvault.db3*` (com o app fechado, e os arquivos `-wal` e `-shm` junto) e devolva no fim.
+
 ### Encontradas no contraste do Vidro (28/12/2026)
 
 - **O fundo é calculado, não medido na tela:** o `AmbientScene` tem o caminho das manchas em C# puro, usado pelo app e pelo teste. O `ThemeLight` (nos testes) percorre o ciclo inteiro, as 8 categorias e o dedo em 12 pontos, no celular e na janela larga, e acha a cor mais clara que pode aparecer atrás de um texto. Mexeu na luz, no movimento ou na paleta, rode o `ThemeContrastTests`: ele diz qual texto falhou, sobre qual fundo e por quanto.

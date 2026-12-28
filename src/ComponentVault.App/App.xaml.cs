@@ -1,5 +1,6 @@
 using ComponentVault.App.Controls;
 using ComponentVault.Core.Models;
+using ComponentVault.Core.Services.Shelf;
 using ComponentVault.Core.Services.Theming;
 using ComponentVault.Lib.Controls;
 using ComponentVault.Lib.Theming;
@@ -66,6 +67,9 @@ public partial class App : Application
             window.Height = height;
         }
 
+        // Favoritos e vistos, só depois da primeira tela: antes dela, o banco é do tema, que muda o que se vê.
+        shell.Loaded += OnShellLoaded;
+
         // Link profundo para desenvolvimento e capturas automatizadas, ex.:
         // COMPONENTVAULT_START="catalog" ou "catalog/component?id=button&variant=button.styled".
         var start = Environment.GetEnvironmentVariable("COMPONENTVAULT_START");
@@ -75,6 +79,14 @@ public partial class App : Application
         }
 
         return window;
+    }
+
+    private void OnShellLoaded(object? sender, EventArgs e)
+    {
+        if (sender is not Shell shell) return;
+        shell.Loaded -= OnShellLoaded;
+        // Pela fila da tela: a leitura começa atrás do primeiro quadro, e o aviso dela volta para esta thread.
+        shell.Dispatcher.Dispatch(() => _ = _services.GetRequiredService<IComponentShelf>().InitializeAsync());
     }
 
     private static async Task RestoreThemeAsync(IThemeService theme, ILogger logger)

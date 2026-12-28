@@ -55,7 +55,6 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
 ## 4. Produto (PRD)
 
-- [ ] **Favoritos e histórico** dos componentes vistos (SQLite já está no projeto).
 - [ ] **Exportar snippet** como arquivo ou compartilhar (`Share`).
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD.
 - [ ] **Busca por propriedade** (ex.: "CornerRadius") usando os Docs.
@@ -66,7 +65,7 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 - [ ] **Acessibilidade**: `SemanticProperties` nos controles Custom, contraste do texto terciário direto no fundo, no Claro e no Escuro (2,7 e 2,6:1 no pior ponto da luz; o mínimo do AA é 4,5:1, e o Vidro já está acima) e ordem de foco.
 - [ ] **Testes de UI** (Appium) para os fluxos principais, quando o bug de UIA do Windows for corrigido.
 - [ ] **CI**: o workflow atual compila e testa. Adicionar os artefatos Windows e Android (APK) e o build com `TreatWarningsAsErrors`.
-- [ ] **Desempenho**: medir a abertura do catálogo em aparelho Android modesto.
+- [ ] **Desempenho**: medir a abertura e a rolagem do catálogo em aparelho Android modesto. Com a estrela em cada linha, a rolagem bem rápida ainda atrasa mais quadros no emulador (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha.
 - [ ] **PR da `develop` para a `main`**: os commits já estão na `develop` (identidade pessoal, mensagens em pt-BR); a `main` só tem o commit inicial, então o README novo ainda não aparece na página do repositório.
 - [ ] **Capturas no README** quando os componentes estiverem completos: Home nos 3 temas, Detalhe com Lado a lado, Catálogo no Vidro e o celular (390 px). Guardar em `docs/images` e atualizar os selos de contagem (componentes e variantes).
 

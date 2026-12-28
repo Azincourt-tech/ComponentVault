@@ -1,5 +1,6 @@
 using ComponentVault.Core.Models;
 using ComponentVault.Core.Services.Preferences;
+using ComponentVault.Core.Services.Storage;
 using ComponentVault.Core.Services.Theming;
 using ComponentVault.Tests.Fakes;
 
@@ -117,15 +118,15 @@ public class ThemeServiceTests
     {
         using var temp = new TempDirectory();
 
-        await using (var store = new SqlitePreferenceStore(temp))
+        await using (var database = new AppDatabase(temp))
         {
-            await new ThemeService(store, new FakeThemeApplier()).SetThemeAsync(AppThemePreference.Dark);
+            await new ThemeService(new SqlitePreferenceStore(database), new FakeThemeApplier()).SetThemeAsync(AppThemePreference.Dark);
         }
 
-        await using (var reopened = new SqlitePreferenceStore(temp))
+        await using (var reopened = new AppDatabase(temp))
         {
             var applier = new FakeThemeApplier();
-            var service = new ThemeService(reopened, applier);
+            var service = new ThemeService(new SqlitePreferenceStore(reopened), applier);
             await service.InitializeAsync();
 
             Assert.Equal(AppThemePreference.Dark, service.Current);
