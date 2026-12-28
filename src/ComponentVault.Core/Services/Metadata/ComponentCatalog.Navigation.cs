@@ -286,6 +286,123 @@ internal static partial class ComponentCatalog
         },
         new()
         {
+            Id = "sidemenu",
+            Name = "Menu lateral",
+            Icon = "Navigation24",
+            Category = ComponentCategory.Navigation,
+            Summary = "Menu que abre pela lateral: gaveta, faixa de ícones ou painel fixo.",
+            Tags = ["menu lateral", "gaveta", "drawer", "navigation drawer", "flyout", "hambúrguer", "sidebar", "navigation rail", "filtros"],
+            AddedOn = new DateOnly(2026, 12, 28),
+            Docs = new ComponentDocs
+            {
+                Overview = "O MAUI traz o menu como uma página inteira (FlyoutPage) ou no Shell. Dentro de uma tela, ou para o menu seguir o dedo e mudar de forma com a largura, ele é feito à mão ou com o SfNavigationDrawer.",
+                Properties =
+                [
+                    new("Flyout / Detail (FlyoutPage)", "A página do menu, que precisa de Title, e a do conteúdo."),
+                    new("FlyoutLayoutBehavior", "Por cima (Popover) ou lado a lado (Split). No celular vale sempre por cima."),
+                    new("CollapseStyle", "Só no Windows: Partial deixa uma faixa quando o menu fecha."),
+                    new("Look (SideMenu)", "Por cima, com a borda líquida ou com o conteúdo que encolhe."),
+                    new("Shape (SideMenu)", "Gaveta, faixa ou fixo. Nulo: a largura decide."),
+                    new("Edge (SideMenu)", "De quão longe da borda o arrasto pode começar."),
+                    new("Position / Transition (DrawerSettings)", "Qualquer uma das quatro bordas; por cima, empurrando ou revelando."),
+                    new("DrawerOpening / DrawerClosing", "Avisam antes, e e.Cancel impede."),
+                ],
+                UseCases =
+                [
+                    "App com mais de cinco destinos, ou com destinos dentro de grupos.",
+                    "Troca de conta, ajustes e o que se usa de vez em quando.",
+                    "Filtros e detalhes, do lado direito, sem sair da lista.",
+                ],
+                Limitations =
+                [
+                    "Menu escondido é menos usado: com até cinco destinos no celular, prefira a barra inferior.",
+                    "No Android, arrastar rente à borda da tela é o gesto de voltar. Deixe o arrasto começar mais para dentro ou reserve um trecho da borda.",
+                    "O FlyoutPage não cabe num card, e fechar o menu no modo lado a lado lança uma exceção.",
+                    "O menu do Shell (FlyoutBehavior) fica de fora: ele só existe na raiz do app, que aqui já usa a barra própria.",
+                    "Em mais de dois níveis de grupo, a pessoa se perde: use busca ou outra tela.",
+                ],
+            },
+            Variants =
+            [
+                Base("sidemenu.base", "FlyoutPage: uma página para o menu e outra para o conteúdo, com as opções à vista.",
+                    "A gaveta, o arrasto e o botão das três linhas já vêm prontos do sistema.",
+                    "O botão só aparece quando o Detail é uma NavigationPage.",
+                    "Escolher um item não fecha o menu: isso é com você.",
+                    "No Android com navegação por gestos, arrastar pela borda volta a tela em vez de abrir o menu.",
+                    "As cores são as do sistema e não acompanham o tema do app.") with
+                {
+                    Snippets = [Xaml("Uso", "sidemenu.base"), CSharp("Página (FlyoutPages.cs)", "sidemenu.base.page")],
+                },
+                new()
+                {
+                    Id = "sidemenu.styled",
+                    Title = "Estilizado",
+                    Tier = VariantTier.Styled,
+                    Origin = ComponentOrigin.Native,
+                    Summary = "O mesmo FlyoutPage com as cores do app, perfil no alto e o lugar atual marcado.",
+                    Highlights =
+                    [
+                        "O arrasto e as três linhas que viram seta continuam sendo os do Android.",
+                        "Reserva parte da borda da tela, para o arrasto não virar o gesto de voltar.",
+                        "Janela larga: o menu fica fixo ao lado (Split), sem recriar a página.",
+                        "No Windows, fechado, ele vira uma faixa de ícones que diz o nome ao passar o mouse.",
+                        "Trocar de pasta reaproveita a tela: ela não pisca atrás do menu que fecha.",
+                    ],
+                    Snippets = [Xaml("Uso", "sidemenu.styled"), CSharp("Página (StyledFlyoutPage.cs)", "sidemenu.styled.page"), CSharp("Lista (MenuList.cs)", "control.menulist")],
+                },
+                new()
+                {
+                    Id = "sidemenu.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "Menu que segue o dedo, com borda líquida, conteúdo que encolhe, três formas pela largura e filtros à direita.",
+                    Highlights =
+                    [
+                        "Painel, fundo, itens e ícone saem do mesmo número: param no meio se o dedo parar.",
+                        "Ao soltar, um gesto rápido decide pela direção; um lento, pela posição.",
+                        "Gaveta, faixa de ícones ou fixo, conforme a largura, com o mesmo conteúdo.",
+                        "Grupos que abrem no lugar, busca sem acento e a marca que desliza até o item.",
+                        "Fechado, o grupo soma os números dos subitens e mostra que você está dentro dele.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Uso", "sidemenu.custom"),
+                        CSharp("Ligação (Previews.cs)", "sidemenu.custom.code"),
+                        CSharp("Controle (SideMenu.cs)", "control.sidemenu"),
+                        CSharp("Contas do gesto (DrawerMath.cs)", "control.drawermath"),
+                        CSharp("Forma pela largura (MenuPlans.cs)", "control.menuplans"),
+                        CSharp("Área que arrasta (DragSurface.cs)", "control.dragsurface"),
+                        CSharp("Área que arrasta no Android", "control.dragsurface.android"),
+                        CSharp("Árvore e busca (MenuTree.cs)", "control.menutree"),
+                        CSharp("Lista (MenuList.cs)", "control.menulist"),
+                        CSharp("Conteúdo do menu (MenuDemos.cs)", "sidemenu.project"),
+                        CSharp("Ícone (MenuGlyph.cs)", "control.menuglyph"),
+                        CSharp("Tela cheia (SideMenuPage.cs)", "control.sidemenupage"),
+                    ],
+                },
+                new()
+                {
+                    Id = "sidemenu.syncfusion",
+                    Title = "Syncfusion Toolkit",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.Syncfusion,
+                    PackageId = "Syncfusion.Maui.Toolkit",
+                    Summary = "SfNavigationDrawer: quatro bordas, três transições, segunda gaveta e eventos que podem ser cancelados.",
+                    Highlights =
+                    [
+                        "É uma View: cabe num card, numa aba ou na tela toda.",
+                        "Cabeçalho, conteúdo e rodapé separados: só o meio cede quando falta altura.",
+                        "Uma segunda gaveta, com ajustes próprios, no lado oposto.",
+                        "DrawerClosing com Cancel segura o menu aberto até a escolha.",
+                        "Não informa o quanto abriu: o ícone não tem como acompanhar o dedo.",
+                    ],
+                    Snippets = [Xaml("Uso", "sidemenu.syncfusion"), CSharp("Eventos e ajustes (Previews.cs)", "sidemenu.syncfusion.code")],
+                },
+            ],
+        },
+        new()
+        {
             Id = "pagination",
             Name = "Paginação",
             Icon = "DocumentPageNumber24",

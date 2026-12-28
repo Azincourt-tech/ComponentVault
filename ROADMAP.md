@@ -34,6 +34,7 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 - [ ] câmera na versão Release, que só foi compilada
 - [ ] leitor de código: ler um código de verdade com a webcam (os quadros chegam, mas nenhum código foi posto na frente dela)
 - [ ] fala para texto: tocar no microfone e falar (o reconhecedor em português está instalado, mas nenhuma fala passou por ele)
+- [ ] menu lateral: arrastar com o mouse, escolher itens, fixar e soltar o menu em tela cheia (só as telas e os menus já abertos foram conferidos)
 - [ ] **Tela da câmera que não apareceu** por cima da página numa rodada com a webcam (23/12/2026). Não se repetiu, e a causa não foi encontrada.
 
 ### Visual
@@ -48,7 +49,6 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 
 As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
-- [ ] **Menu lateral** (navigation drawer): o Syncfusion Toolkit tem o `SfNavigationDrawer`.
 - [ ] **Animação Lottie / vetorial**: o SkiaSharp.Extended parou no .NET 9; reavaliar quando sair versão para .NET 10.
 
 ### Mídia e documentos

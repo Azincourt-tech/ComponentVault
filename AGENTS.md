@@ -313,6 +313,24 @@ tests/ComponentVault.Tests xUnit v3.
   - "Só no aparelho" pede para baixar o idioma (uns 45 MB) na primeira vez; quem pergunta é o Android.
 - **Fora do catálogo:** o app não precisa do `Messenger` do MVVM Toolkit; nas telas do próprio app entra só o que resolve algo.
 
+### Encontradas no menu lateral (28/12/2026)
+
+- **Quem faz o quê:** o `SideMenu` tira tudo o que se mexe (painel, escurecido, itens, ícone) de um só número, `open`, de 0 a 1. O arrasto e a animação chamam o mesmo `Place`, e quem quer acompanhar assina `Moved`. O `MenuPlan` decide a forma (gaveta, faixa ou fixo), e o `MenuTree`, o que aparece na lista.
+- **`DrawerMath`, `LiquidEdge`, `VelocityMeter`, `MenuPlan` e `MenuTree` não usam MAUI** e entram nos testes por `Compile Include` com link.
+- **Arrastar em cima de botões e itens:** herde de `DragSurface`. No Android ela vê o toque antes dos filhos (handler próprio, registrado no `UseVaultDesignSystem`), toma o gesto quando o dedo anda para o lado e deixa passar o toque e a rolagem.
+- **`InputTransparent` antes de `Opacity`:** no Android, mudar `InputTransparent` troca a view por baixo e perde a opacidade posta antes no mesmo passo. Com animação o quadro seguinte corrige; com "remover animações", o escurecido ficava preto sólido. Valeu também para o `SnapSheet`.
+- **Borda da tela no Android:** na navegação por gestos, arrastar dali é "voltar", e a gaveta do `FlyoutPage` não abre. O app pode reservar até 200 de altura por borda com `SetSystemGestureExclusionRects`, depois do layout da view nativa (veja `StyledFlyoutPage.KeepEdge`). O `SideMenu` em tela cheia aceita o arrasto a partir de qualquer ponto da metade esquerda.
+- **`FlyoutPage`:**
+  - É uma página inteira: abre com `Modal.PushAsync` e funciona por cima do Shell. O voltar fecha primeiro o menu.
+  - No celular, `Split` nunca vale. Lado a lado, pôr `IsPresented` em falso lança uma exceção: confira `ShouldShowSplitMode`.
+  - No Android, `BarBackgroundColor` não pinta atrás da hora: ali fica o `AppBarLayout`, na cor primária do tema (veja `PaintTop`).
+- **Ícones da barra de status numa página modal** nascem brancos, porque a modal tem janela própria. Chame `Immersive.MatchBars()` no `OnAppearing` de toda modal que deixa as barras à vista.
+- **De ponta a ponta:** `Grid` desvia das barras do sistema por padrão. Para o fundo ir até a borda, ponha `SafeAreaEdges` em `None` em cada `Grid` do caminho; o de dentro, com o conteúdo, é que desvia.
+- **`SfNavigationDrawer`:** não converta um índice em `Transition`: a ordem do enum não é "por cima, empurra, revela". Use os nomes.
+- **Rolagem dentro de um menu num card:** use `MenuScroll`. Ela só segura a rolagem da página quando a lista não cabe e o menu está à vista.
+- **`ClipBounds` some a cada layout no Android:** o `LayoutViewGroup` do MAUI o zera sempre que é medido de novo, mesmo sem mudar de tamanho (sair do Apresentar, por exemplo). Quem recorta um `Grid` ou uma pilha na view nativa refaz o recorte depois do layout: `EdgeClip.AfterLayout`.
+- **"Isn't responding" no Debug ao abrir o Lado a lado:** a primeira montagem trava a tela por 2,5 a 4,3 s (medido no emulador), e tocar nesse meio-tempo pode passar do limite de 5 s do Android. Num roteiro de testes, espere uns 7 s antes do próximo toque.
+
 ### Gerais
 
 

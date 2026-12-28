@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:menus="clr-namespace:ComponentVault.Lib.Showcase.SideMenus"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             x:Class="ComponentVault.Lib.Showcase.SideMenus.SideMenuCustomPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:sidemenu.custom -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="A borda estica onde você puxa" />
+            <Border StrokeThickness="1" StrokeShape="RoundRectangle 24" Stroke="{DynamicResource HairlineStrong}" HeightRequest="440">
+                <menus:SideMenu x:Name="Liquid" Look="Liquid" PanelWidth="264" Moved="OnLiquidMoved" />
+            </Border>
+            <Label Style="{StaticResource BodySmall}" Text="Arraste da esquerda para a direita, devagar, em alturas diferentes. Toque fora para fechar." />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="O conteúdo dá lugar ao menu" />
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 24" HeightRequest="440">
+                <menus:SideMenu x:Name="Shrink" Look="Shrink" PanelWidth="210" Moved="OnShrinkMoved">
+                    <menus:SideMenu.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#9D0208" Offset="0" />
+                            <GradientStop Color="#370617" Offset="0.7" />
+                            <GradientStop Color="#03071E" Offset="1" />
+                        </LinearGradientBrush>
+                    </menus:SideMenu.Background>
+                </menus:SideMenu>
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Um menu, três formas" />
+            <segmented:SegmentedControl x:Name="ShapePicker" SelectedIndex="1" SelectionChanged="OnShapePicked" />
+            <Border StrokeThickness="1" StrokeShape="RoundRectangle 24" Stroke="{DynamicResource HairlineStrong}" HeightRequest="480" SizeChanged="OnShapesFrameSized">
+                <menus:SideMenu x:Name="Shapes" Shape="Rail" PanelWidth="248" Moved="OnShapesMoved" />
+            </Border>
+            <Label x:Name="ShapeNote" Style="{StaticResource BodySmall}" />
+            <Button Style="{StaticResource PrimaryButton}" Text="Abrir em tela cheia" Clicked="OnFullScreenClicked" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Filtros do outro lado" />
+            <Border StrokeThickness="1" StrokeShape="RoundRectangle 24" Stroke="{DynamicResource HairlineStrong}" HeightRequest="400">
+                <menus:SideMenu x:Name="Filters" Side="Right" PanelWidth="270">
+                    <Grid RowDefinitions="Auto,*" BackgroundColor="{DynamicResource Ground}" Padding="20,14" RowSpacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label x:Name="TrailCount" Style="{StaticResource CardTitle}" VerticalOptions="Center" />
+                            <Button x:Name="FilterButton" Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Filtros" Clicked="OnFiltersClicked" />
+                        </Grid>
+                        <VerticalStackLayout x:Name="Trails" Grid.Row="1" Spacing="0" />
+                    </Grid>
+                    <menus:SideMenu.Menu>
+                        <Grid RowDefinitions="Auto,*,Auto" Padding="20,18">
+                            <Label Style="{StaticResource CardTitle}" Text="Filtros" />
+                            <VerticalStackLayout Grid.Row="1" Spacing="6" Padding="0,14">
+                                <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="52">
+                                    <Label Style="{StaticResource Body}" LineHeight="1" Text="Até 5 km" VerticalOptions="Center" />
+                                    <Switch x:Name="ShortOnly" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnFilterToggled" VerticalOptions="Center" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="52">
+                                    <Label Style="{StaticResource Body}" LineHeight="1" Text="Com cachoeira" VerticalOptions="Center" />
+                                    <Switch x:Name="WaterOnly" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnFilterToggled" VerticalOptions="Center" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="52">
+                                    <Label Style="{StaticResource Body}" LineHeight="1" Text="Aceita cães" VerticalOptions="Center" />
+                                    <Switch x:Name="DogsOnly" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnFilterToggled" VerticalOptions="Center" />
+                                </Grid>
+                            </VerticalStackLayout>
+                            <Button x:Name="ShowTrails" Grid.Row="2" Style="{StaticResource PrimaryButton}" Clicked="OnShowTrailsClicked" />
+                        </Grid>
+                    </menus:SideMenu.Menu>
+                </menus:SideMenu>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:sidemenu.custom -->
+
+    </VerticalStackLayout>
+
+</ContentView>

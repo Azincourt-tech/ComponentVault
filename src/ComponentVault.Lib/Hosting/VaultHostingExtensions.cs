@@ -64,6 +64,10 @@ public static class VaultHostingExtensions
 
         RemoveNativeChrome();
         FillCameraFrame();
+#if ANDROID
+        // A área que arrasta (menu lateral) precisa ver o toque antes dos filhos.
+        builder.ConfigureMauiHandlers(handlers => handlers.AddHandler<Showcase.SideMenus.DragSurface, Showcase.SideMenus.DragSurfaceHandler>());
+#endif
         return builder;
     }
 

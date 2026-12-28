@@ -42,6 +42,26 @@ public static class Immersive
 #endif
     }
 
+    /// <summary>
+    /// Hora, bateria e barra de gestos na cor que contrasta com a paleta, numa página modal que as deixa à vista. O
+    /// app já faz isso na janela da atividade, mas a modal tem a própria, e nela os ícones nasciam brancos também no Claro.
+    /// </summary>
+    public static void MatchBars() => MatchBars(attempts: 10);
+
+    private static void MatchBars(int attempts)
+    {
+#if ANDROID
+        if (Platform.CurrentActivity is not { } activity) return;
+        if (DialogWindow(activity) is not { } window)
+        {
+            if (attempts > 0) activity.Window?.DecorView.PostDelayed(() => MatchBars(attempts - 1), 50);
+            return;
+        }
+        if (AndroidX.Core.View.WindowCompat.GetInsetsController(window, window.DecorView) is not { } bars) return;
+        bars.AppearanceLightStatusBars = bars.AppearanceLightNavigationBars = VaultThemeManager.Current == VaultPalette.Light;
+#endif
+    }
+
 #if ANDROID
     // A janela do último diálogo aberto (a página modal).
     private static Android.Views.Window? DialogWindow(Android.App.Activity activity) =>

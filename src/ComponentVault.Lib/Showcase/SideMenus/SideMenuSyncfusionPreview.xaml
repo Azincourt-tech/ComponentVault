@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:drawer="clr-namespace:Syncfusion.Maui.Toolkit.NavigationDrawer;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:menus="clr-namespace:ComponentVault.Lib.Showcase.SideMenus"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             x:Class="ComponentVault.Lib.Showcase.SideMenus.SideMenuSyncfusionPreview">
+
+    <VerticalStackLayout Spacing="20">
+
+        <Border StrokeThickness="1" StrokeShape="RoundRectangle 24" Stroke="{DynamicResource HairlineStrong}" HeightRequest="460">
+            <!-- snippet:sidemenu.syncfusion -->
+            <!-- O fundo padrão das gavetas é claro nos dois temas: daqui ele vem da paleta. -->
+            <drawer:SfNavigationDrawer x:Name="Drawer" DrawerToggled="OnToggled" DrawerClosing="OnClosing">
+                <drawer:SfNavigationDrawer.DrawerSettings>
+                    <drawer:DrawerSettings x:Name="Main" DrawerWidth="272" DrawerHeight="404" DrawerHeaderHeight="84" DrawerFooterHeight="76"
+                                           ContentBackground="{DynamicResource SurfaceOpaque}" Duration="280" AnimationEasing="{x:Static Easing.CubicOut}" TouchThreshold="72">
+                        <drawer:DrawerSettings.DrawerHeaderView>
+                            <menus:MenuProfile />
+                        </drawer:DrawerSettings.DrawerHeaderView>
+                        <drawer:DrawerSettings.DrawerContentView>
+                            <menus:MenuScroll>
+                                <menus:MenuList x:Name="Folders" Chosen="OnChosen" />
+                            </menus:MenuScroll>
+                        </drawer:DrawerSettings.DrawerContentView>
+                        <drawer:DrawerSettings.DrawerFooterView>
+                            <Button Style="{StaticResource SecondaryButton}" Text="Sair da conta" Margin="16,8,16,16" Clicked="OnLeaveClicked" />
+                        </drawer:DrawerSettings.DrawerFooterView>
+                    </drawer:DrawerSettings>
+                </drawer:SfNavigationDrawer.DrawerSettings>
+
+                <!-- A segunda gaveta tem os próprios ajustes. -->
+                <drawer:SfNavigationDrawer.SecondaryDrawerSettings>
+                    <drawer:DrawerSettings x:Name="Second" Position="Right" DrawerWidth="230" DrawerHeaderHeight="0" DrawerFooterHeight="0"
+                                           ContentBackground="{DynamicResource SurfaceOpaque}" Duration="280" AnimationEasing="{x:Static Easing.CubicOut}" TouchThreshold="72">
+                        <drawer:DrawerSettings.DrawerContentView>
+                            <VerticalStackLayout Padding="20" Spacing="8">
+                                <Label Style="{StaticResource CardTitle}" Text="Detalhes" />
+                                <Label x:Name="Details" Style="{StaticResource Body}" />
+                            </VerticalStackLayout>
+                        </drawer:DrawerSettings.DrawerContentView>
+                    </drawer:DrawerSettings>
+                </drawer:SfNavigationDrawer.SecondaryDrawerSettings>
+            </drawer:SfNavigationDrawer>
+            <!-- /snippet:sidemenu.syncfusion -->
+        </Border>
+
+        <Label x:Name="Status" Style="{StaticResource BodySmall}" Text="Arraste pela borda ou use os botões." />
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Button Style="{StaticResource PrimaryButton}" Text="Menu" Clicked="OnMenuClicked" />
+            <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Text="Detalhes" Clicked="OnDetailsClicked" />
+        </Grid>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="De que lado (Position)" />
+            <segmented:SegmentedControl x:Name="Sides" SelectionChanged="OnSideChanged" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Como entra (Transition)" />
+            <segmented:SegmentedControl x:Name="Transitions" SelectionChanged="OnTransitionChanged" />
+        </VerticalStackLayout>
+
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Label Style="{StaticResource Body}" LineHeight="1.2" Text="Abrir arrastando (EnableSwipeGesture)" VerticalOptions="Center" />
+            <Switch Grid.Column="1" IsToggled="True" Style="{StaticResource VaultSwitch}" Toggled="OnSwipeToggled" VerticalOptions="Center" />
+        </Grid>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Label Style="{StaticResource Body}" LineHeight="1.2" Text="Só fechar depois de escolher (DrawerClosing)" VerticalOptions="Center" />
+            <Switch x:Name="MustChoose" Grid.Column="1" Style="{StaticResource VaultSwitch}" VerticalOptions="Center" />
+        </Grid>
+
+    </VerticalStackLayout>
+
+</ContentView>
