@@ -1,6 +1,7 @@
 using ComponentVault.App.Controls;
 using ComponentVault.Core.Models;
 using ComponentVault.Core.Services.Theming;
+using ComponentVault.Lib.Controls;
 using ComponentVault.Lib.Theming;
 using Microsoft.Extensions.Logging;
 
@@ -52,6 +53,7 @@ public partial class App : Application
         TitleBarOverlay.Attach(window);
 #endif
         TitleBarOverlay.SetVisible(OperatingSystem.IsWindows());
+        AmbientPointer.Attach(window); // a luz do fundo segue o mouse; no Android, quem avisa é a MainActivity
 
         // Layout responsivo: as faixas de largura (Adaptive) acompanham o tamanho da janela.
         window.SizeChanged += (_, _) => Adaptive.Current.Update(window.Width);

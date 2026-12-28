@@ -25,6 +25,7 @@ O que ainda falta no ComponentVault, em ordem de prioridade. Só entram itens pe
 As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja Bugs conhecidos). Falta clicar e conferir:
 
 - [ ] a aba Lado a lado, o copiar código, a busca e os filtros
+- [ ] a barra que se recolhe com a roda do mouse (janela estreita) e a luz do fundo seguindo o mouse
 - [ ] arrastar a janela pela barra de título
 - [ ] arrasto com o mouse nos controles Custom (`PanGestureRecognizer`) e nas folhas inferiores
 - [ ] abrir e fechar o Expander, o FAB (toque e rolagem) e os Chips
@@ -52,12 +53,7 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
 - [ ] **Animação Lottie / vetorial**: o SkiaSharp.Extended parou no .NET 9; reavaliar quando sair versão para .NET 10.
 
-## 4. Design e movimento (direção "ousada")
-
-- [ ] **Microinterações:** falta o realce do botão copiar.
-- [ ] **Fundo ambiente que reage**: as manchas puxam levemente para o ponteiro ou o toque, ou mudam de tom conforme a categoria.
-
-## 5. Produto (PRD)
+## 4. Produto (PRD)
 
 - [ ] **Favoritos e histórico** dos componentes vistos (SQLite já está no projeto).
 - [ ] **Exportar snippet** como arquivo ou compartilhar (`Share`).
@@ -65,16 +61,16 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 - [ ] **Busca por propriedade** (ex.: "CornerRadius") usando os Docs.
 - [ ] **Tela "Sobre"** com as libs usadas e as licenças.
 
-## 6. Qualidade e entrega
+## 5. Qualidade e entrega
 
-- [ ] **Acessibilidade**: `SemanticProperties` nos controles Custom, contraste do Vidro (texto sobre manchas claras) e ordem de foco.
+- [ ] **Acessibilidade**: `SemanticProperties` nos controles Custom, contraste do Vidro (medido em 28/12/2026: com a luz por trás, a legenda dos cards cai para 1,3 a 1,9:1 no pior ponto, e o mínimo do AA é 4,5:1) e ordem de foco.
 - [ ] **Testes de UI** (Appium) para os fluxos principais, quando o bug de UIA do Windows for corrigido.
 - [ ] **CI**: o workflow atual compila e testa. Adicionar os artefatos Windows e Android (APK) e o build com `TreatWarningsAsErrors`.
 - [ ] **Desempenho**: medir a abertura do catálogo em aparelho Android modesto.
 - [ ] **PR da `develop` para a `main`**: os commits já estão na `develop` (identidade pessoal, mensagens em pt-BR); a `main` só tem o commit inicial, então o README novo ainda não aparece na página do repositório.
 - [ ] **Capturas no README** quando os componentes estiverem completos: Home nos 3 temas, Detalhe com Lado a lado, Catálogo no Vidro e o celular (390 px). Guardar em `docs/images` e atualizar os selos de contagem (componentes e variantes).
 
-## 7. Publicação na Play Store (mais para o final)
+## 6. Publicação na Play Store (mais para o final)
 
 Pedido do dono em 23/12/2026. **O prazo depende do tipo de conta:** conta pessoal criada depois de 13/11/2023 precisa de um teste fechado com 12 pessoas por 14 dias seguidos antes de liberar a produção. Vale criar a conta e chamar os testadores antes de o resto ficar pronto.
 
@@ -85,10 +81,10 @@ Pedido do dono em 23/12/2026. **O prazo depende do tipo de conta:** conta pessoa
 - [ ] **Permissões:** revisar câmera, microfone e armazenamento no manifesto, e tirar o que não for usado.
 - [ ] **Política de privacidade** numa página pública, e o formulário de segurança dos dados.
 - [ ] **Página da loja:** nome, descrições, ícone de 512 px, imagem de destaque e capturas do celular.
-- [ ] **Licenças e marcas:** créditos das bibliotecas e do Big Buck Bunny dentro do app (tela "Sobre", na seção 5).
+- [ ] **Licenças e marcas:** créditos das bibliotecas e do Big Buck Bunny dentro do app (tela "Sobre", na seção 4).
 - [ ] **Teste interno, teste fechado e produção**, nesta ordem.
 
-## 8. iOS (mais para o final)
+## 7. iOS (mais para o final)
 
 Teste de 23/12/2026, numa cópia fora do repositório: a Lib e o App compilam para `net10.0-ios` no Windows, sem erro nem aviso, só com o `AppDelegate` e o `Info.plist` a mais. Isso prova que o C# e as bibliotecas servem, não que o app abre: para rodar, assinar e publicar é preciso um Mac com Xcode (ou um serviço que alugue um).
 

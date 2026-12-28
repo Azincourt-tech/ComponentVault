@@ -359,6 +359,16 @@ tests/ComponentVault.Tests xUnit v3.
 - **Conferir um PDF fora do app:** o `Windows.Data.Pdf` desenha a página pelo PowerShell 5.1, sem instalar nada.
 - **No Windows, o `PdfDocument` do sistema segura o arquivo aberto até ser recolhido,** mesmo depois do `Dispose` do `PdfPages`. Nunca grave por cima de um PDF que o app abriu: o `PdfExport` põe cada cópia na própria pasta. O erro ("seção mapeada pelo usuário") só aparece na segunda vez.
 
+### Encontradas no fundo que reage e no botão copiar (28/12/2026)
+
+- **Quem faz o quê:** a janela avisa onde está o dedo ou o mouse (`AmbientPointer`: a `MainActivity` no Android, `Attach` no Windows); o `AmbientPull` calcula quanto cada mancha pende, e o `AmbientTones`, que cor ela tem em cada categoria (os dois em C# puro, nos testes por `Compile Include` com link); o `AmbientBackground` lê tudo no quadro que já ia desenhar, sem evento e sem quadro a mais.
+- **Mouse e toque da janela inteira, no Windows:** use o `InputPointerSource` da `ContentIsland`. O `PointerMoved` do elemento raiz só chega quando há algo desenhado sob o ponteiro: nas áreas vazias, nada. Quando o Windows toma o dedo para rolar, não vem `PointerReleased`: trate também `PointerCaptureLost` e `PointerRoutedAway`.
+- **Cores por categoria:** `Tone` no `AmbientBackground`. São sempre os três pincéis da paleta, trocados de mancha. Não crie cor nova para uma categoria: o contraste do texto foi pensado para essas.
+- **Até onde a luz vai:** com 26% do lado menor, as manchas se juntavam embaixo do dedo e clareavam o fundo atrás do texto. Ficou em 17%.
+- **Botão que responde no lugar:** `controls:CopyButton` com `IsCopied` ligado ao modelo. São duas faces sobrepostas: trocar o texto do botão mudaria a largura e empurraria o que está ao lado. O clarão no trecho é o `controls:Flash.When`.
+- **Aviso no pé da página, no celular:** precisa de margem para passar da barra de baixo (uns 104 px). O de cópia ficava atrás dela, e ninguém via.
+- **Toque simulado no Windows sem mexer no mouse:** `InjectTouchInput`, montado inteiro em C# (o PowerShell não altera campo de estrutura aninhada). O `UP` precisa sair do mesmo ponto do último movimento, senão falha com erro 87 e o dedo fica preso na tela. Confira antes se o ponto é mesmo da janela do app (`WindowFromPoint`).
+
 ### Encontradas na barra que se recolhe (28/12/2026)
 
 - **Quem faz o quê:** o `DockFold` decide (C# puro, nos testes por `Compile Include` com link); o `NavDock.Folding.cs` desenha, tudo a partir de um número só, `_folded`, de 0 a 1; o `ScrollRoom` lê da rolagem nativa quanto há de página para cima e para baixo.

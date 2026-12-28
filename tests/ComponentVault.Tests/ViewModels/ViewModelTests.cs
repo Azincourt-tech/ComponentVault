@@ -310,6 +310,42 @@ public class ComponentDetailViewModelTests
     }
 
     [Fact]
+    public async Task So_o_trecho_copiado_por_ultimo_diz_que_foi_copiado()
+    {
+        Open("button");
+        var (a, b) = (_vm.SnippetModels[0], new CodeSnippetModel("Outro", CodeLanguage.CSharp, "var x = 1;", _ => []));
+
+        var first = _vm.CopySnippetCommand.ExecuteAsync(a);
+        Assert.True(a.IsCopied);
+
+        var second = _vm.CopySnippetCommand.ExecuteAsync(b);
+        await first;
+        Assert.False(a.IsCopied);
+        Assert.True(b.IsCopied);
+
+        _time.Advance(ComponentDetailViewModel.CopyFeedbackDuration);
+        await second;
+        Assert.False(b.IsCopied);
+    }
+
+    [Fact]
+    public async Task Copiar_o_mesmo_trecho_de_novo_repete_a_resposta_do_botao()
+    {
+        Open("button");
+        var snippet = _vm.SnippetModels[0];
+        var changes = new List<bool>();
+        snippet.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(CodeSnippetModel.IsCopied)) changes.Add(snippet.IsCopied); };
+
+        var first = _vm.CopySnippetCommand.ExecuteAsync(snippet);
+        var second = _vm.CopySnippetCommand.ExecuteAsync(snippet);
+        await first;
+        _time.Advance(ComponentDetailViewModel.CopyFeedbackDuration);
+        await second;
+
+        Assert.Equal([true, false, true, false], changes);
+    }
+
+    [Fact]
     public async Task Snippet_ausente_nao_vai_para_a_area_de_transferencia()
     {
         Open("button", "button.styled");

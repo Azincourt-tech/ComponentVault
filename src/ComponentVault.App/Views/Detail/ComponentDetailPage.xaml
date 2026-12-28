@@ -29,8 +29,8 @@
     </Shell.BackButtonBehavior>
 
     <Grid RowDefinitions="Auto,*,Auto" Padding="{DynamicResource TitleBarInset}">
-        <!-- Luz ambiente (tema Vidro) atrás de tudo -->
-        <lib:AmbientBackground Grid.RowSpan="3" Margin="{DynamicResource TitleBarBleed}" />
+        <!-- Luz ambiente atrás de tudo; cada categoria tem a sua composição de cores -->
+        <lib:AmbientBackground Tone="{Binding Component.Category, Converter={toolkit:EnumToIntConverter}, FallbackValue=-1}" Grid.RowSpan="3" Margin="{DynamicResource TitleBarBleed}" />
         <controls:DockScrim x:Name="DockFade" Grid.Row="2" ZIndex="1" IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
 
         <!-- Voltar, seções e tema; some no modo apresentação -->
@@ -361,17 +361,21 @@
                                     <Border Grid.Column="1" Style="{StaticResource Tag}" VerticalOptions="Center">
                                         <Label Style="{StaticResource TagText}" Text="{Binding LanguageText}" />
                                     </Border>
-                                    <Button Grid.Column="2" Text="Copiar" Style="{StaticResource SecondaryButtonSmall}"
-                                            IsEnabled="{Binding IsMissing, Converter={toolkit:InvertedBoolConverter}}"
-                                            Command="{Binding CopySnippetCommand, Source={RelativeSource AncestorType={x:Type vm:ComponentDetailViewModel}}, x:DataType=vm:ComponentDetailViewModel}"
-                                            CommandParameter="{Binding .}"
-                                            SemanticProperties.Description="{Binding Title, StringFormat='Copiar {0}'}" />
+                                    <controls:CopyButton Grid.Column="2" IsCopied="{Binding IsCopied}"
+                                                         IsEnabled="{Binding IsMissing, Converter={toolkit:InvertedBoolConverter}}"
+                                                         Command="{Binding CopySnippetCommand, Source={RelativeSource AncestorType={x:Type vm:ComponentDetailViewModel}}, x:DataType=vm:ComponentDetailViewModel}"
+                                                         CommandParameter="{Binding .}"
+                                                         Description="{Binding Title, StringFormat='Copiar {0}'}" />
                                 </Grid>
                                 <BoxView Style="{StaticResource Divider}" />
-                                <ScrollView Orientation="Horizontal" BackgroundColor="{DynamicResource SurfaceAlt}">
-                                    <controls:CodeView Style="{StaticResource CodeText}" Padding="18,16"
-                                                       Tokens="{Binding VisibleTokens}" FallbackText="{Binding Code}" />
-                                </ScrollView>
+                                <Grid>
+                                    <ScrollView Orientation="Horizontal" BackgroundColor="{DynamicResource SurfaceAlt}">
+                                        <controls:CodeView Style="{StaticResource CodeText}" Padding="18,16"
+                                                           Tokens="{Binding VisibleTokens}" FallbackText="{Binding Code}" />
+                                    </ScrollView>
+                                    <!-- Ao copiar, um clarão passa pelo trecho que foi. -->
+                                    <BoxView Color="{DynamicResource AccentTint}" Opacity="0" InputTransparent="True" controls:Flash.When="{Binding IsCopied}" />
+                                </Grid>
                                 <Button Text="{Binding ExpandText}" Style="{StaticResource SecondaryButtonSmall}"
                                         Margin="12,10" HorizontalOptions="Start"
                                         IsVisible="{Binding IsLong}" Command="{Binding ToggleExpandedCommand}"
@@ -383,8 +387,8 @@
             </controls:ProgressiveStack>
         </ScrollView>
 
-        <!-- Aviso de cópia: pílula em tinta, some sozinho em 2s (ADR-007) -->
-        <Border ZIndex="2" Margin="16,0,16,28" Padding="18,12"
+        <!-- Aviso de cópia: pílula em tinta, some sozinho em 2s (ADR-007). No celular, acima da barra, que o escondia. -->
+        <Border ZIndex="2" Margin="{adaptive:OnWidth Compact='16,0,16,104', Default='16,0,16,28'}" Padding="18,12"
                 HorizontalOptions="Center" VerticalOptions="End"
                 StrokeThickness="0" StrokeShape="RoundRectangle 12"
                 BackgroundColor="{DynamicResource Ink}"

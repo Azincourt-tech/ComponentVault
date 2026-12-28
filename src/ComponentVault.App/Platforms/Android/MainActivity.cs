@@ -1,6 +1,8 @@
 using Android.App;
 using Android.Content.PM;
 using Android.OS;
+using Android.Views;
+using ComponentVault.Lib.Controls;
 
 namespace ComponentVault.App;
 
@@ -26,6 +28,22 @@ public partial class MainActivity : MauiAppCompatActivity
                 Controls.SoftKeyboard.Report(
                     AndroidX.Core.View.ViewCompat.GetRootWindowInsets(decor)?.IsVisible(AndroidX.Core.View.WindowInsetsCompat.Type.Ime()) == true);
         }
+    }
+
+    // Todo toque da janela passa por aqui antes de ir para a tela: a luz do fundo pende para o dedo. Só olha, não toma.
+    public override bool DispatchTouchEvent(MotionEvent? ev)
+    {
+        switch (ev?.ActionMasked)
+        {
+            case MotionEventActions.Down or MotionEventActions.Move:
+                var density = Resources?.DisplayMetrics?.Density ?? 1;
+                AmbientPointer.MoveTo(ev.GetX() / density, ev.GetY() / density);
+                break;
+            case MotionEventActions.Up or MotionEventActions.Cancel:
+                AmbientPointer.Leave();
+                break;
+        }
+        return base.DispatchTouchEvent(ev);
     }
 
     protected override void OnResume()

@@ -20,6 +20,7 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
     private readonly IClipboardService _clipboard;
     private readonly TimeProvider _time;
     private CancellationTokenSource? _feedbackCts;
+    private CodeSnippetModel? _copied;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Subtitle), nameof(Docs), nameof(IsLoaded))]
@@ -198,20 +199,26 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
         if (snippet is null || snippet.IsMissing) return;
 
         await _clipboard.SetTextAsync(snippet.Code);
-        await ShowCopyFeedbackAsync($"{snippet.Title} copiado para a área de transferência");
+        await ShowCopyFeedbackAsync(snippet);
     }
 
-    private async Task ShowCopyFeedbackAsync(string message)
+    private async Task ShowCopyFeedbackAsync(CodeSnippetModel snippet)
     {
         // Um novo toque reinicia o tempo em vez de empilhar avisos.
         _feedbackCts?.Cancel();
         var cts = _feedbackCts = new CancellationTokenSource();
-        CopyFeedback = message;
+        CopyFeedback = $"{snippet.Title} copiado para a área de transferência";
+
+        // Só um botão por vez diz "Copiado". Copiar o mesmo de novo desliga e liga: o botão responde outra vez.
+        if (_copied is { } last) last.IsCopied = false;
+        _copied = snippet;
+        snippet.IsCopied = true;
 
         try
         {
             await Task.Delay(CopyFeedbackDuration, _time, cts.Token);
             CopyFeedback = null;
+            snippet.IsCopied = false;
         }
         catch (OperationCanceledException)
         {
@@ -266,6 +273,10 @@ public sealed partial class CodeSnippetModel(string title, CodeLanguage language
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(VisibleTokens), nameof(ExpandText))]
     private bool _isExpanded;
+
+    /// <summary>Acabou de ser copiado: o botão dele diz isso por um instante.</summary>
+    [ObservableProperty]
+    private bool _isCopied;
 
     public string Title { get; } = title;
 

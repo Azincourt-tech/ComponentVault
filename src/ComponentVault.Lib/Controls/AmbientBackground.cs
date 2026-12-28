@@ -12,12 +12,19 @@ namespace ComponentVault.Lib.Controls;
 /// As manchas vêm da paleta (AmbientBlue/Teal/Rose). O Vidro tem o movimento mais amplo; no Claro e
 /// no Escuro ele é mais contido, para não disputar atenção com o conteúdo. As estrelas só aparecem
 /// nos temas escuros.
+/// <para>
+/// Elas pendem de leve para o dedo ou o mouse (AmbientPull), e cada seção pode ter a sua composição de cores (Tone).
+/// </para>
 /// </summary>
 public class AmbientBackground : AbsoluteLayout
 {
     private const string FlowAnimation = "AmbientFlow";
     // Ciclo completo. As frequências de cada mancha são inteiras, então o fim encontra o começo sem salto.
     private const uint CycleMs = 42000;
+
+    public static readonly BindableProperty ToneProperty = BindableProperty.Create(
+        nameof(Tone), typeof(int), typeof(AmbientBackground), -1,
+        propertyChanged: (b, _, _) => ((AmbientBackground)b).OnToneChanged());
 
     private readonly Blob[] _blobs;
     private readonly GraphicsView _stars;
@@ -30,6 +37,7 @@ public class AmbientBackground : AbsoluteLayout
     private static readonly int FrameStep = IsMobile ? 2 : 1;
 
     private double _time;
+    private long _poseAt;
     private bool _pageVisible = true;
     private bool _windowActive = true;
     private Page? _page;
@@ -37,15 +45,18 @@ public class AmbientBackground : AbsoluteLayout
 
     /// <param name="View">A mancha.</param>
     /// <param name="Area">Área da mancha, proporcional à página (x, y, largura, altura).</param>
-    /// <param name="BrushKey">Chave do pincel radial na paleta.</param>
+    /// <param name="Pull">Quanto ela pende para o toque.</param>
     /// <param name="Fx">Voltas no eixo X por ciclo.</param>
     /// <param name="Fy">Voltas no eixo Y por ciclo.</param>
     /// <param name="Phase">Defasagem, para as manchas não andarem juntas.</param>
     /// <param name="Spin">Sentido e velocidade do giro (voltas por ciclo).</param>
-    private sealed record Blob(Grid View, Rect Area, string BrushKey, int Fx, int Fy, double Phase, int Spin)
+    private sealed record Blob(Grid View, Rect Area, AmbientPull Pull, int Fx, int Fy, double Phase, int Spin)
     {
         /// <summary>Quanto esticar na vertical o quadrado da mancha para ela ocupar a área toda.</summary>
         public double Stretch { get; set; } = 1;
+
+        /// <summary>Meio da mancha parada, na página.</summary>
+        public Point Center { get; set; }
     }
 
     public AmbientBackground()
@@ -57,11 +68,11 @@ public class AmbientBackground : AbsoluteLayout
         // Posição e tamanho proporcionais à página: x, y, largura, altura.
         _blobs =
         [
-            new(Spot(), new Rect(-0.2, -0.25, 0.9, 0.8), "AmbientBlue", 1, 2, 0.0, 1),
-            new(Spot(), new Rect(1.2, 0.2, 0.75, 0.7), "AmbientTeal", 2, 1, 2.1, -1),
-            new(Spot(), new Rect(0.3, 1.25, 0.95, 0.75), "AmbientRose", 1, 3, 4.2, 1),
+            new(Spot(), new Rect(-0.2, -0.25, 0.9, 0.8), new(0.18), 1, 2, 0.0, 1),
+            new(Spot(), new Rect(1.2, 0.2, 0.75, 0.7), new(0.22), 2, 1, 2.1, -1),
+            new(Spot(), new Rect(0.3, 1.25, 0.95, 0.75), new(0.18), 1, 3, 4.2, 1),
             // Quarta mancha, menor, que atravessa o meio e mistura as outras.
-            new(Spot(), new Rect(0.55, 0.45, 0.6, 0.55), "AmbientTeal", 3, 2, 1.0, -1),
+            new(Spot(), new Rect(0.55, 0.45, 0.6, 0.55), new(0.4), 3, 2, 1.0, -1),
         ];
 
         // As estrelas ficam por cima da nebulosa. O quadro é maior que a página (diagonal),
@@ -89,6 +100,22 @@ public class AmbientBackground : AbsoluteLayout
         };
     }
 
+    /// <summary>Composição de cores (<see cref="AmbientTones"/>): cada seção com a sua luz. Negativo é a do app.</summary>
+    public int Tone
+    {
+        get => (int)GetValue(ToneProperty);
+        set => SetValue(ToneProperty, value);
+    }
+
+    private void OnToneChanged()
+    {
+        _time = AmbientTones.Start(Tone);
+        if (!IsLoaded) return; // o Loaded pinta
+        Paint();
+        if (this.AbortAnimation(FlowAnimation)) UpdateFlow(); // recomeça do novo ponto
+        else Pose(_time);
+    }
+
     private Grid Spot()
     {
         // Grid aceita pincel no Background; BoxView pinta só a Color e ignora o degradê.
@@ -111,6 +138,7 @@ public class AmbientBackground : AbsoluteLayout
             var centerY = (Height - height) * blob.Area.Y + height / 2;
             SetLayoutBounds((IView)blob.View, new Rect(centerX - side / 2, centerY - side / 2, side, side));
             blob.Stretch = height / side;
+            blob.Center = new Point(centerX, centerY);
         }
         Pose(_time);
     }
@@ -132,9 +160,9 @@ public class AmbientBackground : AbsoluteLayout
         _stars.IsVisible = _field.Brightness > 0;
         _stars.Invalidate();
 
-        foreach (var blob in _blobs)
+        for (var i = 0; i < _blobs.Length; i++)
         {
-            blob.View.Background = Application.Current?.Resources.TryGetValue(blob.BrushKey, out var value) == true && value is GradientBrush source
+            _blobs[i].View.Background = Application.Current?.Resources.TryGetValue(AmbientTones.BrushKey(Tone, i), out var value) == true && value is GradientBrush source
                 ? Clone(source)
                 : null;
         }
@@ -239,12 +267,22 @@ public class AmbientBackground : AbsoluteLayout
     {
         var angle = t * Math.PI * 2;
         var k = _intensity;
+
+        // Depois de uma pausa, a luz continua de onde estava, sem dar um salto pelo tempo parado.
+        var now = System.Diagnostics.Stopwatch.GetTimestamp();
+        var seconds = Math.Min(System.Diagnostics.Stopwatch.GetElapsedTime(_poseAt, now).TotalSeconds, 0.1);
+        _poseAt = now;
+        var limit = Math.Min(Width, Height) * 0.17 * k; // mais que isto junta as luzes e tira contraste do texto
+
         // Translation, Scale e Rotation mexem só no desenho: nenhum quadro dispara layout.
         foreach (var b in _blobs)
         {
             var p = b.Phase;
-            b.View.TranslationX = Math.Sin(angle * b.Fx + p) * Width * 0.16 * k;
-            b.View.TranslationY = Math.Cos(angle * b.Fy + p * 1.3) * Height * 0.14 * k;
+            var (x, y) = (Math.Sin(angle * b.Fx + p) * Width * 0.16 * k, Math.Cos(angle * b.Fy + p * 1.3) * Height * 0.14 * k);
+            if (ReducedMotion.IsOn) b.Pull.Reset();
+            else b.Pull.Step(seconds, AmbientPointer.Position, b.Center.X + x, b.Center.Y + y, limit);
+            b.View.TranslationX = x + b.Pull.X;
+            b.View.TranslationY = y + b.Pull.Y;
             // Escalas fora de fase em X e Y: a mancha "respira" e se alonga como uma gota.
             b.View.ScaleX = 1 + Math.Sin(angle * 2 + p) * 0.22 * k;
             b.View.ScaleY = (1 + Math.Cos(angle * 3 + p * 0.7) * 0.18 * k) * b.Stretch;
