@@ -18,13 +18,13 @@
     <Grid x:Name="Root" RowDefinitions="Auto,*,Auto" Padding="{DynamicResource TitleBarInset}">
         <!-- Luz ambiente: só acende no tema Vidro, e deriva devagar. -->
         <lib:AmbientBackground Grid.RowSpan="3" Margin="{DynamicResource TitleBarBleed}" />
-        <controls:DockScrim Grid.Row="2" ZIndex="1" IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
+        <controls:DockScrim x:Name="DockFade" Grid.Row="2" ZIndex="1" IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
 
         <!-- Navegação e tema: no topo no desktop, embaixo no celular -->
-        <controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" ZIndex="1" Section="Home" />
+        <controls:NavDock x:Name="Dock" Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" ZIndex="1" Section="Home" />
 
         <!-- No celular o conteúdo rola por baixo da barra inferior; a folga no fim vem do Padding. -->
-        <ScrollView Grid.Row="1" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}">
+        <ScrollView x:Name="PageScroll" Grid.Row="1" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}">
             <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,16,20,102', Default='40,32'}" Spacing="{adaptive:OnWidth Compact=40, Default=52}"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
 

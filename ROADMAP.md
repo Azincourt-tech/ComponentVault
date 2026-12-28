@@ -54,7 +54,6 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
 ## 4. Design e movimento (direção "ousada")
 
-- [ ] **Barra que se recolhe ao rolar** para baixo e volta ao rolar para cima, no celular.
 - [ ] **Microinterações:** falta o realce do botão copiar.
 - [ ] **Fundo ambiente que reage**: as manchas puxam levemente para o ponteiro ou o toque, ou mudam de tom conforme a categoria.
 

@@ -9,6 +9,7 @@ public partial class HomePage : ContentPage
     {
         InitializeComponent();
         BindingContext = viewModel;
+        Dock.FoldWith(this, DockFade, PageScroll);
     }
 
     // Só animação: voltando de um detalhe aberto pelos recentes, ícone e título descem para a linha.

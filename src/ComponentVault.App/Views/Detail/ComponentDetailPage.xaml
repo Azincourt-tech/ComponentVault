@@ -31,10 +31,10 @@
     <Grid RowDefinitions="Auto,*,Auto" Padding="{DynamicResource TitleBarInset}">
         <!-- Luz ambiente (tema Vidro) atrás de tudo -->
         <lib:AmbientBackground Grid.RowSpan="3" Margin="{DynamicResource TitleBarBleed}" />
-        <controls:DockScrim Grid.Row="2" ZIndex="1" IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
+        <controls:DockScrim x:Name="DockFade" Grid.Row="2" ZIndex="1" IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
 
         <!-- Voltar, seções e tema; some no modo apresentação -->
-        <controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" ZIndex="1" ShowBack="True"
+        <controls:NavDock x:Name="Dock" Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" ZIndex="1" ShowBack="True"
                           IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}" />
 
         <!-- No celular o conteúdo rola por baixo da barra inferior; a folga no fim vem do Padding de cada aba. -->

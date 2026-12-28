@@ -24,11 +24,12 @@ public enum NavSection
 /// <item>Compacta (celular, janela estreita): barra inferior em largura total, ao alcance do
 /// polegar, com Início, Catálogo e Tema (ícone e nome embaixo). Tocar em Tema transforma a própria
 /// barra no seletor de temas, sem menu solto por cima do conteúdo; escolher volta à navegação.
-/// O voltar fica no topo da página, onde se espera no celular.</item>
+/// O voltar fica no topo da página, onde se espera no celular. Ao rolar para baixo, ela se recolhe
+/// (<c>NavDock.Folding.cs</c>).</item>
 /// </list>
 /// Nas duas, a pílula da seção ativa desliza entre os itens, inclusive ao trocar de página.
 /// </summary>
-public sealed class NavDock : ContentView
+public sealed partial class NavDock : ContentView
 {
     public static readonly BindableProperty SectionProperty = BindableProperty.Create(
         nameof(Section), typeof(NavSection), typeof(NavDock), NavSection.Home,
@@ -52,7 +53,7 @@ public sealed class NavDock : ContentView
 
     // Cada forma só é montada quando a largura pede, e o seletor de temas do celular, quando é aberto: com
     // tudo montado de saída, metade do trabalho da barra na abertura do app ia para o que ninguém via.
-    private Border? _capsule;
+    private Grid? _capsule;
     private SlidingIndicator? _navSlider;
     private SlidingIndicator? _themeSlider;
     private View? _back;
@@ -64,7 +65,9 @@ public sealed class NavDock : ContentView
     // Barra inferior da faixa compacta.
     private const double MobileItemHeight = 54;
     private const uint MorphLength = 220;
-    private Border? _mobileBar;
+    private Grid? _mobile; // a barra e, por cima dela, a cápsula em que ela se recolhe
+    private Grid? _mobileBar;
+    private Grid? _mobileItems;
     private Grid? _mobileNav;
     private Grid? _mobileThemes;
     private SlidingIndicator? _mobileNavSlider;
@@ -84,7 +87,7 @@ public sealed class NavDock : ContentView
     }
 
     // Média e expandida: cápsula com voltar, seções e temas.
-    private Border Capsule()
+    private Grid Capsule()
     {
         if (_capsule is not null) return _capsule;
         var itemHeight = IsTouch ? 44d : 40d;
@@ -116,21 +119,8 @@ public sealed class NavDock : ContentView
         var themeGroup = new Grid { Children = { themeIndicator, themeRow } };
         _themeSlider = new SlidingIndicator(themeIndicator, themeRow);
 
-        _capsule = new Border
-        {
-            Padding = 5,
-            StrokeThickness = 1,
-            StrokeShape = new RoundRectangle { CornerRadius = (itemHeight / 2) + 5 },
-            // Única sombra do app: a barra flutua sobre o conteúdo e precisa se descolar dele.
-            Shadow = new Shadow { Brush = Colors.Black, Opacity = 0.22f, Radius = 30, Offset = new Point(0, 10) },
-            Content = new HorizontalStackLayout
-            {
-                Spacing = 0,
-                Children = { _back, _backDivider, navGroup, Divider(), themeGroup },
-            },
-        };
-        _capsule.SetThemeColor(BackgroundColorProperty, "Chrome");
-        _capsule.SetThemeColor(Border.StrokeProperty, "ChromeStroke");
+        var row = new HorizontalStackLayout { Spacing = 0, Children = { _back, _backDivider, navGroup, Divider(), themeGroup } };
+        _capsule = Floating(row, padding: 5, radius: (itemHeight / 2) + 5);
 
         UpdateNavItems();
         UpdateThemeItems();
@@ -139,9 +129,9 @@ public sealed class NavDock : ContentView
     }
 
     // Compacta: barra inferior. Três colunas iguais; a pílula de tinta marca a seção ativa e desliza.
-    private Border MobileBar()
+    private Grid MobileBar()
     {
-        if (_mobileBar is not null) return _mobileBar;
+        if (_mobile is not null) return _mobile;
 
         var mobileNavIndicator = Indicator("Accent", MobileItemHeight, radius: 18);
         var mobileNavRow = new Grid { ColumnDefinitions = [new(GridLength.Star), new(GridLength.Star), new(GridLength.Star)] };
@@ -152,26 +142,38 @@ public sealed class NavDock : ContentView
         _mobileNavSlider = new SlidingIndicator(mobileNavIndicator, mobileNavRow);
         _mobileNavSlider.Measured += (_, _) => { if (_mobileNavSlider.Target is null) _mobileNavSlider.JumpTo(SelectedMobileNavView()); };
 
-        _mobileBar = new Border
-        {
-            Padding = 6,
-            StrokeThickness = 1,
-            StrokeShape = new RoundRectangle { CornerRadius = 24 },
-            Shadow = new Shadow { Brush = Colors.Black, Opacity = 0.22f, Radius = 30, Offset = new Point(0, 10) },
-            Content = new Grid { Children = { _mobileNav } },
-        };
-        _mobileBar.SetThemeColor(BackgroundColorProperty, "Chrome");
-        _mobileBar.SetThemeColor(Border.StrokeProperty, "ChromeStroke");
+        _mobileItems = new Grid { Children = { _mobileNav } };
+        _mobileBar = Floating(_mobileItems, padding: 6, radius: 24);
+        _mobileBar.AnchorY = 1; // recolhe em direção à borda de baixo
+        // Com a barra recolhida, o toque ao lado da cápsula é do conteúdo que passa por baixo.
+        _mobile = new Grid { Children = { _mobileBar }, InputTransparent = true, CascadeInputTransparent = false };
 
         UpdateNavItems();
         UpdateThemeItems();
-        return _mobileBar;
+        return _mobile;
+    }
+
+    // O fundo é uma peça à parte, atrás dos itens. No Android, qualquer mudança dentro de quem tem Shadow (a pílula
+    // que desliza, um item que some) refaz a sombra inteira, sem a GPU: uns 30 ms, no meio da animação.
+    private static Grid Floating(View content, Thickness padding, double radius)
+    {
+        var plate = new Border
+        {
+            StrokeThickness = 1,
+            StrokeShape = new RoundRectangle { CornerRadius = radius },
+            // Única sombra do app: a barra flutua sobre o conteúdo e precisa se descolar dele.
+            Shadow = new Shadow { Brush = Colors.Black, Opacity = 0.22f, Radius = 30, Offset = new Point(0, 10) },
+        };
+        plate.SetThemeColor(BackgroundColorProperty, "Chrome");
+        plate.SetThemeColor(Border.StrokeProperty, "ChromeStroke");
+        content.Margin = padding;
+        return new Grid { Children = { plate, content } };
     }
 
     // Seletor de tema: a mesma barra, com Claro, Escuro, Vidro e fechar.
     private void BuildMobileThemes()
     {
-        if (_mobileThemes is not null || _mobileBar?.Content is not Grid bar) return;
+        if (_mobileThemes is not null || _mobileItems is null) return;
 
         var mobileThemeIndicator = Indicator("SurfaceHover", MobileItemHeight, radius: 18);
         mobileThemeIndicator.SetThemeColor(Border.StrokeProperty, "ChromeStroke");
@@ -192,7 +194,7 @@ public sealed class NavDock : ContentView
         _mobileThemeSlider.Measured += (_, _) => { if (_mobileThemeSlider.Target is null) _mobileThemeSlider.JumpTo(SelectedMobileThemeView()); };
 
         UpdateThemeItems();
-        bar.Add(_mobileThemes);
+        _mobileItems.Add(_mobileThemes);
     }
 
     /// <summary>Seção desta página. No detalhe é descoberta pela rota (Início ou Catálogo).</summary>
@@ -220,7 +222,11 @@ public sealed class NavDock : ContentView
         View target = compact ? MobileBar() : Capsule();
         if (!ReferenceEquals(Content, target))
         {
-            if (!compact) SetThemesOpen(false, animated: false);
+            if (!compact)
+            {
+                SetThemesOpen(false, animated: false);
+                Unfold(animated: false);
+            }
             Content = target;
         }
         ApplyKeyboard();
@@ -232,7 +238,7 @@ public sealed class NavDock : ContentView
     private void ApplyKeyboard()
     {
         var hidden = IsCompact ? SoftKeyboard.IsVisible : SoftKeyboard.CrowdsScreen(this);
-        if (_mobileBar is not null) _mobileBar.IsVisible = !hidden;
+        if (_mobile is not null) _mobile.IsVisible = !hidden;
         if (_capsule is not null) _capsule.IsVisible = !hidden;
         Margin = hidden ? Thickness.Zero : IsCompact ? new Thickness(12, 6, 12, 12) : new Thickness(16, 14, 16, 6);
     }
@@ -346,6 +352,7 @@ public sealed class NavDock : ContentView
         UpdateNavItems();
         if (_placed) _navSlider?.SlideTo(SelectedNavView());
         _mobileNavSlider?.SlideTo(SelectedMobileNavView());
+        UpdateMini();
     }
 
     private void OnShowBackChanged(bool show)

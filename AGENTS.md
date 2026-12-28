@@ -59,9 +59,9 @@ tests/ComponentVault.Tests xUnit v3.
   4. Rode os testes.
 - **Navegação:** a Home é a única raiz do Shell. O Catálogo (`catalog`) e o Detalhe (`component`) são empilhados. As barras nativas do Shell ficam escondidas, e a navegação visível é a `NavDock` (`App/Controls/NavDock.cs`). Ela tem duas formas, conforme a largura:
   - **Média e expandida:** cápsula no topo, com voltar, seções com nome e os 3 temas.
-  - **Compacta:** barra inferior em largura total, com Início, Catálogo e Tema. Tocar em Tema troca a barra pelo seletor de temas. No Detalhe, o voltar fica no topo da página.
+  - **Compacta:** barra inferior em largura total, com Início, Catálogo e Tema. Tocar em Tema troca a barra pelo seletor de temas. No Detalhe, o voltar fica no topo da página. Ao rolar para baixo, a barra se recolhe numa cápsula com a seção atual.
 
-  Página nova entra com `<controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" Section="..." />` num Grid `Auto,*,Auto`. No celular o conteúdo rola por baixo da barra: a barra leva `ZIndex="1"`, o conteúdo ocupa `Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"` com folga no fim (uns 100 px de `Padding`), e um `<controls:DockScrim Grid.Row="2" ZIndex="1" .../>` esmaece o que passa por trás (veja a Home).
+  Página nova entra com `<controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" Section="..." />` num Grid `Auto,*,Auto`. No celular o conteúdo rola por baixo da barra: a barra leva `ZIndex="1"`, o conteúdo ocupa `Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"` com folga no fim (uns 100 px de `Padding`), e um `<controls:DockScrim Grid.Row="2" ZIndex="1" .../>` esmaece o que passa por trás (veja a Home). Dê `x:Name` aos dois e ligue a rolagem no construtor: `Dock.FoldWith(this, DockFade, ARolagem)`, com uma `ScrollView` ou `CollectionView` por aba.
 - **Cabeçalho do Detalhe:** recolhe com a rolagem, em todos os componentes e nas quatro abas (`App/Controls/CollapsingHeader.cs`). Saem o ícone, o título e o resumo; ficam os níveis, as abas e, na faixa compacta, o voltar com o nome pequeno.
   - O cabeçalho fica por cima das rolagens, e cada uma começa com um `Padding` do tamanho dele. Aba nova: ponha a rolagem no Grid sem `Grid.Row`, com `x:Name`, e passe-a ao `CollapsingHeader`.
   - O que passa por trás das abas é recortado na view nativa (`EdgeClip`), porque o fundo animado não deixa tampar com uma cor. O `Clip` do MAUI refaz a geometria a cada quadro da rolagem.
@@ -358,6 +358,17 @@ tests/ComponentVault.Tests xUnit v3.
 - **A troca entre as duas cópias aparece para quem usa:** com o texto, a marca pode ser retirada num editor de PDF; em imagem, não.
 - **Conferir um PDF fora do app:** o `Windows.Data.Pdf` desenha a página pelo PowerShell 5.1, sem instalar nada.
 - **No Windows, o `PdfDocument` do sistema segura o arquivo aberto até ser recolhido,** mesmo depois do `Dispose` do `PdfPages`. Nunca grave por cima de um PDF que o app abriu: o `PdfExport` põe cada cópia na própria pasta. O erro ("seção mapeada pelo usuário") só aparece na segunda vez.
+
+### Encontradas na barra que se recolhe (28/12/2026)
+
+- **Quem faz o quê:** o `DockFold` decide (C# puro, nos testes por `Compile Include` com link); o `NavDock.Folding.cs` desenha, tudo a partir de um número só, `_folded`, de 0 a 1; o `ScrollRoom` lê da rolagem nativa quanto há de página para cima e para baixo.
+- **Quando abre:** ao subir 12 px, ao tocar na cápsula, ao chegar à página ou voltar a ela, ao trocar de aba, e no começo e no fim da página, onde ela não cobre nada. Só recolhe se ainda faltarem uns 120 px até o fim, senão piscaria em páginas curtas.
+- **Quando não se recolhe:** com o seletor de temas aberto e com o leitor de tela ligado (`IsTouchExplorationEnabled`), porque ali rolar é percorrer a página item por item.
+- **Só escala e opacidade:** a linha da barra é `Auto`. Mudar o tamanho dela, ou usar `IsVisible`, refaria o layout da página no meio da rolagem.
+- **`Shadow` e animação não combinam no Android:** qualquer mudança dentro de quem tem `Shadow` (um filho que some ou desliza) refaz a sombra inteira, sem a GPU, e custou uns 30 ms por quadro, medido com o `atrace`. Ponha a sombra num fundo vazio, atrás do conteúdo, e anime os dois por fora (`NavDock.Floating`).
+- **Toque numa peça encolhida:** a escala encolhe também a área de toque. A barra recolhida fica do tamanho da cápsula, e o toque ao lado chega à página sem `InputTransparent`. A cápsula, quando a barra está aberta, espera fora da tela.
+- **Lista que encurta com um filtro:** a barra precisa abrir, porque não há mais o que rolar. O aviso de rolagem que chega nessa hora pode vir com `VerticalDelta` 0: não o descarte.
+- **Leitor de tela no emulador:** `adb shell settings put secure enabled_accessibility_services com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService` e `accessibility_enabled 1`. Ele pede para mandar notificações, e essa janela toma o foco: feche com o voltar. Para rolar com ele ligado, `adb shell input mouse scroll X Y --axis VSCROLL,-4`. No fim, apague a primeira opção e volte a segunda para 0.
 
 ### Gerais
 

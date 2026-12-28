@@ -18,6 +18,7 @@ public partial class CatalogPage : ContentPage
     {
         InitializeComponent();
         BindingContext = _viewModel = viewModel;
+        Dock.FoldWith(this, DockFade, ResultsList);
     }
 
     // Só animação: a lista entra em cascata ao abrir e a cada troca de filtro, não a cada tecla.

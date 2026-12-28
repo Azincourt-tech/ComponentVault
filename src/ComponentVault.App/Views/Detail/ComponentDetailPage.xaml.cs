@@ -34,6 +34,7 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         };
 
         _header = new CollapsingHeader(HeaderStack, Header, NavRows, CompactTitle, HeaderShield, PreviewScroll, CompareScroll, DocsScroll, CodeScroll);
+        Dock.FoldWith(this, DockFade, PreviewScroll, CompareScroll, DocsScroll, CodeScroll);
         viewModel.PropertyChanged += OnViewModelChanged;
 
         // Ícone e título saem da linha tocada no catálogo (ou nos recentes da Home).
