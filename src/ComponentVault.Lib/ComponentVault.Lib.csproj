@@ -32,6 +32,8 @@
     <PackageReference Include="Plugin.Maui.Calendar" />
     <PackageReference Include="Microcharts.Maui" />
     <PackageReference Include="Markdig" />
+    <PackageReference Include="PDFsharp" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 
   <!--

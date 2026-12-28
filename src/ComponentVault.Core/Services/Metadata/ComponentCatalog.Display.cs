@@ -691,7 +691,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 12, 22),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI não tem controle de PDF, mas o Android (PdfRenderer) e o Windows (Windows.Data.Pdf) já sabem desenhar as páginas. O PdfPages junta os dois numa só classe, sem biblioteca, internet ou WebView. O Base entrega o arquivo ao leitor do sistema; o Estilizado mostra uma página por vez; o Custom é um leitor em tela cheia.",
+                Overview = "O MAUI não tem controle de PDF, mas o Android (PdfRenderer) e o Windows (Windows.Data.Pdf) já sabem desenhar as páginas. O PdfPages junta os dois numa só classe, sem biblioteca, internet ou WebView. O Base entrega o arquivo ao leitor do sistema; o Estilizado mostra uma página por vez; o Custom é um leitor em tela cheia. Só a cópia com marca d'água usa uma biblioteca, o PDFsharp 6.2.4 (MIT), para não perder o texto.",
                 Properties =
                 [
                     new("PdfPages.OpenAsync(caminho, senha)", "Abre o arquivo e lê o tamanho das páginas. Falha com PdfOpenException: mensagem pronta para a tela e NeedsPassword, que diz se vale pedir a senha."),
@@ -699,7 +699,7 @@ internal static partial class ComponentCatalog
                     new("PdfPages.SearchAsync / TextAsync / LinksAsync", "Busca, texto e links da página. Só no Android 15 ou mais novo (ReadsText)."),
                     new("PdfReaderPage(páginas, título, leitura, opções)", "Leitor em tela cheia. Closed devolve a página em que a leitura parou; Finished avisa que a leitura obrigatória foi concluída."),
                     new("PdfReaderOptions", "Start, Search, SinglePage (uma página por vez), InOrder com SecondsPerPage (leitura obrigatória) e Watermark."),
-                    new("PdfExport.MarkAsync / DownloadAsync", "Gera a cópia com a marca d'água e abre o \"salvar como\" do sistema."),
+                    new("PdfExport.MarkAsync / DownloadAsync", "Gera a cópia com a marca d'água, com o texto ou em imagem, e abre o \"salvar como\" do sistema. KeepsText diz como ela saiu."),
                     new("PdfPrinter.Print", "Tela de impressão do Android."),
                 ],
                 UseCases =
@@ -714,7 +714,8 @@ internal static partial class ComponentCatalog
                     "Busca, texto, leitura em voz alta e links precisam do Android 15 ou mais novo: antes dele, e no Windows, o leitor do sistema só desenha as páginas.",
                     "PDF com senha abre no Windows e no Android 15 ou mais novo.",
                     "Link interno só funciona quando o PDF o grava como ação GoTo; o Android ignora o destino solto (Dest).",
-                    "A cópia com marca d'água vira imagem: a marca não sai como uma camada, mas o texto da cópia não pode ser selecionado nem buscado.",
+                    "A cópia que mantém o texto deixa a marca à parte no arquivo: num editor de PDF, ela pode ser retirada. Se isso importa, use a cópia em imagem.",
+                    "PDF com senha ou com restrições não se deixa editar: a cópia dele sai em imagem. E assinatura digital deixa de valer em qualquer cópia marcada.",
                     "A leitura obrigatória conta o tempo na página; não prova que a pessoa leu.",
                     "Sem seleção de trechos com o dedo, sem preencher formulários e sem anotações.",
                     "O papel noturno clareia também as fotos escuras.",
@@ -766,7 +767,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Três jeitos de ler: rolagem contínua, uma página por vez e leitura obrigatória, em ordem e sem pular.",
-                        "Marca d'água na diagonal ou repetida, com prévia na hora e cópia em PDF para baixar.",
+                        "Marca d'água na diagonal ou repetida, com prévia na hora. A cópia mantém o texto, a busca e os links, ou vira imagem para a marca não sair.",
                         "Busca com os trechos destacados, links que funcionam, copiar e ouvir a página (Android 15 ou mais novo).",
                         "Pinça, toque duplo ou botões ampliam sem perder o ponto de leitura.",
                         "Miniaturas, marcadores, ir para a página e continuar de onde parou.",
@@ -781,6 +782,8 @@ internal static partial class ComponentCatalog
                         CSharp("Busca e menu (PdfReaderPage.Tools.cs)", "control.pdfreader.tools"),
                         CSharp("Leitura obrigatória (PdfReaderPage.Order.cs)", "control.pdfreader.order"),
                         CSharp("Marca d'água e download (PdfExport.cs)", "control.pdfexport"),
+                        CSharp("Marca no arquivo, sem refazer as páginas (PdfStamp.cs)", "control.pdfstamp"),
+                        CSharp("Onde a marca vai (PdfMarkPlan.cs)", "control.pdfmarkplan"),
                         CSharp("Página e marcadores guardados (PdfReading.cs)", "control.pdfreading"),
                         CSharp("Impressão (PdfPrinter.cs)", "control.pdfprinter"),
                         CSharp("Desenho das páginas (PdfPages.cs)", "control.pdfpages"),

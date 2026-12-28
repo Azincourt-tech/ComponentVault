@@ -52,10 +52,6 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
 - [ ] **Animação Lottie / vetorial**: o SkiaSharp.Extended parou no .NET 9; reavaliar quando sair versão para .NET 10.
 
-### Mídia e documentos
-
-- [ ] **Marca d'água com texto selecionável:** hoje a cópia do PDF vira imagem. Seria preciso uma lib que edite PDF (avaliar PDFsharp, MIT).
-
 ## 4. Design e movimento (direção "ousada")
 
 - [ ] **Barra que se recolhe ao rolar** para baixo e volta ao rolar para cima, no celular.

@@ -212,7 +212,7 @@ public partial class PdfReaderPage
 
     // Com marca d'água, o arquivo que sai do leitor também sai marcado.
     private async Task<string> FileAsync() =>
-        _options.Watermark is { } mark ? _marked ??= await PdfExport.MarkAsync(_pages, _title, mark) : _pages.FilePath;
+        _options.Watermark is { } mark ? _marked ??= (await PdfExport.MarkAsync(_pages, _title, mark)).Path : _pages.FilePath;
 
     private Task ToggleFlowAsync()
     {

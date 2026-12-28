@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Text;
 using CommunityToolkit.Maui.Storage;
 using ComponentVault.Lib.Hosting;
 using SkiaSharp;
@@ -7,53 +9,126 @@ namespace ComponentVault.Lib.Showcase.PdfViewers;
 
 // snippet:control.pdfexport
 /// <summary>Marca d'água de uma página: uma linha grande na diagonal ou o texto repetido em toda a folha.</summary>
-public sealed record PdfWatermark(string Text, bool Tiled = false)
+/// <param name="AsImage">A cópia vira imagem: a marca não sai mais dela, e o texto deixa de ser texto.</param>
+public sealed record PdfWatermark(string Text, bool Tiled = false, bool AsImage = false)
 {
+    private byte Alpha => (byte)(Tiled ? 46 : 56);
+
     /// <summary>Desenha a marca sobre a página pronta, em proporção com ela.</summary>
     public void Draw(SKCanvas canvas, int width, int height, bool dark)
     {
         if (string.IsNullOrWhiteSpace(Text)) return;
-        using var paint = new SKPaint { IsAntialias = true, Color = SKColor.Parse(dark ? "#FFBA08" : "#9D0208").WithAlpha((byte)(Tiled ? 46 : 56)) };
-        using var font = new SKFont(VaultHostingExtensions.Typeface ?? SKTypeface.Default, 100) { Embolden = !Tiled };
-        var measured = Math.Max(font.MeasureText(Text), 1);
-        var diagonal = (float)Math.Sqrt(width * (double)width + height * (double)height);
-
+        using var paint = new SKPaint { IsAntialias = true, Color = SKColor.Parse(dark ? "#FFBA08" : "#9D0208").WithAlpha(Alpha) };
+        using var font = Font();
+        var plan = PdfMarkPlan.For(width, height, font.MeasureText(Text), Tiled);
+        font.Size = (float)plan.Size;
         canvas.Save();
         canvas.Translate(width / 2f, height / 2f);
-        if (Tiled)
-        {
-            canvas.RotateDegrees(-30);
-            font.Size = width * 0.032f;
-            var step = measured * font.Size / 100 + width * 0.09f;
-            var line = width * 0.13f;
-            var row = 0;
-            for (var y = -diagonal / 2; y < diagonal / 2; y += line, row++)
-                for (var x = -diagonal / 2 - row % 2 * step / 2; x < diagonal / 2; x += step)
-                    canvas.DrawText(Text, x, y, font, paint);
-        }
-        else
-        {
-            // De canto a canto: o texto curto não passa de um sexto da largura, e o longo encolhe até caber.
-            canvas.RotateRadians(-MathF.Atan2(height, width));
-            font.Size = Math.Min(100 * diagonal * 0.72f / measured, width * 0.16f);
-            canvas.DrawText(Text, 0, font.Size * 0.35f, SKTextAlign.Center, font, paint);
-        }
+        canvas.RotateDegrees(-(float)plan.Angle);
+        foreach (var spot in plan.Spots) canvas.DrawText(Text, (float)spot.X, (float)spot.Y, font, paint);
         canvas.Restore();
+    }
+
+    /// <summary>A mesma marca para gravar no arquivo: o contorno das letras e a cor, sem depender de fonte.</summary>
+    internal (MarkOutline Outline, MarkInk Ink) ForFile()
+    {
+        using var font = Font();
+        using var letters = font.GetTextPath(Text, new SKPoint(0, 0));
+        var color = SKColor.Parse("#9D0208");
+        return (new MarkOutline(Commands(letters), font.MeasureText(Text)), new MarkInk(color.Red / 255d, color.Green / 255d, color.Blue / 255d, Alpha / 255d));
+    }
+
+    private SKFont Font() => new(VaultHostingExtensions.Typeface ?? SKTypeface.Default, 100) { Embolden = !Tiled };
+
+    // O PDF só tem curvas de dois controles, e as letras TrueType usam as de um: a conversão é exata.
+    private static string Commands(SKPath letters)
+    {
+        var text = new StringBuilder();
+        var points = new SKPoint[4];
+        using var steps = letters.CreateRawIterator();
+        for (var step = steps.Next(points); step != SKPathVerb.Done; step = steps.Next(points))
+        {
+            switch (step)
+            {
+                case SKPathVerb.Move: Add("m", points[0]); break;
+                case SKPathVerb.Line: Add("l", points[1]); break;
+                case SKPathVerb.Quad: Quad(points[0], points[1], points[2]); break;
+                case SKPathVerb.Conic:
+                    var parts = SKPath.ConvertConicToQuads(points[0], points[1], points[2], steps.ConicWeight(), 1);
+                    for (var i = 0; i + 2 < parts.Length; i += 2) Quad(parts[i], parts[i + 1], parts[i + 2]);
+                    break;
+                case SKPathVerb.Cubic: Add("c", points[1], points[2], points[3]); break;
+                case SKPathVerb.Close: text.Append("h\n"); break;
+            }
+        }
+        return text.ToString();
+
+        void Quad(SKPoint from, SKPoint control, SKPoint to) => Add("c",
+            new(from.X + ((control.X - from.X) * 2 / 3), from.Y + ((control.Y - from.Y) * 2 / 3)),
+            new(to.X + ((control.X - to.X) * 2 / 3), to.Y + ((control.Y - to.Y) * 2 / 3)), to);
+
+        void Add(string command, params ReadOnlySpan<SKPoint> at)
+        {
+            foreach (var point in at) text.Append(CultureInfo.InvariantCulture, $"{point.X:0.##} {-point.Y:0.##} ");
+            text.Append(command).Append('\n');
+        }
     }
 }
 
+/// <summary>A cópia marcada. <paramref name="KeepsText"/>: ainda se seleciona, se busca e se toca nos links.</summary>
+public sealed record PdfCopy(string Path, bool KeepsText);
+
 /// <summary>
-/// Gera uma cópia do PDF com a marca d'água e a salva onde a pessoa escolher. Cada página vira uma imagem
-/// já com a marca: ela não sai apagando uma camada, mas o texto da cópia deixa de ser selecionável.
+/// Gera uma cópia do PDF com a marca d'água e a salva onde a pessoa escolher. De saída, o texto continua texto. Quando
+/// se pede imagem, ou o arquivo não se deixa editar (senha, restrições), cada página vira uma foto já com a marca.
 /// </summary>
 public static class PdfExport
 {
     private const double Dpi = 180; // nítido na impressão sem o arquivo crescer demais
 
-    public static async Task<string> MarkAsync(PdfPages pages, string title, PdfWatermark mark, Action<int>? page = null)
+    public static async Task<PdfCopy> MarkAsync(PdfPages pages, string title, PdfWatermark mark, Action<int>? page = null)
     {
+        var path = NewFile(title);
+        if (!mark.AsImage && await StampAsync(pages, path, mark)) return new(path, KeepsText: true);
+        if (!mark.AsImage) path = NewFile(title); // a tentativa pode ter deixado o arquivo aberto
+        await FlattenAsync(pages, path, title, mark, page);
+        return new(path, KeepsText: false);
+    }
+
+    // Cada cópia na sua pasta, com o mesmo nome: no Windows, o leitor do sistema segura por um tempo o arquivo que abriu,
+    // e gravar a cópia seguinte por cima falharia. As de ontem saem; as de hoje podem estar sendo enviadas a outro app.
+    private static string NewFile(string title)
+    {
+        var root = Directory.CreateDirectory(Path.Combine(FileSystem.CacheDirectory, "copias"));
+        foreach (var old in root.GetDirectories().Where(folder => folder.CreationTimeUtc < DateTime.UtcNow.AddDays(-1)))
+        {
+            try { old.Delete(recursive: true); }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException) { } // ainda aberta: fica para a próxima
+        }
         var name = string.Concat(title.Split(Path.GetInvalidFileNameChars()));
-        var path = Path.Combine(FileSystem.CacheDirectory, $"{name} (com marca).pdf");
+        return Path.Combine(root.CreateSubdirectory(Guid.NewGuid().ToString("N")).FullName, $"{name} (com marca).pdf");
+    }
+
+    private static async Task<bool> StampAsync(PdfPages pages, string path, PdfWatermark mark)
+    {
+        try
+        {
+            var (outline, ink) = mark.ForFile();
+            await Task.Run(() => PdfStamp.Apply(pages.FilePath, path, outline, ink, mark.Tiled));
+            // Só entrega o que o leitor do sistema abre, com todas as páginas.
+            using var copy = await PdfPages.OpenAsync(path);
+            return copy.Count == pages.Count;
+        }
+        catch (Exception error)
+        {
+            // Cada PDF quebrado quebra de um jeito: qualquer falha aqui leva à cópia em imagem.
+            System.Diagnostics.Debug.WriteLine($"[ComponentVault] PDF sem edição: {error.Message}");
+            return false;
+        }
+    }
+
+    private static async Task FlattenAsync(PdfPages pages, string path, string title, PdfWatermark mark, Action<int>? page)
+    {
         await using var file = File.Create(path);
         using var document = SKDocument.CreatePdf(file, new SKDocumentPdfMetadata { Title = title, Creation = DateTime.Now });
         for (var i = 0; i < pages.Count; i++)
@@ -68,7 +143,6 @@ public static class PdfExport
             document.EndPage();
         }
         document.Close();
-        return path;
     }
 
     /// <summary>Abre a janela "salvar como" do sistema. Devolve o caminho escolhido, ou nulo se a pessoa desistiu.</summary>

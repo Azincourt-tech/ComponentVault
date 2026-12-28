@@ -13,6 +13,8 @@
     <!-- Direto, e não só pelo Core: os geradores de código do pacote não passam por ProjectReference. -->
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="ZXing.Net" />
+    <PackageReference Include="PDFsharp" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <PackageReference Include="xunit.runner.visualstudio" />
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
   </ItemGroup>
@@ -44,6 +46,8 @@
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Touches\TouchReader.cs" LinkBase="Touches" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Touches\TouchMath.cs" LinkBase="Touches" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Layouts\LayoutPlans.cs" LinkBase="Layouts" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\PdfViewers\PdfMarkPlan.cs" LinkBase="PdfViewers" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\PdfViewers\PdfStamp.cs" LinkBase="PdfViewers" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Audios\PlayQueue.cs" LinkBase="Audios" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Audios\PlayerSheet.cs" LinkBase="Audios" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\SideMenus\DrawerMath.cs" LinkBase="SideMenus" />

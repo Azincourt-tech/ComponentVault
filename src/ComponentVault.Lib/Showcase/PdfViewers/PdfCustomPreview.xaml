@@ -92,7 +92,7 @@
             <Grid x:Name="PageGrid" ColumnSpacing="12" RowSpacing="12" />
         </VerticalStackLayout>
 
-        <!-- A marca aparece na hora na página de exemplo; o arquivo baixado leva a mesma marca em todas. -->
+        <!-- A marca aparece na hora na página de exemplo; o arquivo baixado leva a mesma marca em todas, com ou sem o texto. -->
         <VerticalStackLayout Spacing="12">
             <Label Style="{StaticResource FieldLabel}" Text="Marca d'água" />
             <Border Padding="20" StrokeThickness="0" StrokeShape="RoundRectangle 20" BackgroundColor="{DynamicResource SurfaceAlt}">
@@ -110,11 +110,20 @@
                     </x:Array>
                 </segmented:SegmentedControl.Items>
             </segmented:SegmentedControl>
+            <segmented:SegmentedControl x:Name="MarkKind" SelectionChanged="OnMarkKindChanged">
+                <segmented:SegmentedControl.Items>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Mantém o texto</x:String>
+                        <x:String>Vira imagem</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Items>
+            </segmented:SegmentedControl>
+            <Label x:Name="MarkNote" Style="{StaticResource BodySmall}" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="8" theming:Fit.MaxWidth="420">
                 <Button x:Name="MarkDownload" Text="Baixar PDF" Style="{StaticResource SecondaryButton}" Clicked="OnMarkDownload" />
                 <Button Grid.Column="1" x:Name="MarkRead" Text="Ler marcado" Style="{StaticResource SecondaryButton}" Clicked="OnMarkRead" />
             </Grid>
-            <Label x:Name="MarkStatus" Style="{StaticResource Caption}" Text="A marca vira parte da imagem da página: não sai como uma camada." />
+            <Label x:Name="MarkStatus" Style="{StaticResource Caption}" IsVisible="False" />
         </VerticalStackLayout>
 
         <!-- Senha errada marca o campo, sem fechar o que já estava aberto. -->

@@ -27,6 +27,10 @@
     <PackageVersion Include="Microcharts.Maui" Version="2.0.0.3" />
     <!-- Markdown para HTML, com todas as extensões. BSD-2-Clause: livre, sem cadastro nem chave. -->
     <PackageVersion Include="Markdig" Version="1.8.0" />
+    <!-- Edita PDF que já existe (marca d'água sem perder o texto). A 6.2.4 é a última MIT: as estáveis da 6.5 em diante são AGPL. Não atualizar. -->
+    <PackageVersion Include="PDFsharp" Version="[6.2.4]" />
+    <!-- Vem com o PDFsharp numa versão com falha conhecida (8.0.1): aqui ela sobe. MIT. -->
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup Label="Core">

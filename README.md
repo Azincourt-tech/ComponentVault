@@ -127,6 +127,7 @@ Só entram libs **100% livres** (MIT ou equivalente, sem cadastro nem chave) e c
 | [MauiIcons](https://github.com/AathifMahir/MauiIcons) | MIT | Ícones (Fluent) |
 | [SkiaSharp](https://github.com/mono/SkiaSharp) | MIT | Desenho dos níveis Custom |
 | [Markdig](https://github.com/xoofx/markdig) | BSD-2-Clause | Visualizador de documentos |
+| [PDFsharp](https://github.com/empira/PDFsharp) 6.2.4 | MIT | Visualizador de PDF (cópia com marca d'água). As estáveis da 6.5 em diante são AGPL |
 | [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | MIT | ViewModels, Estados de tela, Formulário (validação e comandos) |
 
 > O **Syncfusion Toolkit** é o toolkit open source do Syncfusion, diferente da linha paga: não pede chave de licença.

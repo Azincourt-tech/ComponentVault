@@ -189,6 +189,7 @@ public partial class PdfCustomPreview : ContentView
         InitializeComponent();
         SearchArea.IsVisible = PdfPages.ReadsText;
         NoSearchLabel.IsVisible = !PdfPages.ReadsText;
+        ShowMarkNote();
         // Enquanto o leitor está aberto por cima, o documento continua aberto: é o mesmo que ele usa.
         Loaded += async (_, _) => { if (_pages is null) await LoadAsync(_path ?? await SamplePdf.PathAsync(SamplePdf.Guide), _title); };
         Unloaded += (_, _) => { if (!Modal.IsOpen) CloseDocument(); };
@@ -349,7 +350,7 @@ public partial class PdfCustomPreview : ContentView
 
     // ----- Marca d'água -----
 
-    private PdfWatermark Mark => new((MarkField.Text ?? "").Trim(), MarkStyle.SelectedIndex == 1);
+    private PdfWatermark Mark => new((MarkField.Text ?? "").Trim(), MarkStyle.SelectedIndex == 1, MarkKind.SelectedIndex == 1);
 
     // Espera a pessoa parar de digitar: cada letra redesenharia a página.
     private async void OnMarkChanged(object? sender, EventArgs e)
@@ -361,6 +362,13 @@ public partial class PdfCustomPreview : ContentView
     }
 
     private void OnMarkStyleChanged(object? sender, int index) => _ = ShowMarkAsync();
+
+    private void OnMarkKindChanged(object? sender, int index) => ShowMarkNote();
+
+    // A escolha é uma troca, e quem baixa precisa saber qual.
+    private void ShowMarkNote() => MarkNote.Text = MarkKind.SelectedIndex == 1
+        ? "A marca faz parte da foto da página e não sai mais. O texto não se seleciona nem se busca, e os links param de funcionar."
+        : "Dá para selecionar, buscar e tocar nos links. Num editor de PDF, a marca pode ser retirada.";
 
     private async Task ShowMarkAsync()
     {
@@ -376,8 +384,13 @@ public partial class PdfCustomPreview : ContentView
         MarkDownload.IsEnabled = false;
         try
         {
-            var path = await PdfExport.MarkAsync(pages, _title, Mark, i => MarkStatus.Text = $"Marcando página {i + 1} de {pages.Count}…");
-            MarkStatus.Text = await PdfExport.DownloadAsync(path) is { } saved ? $"Salvo: {Path.GetFileName(saved)}" : "Download cancelado";
+            var mark = Mark;
+            (MarkStatus.IsVisible, MarkStatus.Text) = (true, "Marcando…");
+            var copy = await PdfExport.MarkAsync(pages, _title, mark, i => MarkStatus.Text = $"Marcando página {i + 1} de {pages.Count}…");
+            var kilobytes = new FileInfo(copy.Path).Length / 1024d;
+            var size = kilobytes < 1000 ? $"{kilobytes:0} KB" : $"{kilobytes / 1024:0.0} MB";
+            var kept = copy.KeepsText ? "com o texto" : mark.AsImage ? "em imagem" : "em imagem, porque este PDF não se deixa editar";
+            MarkStatus.Text = await PdfExport.DownloadAsync(copy.Path) is { } saved ? $"Salvo: {Path.GetFileName(saved)}, {size}, {kept}." : "Download cancelado";
         }
         catch (Exception error)
         {

@@ -120,7 +120,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Extrair o máximo de cada componente** (pedido do dono em 22/12/2026): antes de desenhar, levante tudo o que o controle, a API do sistema ou a biblioteca oferece. Cada recurso que vale a pena vira um exemplo com título no preview, à vista, e não escondido num menu. O que ficar de fora vai para as limitações, com o motivo.
 - **Evitar** o padrão "pill + título enorme + CTA + cards de estatística", que o dono achou com cara de IA.
 - **Referências visuais:** Mobbin, ScreensDesign, Appshots, Loadmore, o estilo de vidro da Apple e apps populares de Android e iOS. **Não usar o Grial UI Kit** (é pago e foi descartado).
-- **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement, CommunityToolkit.Maui.Camera, Markdig (BSD-2-Clause), ZXing.Net (Apache-2.0) e ZXing.Net.Maui.Controls.
+- **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement, CommunityToolkit.Maui.Camera, Markdig (BSD-2-Clause), PDFsharp 6.2.4 (a última estável MIT), ZXing.Net (Apache-2.0) e ZXing.Net.Maui.Controls.
   - **Já avaliadas e fora** (NuGet, 27/11/2026): Mopups, Maui.DataGrid, Plugin.Maui.Audio, SkiaSharp.Extended, Sharpnado.CollectionView e The49.BottomSheet param no .NET 7, 8 ou 9; HorusStudio MaterialDesignControls não tem Windows; Plugin.Maui.SegmentedControl só tem Windows no .NET 11; Syncfusion paga, DevExpress e Telerik são comerciais. O MediaElement 12 e o Camera 8 já pedem .NET 11. BarcodeScanning.Native.Maui é MIT, mas no Android usa o ML Kit do Google, de código fechado e com termos próprios.
 - **Níveis de cada componente** (pedido do dono em 27/11/2026): cada biblioteca que tem o componente ganha a própria aba, e todo componente que dá para desenhar à mão ganha o Custom.
   - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast, Assinatura e Fala para texto não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10. Estados de tela não tem a aba da Syncfusion: ela não traz troca de estados, e o `SfShimmer` e o `SfPullToRefresh` já estão no Skeleton e na List. Layouts também não tem a da Syncfusion: ela não traz um layout próprio, e o `SfCardLayout` já está no Card.
@@ -346,6 +346,17 @@ tests/ComponentVault.Tests xUnit v3.
   - O YouTube embutido se cala sozinho fora do app.
   - O clipe do catálogo não tem som: para testar, use um vídeo do aparelho e veja o estado com `adb shell dumpsys audio`.
 - **Faixas do player:** `faixa_chuva_fina.wav` e `faixa_ultimo_trem.wav` foram sintetizadas por código para o catálogo, sem direitos de terceiros.
+
+### Encontradas na marca d'água do PDF (28/12/2026)
+
+- **PDFsharp travado na 6.2.4** (`[6.2.4]` no `Directory.Packages.props`): é a última estável MIT. Da 6.5 em diante a licença é AGPL, com um pacote de licença junto, e não entra no projeto. Ele traz o `System.Security.Cryptography.Pkcs` 8.0.1, com falha conhecida: por isso a versão dele também fica fixada aqui.
+- **Quem faz o quê:** o `PdfMarkPlan` calcula onde a marca vai, em pixels na tela e em pontos no arquivo; o `PdfStamp` grava no PDF; o `PdfExport` escolhe entre manter o texto e virar imagem. `PdfMarkPlan` e `PdfStamp` não usam MAUI e entram nos testes por `Compile Include` com link.
+- **A marca é contorno de letra, e não texto:** o `SKFont.GetTextPath` vira comandos de desenho do PDF. Assim ela não aparece na busca, na cópia nem na leitura em voz alta, e o PDFsharp não precisa de fonte (no Android ele exige um `IFontResolver`).
+- **Página girada, recortada ou que não começa no zero:** a conta parte do que se vê (`/CropBox` dentro da `/MediaBox`, e `/Rotate`). O que a página já tinha fica entre `q` e `Q`, para a escala dela não chegar à marca.
+- **PDF com senha ou com restrições não se deixa editar:** a cópia sai em imagem, e a tela diz o motivo. Antes de entregar a cópia com texto, o `PdfExport` a abre no leitor do sistema.
+- **A troca entre as duas cópias aparece para quem usa:** com o texto, a marca pode ser retirada num editor de PDF; em imagem, não.
+- **Conferir um PDF fora do app:** o `Windows.Data.Pdf` desenha a página pelo PowerShell 5.1, sem instalar nada.
+- **No Windows, o `PdfDocument` do sistema segura o arquivo aberto até ser recolhido,** mesmo depois do `Dispose` do `PdfPages`. Nunca grave por cima de um PDF que o app abriu: o `PdfExport` põe cada cópia na própria pasta. O erro ("seção mapeada pelo usuário") só aparece na segunda vez.
 
 ### Gerais
 
