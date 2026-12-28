@@ -35,6 +35,7 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 - [ ] leitor de código: ler um código de verdade com a webcam (os quadros chegam, mas nenhum código foi posto na frente dela)
 - [ ] fala para texto: tocar no microfone e falar (o reconhecedor em português está instalado, mas nenhuma fala passou por ele)
 - [ ] menu lateral: arrastar com o mouse, escolher itens, fixar e soltar o menu em tela cheia (só as telas e os menus já abertos foram conferidos)
+- [ ] mini player de áudio: puxar com o mouse para cima, para os lados e para baixo, arrastar a onda e pausar pela tecla de mídia
 - [ ] **Tela da câmera que não apareceu** por cima da página numa rodada com a webcam (23/12/2026). Não se repetiu, e a causa não foi encontrada.
 
 ### Visual
@@ -53,7 +54,6 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
 ### Mídia e documentos
 
-- [ ] **Mini player fixo** (`Tocando agora`) no player de áudio.
 - [ ] **Marca d'água com texto selecionável:** hoje a cópia do PDF vira imagem. Seria preciso uma lib que edite PDF (avaliar PDFsharp, MIT).
 
 ## 4. Design e movimento (direção "ousada")

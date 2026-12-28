@@ -331,6 +331,19 @@ tests/ComponentVault.Tests xUnit v3.
 - **`ClipBounds` some a cada layout no Android:** o `LayoutViewGroup` do MAUI o zera sempre que é medido de novo, mesmo sem mudar de tamanho (sair do Apresentar, por exemplo). Quem recorta um `Grid` ou uma pilha na view nativa refaz o recorte depois do layout: `EdgeClip.AfterLayout`.
 - **"Isn't responding" no Debug ao abrir o Lado a lado:** a primeira montagem trava a tela por 2,5 a 4,3 s (medido no emulador), e tocar nesse meio-tempo pode passar do limite de 5 s do Android. Num roteiro de testes, espere uns 7 s antes do próximo toque.
 
+### Encontradas no mini player (28/12/2026)
+
+- **Quem faz o quê:** a `PlayQueue` sabe a ordem das faixas; a `PlayerSheet`, o lugar de cada peça e o que cada gesto quer dizer; o `NowPlaying` desenha; o `TrackPlayer` liga os três ao `MediaElement`. Um `MediaElement` só, que troca de `Source`: por isso o som não para quando a tela muda.
+- **`PlayQueue`, `PlayIntent` e `PlayerSheet` não usam MAUI** e entram nos testes por `Compile Include` com link.
+- **`DragSurface` arrasta nas duas direções:** passe `DragAxis.Both` no construtor. O que tem arrasto próprio dentro dela (a forma de onda) fica de fora no `Takes`, pela posição.
+- **Toque na própria `DragSurface`:** ponha o `TapGestureRecognizer` num filho, e não nela. No Android, o gesto do MAUI consome o evento antes do `OnTouchEvent`, e o arrasto não começaria.
+- **Peça que muda de tamanho junto com o gesto** (a capa): uma view só, com `Scale` e `Translation` a partir do canto (`AnchorX` e `AnchorY` em 0). Não refaz o layout.
+- **`MediaElement`:**
+  - `MetadataTitle` e `MetadataArtist` vêm antes da `Source`. No Windows eles chegam aos controles de mídia do sistema.
+  - Tecla de mídia e fone pausam por fora: o botão precisa ouvir o `CurrentState` (`PlayIntent`), mas sem piscar enquanto a faixa carrega.
+  - No Android, o som **continua** quando se sai do app, sem nenhum botão à vista para parar, porque o serviço em primeiro plano está desligado. Use `SoundOff.WhenAway`.
+- **Faixas do player:** `faixa_chuva_fina.wav` e `faixa_ultimo_trem.wav` foram sintetizadas por código para o catálogo, sem direitos de terceiros.
+
 ### Gerais
 
 

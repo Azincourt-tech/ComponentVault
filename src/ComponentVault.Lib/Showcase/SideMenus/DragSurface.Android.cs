@@ -18,7 +18,7 @@ internal sealed class DragSurfaceHandler : LayoutHandler
     }
 }
 
-/// <summary>Vê o toque antes dos filhos (<c>OnInterceptTouchEvent</c>) e o toma quando o dedo anda para o lado certo.</summary>
+/// <summary>Vê o toque antes dos filhos (<c>OnInterceptTouchEvent</c>) e o toma quando o dedo anda para onde interessa.</summary>
 internal sealed class DragSurfaceGroup : LayoutViewGroup
 {
     private readonly int _slop;
@@ -60,7 +60,7 @@ internal sealed class DragSurfaceGroup : LayoutViewGroup
                 base.OnTouchEvent(e);
                 return true;
             case MotionEventActions.Move:
-                if (_mine) Owner?.Invoke()?.Move((e.RawX - _downX) / _density, _start.Y + ((e.RawY - _downY) / _density));
+                if (_mine) Owner?.Invoke()?.Move((e.RawX - _downX) / _density, (e.RawY - _downY) / _density);
                 else TryTake(e);
                 return true;
             case MotionEventActions.Up:
@@ -81,9 +81,9 @@ internal sealed class DragSurfaceGroup : LayoutViewGroup
 
     private bool TryTake(MotionEvent e)
     {
-        var dx = e.RawX - _downX;
-        if (_mine || Math.Abs(dx) <= _slop) return _mine;
-        _mine = Owner?.Invoke()?.TryBegin(_start, dx / _density, (e.RawY - _downY) / _density) == true;
+        if (_mine || Owner?.Invoke() is not { } owner) return _mine;
+        var (dx, dy) = ((e.RawX - _downX) / _density, (e.RawY - _downY) / _density);
+        _mine = owner.HasMoved(dx, dy, _slop / _density) && owner.TryBegin(_start, dx, dy);
         // Daqui em diante, a rolagem da página não toma mais o gesto.
         if (_mine) Parent?.RequestDisallowInterceptTouchEvent(true);
         return _mine;

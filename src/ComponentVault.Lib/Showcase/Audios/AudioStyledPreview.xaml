@@ -42,7 +42,7 @@
                                       HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
                     <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                        <Label Style="{StaticResource CardTitle}" Text="Faixa de demonstração" />
+                        <Label Style="{StaticResource CardTitle}" Text="Brasa" />
                         <Label Style="{StaticResource BodySmall}" Text="Sintetizada para o catálogo" />
                     </VerticalStackLayout>
                 </Grid>
@@ -92,6 +92,57 @@
 
         <Label Style="{StaticResource BodySmall}"
                Text="Capa no degradê da marca, título, barra de posição com os tempos em fonte mono (os números não dançam), voltar e avançar 10 segundos (o mais usado em áudio falado), velocidade e repetir, que acendem na cor de destaque quando ligados." />
+
+        <!-- snippet:audio.sticky -->
+        <!--
+          O player rola com a página. Quando ele sai de vista, uma barra fina desce e assume, com o mesmo botão e a
+          parte da faixa que está tocando.
+        -->
+        <VerticalStackLayout Spacing="12" Margin="0,20,0,0">
+            <Label Style="{StaticResource FieldLabel}" Text="Ao rolar, ele fica à mão" />
+            <Border StrokeThickness="1" StrokeShape="RoundRectangle 24" Stroke="{DynamicResource HairlineStrong}" HeightRequest="440">
+                <Grid BackgroundColor="{DynamicResource Ground}">
+                    <tkv:MediaElement x:Name="Train" Source="embed://faixa_ultimo_trem.wav" ShouldShowPlaybackControls="False"
+                                      HeightRequest="1" WidthRequest="1" Opacity="0" InputTransparent="True" />
+                    <ScrollView x:Name="Notes" motion:Drag.Axis="Vertical" Scrolled="OnNotesScrolled">
+                        <VerticalStackLayout Padding="20,20,20,28" Spacing="18">
+                            <Grid x:Name="TrainPlayer" ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                    <Label Style="{StaticResource SectionHeader}" Text="Último trem" />
+                                    <Label Style="{StaticResource BodySmall}" Text="Quatro partes, 16 segundos" />
+                                </VerticalStackLayout>
+                                <Border Grid.Column="1" WidthRequest="60" HeightRequest="60" StrokeThickness="0" StrokeShape="RoundRectangle 30"
+                                        BackgroundColor="{StaticResource Accent}" VerticalOptions="Center" motion:Motion.Press="True" SemanticProperties.Description="Tocar ou pausar">
+                                    <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTrainTapped" /></Border.GestureRecognizers>
+                                    <mic:MauiIcon x:Name="TrainIcon" Icon="{mi:Fluent Icon=Play24}" IconSize="26" IconColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                            </Grid>
+                            <VerticalStackLayout x:Name="Parts" Spacing="0" />
+                            <Label Style="{StaticResource CardTitle}" Text="Como foi feita" />
+                            <Label Style="{StaticResource Body}" Text="A faixa nasceu de contas, sem gravação nenhuma. O bumbo é uma onda grave que cai de altura em poucos centésimos de segundo. O baixo e a melodia são três ondas somadas, que perdem força como uma corda solta." />
+                            <Label Style="{StaticResource Body}" Text="O chimbal é ruído puro, cortado antes de virar chiado. No fim, tudo baixa de volume junto, para a última batida não parar no susto." />
+                        </VerticalStackLayout>
+                    </ScrollView>
+                    <Border x:Name="Sticky" VerticalOptions="Start" Padding="14,10,14,10" StrokeThickness="1" StrokeShape="RoundRectangle 0,0,18,18" Stroke="{DynamicResource HairlineStrong}"
+                            BackgroundColor="{DynamicResource SurfaceOpaque}" TranslationY="-90" IsVisible="False">
+                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnStickyTapped" /></Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" RowDefinitions="Auto,Auto" RowSpacing="6">
+                            <Border WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22" BackgroundColor="{StaticResource Accent}"
+                                    SemanticProperties.Description="Tocar ou pausar">
+                                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTrainTapped" /></Border.GestureRecognizers>
+                                <mic:MauiIcon x:Name="StickyIcon" Icon="{mi:Fluent Icon=Play24}" IconSize="20" IconColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                                <Label Text="Último trem" FontFamily="{StaticResource FontSemiBold}" FontSize="15" TextColor="{DynamicResource Ink}" />
+                                <Label x:Name="StickyPart" Style="{StaticResource BodySmall}" LineBreakMode="TailTruncation" />
+                            </VerticalStackLayout>
+                            <ProgressBar x:Name="StickyProgress" Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource VaultProgressBar}" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:audio.sticky -->
 
     </VerticalStackLayout>
 

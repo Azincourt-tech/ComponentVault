@@ -6,10 +6,39 @@
              xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
              xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
              xmlns:motion="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
              x:Class="ComponentVault.Lib.Showcase.Audios.AudioCustomPreview">
 
-    <VerticalStackLayout Spacing="16">
+    <VerticalStackLayout Spacing="36">
 
+        <!-- snippet:audio.nowplaying -->
+        <!--
+          Uma tela com a lista e, por cima dela, na mesma célula do Grid, o player. O som é de um MediaElement só,
+          fora das telas: trocar de aba não o interrompe.
+        -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Tocando agora" />
+            <Border StrokeThickness="1" StrokeShape="RoundRectangle 24" Stroke="{DynamicResource HairlineStrong}" HeightRequest="540">
+                <Grid BackgroundColor="{DynamicResource Ground}">
+                    <tkv:MediaElement x:Name="Sound" ShouldShowPlaybackControls="False" HeightRequest="1" WidthRequest="1" Opacity="0" InputTransparent="True" />
+                    <Grid x:Name="Screen" RowDefinitions="Auto,Auto,*" Padding="20,18,20,0" RowSpacing="14">
+                        <Label Style="{StaticResource SectionHeader}" Text="Sua música" />
+                        <segmented:SegmentedControl x:Name="Places" Grid.Row="1" SelectionChanged="OnPlaceChanged" />
+                        <VerticalStackLayout x:Name="Songs" Grid.Row="2" Spacing="4" />
+                        <VerticalStackLayout x:Name="About" Grid.Row="2" Spacing="10" IsVisible="False">
+                            <Label Style="{StaticResource Body}" Text="Outra tela, a mesma música: o player continua no lugar, e o som também." />
+                            <Label Style="{StaticResource BodySmall}" Text="As faixas foram sintetizadas por código para este catálogo." />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <local:NowPlaying x:Name="Now" OpenChanged="OnPlayerOpenChanged" />
+                </Grid>
+            </Border>
+            <Label Style="{StaticResource BodySmall}" Text="{OnPlatform WinUI='Clique numa faixa. Depois, puxe a barra para cima, para os lados ou para baixo.', Default='Toque numa faixa. Depois, puxe a barra para cima, para os lados ou para baixo.'}" />
+        </VerticalStackLayout>
+        <!-- /snippet:audio.nowplaying -->
+
+        <VerticalStackLayout Spacing="12">
+        <Label Style="{StaticResource FieldLabel}" Text="Mensagem de voz" />
         <!-- snippet:audio.custom -->
         <!--
           Mensagem de voz: tocar à esquerda, a forma de onda da própria faixa no meio (enche conforme
@@ -42,6 +71,7 @@
 
         <Label Style="{StaticResource BodySmall}"
                Text="WaveformView: as barras são os picos da própria faixa, lidos do arquivo. A parte tocada fica na cor de destaque; tocar ou arrastar na onda pula até ali; a velocidade alterna entre 1×, 1,5×, 2× e 0,75×, como nos apps de mensagem." />
+        </VerticalStackLayout>
 
     </VerticalStackLayout>
 

@@ -497,25 +497,31 @@ internal static partial class ComponentCatalog
             Name = "Player de áudio",
             Icon = "MusicNote224",
             Category = ComponentCategory.Display,
-            Summary = "Áudio com capa, posição, avanço e forma de onda.",
-            Tags = ["áudio", "música", "podcast", "mensagem de voz", "forma de onda", "player"],
+            Summary = "Áudio com capa, posição, forma de onda e um mini player fixo.",
+            Tags = ["áudio", "música", "podcast", "mensagem de voz", "forma de onda", "player", "mini player", "tocando agora", "fila"],
             AddedOn = new DateOnly(2026, 12, 21),
             Docs = new ComponentDocs
             {
-                Overview = "O mesmo MediaElement toca áudio. O Base mostra os controles do sistema; o Estilizado esconde o player e desenha capa, posição e botões; o Custom desenha a forma de onda da própria faixa, que se toca para pular.",
+                Overview = "O mesmo MediaElement toca áudio. O Base mostra os controles do sistema; o Estilizado esconde o player e desenha capa, posição e botões; o Custom traz o mini player \"Tocando agora\", uma barra fixa que vira o player inteiro, e a mensagem de voz com a forma de onda da própria faixa.",
                 Properties =
                 [
                     new("Speed (MediaElement)", "Velocidade de reprodução (0,75×, 1,5×, 2×)."),
                     new("LoadWavAsync (WaveformView)", "Lê o arquivo e calcula as barras da forma de onda."),
+                    new("MetadataTitle / MetadataArtist (MediaElement)", "O que os controles de mídia do sistema mostram. Defina antes da Source."),
+                    new("Moves / Dismissed (NowPlaying)", "Pede outra faixa e avisa que a pessoa fechou o player."),
+                    new("Loops / Upcoming (PlayQueue)", "Repetir a fila e qual é a próxima faixa."),
                 ],
                 UseCases =
                 [
                     "Mensagem de voz numa conversa.",
                     "Podcast, aula ou audiobook, com voltar e avançar 10 segundos.",
+                    "Música ou rádio que continua enquanto a pessoa anda pelo app.",
                 ],
                 Limitations =
                 [
                     "A forma de onda aqui lê WAV; para MP3 e AAC, as barras costumam vir prontas do servidor.",
+                    "No Android, o som pausa quando se sai do app. Continuar tocando pede o serviço em primeiro plano do MediaElement, com notificação e permissões a mais, que este app não liga.",
+                    "Num app de verdade, o MediaElement e o player ficam numa tela que não sai, para sobreviver à navegação.",
                 ],
             },
             Variants =
@@ -538,15 +544,23 @@ internal static partial class ComponentCatalog
                     Tier = VariantTier.Styled,
                     Origin = ComponentOrigin.FreeLibrary,
                     PackageId = "CommunityToolkit.Maui.MediaElement",
-                    Summary = "Capa, título, barra de posição com os tempos, voltar/avançar 10 segundos, velocidade e repetir.",
+                    Summary = "Capa, título, barra de posição com os tempos, voltar/avançar 10 segundos, velocidade e repetir; e uma barra fina que assume quando o player sai de vista.",
                     Highlights =
                     [
                         "O MediaElement fica invisível e só toca; o resto é o design system.",
                         "Tempos em fonte mono: os números não dançam enquanto tocam.",
                         "Voltar e avançar 10 segundos, o mais usado em áudio falado.",
                         "Velocidade (0,75× a 2×) e repetir acendem na cor de destaque quando ligados.",
+                        "Ao rolar a página, o botão e a parte que está tocando continuam no alto.",
+                        "Tocar numa parte da faixa pula para ela, e a de agora fica marcada.",
                     ],
-                    Snippets = [Xaml("Uso", "audio.styled"), CSharp("Ligação com o player (Previews.cs)", "audio.styled.code")],
+                    Snippets =
+                    [
+                        Xaml("Uso", "audio.styled"),
+                        CSharp("Ligação com o player (Previews.cs)", "audio.styled.code"),
+                        Xaml("Barra que fica ao rolar", "audio.sticky"),
+                        CSharp("Quando a barra aparece (Previews.cs)", "audio.sticky.code"),
+                    ],
                 },
                 new()
                 {
@@ -554,16 +568,32 @@ internal static partial class ComponentCatalog
                     Title = "Custom",
                     Tier = VariantTier.Custom,
                     Origin = ComponentOrigin.Custom,
-                    Summary = "Mensagem de voz com a forma de onda da própria faixa, que enche ao tocar e se toca para pular, e velocidade.",
+                    Summary = "Tocando agora: uma barra fixa que vira o player inteiro no ritmo do dedo. E a mensagem de voz com a forma de onda da própria faixa.",
                     Highlights =
                     [
+                        "A capa, o título e o botão são os mesmos na barra e no player aberto: eles andam de um lugar ao outro.",
+                        "Puxar para cima abre, para os lados troca de faixa e para baixo recolhe ou fecha.",
+                        "Todo gesto tem um botão que faz o mesmo.",
+                        "Depois de 3 segundos, o botão de voltar recomeça a faixa, como nos apps de música.",
                         "As barras são os picos lidos do arquivo, não um desenho genérico.",
                         "Tocar ou arrastar na onda pula até ali.",
                         "Velocidade 1×, 1,5×, 2× e 0,75×; tocando, o tempo mostra quanto falta.",
                     ],
                     Snippets =
                     [
-                        Xaml("Uso", "audio.custom"),
+                        Xaml("Tocando agora", "audio.nowplaying"),
+                        CSharp("Lista e telas (Previews.cs)", "audio.nowplaying.code"),
+                        CSharp("Controle (NowPlaying.cs)", "control.nowplaying"),
+                        CSharp("Lugar das peças e gestos (PlayerSheet.cs)", "control.playersheet"),
+                        CSharp("Fila (PlayQueue.cs)", "control.playqueue"),
+                        CSharp("Ligação com o som (TrackPlayer.cs)", "control.trackplayer"),
+                        CSharp("Tocar ou pausar, por dentro e por fora (PlayQueue.cs)", "control.playintent"),
+                        CSharp("Capa (CoverArt.cs)", "control.coverart"),
+                        CSharp("Pausar ao sair (SoundOff.cs)", "control.soundoff"),
+                        CSharp("Barras de tocando (CoverArt.cs)", "control.playingbars"),
+                        CSharp("Área que arrasta (DragSurface.cs)", "control.dragsurface"),
+                        CSharp("Área que arrasta no Android", "control.dragsurface.android"),
+                        Xaml("Mensagem de voz", "audio.custom"),
                         CSharp("Ler a faixa (Previews.cs)", "audio.custom.code"),
                         CSharp("Controle (WaveformView.cs)", "control.waveform"),
                     ],

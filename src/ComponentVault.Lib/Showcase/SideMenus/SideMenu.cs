@@ -70,6 +70,7 @@ public class SideMenu : DragSurface, IDrawable
     private MenuPlan _plan;
     private double _open;
     private double _from;
+    private double _startY;
     private double _fingerY = double.NaN;
     private double _wobble;
     private bool _settling;
@@ -291,23 +292,24 @@ public class SideMenu : DragSurface, IDrawable
     {
         this.AbortAnimation(MoveAnimation);
         this.AbortAnimation(WobbleAnimation);
-        (_from, _fingerY, _wobble) = (Math.Clamp(_open, 0, 1), start.Y, 0);
+        (_from, _startY, _fingerY, _wobble) = (Math.Clamp(_open, 0, 1), start.Y, start.Y, 0);
     }
 
-    protected override void OnDragged(double dx, double y)
+    protected override void OnDragged(double dx, double dy)
     {
-        _fingerY = y;
+        _fingerY = _startY + dy;
         Place(DrawerMath.Follow(_from, Direction * dx, _plan.Panel - _plan.Inset));
     }
 
-    protected override void OnDragEnded(double velocity)
+    protected override void OnDragEnded(Point moved, Point velocity)
     {
-        var opens = DrawerMath.Settles(_open, Direction * velocity);
+        var toOpen = Direction * velocity.X;
+        var opens = DrawerMath.Settles(_open, toOpen);
         if (opens != IsOpen) Haptics.Tick();
         _settling = true;
         IsOpen = opens;
         _settling = false;
-        GoTo(opens, velocity);
+        GoTo(opens, toOpen);
     }
 
     // ----- Borda líquida -----

@@ -44,6 +44,8 @@
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Touches\TouchReader.cs" LinkBase="Touches" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Touches\TouchMath.cs" LinkBase="Touches" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Layouts\LayoutPlans.cs" LinkBase="Layouts" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Audios\PlayQueue.cs" LinkBase="Audios" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Audios\PlayerSheet.cs" LinkBase="Audios" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\SideMenus\DrawerMath.cs" LinkBase="SideMenus" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\SideMenus\MenuPlans.cs" LinkBase="SideMenus" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\SideMenus\MenuTree.cs" LinkBase="SideMenus" />

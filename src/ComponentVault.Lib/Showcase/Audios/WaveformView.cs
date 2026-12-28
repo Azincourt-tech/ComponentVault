@@ -13,6 +13,10 @@ public class WaveformView : GraphicsView, IDrawable
     public static readonly BindableProperty ProgressProperty = BindableProperty.Create(
         nameof(Progress), typeof(double), typeof(WaveformView), 0d, propertyChanged: (b, _, _) => ((WaveformView)b).Invalidate());
 
+    /// <summary>Cor do que falta tocar. Sem ela, a do tema.</summary>
+    public static readonly BindableProperty RestColorProperty = BindableProperty.Create(
+        nameof(RestColor), typeof(Color), typeof(WaveformView), null, propertyChanged: (b, _, _) => ((WaveformView)b).Invalidate());
+
     private const int Bars = 64;
     private float[] _peaks = [];
 
@@ -34,6 +38,8 @@ public class WaveformView : GraphicsView, IDrawable
 
     /// <summary>Quanto já tocou, de 0 a 1.</summary>
     public double Progress { get => (double)GetValue(ProgressProperty); set => SetValue(ProgressProperty, value); }
+
+    public Color? RestColor { get => (Color?)GetValue(RestColorProperty); set => SetValue(RestColorProperty, value); }
 
     /// <summary>Lê um WAV PCM de 16 bits e guarda o pico de cada trecho, normalizado de 0 a 1.</summary>
     public async Task LoadWavAsync(Stream wav)
@@ -73,7 +79,7 @@ public class WaveformView : GraphicsView, IDrawable
     {
         if (_peaks.Length == 0) return;
         var played = ThemeColors.Resolve("Accent", Colors.OrangeRed);
-        var rest = ThemeColors.Resolve("HairlineStrong", Colors.LightGray);
+        var rest = RestColor ?? ThemeColors.Resolve("HairlineStrong", Colors.LightGray);
         var slot = rect.Width / _peaks.Length;
         var barWidth = Math.Max(2, slot * 0.55f);
 
