@@ -1,6 +1,6 @@
 # Roadmap
 
-O que ainda falta no ComponentVault, em ordem de prioridade. Só entram itens pendentes: o que ficou pronto sai daqui e continua no histórico do Git.
+O que ainda falta no Component Gallery, em ordem de prioridade. Só entram itens pendentes: o que ficou pronto sai daqui e continua no histórico do Git.
 
 **Prioridade atual (decisão do dono em 17/12/2026): o mobile.** Corrigir e otimizar o Android em aspecto geral antes de voltar aos outros itens.
 
@@ -79,6 +79,9 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 Pedido do dono em 23/12/2026. **O prazo depende do tipo de conta:** conta pessoal criada depois de 13/11/2023 precisa de um teste fechado com 12 pessoas por 14 dias seguidos antes de liberar a produção. Vale criar a conta e chamar os testadores antes de o resto ficar pronto.
 
 - [ ] **Conta no Play Console** (feita pelo dono): pessoal ou de organização, com verificação de identidade.
+- [ ] **Identificador do app** (`tech.azincourt.componentvault`): decidir antes do primeiro envio, porque depois não muda. O nome já é Component Gallery (decidido em 29/12/2026).
+- [ ] **Descrição curta da loja** com "para .NET MAUI", que não entra no nome: a Microsoft pede nome de app sem as marcas dela. Juntar o aviso de que o app é independente.
+- [ ] **Nome embaixo do ícone:** no emulador, "Component Gallery" aparece cortado ("Component ..."). Um rótulo de uns 10 caracteres, só para o ícone, resolveria (`Label` na `MainActivity`).
 - [ ] **Chave de assinatura** guardada fora do repositório, com cópia de segurança, e a Assinatura de apps do Google Play ligada.
 - [ ] **Pacote AAB** no Release, assinado. Conferir as arquiteturas (arm64 e x64), o tamanho e a API alvo (a loja exige a 36).
 - [ ] **Versão:** hoje é `0.1.0`, código `1`. O código precisa subir a cada envio.

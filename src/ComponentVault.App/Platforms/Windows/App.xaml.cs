@@ -17,7 +17,7 @@ public partial class App : MauiWinUIApplication
     {
         try
         {
-            var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ComponentVault");
+            var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Component Gallery");
             Directory.CreateDirectory(dir);
             File.AppendAllText(Path.Combine(dir, "crash.log"),
                 $"[{DateTime.Now:O}] {exception}{Environment.NewLine}{Environment.NewLine}");

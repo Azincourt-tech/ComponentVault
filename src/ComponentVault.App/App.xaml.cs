@@ -40,7 +40,7 @@ public partial class App : Application
         var shell = _services.GetRequiredService<AppShell>();
         var window = new Window(shell)
         {
-            Title = "ComponentVault",
+            Title = "Component Gallery",
             MinimumWidth = 360,
             MinimumHeight = 560,
         };
@@ -48,7 +48,7 @@ public partial class App : Application
 #if WINDOWS
         // Barra de título transparente por cima da página: o fundo animado continua até o topo da
         // janela, em vez de ser cortado por uma faixa lisa. O título acompanha a paleta.
-        var titleBar = new TitleBar { Title = "ComponentVault", HeightRequest = TitleBarOverlay.Height, BackgroundColor = Colors.Transparent };
+        var titleBar = new TitleBar { Title = "Component Gallery", HeightRequest = TitleBarOverlay.Height, BackgroundColor = Colors.Transparent };
         titleBar.SetThemeColor(TitleBar.ForegroundColorProperty, "InkSecondary");
         window.TitleBar = titleBar;
         TitleBarOverlay.Attach(window);

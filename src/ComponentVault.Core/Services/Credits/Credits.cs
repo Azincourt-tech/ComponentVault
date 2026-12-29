@@ -26,8 +26,8 @@ public static class CreditList
     private const string Apache = "Apache 2.0";
     private const string Microsoft = "Copyright (c) .NET Foundation and Contributors";
 
-    /// <summary>O próprio ComponentVault.</summary>
-    public static Credit App { get; } = new("componentvault", "ComponentVault", "Este app", Mit,
+    /// <summary>O próprio Component Gallery.</summary>
+    public static Credit App { get; } = new("app", "Component Gallery", "Este app", Mit,
         "Copyright (c) 2026 Willian da Silva Almeida", "https://github.com/Azincourt-tech/ComponentVault", CreditGroup.Components) { TextName = "mit" };
 
     public static IReadOnlyList<Credit> All { get; } =

@@ -10,7 +10,7 @@
     <UseMaui>true</UseMaui>
     <SingleProject>true</SingleProject>
 
-    <ApplicationTitle>ComponentVault</ApplicationTitle>
+    <ApplicationTitle>Component Gallery</ApplicationTitle>
     <ApplicationId>tech.azincourt.componentvault</ApplicationId>
     <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
@@ -31,7 +31,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#E85D04" />
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#03071E" />
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#03071E" BaseSize="128,128" />
     <MauiImage Include="Resources\Images\*" />
     <!-- Plus Jakarta Sans + JetBrains Mono (SIL OFL). Os apelidos são registrados em UseVaultDesignSystem. -->

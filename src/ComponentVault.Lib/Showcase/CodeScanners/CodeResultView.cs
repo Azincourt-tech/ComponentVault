@@ -216,7 +216,7 @@ public static class CodeActions
 
     private static string Calendar(string text) => text.StartsWith("BEGIN:VCALENDAR", StringComparison.OrdinalIgnoreCase)
         ? text
-        : $"BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//ComponentVault//PT\n{text.Trim().Replace("BEGIN:VEVENT", $"BEGIN:VEVENT\nUID:{Guid.NewGuid()}\nDTSTAMP:{DateTime.UtcNow:yyyyMMdd'T'HHmmss'Z'}")}\nEND:VCALENDAR";
+        : $"BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Component Gallery//PT\n{text.Trim().Replace("BEGIN:VEVENT", $"BEGIN:VEVENT\nUID:{Guid.NewGuid()}\nDTSTAMP:{DateTime.UtcNow:yyyyMMdd'T'HHmmss'Z'}")}\nEND:VCALENDAR";
 
     private static void AddWifi(CodeContent content)
     {

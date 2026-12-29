@@ -8,7 +8,7 @@
     <!-- Compila também bindings com Source={x:Reference}: todos têm x:DataType. -->
     <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
     <Authors>Azincourt</Authors>
-    <Product>ComponentVault</Product>
+    <Product>Component Gallery</Product>
   </PropertyGroup>
 
   <!--

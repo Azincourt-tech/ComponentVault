@@ -1,6 +1,6 @@
 <div align="center">
 
-# ComponentVault
+# Component Gallery
 
 **Uma vitrine viva de componentes .NET MAUI: do controle cru ao acabado, lado a lado.**
 
@@ -30,7 +30,7 @@
 
 ## Sobre
 
-O ComponentVault mostra, para cada componente de interface, **até onde dá para levar o .NET MAUI**. Em vez de um catálogo de prints, cada exemplo é código de verdade, rodando no app, com o snippet extraído do próprio fonte. O snippet nunca diverge do que está na tela.
+O Component Gallery mostra, para cada componente de interface, **até onde dá para levar o .NET MAUI**. Em vez de um catálogo de prints, cada exemplo é código de verdade, rodando no app, com o snippet extraído do próprio fonte. O snippet nunca diverge do que está na tela.
 
 Cada componente tem quatro abas:
 
@@ -44,6 +44,8 @@ Cada componente tem quatro abas:
 E um modo **Apresentar**, em tela cheia, que troca de nível com as setas do teclado ou deslizando o dedo.
 
 A estrela guarda os **favoritos**, que têm filtro próprio no Catálogo, e a tela Início mostra os **vistos por último**, cada um no nível em que você parou. Tudo fica só no aparelho.
+
+> O repositório, os projetos e o identificador do app mantêm o nome antigo, ComponentVault.
 
 ## Os quatro níveis
 
@@ -189,7 +191,7 @@ No Visual Studio, abra `ComponentVault.slnx` e rode o perfil **Windows Machine**
 | `COMPONENTVAULT_THEME` | Força `Light`, `Dark` ou `Glass` nesta execução, sem salvar a preferência. |
 | `COMPONENTVAULT_SIZE` | Abre a janela num tamanho, ex.: `390x844`, `768x1024` ou `1280x800`. |
 
-No Windows, uma exceção não tratada é registrada em `%LOCALAPPDATA%\ComponentVault\crash.log`.
+No Windows, uma exceção não tratada é registrada em `%LOCALAPPDATA%\Component Gallery\crash.log`.
 
 ## Problemas conhecidos
 

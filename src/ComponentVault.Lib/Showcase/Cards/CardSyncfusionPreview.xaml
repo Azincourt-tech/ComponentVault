@@ -69,7 +69,7 @@
                     <card:SfCardView CornerRadius="16" BorderWidth="1" BorderColor="{DynamicResource HairlineStrong}" Background="{DynamicResource SurfaceOpaque}">
                         <VerticalStackLayout Padding="20,18" Spacing="4">
                             <Label Style="{StaticResource Caption}" Text="1 de 3" />
-                            <Label Style="{StaticResource CardTitle}" Text="Bem-vindo ao ComponentVault" />
+                            <Label Style="{StaticResource CardTitle}" Text="Bem-vindo ao Component Gallery" />
                             <Label Style="{StaticResource BodySmall}" Text="Compare cada componente do cru ao acabado." />
                         </VerticalStackLayout>
                     </card:SfCardView>

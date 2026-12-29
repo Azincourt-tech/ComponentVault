@@ -55,7 +55,7 @@ public sealed record CameraShot(string Path, bool IsVideo, int Width = 0, int He
         using var values = new Android.Content.ContentValues();
         values.Put(Android.Provider.MediaStore.IMediaColumns.DisplayName, System.IO.Path.GetFileName(Path));
         values.Put(Android.Provider.MediaStore.IMediaColumns.MimeType, IsVideo ? "video/mp4" : "image/jpeg");
-        values.Put(Android.Provider.MediaStore.IMediaColumns.RelativePath, (IsVideo ? "Movies" : "Pictures") + "/ComponentVault");
+        values.Put(Android.Provider.MediaStore.IMediaColumns.RelativePath, (IsVideo ? "Movies" : "Pictures") + "/Component Gallery");
         values.Put(Android.Provider.MediaStore.IMediaColumns.IsPending, 1); // só aparece na galeria depois de pronto
         if (resolver.Insert(table, values) is not { } uri) return false;
         using (var target = resolver.OpenOutputStream(uri))

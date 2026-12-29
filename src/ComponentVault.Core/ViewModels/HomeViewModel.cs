@@ -36,7 +36,7 @@ public sealed partial class HomeViewModel : BaseViewModel
         _metadata = metadata;
         _navigation = navigation;
         _shelf = shelf;
-        Title = "ComponentVault";
+        Title = "Component Gallery";
 
         var all = metadata.GetAll();
         Recent = metadata.GetRecent(RecentCount).Select(i => new ComponentCardModel(i, metadata.IsNew(i))).ToArray();

@@ -32,7 +32,7 @@
                         <Label Grid.Column="1" Style="{StaticResource Caption}" Text="{Binding VersionText}" VerticalOptions="End" />
                     </Grid>
                     <Label Style="{StaticResource Body}"
-                           Text="O ComponentVault é uma vitrine de componentes .NET MAUI, feita por Willian da Silva Almeida. O código é aberto: dá para ler, copiar e usar nos seus apps." />
+                           Text="O Component Gallery é uma vitrine de componentes .NET MAUI, feita por Willian da Silva Almeida. O código é aberto: dá para ler, copiar e usar nos seus apps." />
                     <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="10" motion:LargeText.Stack="True">
                         <Button Style="{StaticResource PrimaryButton}" Text="Ver o código" Command="{Binding OpenCodeCommand}" />
                         <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Text="Licença do app" Command="{Binding OpenAppLicenseCommand}" />

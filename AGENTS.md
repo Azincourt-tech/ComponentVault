@@ -4,7 +4,7 @@ Contexto para quem (pessoa ou agente de IA) for continuar este trabalho em outra
 
 ## O projeto
 
-O ComponentVault é uma vitrine de componentes .NET MAUI (.NET 10) para Android e Windows. Cada componente aparece em até quatro níveis:
+O **Component Gallery** é uma vitrine de componentes .NET MAUI (.NET 10) para Android e Windows. ComponentVault é o nome antigo: continua no repositório, nos projetos, nos namespaces, nas variáveis `COMPONENTVAULT_*` e no identificador do app, e não deve aparecer em nada que a pessoa leia. O nome não leva ".NET MAUI" por causa das regras de marca da Microsoft e do limite de 30 caracteres da loja. Cada componente aparece em até quatro níveis:
 
 1. **Base MAUI**: o controle cru.
 2. **Estilizado**: o mesmo controle levado ao limite com os tokens.
@@ -90,7 +90,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Paleta da marca: "Fiery Red Sunset"** (`#03071E` `#370617` `#6A040F` `#9D0208` `#D00000` `#DC2F02` `#E85D04` `#F48C06` `#FAA307` `#FFBA08`), listada no topo do `Colors.xaml`.
   - O destaque é o Cayenne `#E85D04`, com hover em Red Ochre `#DC2F02`. Ele fica de propósito longe do azul nativo do Windows e do Android, para o nível Estilizado se distinguir do Base. Aparece no botão principal, na pílula da navegação, no filtro e na aba ativos, nos switches, sliders e progresso, e no foco.
   - O fundo do Escuro e do Vidro é o Ink Black `#03071E`. Texto em destaque: Oxblood no Claro, Orange no Escuro e Amber Flame no Vidro.
-  - Ícone e splash usam o degradê Amber Flame → Cayenne → Oxblood.
+  - Ícone e splash são quatro camadas nas cores dos níveis, do Base (embaixo) à cor de destaque (em cima), sobre o Ink Black. O dono escolheu em 29/12/2026: o degradê anterior lembrava o Instagram. O desenho fica dentro do círculo do meio (300 de 456), que é o que o Android mostra.
   - Atenção: branco sobre `#E85D04` dá cerca de 3,3:1, abaixo do AA para texto pequeno.
 - **Cor por nível,** em todo ponto e selo de nível. Use `OriginBadge Kind="Base|Styled|Custom|Library"` ou os conversores `TierToBrush` e `TierToBadgeKind`:
   - Base: aço `#8B93A1`;
@@ -520,7 +520,7 @@ Para capturar uma tela sem interagir, abra o exe com estas variáveis:
 - `COMPONENTVAULT_START`: uma rota do Shell (`catalog`, `component?id=switch`, `catalog/component?id=switch`; `&variant=switch.styled` escolhe o nível e `&present=true` abre no modo Apresentar);
 - `COMPONENTVAULT_THEME`: `Light`, `Dark` ou `Glass`.
 
-Depois capture a janela (ex.: `PrintWindow`). As exceções não tratadas vão para `%LOCALAPPDATA%\ComponentVault\crash.log`. `&tab=compare|docs|code` abre o Detalhe direto numa aba.
+Depois capture a janela (ex.: `PrintWindow`). As exceções não tratadas vão para `%LOCALAPPDATA%\Component Gallery\crash.log`. `&tab=compare|docs|code` abre o Detalhe direto numa aba.
 
 Para uma revisão geral, capture todas as variantes no modo Apresentar e as páginas, uma por vez. Apague as capturas antigas antes: se o app cair numa tela, a imagem antiga fica no lugar e parece que nada mudou. E se uma tela derrubar o app, o processo travado contamina as capturas seguintes.
 
