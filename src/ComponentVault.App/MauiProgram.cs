@@ -74,6 +74,7 @@ public static class MauiProgram
         services.AddSingleton<IAppPaths, MauiAppPaths>();
         services.AddSingleton<IThemeApplier, MauiThemeApplier>();
         services.AddSingleton<IClipboardService, MauiClipboardService>();
+        services.AddSingleton<IFileExportService, MauiFileExportService>();
         services.AddSingleton<IAppInfoService, MauiAppInfoService>();
         services.AddSingleton<ILinkService, MauiLinkService>();
         services.AddSingleton<INavigationService, ShellNavigationService>();

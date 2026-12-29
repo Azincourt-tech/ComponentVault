@@ -158,7 +158,7 @@ public class ShelfTests
     public async Task Detalhe_marca_o_visto_com_o_nivel_e_alterna_a_estrela()
     {
         await Star("switch");
-        var vm = new ComponentDetailViewModel(_metadata, new SnippetRepository([]), new ColorCodeHighlighter(), new FakeClipboard(), _time, _shelf);
+        var vm = new ComponentDetailViewModel(_metadata, new SnippetRepository([]), new ColorCodeHighlighter(), new FakeClipboard(), new FakeFileExport(), _time, _shelf);
         vm.OnNavigatedTo(new Dictionary<string, object> { [Routes.Params.ComponentId] = "switch" });
         Assert.True(vm.IsFavorite);
         Assert.Equal("switch.base", Assert.Single(_shelf.Seen).VariantId);

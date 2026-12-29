@@ -33,6 +33,19 @@ internal sealed class FakeClipboard : IClipboardService
     }
 }
 
+internal sealed class FakeFileExport : IFileExportService
+{
+    public List<(string Name, string Content)> Files { get; } = [];
+
+    public Func<Task<ExportOutcome>> Answer { get; set; } = () => Task.FromResult(ExportOutcome.Shared);
+
+    public Task<ExportOutcome> ExportAsync(string fileName, string content)
+    {
+        Files.Add((fileName, content));
+        return Answer();
+    }
+}
+
 internal sealed class FakeThemeApplier : IThemeApplier
 {
     public List<AppThemePreference> Applied { get; } = [];

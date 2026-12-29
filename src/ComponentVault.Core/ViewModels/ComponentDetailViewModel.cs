@@ -19,10 +19,12 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
     private readonly ISnippetRepository _snippets;
     private readonly ISyntaxHighlighter _highlighter;
     private readonly IClipboardService _clipboard;
+    private readonly IFileExportService _files;
     private readonly TimeProvider _time;
     private readonly IComponentShelf _shelf;
     private CancellationTokenSource? _feedbackCts;
     private CodeSnippetModel? _copied;
+    private bool _exporting;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Subtitle), nameof(Docs), nameof(IsLoaded))]
@@ -59,6 +61,7 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
         ISnippetRepository snippets,
         ISyntaxHighlighter highlighter,
         IClipboardService clipboard,
+        IFileExportService files,
         TimeProvider time,
         IComponentShelf shelf)
     {
@@ -66,6 +69,7 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
         _snippets = snippets;
         _highlighter = highlighter;
         _clipboard = clipboard;
+        _files = files;
         _time = time;
         _shelf = shelf;
     }
@@ -216,26 +220,47 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
         if (snippet is null || snippet.IsMissing) return;
 
         await _clipboard.SetTextAsync(snippet.Code);
-        await ShowCopyFeedbackAsync(snippet);
+        await ShowFeedbackAsync($"{snippet.Title} copiado para a área de transferência", snippet);
     }
 
-    private async Task ShowCopyFeedbackAsync(CodeSnippetModel snippet)
+    // Como no copiar, o comando não bloqueia o botão. Quem impede duas janelas abertas é a marca, que sai antes do aviso.
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private async Task ExportSnippetAsync(CodeSnippetModel? snippet)
+    {
+        if (snippet is null || snippet.IsMissing || SelectedVariant is null || _exporting) return;
+
+        var name = SnippetFileName.For(SelectedVariant.Id, snippet.Title, snippet.Language);
+        ExportOutcome outcome;
+        _exporting = true;
+        try
+        {
+            outcome = await _files.ExportAsync(name, snippet.Code);
+        }
+        finally
+        {
+            _exporting = false;
+        }
+        if (outcome == ExportOutcome.Saved) await ShowFeedbackAsync($"{name} salvo");
+        else if (outcome == ExportOutcome.Failed) await ShowFeedbackAsync("Não deu para criar o arquivo. O botão Copiar continua valendo.");
+    }
+
+    private async Task ShowFeedbackAsync(string text, CodeSnippetModel? copied = null)
     {
         // Um novo toque reinicia o tempo em vez de empilhar avisos.
         _feedbackCts?.Cancel();
         var cts = _feedbackCts = new CancellationTokenSource();
-        CopyFeedback = $"{snippet.Title} copiado para a área de transferência";
+        CopyFeedback = text;
 
         // Só um botão por vez diz "Copiado". Copiar o mesmo de novo desliga e liga: o botão responde outra vez.
         if (_copied is { } last) last.IsCopied = false;
-        _copied = snippet;
-        snippet.IsCopied = true;
+        _copied = copied;
+        copied?.IsCopied = true;
 
         try
         {
             await Task.Delay(CopyFeedbackDuration, _time, cts.Token);
             CopyFeedback = null;
-            snippet.IsCopied = false;
+            copied?.IsCopied = false;
         }
         catch (OperationCanceledException)
         {

@@ -364,12 +364,18 @@
                     <DataTemplate x:DataType="vm:CodeSnippetModel">
                         <Border Style="{StaticResource Card}">
                             <VerticalStackLayout>
-                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="18,10,12,10">
+                                <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="{adaptive:OnWidth Compact=8, Default=10}" Padding="18,10,12,10">
                                     <Label Style="{StaticResource CardTitle}" Text="{Binding Title}" VerticalOptions="Center" />
                                     <Border Grid.Column="1" Style="{StaticResource Tag}" VerticalOptions="Center">
                                         <Label Style="{StaticResource TagText}" Text="{Binding LanguageText}" />
                                     </Border>
-                                    <controls:CopyButton Grid.Column="2" IsCopied="{Binding IsCopied}"
+                                    <Button Grid.Column="2" Style="{StaticResource SecondaryButtonSmall}" WidthRequest="44" Padding="0"
+                                            ImageSource="{fluent:Fluent Icon={OnPlatform WinUI={x:Static fluent:FluentIcons.ArrowDownload20}, Default={x:Static fluent:FluentIcons.Share20}}, IconSize=18, IconColor={DynamicResource Ink}}"
+                                            IsEnabled="{Binding IsMissing, Converter={toolkit:InvertedBoolConverter}}"
+                                            Command="{Binding ExportSnippetCommand, Source={RelativeSource AncestorType={x:Type vm:ComponentDetailViewModel}}, x:DataType=vm:ComponentDetailViewModel}"
+                                            CommandParameter="{Binding .}"
+                                            SemanticProperties.Description="{Binding Title, StringFormat={OnPlatform WinUI='Salvar {0} num arquivo', Default='Compartilhar {0} como arquivo'}}" />
+                                    <controls:CopyButton Grid.Column="3" IsCopied="{Binding IsCopied}" IconOnly="{adaptive:OnWidth Compact=True, Default=False}"
                                                          IsEnabled="{Binding IsMissing, Converter={toolkit:InvertedBoolConverter}}"
                                                          Command="{Binding CopySnippetCommand, Source={RelativeSource AncestorType={x:Type vm:ComponentDetailViewModel}}, x:DataType=vm:ComponentDetailViewModel}"
                                                          CommandParameter="{Binding .}"

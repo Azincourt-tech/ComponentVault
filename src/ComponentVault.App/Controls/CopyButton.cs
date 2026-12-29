@@ -11,6 +11,7 @@ namespace ComponentVault.App.Controls;
 /// de quem o usa, por <see cref="IsCopied"/>.
 /// <para>
 /// São duas faces no mesmo espaço, e a largura é a da maior: trocar o texto do botão empurraria o que está ao lado.
+/// Onde o espaço é pouco, <see cref="IconOnly"/> deixa só o ícone, que vira o visto.
 /// Quem recebe toque, foco e leitor de tela é sempre o botão nativo, por baixo.
 /// </para>
 /// </summary>
@@ -19,6 +20,10 @@ public sealed class CopyButton : Grid
     public static readonly BindableProperty IsCopiedProperty = BindableProperty.Create(
         nameof(IsCopied), typeof(bool), typeof(CopyButton), false,
         propertyChanged: (b, _, n) => ((CopyButton)b).OnCopiedChanged((bool)n));
+
+    public static readonly BindableProperty IconOnlyProperty = BindableProperty.Create(
+        nameof(IconOnly), typeof(bool), typeof(CopyButton), false,
+        propertyChanged: (b, _, _) => ((CopyButton)b).ArrangeFaces());
 
     public static readonly BindableProperty CommandProperty = BindableProperty.Create(
         nameof(Command), typeof(ICommand), typeof(CopyButton),
@@ -32,7 +37,11 @@ public sealed class CopyButton : Grid
         nameof(Description), typeof(string), typeof(CopyButton),
         propertyChanged: (b, _, n) => SemanticProperties.SetDescription(((CopyButton)b)._button, (string?)n));
 
-    private readonly Button _button = new() { Text = "Copiar" };
+    private const double IconWidth = 44;
+
+    private readonly Button _button = new();
+    private readonly MauiIcon _copy = new() { Icon = FluentIcons.Copy20, IconSize = 18, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, InputTransparent = true };
+    private readonly Label _doneText = new() { Text = "Copiado", FontFamily = "JakartaMedium", FontSize = 14, LineHeight = 1, VerticalOptions = LayoutOptions.Center };
     private readonly Border _done;
     private readonly MauiIcon _check = new() { Icon = FluentIcons.Checkmark20, IconSize = 16, IconAutoScaling = true, VerticalOptions = LayoutOptions.Center };
 
@@ -40,24 +49,44 @@ public sealed class CopyButton : Grid
     {
         _button.SetDynamicResource(StyleProperty, "SecondaryButtonSmall");
 
-        var text = new Label { Text = "Copiado", FontFamily = "JakartaMedium", FontSize = 14, LineHeight = 1, VerticalOptions = LayoutOptions.Center };
-        text.SetThemeColor(Label.TextColorProperty, "SuccessText");
+        _doneText.SetThemeColor(Label.TextColorProperty, "SuccessText");
+        _copy.SetThemeColor(MauiIcon.IconColorProperty, "Ink");
+        AutomationProperties.SetIsInAccessibleTree(_copy, false);
         _check.SetThemeColor(MauiIcon.IconColorProperty, "SuccessText");
         _done = new Border
         {
-            Padding = new Thickness(12, 0),
             StrokeThickness = 0,
             StrokeShape = new RoundRectangle { CornerRadius = 18 },
             Opacity = 0,
             InputTransparent = true,
-            Content = new HorizontalStackLayout { Spacing = 6, HorizontalOptions = LayoutOptions.Center, Children = { _check, text } },
+            Content = new HorizontalStackLayout { Spacing = 6, HorizontalOptions = LayoutOptions.Center, Children = { _check, _doneText } },
         };
         _done.SetThemeColor(BackgroundColorProperty, "SuccessTint");
         AutomationProperties.SetIsInAccessibleTree(_done, false);
         AutomationProperties.SetExcludedWithChildren(_done, true);
 
         Add(_button);
+        Add(_copy);
         Add(_done);
+        ArrangeFaces();
+    }
+
+    /// <summary>Só o ícone, do tamanho de um botão de ícone. O leitor de tela continua dizendo <see cref="Description"/>.</summary>
+    public bool IconOnly
+    {
+        get => (bool)GetValue(IconOnlyProperty);
+        set => SetValue(IconOnlyProperty, value);
+    }
+
+    private void ArrangeFaces()
+    {
+        _button.Text = IconOnly ? string.Empty : "Copiar";
+        _copy.IsVisible = IconOnly;
+        _doneText.IsVisible = !IconOnly;
+        _done.Padding = IconOnly ? 0 : new Thickness(12, 0);
+        WidthRequest = IconOnly ? IconWidth : -1;
+        if (IconOnly) _button.Padding = 0;
+        else _button.ClearValue(Button.PaddingProperty); // volta ao do estilo
     }
 
     /// <summary>Mostra "Copiado". Ligar de novo com ele à vista repete o salto do visto.</summary>
@@ -90,11 +119,12 @@ public sealed class CopyButton : Grid
     {
         if (copied) SemanticScreenReader.Announce("Copiado");
         _button.CancelAnimations();
+        _copy.CancelAnimations();
         _done.CancelAnimations();
         _check.CancelAnimations();
         if (ReducedMotion.IsOn || !IsLoaded)
         {
-            (_button.Opacity, _done.Opacity) = copied ? (0, 1) : (1, 0);
+            (_button.Opacity, _copy.Opacity, _done.Opacity) = copied ? (0, 0, 1) : (1, 1, 0);
             _check.Scale = 1;
             return;
         }
@@ -102,6 +132,7 @@ public sealed class CopyButton : Grid
         // Entra depressa, junto com o toque; sai devagar, para não chamar atenção de novo.
         var length = copied ? 110u : 240u;
         _ = _button.FadeToAsync(copied ? 0 : 1, length, Easing.CubicOut);
+        _ = _copy.FadeToAsync(copied ? 0 : 1, length, Easing.CubicOut);
         _ = _done.FadeToAsync(copied ? 1 : 0, length, Easing.CubicOut);
         if (!copied) return;
         _check.Scale = 0.3;

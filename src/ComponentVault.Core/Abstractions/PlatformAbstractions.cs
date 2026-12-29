@@ -21,6 +21,25 @@ public interface IClipboardService
     Task SetTextAsync(string text);
 }
 
+public enum ExportOutcome
+{
+    /// <summary>A pessoa escolheu a pasta, e o arquivo está lá.</summary>
+    Saved,
+
+    /// <summary>Entregue ao sistema, que mostra a própria tela: não há mais o que dizer.</summary>
+    Shared,
+
+    Canceled,
+
+    Failed,
+}
+
+public interface IFileExportService
+{
+    /// <summary>Entrega um arquivo de texto à pessoa, do jeito do aparelho: compartilhar no celular, salvar no computador.</summary>
+    Task<ExportOutcome> ExportAsync(string fileName, string content);
+}
+
 public interface ILinkService
 {
     /// <summary>Abre o endereço no navegador. Falso quando o aparelho não tem com que abrir.</summary>

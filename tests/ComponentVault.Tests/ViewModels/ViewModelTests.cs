@@ -107,6 +107,7 @@ public class ComponentDetailViewModelTests
 {
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 11, 25, 0, 0, 0, TimeSpan.Zero));
     private readonly FakeClipboard _clipboard = new();
+    private readonly FakeFileExport _files = new();
     private readonly ComponentShelf _shelf;
     private readonly ComponentDetailViewModel _vm;
 
@@ -120,7 +121,7 @@ public class ComponentDetailViewModelTests
         ]);
 
         _vm = new ComponentDetailViewModel(
-            new ComponentMetadataService(_time), snippets, new ColorCodeHighlighter(), _clipboard, _time, _shelf);
+            new ComponentMetadataService(_time), snippets, new ColorCodeHighlighter(), _clipboard, _files, _time, _shelf);
     }
 
     private void Open(string id, string? variant = null)
@@ -291,6 +292,67 @@ public class ComponentDetailViewModelTests
         await copy;
 
         Assert.False(_vm.HasCopyFeedback);
+    }
+
+    [Fact]
+    public async Task Exportar_entrega_o_codigo_com_o_nome_do_nivel_e_so_avisa_quando_salva()
+    {
+        Open("button");
+        await _vm.ExportSnippetCommand.ExecuteAsync(_vm.SnippetModels[0]); // compartilhar: o sistema mostra a própria tela
+        Assert.Equal(("button-base.xaml", "<Button Text=\"Ok\" />"), Assert.Single(_files.Files));
+        Assert.False(_vm.HasCopyFeedback);
+
+        _files.Answer = () => Task.FromResult(ExportOutcome.Saved);
+        var save = _vm.ExportSnippetCommand.ExecuteAsync(_vm.SnippetModels[0]);
+        Assert.Equal("button-base.xaml salvo", _vm.CopyFeedback);
+        Assert.False(_vm.SnippetModels[0].IsCopied);
+        _time.Advance(ComponentDetailViewModel.CopyFeedbackDuration);
+        await save;
+        Assert.False(_vm.HasCopyFeedback);
+
+        _files.Answer = () => Task.FromResult(ExportOutcome.Failed);
+        _ = _vm.ExportSnippetCommand.ExecuteAsync(_vm.SnippetModels[0]);
+        Assert.StartsWith("Não deu", _vm.CopyFeedback);
+    }
+
+    [Fact]
+    public async Task Segundo_toque_no_exportar_nao_abre_outra_janela()
+    {
+        Open("button");
+        var window = new TaskCompletionSource<ExportOutcome>();
+        _files.Answer = () => window.Task;
+
+        var first = _vm.ExportSnippetCommand.ExecuteAsync(_vm.SnippetModels[0]);
+        await _vm.ExportSnippetCommand.ExecuteAsync(_vm.SnippetModels[0]);
+        Assert.Single(_files.Files);
+
+        window.SetResult(ExportOutcome.Canceled);
+        await first;
+        Assert.False(_vm.HasCopyFeedback);
+        _files.Answer = () => Task.FromResult(ExportOutcome.Shared);
+        await _vm.ExportSnippetCommand.ExecuteAsync(_vm.SnippetModels[0]);
+        Assert.Equal(2, _files.Files.Count);
+    }
+
+    [Theory]
+    [InlineData("button.base", "Uso", CodeLanguage.Xaml, "button-base.xaml")]
+    [InlineData("button.custom", "Controle (HoldButton.cs)", CodeLanguage.CSharp, "HoldButton.cs")]
+    [InlineData("speech.custom", "A tela (Previews.cs)", CodeLanguage.CSharp, "speech-custom-a-tela.cs")]
+    [InlineData("touch.custom", "Área que arrasta no Android", CodeLanguage.CSharp, "touch-custom-area-que-arrasta-no-android.cs")]
+    [InlineData("form.base", "Várias regras, juntas!", CodeLanguage.Xaml, "form-base-varias-regras-juntas.xaml")]
+    public void Nome_do_arquivo_diz_de_onde_o_trecho_saiu(string variant, string title, CodeLanguage language, string expected) =>
+        Assert.Equal(expected, SnippetFileName.For(variant, title, language));
+
+    [Fact]
+    public void Dois_trechos_do_mesmo_nivel_nunca_dao_o_mesmo_nome_de_arquivo()
+    {
+        var repeated =
+            from item in new ComponentMetadataService(_time).GetAll()
+            from variant in item.Variants
+            from same in variant.Snippets.GroupBy(s => SnippetFileName.For(variant.Id, s.Title, s.Language))
+            where same.Count() > 1
+            select $"{variant.Id}: {same.Key}";
+        Assert.Empty(repeated);
     }
 
     [Fact]
