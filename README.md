@@ -196,7 +196,7 @@ No Windows, uma exceção não tratada é registrada em `%LOCALAPPDATA%\Componen
 ## Problemas conhecidos
 
 - **Windows com leitor de tela.** Com MAUI 10.0.130 e Windows App SDK 1.8 (WinUI 3.1.8), qualquer página com `ScrollView` derruba o app (access violation em `Microsoft.UI.Xaml.dll`) quando a UI Automation percorre a árvore, como faz o Narrador. Reproduz num app MAUI vazio com um `ScrollView` e um `Label`, inclusive com o Windows App SDK self-contained. É bug do framework; acompanhar as próximas versões do MAUI e do Windows App SDK.
-- **Android só no emulador.** O app roda no Android desde 17/12/2026, mas ainda não foi conferido num aparelho físico. É o primeiro item do [roadmap](ROADMAP.md).
+- **Android só no emulador.** O app roda no Android desde 17/12/2026, mas ainda não foi conferido num aparelho físico. Está no [roadmap](ROADMAP.md).
 
 ## Decisões (ADRs)
 

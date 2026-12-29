@@ -2,13 +2,31 @@
 
 O que ainda falta no Component Gallery, em ordem de prioridade. Só entram itens pendentes: o que ficou pronto sai daqui e continua no histórico do Git.
 
-**Prioridade atual (decisão do dono em 17/12/2026): o mobile.** Corrigir e otimizar o Android em aspecto geral antes de voltar aos outros itens.
+**Decisão do dono em 29/12/2026:** o app é distribuído por Release no GitHub, e a pessoa baixa e instala por lá. Nada pago entra. A Play Store fica por último, só para o portfólio, e o iOS saiu da lista.
 
-## 1. Verificação pendente
+O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou uma conta. O resto dá para fazer sem ele.
 
-### Mobile (prioridade)
+## 1. Release no GitHub
 
-- [ ] **Aparelho físico,** de preferência modesto. Até aqui, tudo rodou só no emulador, que usa uma GPU traduzida. Conferir:
+- [ ] **Permissões:** revisar câmera, microfone, internet e armazenamento no manifesto, e tirar o que não for usado.
+- [ ] **Versão:** hoje é `0.1.0`, código `1`. Definir num lugar só; o código sobe a cada Release, senão o Android recusa a atualização.
+- [ ] **CI que gera os arquivos** ao criar uma tag: o APK assinado (arm64, e x64 para emulador) e um `.zip` do Windows que roda sem instalar mais nada. Os testes e o build de Release já passam no CI.
+- [ ] **Página do app** (landing page) no GitHub Pages, que é grátis em repositório público: o que é, capturas, os quatro níveis, botão de baixar que aponta para o último Release, como instalar no Android e no Windows, e o aviso de que o app não é da Microsoft.
+- [ ] **Capturas,** usadas na página e no README: Home nos 3 temas, Detalhe com Lado a lado, Catálogo no Vidro e o celular. Guardar em `docs/images` e conferir os selos de contagem.
+- [ ] `dono` **Identificador do app** (`tech.azincourt.componentvault`): manter ou trocar, antes do primeiro Release. Trocar depois cria outro app no aparelho de quem já instalou.
+- [ ] `dono` **Chave de assinatura:** criar, guardar fora do repositório com cópia de segurança, e pôr nos segredos do GitHub. Se ela se perder, ninguém consegue atualizar o app instalado.
+- [ ] `dono` **Ligar o GitHub Pages** nas configurações do repositório.
+- [ ] `dono` **PR da `develop` para a `main`**: a `main` só tem o commit inicial, então o README novo ainda não aparece na página do repositório.
+
+**Instalar fora da loja, no Brasil:** a verificação de desenvolvedor do Android vale desde 30/09/2026 só para as lojas participantes, e ainda não para o APK baixado direto. Ela se amplia em 2027. Daí em diante, sem registro, a pessoa libera a instalação uma vez no aparelho, com um dia de espera. A conta limitada é grátis e serve até 50 aparelhos ([perguntas frequentes do Google](https://developer.android.com/developer-verification/guides/faq)).
+
+## 2. Qualidade
+
+- [ ] **Contraste:** o texto terciário direto no fundo, no Claro e no Escuro, chega a 2,7 e 2,6:1 no pior ponto da luz. O mínimo do AA é 4,5:1, e o Vidro já está acima.
+- [ ] **Leitor de tela:** `SemanticProperties` nos controles Custom e ordem de foco.
+- [ ] **Estrelas através do vidro:** no tema Vidro, as estrelas do fundo aparecem através dos botões e cards translúcidos, como um ponto solto ao lado do texto. Avaliar apagá-las atrás das superfícies.
+- [ ] **Desempenho, no emulador:** com a estrela em cada linha, a rolagem bem rápida do catálogo ainda atrasa mais quadros (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha. A cena do Lottie tocando levou cerca de 36 ms por quadro em 29/12/2026, contra 19 ms parada.
+- [ ] `dono` **Aparelho físico,** de preferência modesto. Até aqui, tudo rodou só no emulador, que usa uma GPU traduzida. Conferir:
   - [ ] fluidez (no emulador, ~23 ms por quadro), bateria e o custo do fundo animado
   - [ ] gestos com o dedo de verdade (no emulador foram simulados)
   - [ ] câmera: flash, lanterna e som do vídeo
@@ -17,10 +35,11 @@ O que ainda falta no Component Gallery, em ordem de prioridade. Só entram itens
   - [ ] fala para texto com a voz ao vivo: volume na esfera, palpites e ditado seguido (no emulador, só gravação e frases de exemplo)
   - [ ] impressão do PDF numa impressora de verdade
   - [ ] tempo de abertura no Release: o do emulador muda com a velocidade da máquina e só serve para comparar versões
+  - [ ] rolagem do catálogo e Animação Lottie, para comparar com o emulador
 
 ### Windows, à mão
 
-As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja Bugs conhecidos). Falta clicar e conferir:
+As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja "Esperando terceiros"). Falta clicar e conferir. Boa parte dá para tentar sem o dono, com o computador livre; voz, webcam e tecla de mídia precisam dele.
 
 - [ ] a aba Lado a lado, o copiar código, a busca e os filtros
 - [ ] a barra que se recolhe com a roda do mouse (janela estreita) e a luz do fundo seguindo o mouse
@@ -42,65 +61,37 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 - [ ] mini player de áudio: puxar com o mouse para cima, para os lados e para baixo, arrastar a onda e pausar pela tecla de mídia
 - [ ] **Tela da câmera que não apareceu** por cima da página numa rodada com a webcam (23/12/2026). Não se repetiu, e a causa não foi encontrada.
 
-### Visual
+## 3. Melhorias
 
-- [ ] **Estrelas através do vidro:** no tema Vidro, as estrelas do fundo aparecem através dos botões e cards translúcidos, como um ponto solto ao lado do texto. Avaliar apagá-las atrás das superfícies.
+- [ ] **Exportar snippet** como arquivo ou compartilhar (`Share`).
+- [ ] **Busca por propriedade** (ex.: "CornerRadius") usando os Docs.
+- [ ] **Versão do banco:** hoje o `AppDatabase` só cria as tabelas. Guardar a versão em `PRAGMA user_version` e aplicar as mudanças em ordem, sem adotar o EF Core. Precisa entrar antes da primeira mudança nas tabelas depois de um Release.
+- [ ] **Revisão dos textos em português** do app inteiro, para ficarem naturais, com a skill `better-portuguese`. Vem antes da tradução, senão o inglês herda os problemas. Nomes de API e trechos de código não mudam.
+- [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD. Depois de traduzir, passar a `humanizer` nos textos em inglês.
+- [ ] **API de verdade:** ligar um exemplo de Estados de tela a uma API com `HttpClient`, no lugar dos dados simulados. Só com uma API grátis e sem chave.
 
-## 2. Bugs conhecidos
+## 4. Esperando terceiros
 
 - [ ] **ScrollView + UI Automation derruba o app no Windows** (bug do framework, descrito no README). Testar de novo a cada versão do MAUI e do Windows App SDK.
-
-## 3. Componentes novos
+- [ ] **Testes de UI** (Appium) para os fluxos principais, quando o bug de UIA do Windows for corrigido.
+- [ ] **Lottie com o controle pronto** (SkiaSharp.Extended, `SKLottieView`): vira mais uma aba da Animação Lottie quando publicarem a versão com .NET 10, que já está no código deles. Em 29/12/2026, a última no NuGet (3.0.0) só tinha .NET 9 e não compilava no Windows.
 
 As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
-- [ ] **Lottie com o controle pronto** (SkiaSharp.Extended, `SKLottieView`): vira mais uma aba da Animação Lottie quando publicarem a versão com .NET 10, que já está no código deles. Em 29/12/2026, a última no NuGet (3.0.0) só tinha .NET 9 e não compilava no Windows.
+## 5. Por último, talvez nunca
 
-## 4. Produto (PRD)
+### Play Store, só para o portfólio
 
-- [ ] **Exportar snippet** como arquivo ou compartilhar (`Share`).
-- [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD.
-- [ ] **Busca por propriedade** (ex.: "CornerRadius") usando os Docs.
-- [ ] **Versão do banco:** hoje o `AppDatabase` só cria as tabelas. Guardar a versão em `PRAGMA user_version` e aplicar as mudanças em ordem, sem adotar o EF Core.
-- [ ] **API de verdade:** ligar um exemplo de Estados de tela a uma API com `HttpClient`, no lugar dos dados simulados.
-- [ ] **Sincronizar os favoritos entre aparelhos:** depende do item anterior e exige criar um servidor, com login.
-
-## 5. Qualidade e entrega
-
-- [ ] **Acessibilidade**: `SemanticProperties` nos controles Custom, contraste do texto terciário direto no fundo, no Claro e no Escuro (2,7 e 2,6:1 no pior ponto da luz; o mínimo do AA é 4,5:1, e o Vidro já está acima) e ordem de foco.
-- [ ] **Testes de UI** (Appium) para os fluxos principais, quando o bug de UIA do Windows for corrigido.
-- [ ] **CI**: o workflow atual compila e testa. Adicionar os artefatos Windows e Android (APK) e o build com `TreatWarningsAsErrors`.
-- [ ] **Desempenho**: medir a abertura e a rolagem do catálogo em aparelho Android modesto. Com a estrela em cada linha, a rolagem bem rápida ainda atrasa mais quadros no emulador (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha. Medir também a Animação Lottie: no emulador, em 29/12/2026, a cena tocando levou cerca de 36 ms por quadro, contra 19 ms parada.
-- [ ] **PR da `develop` para a `main`**: os commits já estão na `develop` (identidade pessoal, mensagens em pt-BR); a `main` só tem o commit inicial, então o README novo ainda não aparece na página do repositório.
-- [ ] **Capturas no README** quando os componentes estiverem completos: Home nos 3 temas, Detalhe com Lado a lado, Catálogo no Vidro e o celular (390 px). Guardar em `docs/images` e atualizar os selos de contagem (componentes e variantes).
-
-## 6. Publicação na Play Store (mais para o final)
-
-Pedido do dono em 23/12/2026. **O prazo depende do tipo de conta:** conta pessoal criada depois de 13/11/2023 precisa de um teste fechado com 12 pessoas por 14 dias seguidos antes de liberar a produção. Vale criar a conta e chamar os testadores antes de o resto ficar pronto.
+A conta no Play Console é paga (US$ 25). Conta pessoal criada depois de 13/11/2023 precisa de um teste fechado com 12 pessoas por 14 dias seguidos antes de liberar a produção.
 
 - [ ] **Conta no Play Console** (feita pelo dono): pessoal ou de organização, com verificação de identidade.
-- [ ] **Identificador do app** (`tech.azincourt.componentvault`): decidir antes do primeiro envio, porque depois não muda. O nome já é Component Gallery (decidido em 29/12/2026).
 - [ ] **Descrição curta da loja** com "para .NET MAUI", que não entra no nome: a Microsoft pede nome de app sem as marcas dela. Juntar o aviso de que o app é independente.
-- [ ] **Chave de assinatura** guardada fora do repositório, com cópia de segurança, e a Assinatura de apps do Google Play ligada.
 - [ ] **Pacote AAB** no Release, assinado. Conferir as arquiteturas (arm64 e x64), o tamanho e a API alvo (a loja exige a 36).
-- [ ] **Versão:** hoje é `0.1.0`, código `1`. O código precisa subir a cada envio.
-- [ ] **Permissões:** revisar câmera, microfone e armazenamento no manifesto, e tirar o que não for usado.
 - [ ] **Política de privacidade:** o texto está em [docs/politica-de-privacidade.md](docs/politica-de-privacidade.md). Falta revisar, preencher contato e data, publicar numa página aberta e pôr o link na tela Sobre, que a loja também exige.
 - [ ] **Formulário de segurança dos dados:** rascunho das respostas em [docs/play-seguranca-dos-dados.md](docs/play-seguranca-dos-dados.md).
 - [ ] **Página da loja:** nome, descrições, ícone de 512 px, imagem de destaque e capturas do celular.
-- [ ] **Licenças e marcas:** os créditos já estão na tela Sobre. Conferir se algo mudou desde 29/12/2026 e juntar o link da política de privacidade a ela.
 - [ ] **Teste interno, teste fechado e produção**, nesta ordem.
 
-## 7. iOS (mais para o final)
+### Servidor
 
-Teste de 23/12/2026, numa cópia fora do repositório: a Lib e o App compilam para `net10.0-ios` no Windows, sem erro nem aviso, só com o `AppDelegate` e o `Info.plist` a mais. Isso prova que o C# e as bibliotecas servem, não que o app abre: para rodar, assinar e publicar é preciso um Mac com Xcode (ou um serviço que alugue um).
-
-- [ ] **Ligar o alvo `net10.0-ios`** na Lib e no App, com `Platforms/iOS` e, no `Info.plist`, os textos de câmera, microfone e fotos (sem eles o iOS fecha o app). Decidir se ele entra em todo build ou só quando pedido, para não deixar o do dia a dia mais lento.
-- [ ] **O que no iOS não funciona ou fica mais simples,** porque só tem código próprio de Android e Windows:
-  - [ ] visualizador de PDF (PDFKit) e impressão
-  - [ ] quadros ao vivo do leitor de código, foco e exposição da câmera
-  - [ ] voo entre páginas (`Hero`) e recorte do cabeçalho (`EdgeClip`)
-  - [ ] campos sem borda (`Strip`) e fonte dos gráficos
-  - [ ] rolagem contra arrasto (`GestureScrollView`), tela cheia, "reduzir movimento" e salvar na galeria
-- [ ] **Compilar no CI** com um executor macOS, para o iOS não quebrar sem ninguém ver.
-- [ ] **Testar no simulador e num iPhone.**
+- [ ] **Sincronizar os favoritos entre aparelhos:** depende da "API de verdade" (seção 3) e exige criar um servidor, com login.

@@ -502,6 +502,22 @@ tests/ComponentVault.Tests xUnit v3.
   - Ele traz um WebView2 que pede o `WinRT.Runtime` 2.3.1. Por isso o `Directory.Build.props` fixa o `WindowsSdkPackageVersion` em 10.0.19041.86; sem isso, o build avisa (MSB3277).
   - Origem no catálogo: `ComponentOrigin.Syncfusion`, nível `Library`, `PackageId = "Syncfusion.Maui.Toolkit"`.
 
+## Skills do projeto
+
+Ficam em `.claude/skills`, só texto, cada uma com a licença do autor. **As regras deste arquivo valem mais que as delas.**
+
+| Skill | Quando usar |
+|---|---|
+| `grill-me` | O dono pede: perguntas para fechar um plano antes de fazer. Usa a `grilling`. |
+| `impeccable` | Página do app e revisão visual (crítica, contraste, tipografia, acabamento). |
+| `maui-accessibility` | Leitor de tela e ordem de foco. |
+| `maui-localization` | Tradução com `.resx`. |
+| `humanizer` | Textos em inglês, depois de traduzidos. Ela não serve para português. |
+
+- **`better-portuguese`** revisa textos em português do Brasil. O autor (`rafaelquintanilha/skills`) não publicou licença, então ela não pode ir para este repositório, que é público: instale só na máquina, em `~/.claude/skills`.
+- **Impeccable, só os guias** (decisão do dono em 29/12/2026): a skill original baixa um programa de 28 MB, e o plugin ainda liga ganchos que rodam a cada edição. Não instale nenhum dos dois. O nosso `SKILL.md` tem um aviso no começo; ao atualizar a skill, refaça a alteração.
+- **Skill nova:** leia tudo antes de copiar, confira a licença e procure script ou gancho.
+
 ## Verificação visual
 
 ### Android
@@ -532,4 +548,4 @@ Para uma revisão geral, capture todas as variantes no modo Apresentar e as pág
 
 ## Próximos passos
 
-Siga o [ROADMAP.md](ROADMAP.md). A prioridade agora é o mobile (seção "Mobile" em Verificação pendente); depois, os bugs conhecidos, os componentes novos e a direção de movimento. O ROADMAP só tem itens pendentes: ao terminar um, remova-o de lá e leve para este arquivo o que for armadilha ou decisão.
+Siga o [ROADMAP.md](ROADMAP.md). O destino é um Release no GitHub, com uma página do app no GitHub Pages, e **nada pago entra** (conta de loja, certificado, servidor). A Play Store fica por último, só para o portfólio, e o iOS saiu da lista. O que tem a marca `dono` espera por ele; o resto dá para tocar sem ele. O ROADMAP só tem itens pendentes: ao terminar um, remova-o de lá e leve para este arquivo o que for armadilha ou decisão.
