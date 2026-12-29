@@ -35,7 +35,6 @@ Uma passada pelo app inteiro para cada uma, com um commit por revisão. As regra
 
 ### Pontos já conhecidos
 
-- [ ] **Estrelas através do vidro:** no tema Vidro, as estrelas do fundo aparecem através dos botões e cards translúcidos, como um ponto solto ao lado do texto. Avaliar apagá-las atrás das superfícies.
 - [ ] **Desempenho, no emulador:** com a estrela em cada linha, a rolagem bem rápida do catálogo ainda atrasa mais quadros (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha. A cena do Lottie tocando levou cerca de 36 ms por quadro em 29/12/2026, contra 19 ms parada.
 - [ ] `dono` **Aparelho físico,** de preferência modesto. Até aqui, tudo rodou só no emulador, que usa uma GPU traduzida. Conferir:
   - [ ] fluidez (no emulador, ~23 ms por quadro), bateria e o custo do fundo animado

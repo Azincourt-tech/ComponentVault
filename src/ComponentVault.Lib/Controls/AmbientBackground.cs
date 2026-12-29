@@ -139,10 +139,12 @@ public class AmbientBackground : AbsoluteLayout
         _intensity = palette == VaultPalette.Glass ? AmbientScene.GlassMotion : AmbientScene.MetalMotion;
         _field.Brightness = palette switch
         {
-            VaultPalette.Glass => 1.0,
+            // No Vidro as superfícies são translúcidas, e uma estrela forte atrás de um card parece um ponto do texto.
+            VaultPalette.Glass => 0.6,
             VaultPalette.Dark => 0.7,
             _ => 0.0,
         };
+        _field.Largest = palette == VaultPalette.Glass ? 0.9f : 2;
         _stars.IsVisible = _field.Brightness > 0;
         _stars.Invalidate();
 
@@ -286,6 +288,9 @@ public class AmbientBackground : AbsoluteLayout
         public double Time { get; set; }
         public double Brightness { get; set; } = 1;
 
+        /// <summary>Raio da maior estrela. As menores não mudam.</summary>
+        public float Largest { get; set; } = 2;
+
         public StarField()
         {
             var random = new Random(7);
@@ -312,7 +317,7 @@ public class AmbientBackground : AbsoluteLayout
                 // Só o ponto, sem halo: um halo translúcido sobre o fundo escuro vira um disco cinza.
                 var alpha = (float)Math.Min(1, twinkle * Brightness * (0.55 + size / 3));
                 canvas.FillColor = (isWarm ? warm : white).WithAlpha(alpha);
-                canvas.FillCircle(rect.X + x * rect.Width, rect.Y + y * rect.Height, size);
+                canvas.FillCircle(rect.X + x * rect.Width, rect.Y + y * rect.Height, Math.Min(size, Largest));
             }
         }
     }
