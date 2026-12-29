@@ -445,6 +445,12 @@ tests/ComponentVault.Tests xUnit v3.
 - **Tempo dos quadros pelo `dumpsys gfxinfo <pacote> framestats`:** no Android 16 as colunas mudaram de posição. Leia o cabeçalho e ache `IntendedVsync` e `FrameCompleted` pelo nome.
 - **Endereço externo** abre pelo `ILinkService`, que devolve falso quando não há navegador: mostre o endereço na tela.
 
+### Encontradas na privacidade (29/12/2026)
+
+- **Dado novo, permissão nova ou acesso novo à internet** pede revisão de `docs/politica-de-privacidade.md` e `docs/play-seguranca-dos-dados.md` na mesma mudança.
+- **O Debug do Android ganha a permissão `INTERNET` sozinho; o Release, não.** Confira as permissões no APK de Release com `aapt2 dump permissions`. O manifesto já a declara: sem ela, os vídeos por link não carregavam no Release.
+- **`INSTALL_FAILED_INSUFFICIENT_STORAGE` no emulador:** `adb shell pm trim-caches 4G` limpa só os caches. Confira o "Success" do `adb install`: se falhar, o app aberto é o antigo.
+
 ### Gerais
 
 

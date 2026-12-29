@@ -86,7 +86,8 @@ Pedido do dono em 23/12/2026. **O prazo depende do tipo de conta:** conta pessoa
 - [ ] **Pacote AAB** no Release, assinado. Conferir as arquiteturas (arm64 e x64), o tamanho e a API alvo (a loja exige a 36).
 - [ ] **Versão:** hoje é `0.1.0`, código `1`. O código precisa subir a cada envio.
 - [ ] **Permissões:** revisar câmera, microfone e armazenamento no manifesto, e tirar o que não for usado.
-- [ ] **Política de privacidade** numa página pública, e o formulário de segurança dos dados.
+- [ ] **Política de privacidade:** o texto está em [docs/politica-de-privacidade.md](docs/politica-de-privacidade.md). Falta revisar, preencher contato e data, publicar numa página aberta e pôr o link na tela Sobre, que a loja também exige.
+- [ ] **Formulário de segurança dos dados:** rascunho das respostas em [docs/play-seguranca-dos-dados.md](docs/play-seguranca-dos-dados.md).
 - [ ] **Página da loja:** nome, descrições, ícone de 512 px, imagem de destaque e capturas do celular.
 - [ ] **Licenças e marcas:** os créditos já estão na tela Sobre. Conferir se algo mudou desde 29/12/2026 e juntar o link da política de privacidade a ela.
 - [ ] **Teste interno, teste fechado e produção**, nesta ordem.
