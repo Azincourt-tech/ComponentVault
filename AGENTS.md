@@ -231,7 +231,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **`CodeReader`, `CodeContent`, `CodeDigits`, `CodeWriter`, `ScanGate` e `CodeSamples` não usam MAUI** e entram nos testes por `Compile Include` com link.
 - **Testar a câmera com um código, no emulador:** `adb emu virtualscene-image wall C:/caminho/codigo.png` põe a imagem na parede da cena, e `adb emu automation play <SDK>/emulator/resources/macros/Walk_to_image_room` anda até ela. Sem caminho, o primeiro comando volta à imagem padrão.
 - **`MauiIcon` criado sem `Icon`** não carrega a fonte, e o ícone posto depois sai como um X. Dê um ícone inicial.
-- **Véu claro sobre o app inteiro:** com teclado físico (ou leitor de mesa, que se comporta como um), o foco caía na moldura do Shell, e o Android pintava o realce de foco sobre a tela toda. O `AppShell` desliga o realce só nela.
+- **Véu cinza sobre o app inteiro:** com teclado físico (ou leitor de mesa, que se comporta como um), o foco cai numa das molduras que o Shell põe em volta da página, e o Android pinta o realce de foco sobre a tela toda. O `AppShell` desliga o realce em todas elas a cada navegação, e o `FoldWith`, nas rolagens. Para testar: `am force-stop`, abrir o app e mandar `input text a` durante a abertura.
 - **`ClipBounds` fixo no tamanho da view** corta o conteúdo quando a janela cresce (tela dividida, dobrável). O `EdgeClip` recorta só em cima e deixa o resto sem fim.
 - **O tamanho de um layout chega antes do tamanho dos filhos:** o escudo de toques do `CollapsingHeader` ficava com a altura do cabeçalho aberto e engolia os toques logo abaixo das abas. Quem mede uma parte precisa ouvir o `SizeChanged` dela.
 

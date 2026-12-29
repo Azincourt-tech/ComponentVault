@@ -19,12 +19,28 @@ public partial class AppShell : Shell
     }
 
 #if ANDROID
-    // Com teclado físico ou leitor de mesa, o foco pode cair na moldura do Shell, que ocupa a tela toda: o
-    // Android pintaria o realce de foco dele por cima do app inteiro, como um véu. Campos e botões mantêm o seu.
-    protected override void OnHandlerChanged()
+    protected override void OnNavigated(ShellNavigatedEventArgs args)
     {
-        base.OnHandlerChanged();
-        if (Handler?.PlatformView is Android.Views.View frame) frame.DefaultFocusHighlightEnabled = false;
+        base.OnNavigated(args);
+        if (CurrentPage is not { } page) return;
+        if (page.IsLoaded) QuietFrames(page);
+        else page.Loaded += OnPageLoaded;
+    }
+
+    private static void OnPageLoaded(object? sender, EventArgs e)
+    {
+        var page = (Page)sender!;
+        page.Loaded -= OnPageLoaded;
+        QuietFrames(page);
+    }
+
+    // Com teclado físico ou leitor de mesa, o foco pode cair numa das molduras que o Shell põe em volta da página, do
+    // tamanho da tela: o Android pintaria o realce de foco dela por cima do app inteiro, como um véu. Aparecia ao
+    // apertar uma tecla durante a abertura. Campos e botões mantêm o seu.
+    private static void QuietFrames(Page page)
+    {
+        for (var frame = page.Handler?.PlatformView as Android.Views.View; frame is not null; frame = frame.Parent as Android.Views.View)
+            frame.DefaultFocusHighlightEnabled = false;
     }
 #endif
 }

@@ -48,6 +48,12 @@ public sealed partial class NavDock
             {
                 if (scroll.Handler?.PlatformView is Microsoft.UI.Xaml.Controls.Control native) native.UseSystemFocusVisuals = false;
             };
+#elif ANDROID
+            // O mesmo no Android, com teclado físico: o realce de foco da lista cobria a página como um véu.
+            scroll.HandlerChanged += (_, _) =>
+            {
+                if (scroll.Handler?.PlatformView is Android.Views.View native) native.DefaultFocusHighlightEnabled = false;
+            };
 #endif
             if (scroll is ScrollView view)
             {
