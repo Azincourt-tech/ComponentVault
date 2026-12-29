@@ -75,7 +75,6 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 
 - [ ] **Exportar snippet** como arquivo ou compartilhar (`Share`).
 - [ ] **Busca por propriedade** (ex.: "CornerRadius") usando os Docs.
-- [ ] **Versão do banco:** hoje o `AppDatabase` só cria as tabelas. Guardar a versão em `PRAGMA user_version` e aplicar as mudanças em ordem, sem adotar o EF Core. Precisa entrar antes da primeira mudança nas tabelas depois de um Release.
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD. Depois de traduzir, passar a `humanizer` nos textos em inglês.
 - [ ] **API de verdade:** ligar um exemplo de Estados de tela a uma API com `HttpClient`, no lugar dos dados simulados. Só com uma API grátis e sem chave.
 

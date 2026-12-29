@@ -378,7 +378,8 @@ tests/ComponentVault.Tests xUnit v3.
 
 ### Encontradas nos favoritos e vistos (28/12/2026)
 
-- **Quem faz o quê:** a `ComponentShelf` (Core) guarda favoritos e vistos em memória, avisa pelo `Changed` e grava depois; o `SqliteShelfStore` lê e grava; o `AppDatabase` é a única conexão com o SQLite, e cada tabela nova pede a sua com `ForAsync<Linha>()`. Dado novo para guardar entra assim, sem abrir outra conexão.
+- **Quem faz o quê:** a `ComponentShelf` (Core) guarda favoritos e vistos em memória, avisa pelo `Changed` e grava depois; o `SqliteShelfStore` lê e grava; o `AppDatabase` é a única conexão com o SQLite, que se pede com `ConnectAsync()`. Dado novo para guardar entra assim, sem abrir outra conexão.
+- **Mudou uma tabela, novo passo no fim de `DatabaseSteps`,** em SQL escrito ali: tabela nova, coluna nova, dado que troca de forma. O número de passos dados fica no `PRAGMA user_version`. Depois de um Release, os passos antigos não mudam mais. O `DatabaseTests` falha se uma classe tiver coluna que nenhum passo criou.
 - **O que se faz antes de a leitura terminar vale mais que o salvo,** e cada gravação leva o estado de agora: toques seguidos na estrela terminam no último. A gravação espera a leitura: antes dela, a memória não sabe tudo o que está na linha e apagaria o resto.
 - **O banco abre com `FullMutex` e WAL** (`AppDatabase`): é o que o sqlite-net recomenda para uma conexão só, e gravar não segura quem lê. Na abertura do app, o tema é lido primeiro, porque muda o que se vê; os favoritos, só depois da primeira tela.
 - **Só ViewModel que vive o app inteiro assina o `Changed`** (Catálogo e Início). A do Detalhe é criada a cada visita: assinada, nunca seria solta. Ela lê a estante ao abrir.

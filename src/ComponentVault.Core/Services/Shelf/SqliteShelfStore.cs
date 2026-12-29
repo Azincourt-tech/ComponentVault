@@ -21,7 +21,7 @@ public sealed class SqliteShelfStore(AppDatabase database) : IShelfStore
 {
     public async Task<IReadOnlyList<ShelfItem>> LoadAsync()
     {
-        var db = await database.ForAsync<ShelfRow>().ConfigureAwait(false);
+        var db = await database.ConnectAsync().ConfigureAwait(false);
         var rows = await db.Table<ShelfRow>().ToListAsync().ConfigureAwait(false);
         return [.. rows.Select(r => new ShelfItem(r.Id, Time(r.FavoritedAt), Time(r.SeenAt), r.VariantId))];
 
@@ -30,7 +30,7 @@ public sealed class SqliteShelfStore(AppDatabase database) : IShelfStore
 
     public async Task SaveAsync(IReadOnlyCollection<ShelfItem> items)
     {
-        var db = await database.ForAsync<ShelfRow>().ConfigureAwait(false);
+        var db = await database.ConnectAsync().ConfigureAwait(false);
         await db.RunInTransactionAsync(connection =>
         {
             foreach (var item in items)

@@ -15,14 +15,14 @@ public sealed class SqlitePreferenceStore(AppDatabase database) : IPreferenceSto
 {
     public async Task<string?> GetAsync(string key)
     {
-        var db = await database.ForAsync<PreferenceRow>().ConfigureAwait(false);
+        var db = await database.ConnectAsync().ConfigureAwait(false);
         var row = await db.FindAsync<PreferenceRow>(key).ConfigureAwait(false);
         return row?.Value;
     }
 
     public async Task SetAsync(string key, string value)
     {
-        var db = await database.ForAsync<PreferenceRow>().ConfigureAwait(false);
+        var db = await database.ConnectAsync().ConfigureAwait(false);
         await db.InsertOrReplaceAsync(new PreferenceRow { Key = key, Value = value }).ConfigureAwait(false);
     }
 
