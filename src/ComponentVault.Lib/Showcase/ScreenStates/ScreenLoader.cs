@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -99,8 +100,7 @@ public partial class ScreenLoader<T>(Func<CancellationToken, Task<IReadOnlyList<
         {
             result = ScreenState.Stopped;
         }
-        // Sem código de resposta, o pedido nem chegou ao servidor.
-        catch (HttpRequestException error) when (error.StatusCode is null)
+        catch (Exception error) when (NeverArrived(error))
         {
             result = ScreenState.Offline;
         }
@@ -137,6 +137,9 @@ public partial class ScreenLoader<T>(Func<CancellationToken, Task<IReadOnlyList<
         State = ScreenState.Waiting;
         Items = [];
     }
+
+    // Sem código de resposta, o pedido nem chegou ao servidor. No Android, a falta de rede vem como WebException.
+    private static bool NeverArrived(Exception error) => error is HttpRequestException { StatusCode: null } or WebException { Response: null };
 
     private async Task<bool> EndsWithinAsync(Task answer, TimeSpan time, CancellationToken token)
     {

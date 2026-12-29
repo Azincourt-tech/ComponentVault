@@ -7,6 +7,7 @@
              xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
              xmlns:alerts="clr-namespace:ComponentVault.Lib.Showcase.Alerts"
              xmlns:states="clr-namespace:ComponentVault.Lib.Showcase.ScreenStates"
+             xmlns:lib="clr-namespace:ComponentVault.Lib.Controls"
              x:Class="ComponentVault.Lib.Showcase.ScreenStates.ScreenStateStyledPreview">
 
     <ContentView.Resources>
@@ -206,6 +207,68 @@
             </Border>
         </VerticalStackLayout>
         <!-- /snippet:screenstate.styled.timing -->
+
+        <!-- snippet:screenstate.styled.nuget -->
+        <!-- Aqui o servidor é de verdade: a API pública do NuGet. Nada é pedido antes de a pessoa digitar. -->
+        <VerticalStackLayout x:Name="Packages" x:DataType="states:PackageScreen" Spacing="12">
+            <VerticalStackLayout Spacing="2">
+                <Label Style="{StaticResource FieldLabel}" Text="Com uma API de verdade" />
+                <Label Style="{StaticResource BodySmall}" Text="A busca vai ao site do NuGet. Desligue a rede para ver o que muda." />
+            </VerticalStackLayout>
+            <lib:VaultTextField Placeholder="Pacote do NuGet, ex.: sqlite" Text="{Binding Words, Mode=TwoWay}"
+                                IconData="M7 1.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11M11 11L14.5 14.5" />
+            <Border Style="{StaticResource Card}">
+                <Grid MinimumHeightRequest="244" states:ShowWhen.State="{Binding State}">
+                    <Label states:ShowWhen.Is="Waiting" Style="{StaticResource BodySmall}" Text="Digite duas letras ou mais."
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+
+                    <VerticalStackLayout states:ShowWhen.Is="Loading" states:ShowWhen.Says="Buscando pacotes">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{StaticResource ThreeRows}" BindableLayout.ItemTemplate="{StaticResource BoneRow}" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Padding="16,0,8,8" IsVisible="{Binding IsSlow}">
+                            <Label Style="{StaticResource BodySmall}" Text="Está demorando…" VerticalOptions="Center" />
+                            <Button Grid.Column="1" Style="{StaticResource TertiaryButton}" Text="Cancelar" Command="{Binding StopCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout states:ShowWhen.Is="Ready" states:ShowWhen.Says="Pacotes encontrados">
+                        <VerticalStackLayout Padding="0,6" BindableLayout.ItemsSource="{Binding Items}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="states:Package">
+                                    <VerticalStackLayout Spacing="2" Padding="16,9">
+                                        <Label Style="{StaticResource Body}" LineHeight="1.2" FontFamily="{StaticResource FontMedium}" Text="{Binding Name}" />
+                                        <Label Style="{StaticResource BodySmall}" LineHeight="1.25" Text="{Binding Description}" MaxLines="2" LineBreakMode="TailTruncation" />
+                                        <Label Style="{StaticResource Caption}">
+                                            <Label.Text>
+                                                <MultiBinding StringFormat="{}{0} · {1}">
+                                                    <Binding Path="Version" />
+                                                    <Binding Path="DownloadsText" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Label Style="{StaticResource BodySmall}" Padding="16,0,16,14" IsVisible="{Binding RefreshFailed}" TextColor="{DynamicResource DangerText}"
+                               Text="A última busca não chegou. A lista é a da busca anterior." />
+                    </VerticalStackLayout>
+
+                    <states:StateMessage states:ShowWhen.Is="Empty" states:ShowWhen.Says="Nenhum pacote encontrado"
+                                         Icon="{x:Static fluent:FluentIcons.Box24}" Title="Nenhum pacote com esse nome"
+                                         Text="Tente uma palavra só, em inglês: a maioria dos pacotes usa." />
+                    <states:StateMessage states:ShowWhen.Is="Failed" states:ShowWhen.Says="O NuGet não respondeu direito" IsProblem="True"
+                                         Icon="{x:Static fluent:FluentIcons.ErrorCircle24}" Title="O NuGet não respondeu direito"
+                                         Text="O problema é do lado de lá. Costuma passar logo." ActionText="Tentar de novo" Command="{Binding LoadCommand}" />
+                    <states:StateMessage states:ShowWhen.Is="Offline" states:ShowWhen.Says="Sem conexão"
+                                         Icon="{x:Static fluent:FluentIcons.WifiOff24}" Title="Você está sem conexão"
+                                         Text="Confira o Wi-Fi ou os dados móveis." ActionText="Tentar de novo" Command="{Binding LoadCommand}" />
+                    <states:StateMessage states:ShowWhen.Is="Stopped" states:ShowWhen.Says="Busca cancelada"
+                                         Icon="{x:Static fluent:FluentIcons.Stop24}" Title="Busca cancelada"
+                                         ActionText="Buscar de novo" Command="{Binding LoadCommand}" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:screenstate.styled.nuget -->
 
     </VerticalStackLayout>
 

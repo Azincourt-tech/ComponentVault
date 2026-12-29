@@ -24,8 +24,9 @@ Para o Google, "coletar" é tirar o dado do aparelho, mesmo que ele vá para out
 | Assunto | Resposta sugerida | Motivo |
 |---|---|---|
 | Fotos, vídeos, documentos, favoritos e preferências | Não coletados | Ficam no aparelho |
-| Dados digitados nos exemplos | Não coletados | Não são gravados nem enviados |
+| Dados digitados nos exemplos | Não coletados | Não são gravados nem enviados, fora a busca de pacotes, abaixo |
 | Player do YouTube e do Vimeo | **Conferir:** declarar o que os players recebem (endereço IP, identificadores do aparelho e uso) | A página é aberta numa WebView montada pelo app, e isso conta como coleta |
+| Busca de pacotes do NuGet | **Conferir:** o texto digitado vai para a API da Microsoft, só para responder à busca | Histórico de busca no app, opcional; o app não o guarda |
 | Áudio da fala para texto | **Conferir:** na dúvida, declarar "gravações de voz", opcional e para o funcionamento do app | O serviço do sistema pode usar a internet, e não achei uma regra do Google sobre esse caso |
 | Compartilhar e abrir no navegador | Não declarar | A pessoa pede a transferência |
 | Dados criptografados no envio | **Conferir:** um link direto de vídeo pode ser `http` | YouTube e Vimeo usam `https` |

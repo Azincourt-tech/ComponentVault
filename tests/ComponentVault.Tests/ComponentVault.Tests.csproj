@@ -39,6 +39,7 @@
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Forms\FormSamples.cs" LinkBase="Forms" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Forms\SignUpForm.cs" LinkBase="Forms" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\ScreenStates\AutoRetry.cs" LinkBase="ScreenStates" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\ScreenStates\NugetSearch.cs" LinkBase="ScreenStates" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\ScreenStates\PagedList.cs" LinkBase="ScreenStates" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\ScreenStates\ScreenLoader.cs" LinkBase="ScreenStates" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\ScreenStates\ScreenSamples.cs" LinkBase="ScreenStates" />

@@ -75,7 +75,6 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 ## 3. Melhorias
 
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD. Depois de traduzir, passar a `humanizer` nos textos em inglês.
-- [ ] **API de verdade:** ligar um exemplo de Estados de tela a uma API com `HttpClient`, no lugar dos dados simulados. Só com uma API grátis e sem chave.
 
 ## 4. Esperando terceiros
 
@@ -101,4 +100,4 @@ A conta no Play Console é paga (US$ 25). Conta pessoal criada depois de 13/11/2
 
 ### Servidor
 
-- [ ] **Sincronizar os favoritos entre aparelhos:** depende da "API de verdade" (seção 3) e exige criar um servidor, com login.
+- [ ] **Sincronizar os favoritos entre aparelhos:** exige criar um servidor, com login.

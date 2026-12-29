@@ -272,13 +272,15 @@ tests/ComponentVault.Tests xUnit v3.
   - Resposta em menos de 0,3 s não mostra esqueleto; o esqueleto que apareceu fica pelo menos 0,5 s; depois de 4 s, a tela avisa e deixa cancelar (`LoadTimes`).
   - Com conteúdo na tela, atualizar não muda o estado: quem avisa são `IsRefreshing` e `RefreshFailed`.
   - Vazio, filtro sem resultado, erro do servidor e sem rede são estados separados, cada um com o próprio texto e a própria saída.
-- **`ScreenLoader`, `AutoRetry`, `PagedList`, `ScreenSamples` e `StateFigures` não usam MAUI** e entram nos testes por `Compile Include` com link.
+- **`ScreenLoader`, `AutoRetry`, `PagedList`, `ScreenSamples`, `NugetSearch` e `StateFigures` não usam MAUI** e entram nos testes por `Compile Include` com link.
 - **`Measure(infinito)` num `Label` que está na tela** deixa o texto do Android montado numa linha só, e ele sai cortado na próxima vez que é redesenhado (apareceu ao trocar o tema). Chame `InvalidateMeasure()` depois (veja `AutoSkeleton.Lines`).
 - **Rótulo que nasce vazio, centralizado e escondido por `IsVisible`** não aparecia no Windows quando ganhava texto. Faça-o ocupar a área, com o texto centralizado, e esconda com `Opacity` (veja `RetryRing`).
 - **`StateContainer` do Toolkit:**
   - Trocar o `CurrentState` durante uma animação lança `StateContainerException`: ligue o `CanStateChange` ao `CanExecute` dos botões.
   - Todos os `StateViews` são criados junto com a tela. O que é pesado vai num `LazyView`.
 - **Letra grande em opções de largura igual:** o `SegmentedControl` limita o tamanho conforme o número de opções; sem isso, a palavra se partia no meio.
+- **Sem rede, o `HttpClient` do Android lança `WebException`,** e não `HttpRequestException` como no Windows. Quem separa "sem conexão" de "o servidor falhou" precisa olhar os dois (`ScreenLoader.NeverArrived`). Um servidor de mentira não mostra isso: teste com a rede desligada.
+- **`NugetSearch`** é o único exemplo que fala com uma API de verdade. Os testes usam respostas gravadas e nunca vão à internet.
 - **Testar sem rede no emulador:** `adb shell svc wifi disable` e `adb shell svc data disable` (`enable` nos dois no fim).
 - **Cada chamada do `adb` leva mais de 1 s nesta máquina.** Para uma sequência de toques e capturas, ponha tudo num só `adb shell "..."` e traga as imagens com um `adb pull` no fim.
 

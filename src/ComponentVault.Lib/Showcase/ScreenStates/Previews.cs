@@ -59,12 +59,15 @@ public partial class ScreenStateStyledPreview : ContentView
     private readonly OrdersScreen _orders = new(new SampleServer(TimeProvider.System), TimeProvider.System);
     private readonly RateScreen _rates = new(new SampleServer(TimeProvider.System), TimeProvider.System);
     private readonly ArticlePages _pages = new(TimeProvider.System);
+    // Um HttpClient só para o app inteiro: criar um por busca esgota as conexões do aparelho.
+    private static readonly HttpClient s_http = new() { Timeout = TimeSpan.FromSeconds(20) };
+    private readonly PackageScreen _packages = new(new NugetSearch(s_http).FindAsync, TimeProvider.System);
     private readonly TimingPanel _naive = new("Sem regra", LoadTimes.None), _careful = new("Com a regra", LoadTimes.Default);
 
     public ScreenStateStyledPreview()
     {
         InitializeComponent();
-        (Orders.BindingContext, Rates.BindingContext, Pages.BindingContext) = (_orders, _rates, _pages);
+        (Orders.BindingContext, Rates.BindingContext, Pages.BindingContext, Packages.BindingContext) = (_orders, _rates, _pages, _packages);
         TimingArea.Add(_naive, 0);
         TimingArea.Add(_careful, 1);
         Loaded += OnFirstLoaded;

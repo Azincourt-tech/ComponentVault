@@ -39,6 +39,7 @@ Só com uma ação sua. Nesses casos, quem recebe os dados é outra empresa, e v
 - **Leitura em voz alta:** o texto vai para a voz instalada no sistema. Algumas vozes usam a internet.
 - **Vídeos por link:** se você colar um link do YouTube ou do Vimeo, o player oficial é aberto dentro do app. Essas empresas recebem o seu endereço IP e dados do aparelho, e podem usar cookies. Pedimos os modos de privacidade que elas oferecem. Num link direto de vídeo, quem recebe o endereço IP é o site do vídeo.
 - **Documentos com imagens da internet:** se um documento que você abrir citar uma imagem da internet, o app a busca no site indicado, que recebe o seu endereço IP.
+- **Busca de pacotes do NuGet:** num dos exemplos, o que você digita na busca é enviado à API pública do NuGet, da Microsoft, que também recebe o seu endereço IP. Nada é enviado antes de você digitar.
 - **Links e códigos lidos:** ao abrir um link ou pesquisar um código, o endereço ou o conteúdo vai para o navegador ou para a busca do Google.
 - **Compartilhar, imprimir, copiar e abrir em outro app:** o conteúdo vai para onde você escolher.
 
@@ -62,7 +63,7 @@ O sistema também pode apagar os arquivos temporários para liberar espaço. O q
 
 ## Segurança
 
-Os dados ficam na área do sistema reservada ao app ou ao seu usuário. As conexões com o YouTube e o Vimeo são criptografadas. Num link direto, a segurança depende do endereço que você usar.
+Os dados ficam na área do sistema reservada ao app ou ao seu usuário. As conexões com o YouTube, o Vimeo e o NuGet são criptografadas. Num link direto, a segurança depende do endereço que você usar.
 
 ## Crianças
 

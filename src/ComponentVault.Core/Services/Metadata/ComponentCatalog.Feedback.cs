@@ -382,7 +382,7 @@ internal static partial class ComponentCatalog
             Icon = "ArrowSync24",
             Category = ComponentCategory.Feedback,
             Summary = "Carregando, vazio, erro, sem rede e pronto: a passagem de um para o outro, sem piscar nem perder o conteúdo.",
-            Tags = ["estado", "carregando", "loading", "vazio", "erro", "offline", "sem rede", "tentar de novo", "retry", "atualizar", "refresh", "paginação", "state container", "esqueleto"],
+            Tags = ["estado", "carregando", "loading", "vazio", "erro", "offline", "sem rede", "tentar de novo", "retry", "atualizar", "refresh", "paginação", "state container", "esqueleto", "api", "httpclient", "nuget"],
             AddedOn = new DateOnly(2026, 12, 23),
             Docs = new ComponentDocs
             {
@@ -411,7 +411,7 @@ internal static partial class ComponentCatalog
                 ],
                 Limitations =
                 [
-                    "O servidor é de mentira: responde o que se escolher, depois de uma pausa.",
+                    "Só a busca de pacotes, no Estilizado, usa uma API de verdade. Nos outros exemplos o servidor é de mentira, para dar para escolher a resposta.",
                     "O StateContainer lança uma exceção se o estado mudar no meio de uma animação ou se não houver um StateView com aquele nome. Todos os StateViews são criados junto com a tela, mesmo os que nunca aparecem.",
                     "O DynamicContentView cria o molde de novo a cada troca: um texto digitado dentro dele se perde.",
                     "O AutoSkeleton mede o conteúdo de verdade. Enquanto carrega, os rótulos precisam de um texto qualquer (FallbackValue) para ter tamanho.",
@@ -434,7 +434,7 @@ internal static partial class ComponentCatalog
                     Title = "Estilizado",
                     Tier = VariantTier.Styled,
                     Origin = ComponentOrigin.Native,
-                    Summary = "Tela de pedidos com todos os estados, atualização que não perde o conteúdo, partes independentes e carregar mais.",
+                    Summary = "Tela de pedidos com todos os estados, atualização que não perde o conteúdo, partes independentes, carregar mais e uma busca numa API de verdade.",
                     Highlights =
                     [
                         "Resposta em menos de 0,3 s não mostra esqueleto; se ele aparece, fica pelo menos 0,5 s.",
@@ -442,11 +442,14 @@ internal static partial class ComponentCatalog
                         "Vazio, filtro sem resultado, erro do servidor e sem rede têm textos e saídas diferentes.",
                         "Atualizar mantém o conteúdo; se falhar, um aviso diz que o valor é o último que chegou.",
                         "Uma parte que falha não leva as outras, e a página 2 que não veio é pedida sozinha.",
+                        "A busca de pacotes vai à API pública do NuGet: espera a pessoa parar de digitar, e cada busca nova cancela a anterior.",
                     ],
                     Snippets =
                     [
                         Xaml("A tela inteira", "screenstate.styled"),
                         Xaml("Tempo, atualização, partes e páginas", "screenstate.styled.timing"),
+                        Xaml("Busca numa API de verdade", "screenstate.styled.nuget"),
+                        CSharp("A busca no NuGet (NugetSearch.cs)", "screenstate.nuget"),
                         CSharp("A tela (Previews.cs)", "screenstate.styled.code"),
                         CSharp("As regras de tempo (ScreenLoader.cs)", "control.screenloader"),
                         CSharp("Pedidos com filtro", "screenstate.orders"),
