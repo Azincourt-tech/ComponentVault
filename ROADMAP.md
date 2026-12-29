@@ -51,12 +51,22 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
 - [ ] **Animação Lottie / vetorial**: o SkiaSharp.Extended parou no .NET 9; reavaliar quando sair versão para .NET 10.
 
+Ampliar os que já existem (levantado em 29/12/2026, a partir do curso de .NET MAUI):
+
+- [ ] **List, nível Base:** hoje só tem uma `CollectionView` de textos. Incluir seleção múltipla, rolagem infinita (`RemainingItemsThreshold`), grupos e reordenar arrastando (`CanReorderItems`).
+- [ ] **List, item selecionado:** um estilo com o estado visual `Selected`, que nenhum estilo do design system usa.
+- [ ] **Layouts, `FlexLayout`:** o exemplo só muda o `JustifyContent`. Incluir `Direction`, `Grow`, `Order` e `AlignSelf` ao vivo.
+- [ ] **Form, `MultiTrigger`:** liberar o botão só com todos os campos preenchidos, sem código.
+
 ## 4. Produto (PRD)
 
 - [ ] **Exportar snippet** como arquivo ou compartilhar (`Share`).
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD.
 - [ ] **Busca por propriedade** (ex.: "CornerRadius") usando os Docs.
 - [ ] **Tela "Sobre"** com as libs usadas e as licenças.
+- [ ] **Versão do banco:** hoje o `AppDatabase` só cria as tabelas. Guardar a versão em `PRAGMA user_version` e aplicar as mudanças em ordem, sem adotar o EF Core.
+- [ ] **API de verdade:** ligar um exemplo de Estados de tela a uma API com `HttpClient`, no lugar dos dados simulados.
+- [ ] **Sincronizar os favoritos entre aparelhos:** depende do item anterior e exige criar um servidor, com login.
 
 ## 5. Qualidade e entrega
 
