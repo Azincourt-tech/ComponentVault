@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             x:Class="ComponentVault.Lib.Showcase.Lotties.LottieSkottiePreview">
+
+    <VerticalStackLayout Spacing="28">
+
+        <!-- snippet:lottie.skottie -->
+        <!-- O Skottie só lê e desenha: a tela, o relógio e os botões são de quem usa. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Ler, posicionar e desenhar" />
+            <segmented:SegmentedControl x:Name="Samples" SelectionChanged="OnSampleChanged" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <skia:SKCanvasView x:Name="Canvas" HeightRequest="220" PaintSurface="OnPaint" SemanticProperties.Description="Animação de exemplo" />
+                    <Slider x:Name="Position" Style="{StaticResource VaultSlider}"
+                            ValueChanged="OnPositionChanged" SemanticProperties.Description="Posição na animação" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Label x:Name="TimeLabel" Style="{StaticResource Caption}" FontFamily="{StaticResource FontMono}" VerticalOptions="Center" />
+                        <Button x:Name="PlayButton" Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Pausar" Clicked="OnPlayClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="O que o arquivo diz de si" />
+            <Label x:Name="Facts" Style="{StaticResource BodySmall}" />
+        </VerticalStackLayout>
+
+        <!-- Aceita o .json do After Effects (Bodymovin) e o .lottie, que é um zip com o JSON dentro. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Uma animação sua" />
+            <Button Style="{StaticResource SecondaryButton}" Text="Abrir do aparelho" Clicked="OnPickClicked" HorizontalOptions="Start" />
+            <Label x:Name="Problem" Style="{StaticResource BodySmall}" TextColor="{DynamicResource DangerText}" IsVisible="False" />
+        </VerticalStackLayout>
+        <!-- /snippet:lottie.skottie -->
+
+    </VerticalStackLayout>
+
+</ContentView>

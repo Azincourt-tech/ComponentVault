@@ -29,6 +29,7 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 - [ ] List: escolher uma e várias linhas, arquivar e desfazer, reordenar com o mouse, rolagem infinita e atalhos dos grupos (só o visual foi conferido)
 - [ ] Layouts, nível Base: escolher um bloco com o mouse e mudar as propriedades do FlexLayout (só o visual foi conferido)
 - [ ] Form, nível Base: preencher os campos e ver o botão do MultiTrigger liberar (só o visual foi conferido)
+- [ ] Animação Lottie: arrastar a cena com o mouse, os botões e abrir um arquivo do computador (só o visual foi conferido)
 - [ ] abrir e fechar o Expander, o FAB (toque e rolagem) e os Chips
 - [ ] soltar arquivos no Envio de arquivos
 - [ ] leitores de PDF e de documentos: cliques e "salvar como"
@@ -52,7 +53,7 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 
 As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
-- [ ] **Animação Lottie / vetorial**: o SkiaSharp.Extended parou no .NET 9; reavaliar quando sair versão para .NET 10.
+- [ ] **Lottie com o controle pronto** (SkiaSharp.Extended, `SKLottieView`): vira mais uma aba da Animação Lottie quando publicarem a versão com .NET 10, que já está no código deles. Em 29/12/2026, a última no NuGet (3.0.0) só tinha .NET 9 e não compilava no Windows.
 
 ## 4. Produto (PRD)
 

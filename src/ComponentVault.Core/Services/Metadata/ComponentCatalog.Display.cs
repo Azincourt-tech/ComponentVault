@@ -1184,5 +1184,101 @@ internal static partial class ComponentCatalog
                 },
             ],
         },
+        new()
+        {
+            Id = "lottie",
+            Name = "Animação Lottie",
+            Icon = "Wand24",
+            Category = ComponentCategory.Display,
+            Summary = "Animação vetorial de um arquivo, que toca por trechos, segue o dedo e usa as cores do tema.",
+            Tags = ["lottie", "skottie", "animação", "vetorial", "after effects", "bodymovin", "json", "dotlottie", "motion", "carregando", "sucesso", "curtir"],
+            AddedOn = new DateOnly(2026, 12, 29),
+            Docs = new ComponentDocs
+            {
+                Overview = "Lottie é uma animação em JSON, exportada do After Effects ou de editores como o LottieFiles. É vetorial: cabe em poucos KB e não perde nitidez em nenhum tamanho. O SkiaSharp.Skottie lê o arquivo e desenha o instante pedido. O LottieView, feito aqui sobre ele, cuida do resto: tocar, repetir, escolher o trecho, mudar a cor e parar fora da tela.",
+                Properties =
+                [
+                    new("Animation.CreateBuilder, TryCreate (Skottie)", "Leem o JSON de um SKData, de um arquivo ou de um Stream."),
+                    new("Animation.SeekFrameTime, SeekFrame, Seek (Skottie)", "Vão até um instante em segundos, em quadros ou de 0 a 1."),
+                    new("Animation.Render (Skottie)", "Desenha o instante atual num retângulo do SKCanvas. Não guarda a proporção."),
+                    new("Animation.Duration, Fps, Size, Version (Skottie)", "O que o arquivo informa."),
+                    new("AnimationBuilder.SetFontManager, SetResourceProvider, Stats (Skottie)", "Fonte dos textos, imagens embutidas e quanto custou ler."),
+                    new("Source, AutoPlay (LottieView)", "O arquivo de Resources/Raw, e se começa sozinha."),
+                    new("PlayAsync (LottieView)", "Toca um trecho pelo nome e avisa quando ele acaba."),
+                    new("Speed, Repeat (LottieView)", "Velocidade, inclusive de trás para a frente, e uma vez, sem parar ou vai e volta."),
+                    new("Progress (LottieView)", "Posição de 0 a 1, para ligar ao dedo ou à rolagem."),
+                    new("UsesThemeColors (LottieView)", "Usa as chaves do tema nas cores que o arquivo marcou com \"tema:\"."),
+                ],
+                UseCases =
+                [
+                    "Confirmação de envio, pagamento ou cadastro.",
+                    "Ícone que muda de estado: curtir, tocar e pausar.",
+                    "Ilustração de tela vazia ou de boas-vindas.",
+                    "Animação que segue a rolagem ou o arrasto.",
+                ],
+                Limitations =
+                [
+                    "O Skottie não lê tudo do After Effects: expressões e parte dos efeitos ficam de fora. Confira o arquivo antes de usar.",
+                    "Ele também não troca cores depois de ler. O LottieView muda o JSON antes, só no que tem o nome marcado, e lê de novo a cada troca de tema.",
+                    "No Android, o Animation.Parse e o TryParse, que recebem o JSON como texto, derrubam o app (SkiaSharp 3.119.4). Passe os bytes, num SKData.",
+                    "Os marcadores não vêm pelo Skottie: são lidos do JSON.",
+                    "Do .lottie, só a primeira animação é lida, sem as imagens, os temas e a interação do pacote.",
+                    "Cada quadro é desenhado pelo processador (SKCanvasView). Várias animações grandes ao mesmo tempo pesam.",
+                    "O controle pronto do SkiaSharp.Extended, o SKLottieView, ficou de fora: a versão publicada só tem .NET 9.",
+                    "Com \"reduzir movimento\" ligado, o LottieView mostra o quadro final do que tocaria uma vez, e fica parado no que se repete.",
+                    "As animações de exemplo foram feitas para este catálogo.",
+                ],
+            },
+            Variants =
+            [
+                new()
+                {
+                    Id = "lottie.custom",
+                    Title = "Custom",
+                    Tier = VariantTier.Custom,
+                    Origin = ComponentOrigin.Custom,
+                    Summary = "LottieView: arrastar a cena, trechos com nome, liga e desliga, velocidade e cores do tema.",
+                    Highlights =
+                    [
+                        "O dedo leva o sol: a posição da animação segue o arrasto.",
+                        "Um arquivo só mostra carregando, certo e errado, sem corte entre eles.",
+                        "O botão de tocar é outra animação, que volta de trás para a frente.",
+                        "As cores acompanham o tema na hora.",
+                        "Respeita o \"reduzir movimento\" do sistema e para fora da tela.",
+                    ],
+                    Snippets =
+                    [
+                        Xaml("Arrastar, velocidade e repetição", "lottie.scene"),
+                        CSharp("Arrastar e tocar (Previews.cs)", "lottie.scene.code"),
+                        Xaml("Três momentos", "lottie.send"),
+                        CSharp("Enviar (Previews.cs)", "lottie.send.code"),
+                        Xaml("Liga e desliga", "lottie.like"),
+                        CSharp("Curtir (Previews.cs)", "lottie.like.code"),
+                        Xaml("Cores do tema", "lottie.theme"),
+                        CSharp("Controle (LottieView.cs)", "control.lottie"),
+                        CSharp("Leitura (LottieReader.cs)", "lottie.reader"),
+                        CSharp("Relógio (LottieClock.cs)", "lottie.clock"),
+                        CSharp("Arquivo e trechos (LottieFile.cs)", "lottie.file"),
+                        CSharp("Troca de cores (LottieFile.cs)", "lottie.tint"),
+                    ],
+                },
+                new()
+                {
+                    Id = "lottie.skottie",
+                    Title = "Skottie",
+                    Tier = VariantTier.Library,
+                    Origin = ComponentOrigin.FreeLibrary,
+                    PackageId = "SkiaSharp.Skottie",
+                    Summary = "O leitor do SkiaSharp, direto numa SKCanvasView, com um arquivo seu se quiser.",
+                    Highlights =
+                    [
+                        "Três chamadas bastam: ler, ir até o instante e desenhar.",
+                        "Mostra duração, tamanho, camadas e o tempo de leitura do arquivo.",
+                        "Abre um .json ou um .lottie do aparelho.",
+                    ],
+                    Snippets = [Xaml("Uso", "lottie.skottie"), CSharp("Leitura (LottieReader.cs)", "lottie.reader"), CSharp("Relógio e desenho (Previews.cs)", "lottie.skottie.code"), CSharp("Arquivo e trechos (LottieFile.cs)", "lottie.file")],
+                },
+            ],
+        },
     ];
 }

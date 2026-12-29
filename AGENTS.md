@@ -122,10 +122,10 @@ tests/ComponentVault.Tests xUnit v3.
 - **Extrair o máximo de cada componente** (pedido do dono em 22/12/2026): antes de desenhar, levante tudo o que o controle, a API do sistema ou a biblioteca oferece. Cada recurso que vale a pena vira um exemplo com título no preview, à vista, e não escondido num menu. O que ficar de fora vai para as limitações, com o motivo.
 - **Evitar** o padrão "pill + título enorme + CTA + cards de estatística", que o dono achou com cara de IA.
 - **Referências visuais:** Mobbin, ScreensDesign, Appshots, Loadmore, o estilo de vidro da Apple e apps populares de Android e iOS. **Não usar o Grial UI Kit** (é pago e foi descartado).
-- **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement, CommunityToolkit.Maui.Camera, Markdig (BSD-2-Clause), PDFsharp 6.2.4 (a última estável MIT), ZXing.Net (Apache-2.0) e ZXing.Net.Maui.Controls.
-  - **Já avaliadas e fora** (NuGet, 27/11/2026): Mopups, Maui.DataGrid, Plugin.Maui.Audio, SkiaSharp.Extended, Sharpnado.CollectionView e The49.BottomSheet param no .NET 7, 8 ou 9; HorusStudio MaterialDesignControls não tem Windows; Plugin.Maui.SegmentedControl só tem Windows no .NET 11; Syncfusion paga, DevExpress e Telerik são comerciais. O MediaElement 12 e o Camera 8 já pedem .NET 11. BarcodeScanning.Native.Maui é MIT, mas no Android usa o ML Kit do Google, de código fechado e com termos próprios.
+- **Libs:** só 100% livres (MIT ou equivalente, sem cadastro nem chave) e com build para .NET 10. Nenhuma das atuais deve ser removida. No projeto: UraniumUI, CommunityToolkit.Maui, MauiIcons (Fluent), LiveCharts, Sharpnado.Tabs, SkiaSharp, Syncfusion Toolkit, Plugin.Maui.Calendar, Microcharts.Maui, CommunityToolkit.Maui.MediaElement, CommunityToolkit.Maui.Camera, SkiaSharp.Skottie, Markdig (BSD-2-Clause), PDFsharp 6.2.4 (a última estável MIT), ZXing.Net (Apache-2.0) e ZXing.Net.Maui.Controls.
+  - **Já avaliadas e fora** (NuGet, 27/11/2026): Mopups, Maui.DataGrid, Plugin.Maui.Audio, SkiaSharp.Extended (veja a seção da animação Lottie), Sharpnado.CollectionView e The49.BottomSheet param no .NET 7, 8 ou 9; HorusStudio MaterialDesignControls não tem Windows; Plugin.Maui.SegmentedControl só tem Windows no .NET 11; Syncfusion paga, DevExpress e Telerik são comerciais. O MediaElement 12 e o Camera 8 já pedem .NET 11. BarcodeScanning.Native.Maui é MIT, mas no Android usa o ML Kit do Google, de código fechado e com termos próprios.
 - **Níveis de cada componente** (pedido do dono em 27/11/2026): cada biblioteca que tem o componente ganha a própria aba, e todo componente que dá para desenhar à mão ganha o Custom.
-  - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast, Assinatura e Fala para texto não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10. Estados de tela não tem a aba da Syncfusion: ela não traz troca de estados, e o `SfShimmer` e o `SfPullToRefresh` já estão no Skeleton e na List. Layouts também não tem a da Syncfusion: ela não traz um layout próprio, e o `SfCardLayout` já está no Card.
+  - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast, Assinatura, Fala para texto e Animação Lottie não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10. Estados de tela não tem a aba da Syncfusion: ela não traz troca de estados, e o `SfShimmer` e o `SfPullToRefresh` já estão no Skeleton e na List. Layouts também não tem a da Syncfusion: ela não traz um layout próprio, e o `SfCardLayout` já está no Card.
 
 ## Armadilhas já encontradas
 
@@ -425,6 +425,16 @@ tests/ComponentVault.Tests xUnit v3.
 - **`MultiTrigger` só compara igualdade:** não sabe dizer "tem texto". Sem código, um `DataTrigger` mostra um aviso no campo vazio, e a condição olha se o aviso sumiu (veja o `FormBasePreview`).
 - **Antes de tirar itens escolhidos,** limpe a seleção com `UpdateSelectedItems([])`.
 - **Testar o reordenar pelo `adb`:** `input motionevent DOWN`, uns 0,9 s de espera, vários `MOVE` e `UP`.
+
+### Encontradas na animação Lottie (29/12/2026)
+
+- **Quem faz o quê:** o `LottieView` toca e desenha; o `LottieClock` diz em que segundo está; o `LottieFile` lê o `.json` ou o `.lottie` e os trechos com nome; o `LottieTint` põe as cores do tema no JSON; o `LottieReader` é o único que entrega o JSON ao Skottie. `LottieClock` e `LottieFile` não usam MAUI e entram nos testes por `Compile Include` com link.
+- **`Animation.Parse` e `TryParse` derrubam o app no Android** (SkiaSharp 3.119.4, falha nativa que o `try` não pega). No Windows funcionam. Leia por `SKData`, com o `LottieReader`.
+- **A versão do `SkiaSharp.Skottie` acompanha a do `SkiaSharp`,** que chega pelas outras bibliotecas: suba as duas juntas.
+- **SkiaSharp.Extended:** a documentação já fala em .NET 10, mas a versão do NuGet (3.0.0) é .NET 9 e não compilou no Windows. Por isso o controle é nosso.
+- **Arquivo novo:** fica em `App/Resources/Raw`, com o nome `lottie_*.json`. Para seguir o tema, dê ao preenchimento ou ao traço o nome `tema:Chave`; o `LottieTests` confere se a chave existe.
+- **Fim de trecho:** o último quadro de um trecho já é o primeiro do seguinte. O `LottieFile` para um triz antes.
+- **App que some sem aviso no Android** (volta para a tela inicial) é queda nativa: `adb logcat -d -b events | grep am_crash` e as linhas `F DEBUG` do log dizem onde.
 
 ### Gerais
 

@@ -63,6 +63,8 @@
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Speeches\EarTrouble.cs" LinkBase="Speeches" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Speeches\VoiceEar.cs" LinkBase="Speeches" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Speeches\WavFile.cs" LinkBase="Speeches" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Lotties\LottieClock.cs" LinkBase="Lotties" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Lotties\LottieFile.cs" LinkBase="Lotties" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\DocBlocks.cs" LinkBase="Documents" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\MarkdownReader.cs" LinkBase="Documents" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\WordReader.cs" LinkBase="Documents" />

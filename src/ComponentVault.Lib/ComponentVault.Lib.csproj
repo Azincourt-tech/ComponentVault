@@ -31,6 +31,7 @@
     <PackageReference Include="Syncfusion.Maui.Toolkit" />
     <PackageReference Include="Plugin.Maui.Calendar" />
     <PackageReference Include="Microcharts.Maui" />
+    <PackageReference Include="SkiaSharp.Skottie" />
     <PackageReference Include="Markdig" />
     <PackageReference Include="PDFsharp" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" />

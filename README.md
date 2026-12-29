@@ -11,8 +11,8 @@
 [![Plataformas](https://img.shields.io/badge/plataformas-Android%20%7C%20Windows-370617)](#começando)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-03071E)](LICENSE)
 
-![Componentes](https://img.shields.io/badge/componentes-55-F48C06)
-![Variantes](https://img.shields.io/badge/variantes-208-FAA307)
+![Componentes](https://img.shields.io/badge/componentes-56-F48C06)
+![Variantes](https://img.shields.io/badge/variantes-210-FAA307)
 ![Temas](https://img.shields.io/badge/temas-Claro%20%C2%B7%20Escuro%20%C2%B7%20Vidro-FFBA08)
 ![Testes](https://img.shields.io/badge/testes-xUnit%20v3-6A040F)
 
@@ -64,7 +64,7 @@ A cor de cada nível é a mesma em todo o app: no seletor de nível, nos selos, 
 | **Entradas** | Entry, Editor, SearchBar, Fala para texto, Stepper, Código OTP, Picker, DatePicker, Assinatura, Envio de arquivos, Formulário |
 | **Seleção** | Switch, CheckBox, RadioButton, Slider, Segmented control, Rating, Seletor de cor |
 | **Feedback** | Progress, Skeleton, Alert, Toast, Empty state, Estados de tela, Tooltip e menu |
-| **Exibição** | Badge, Avatar, Ícones, Timeline, Imagem, Galeria, Player de vídeo, Player de áudio, Carrossel de mídia, Visualizador de PDF, Visualizador de documentos, Câmera, Leitor de código |
+| **Exibição** | Badge, Avatar, Ícones, Timeline, Imagem, Galeria, Player de vídeo, Player de áudio, Carrossel de mídia, Visualizador de PDF, Visualizador de documentos, Câmera, Leitor de código, Animação Lottie |
 | **Contêineres** | Glass, Card, Expander, List, Carousel, Layouts |
 | **Navegação** | Tabs, Popup, Bottom sheet, Menu lateral, Paginação |
 | **Dados** | Chart, Tabela |
@@ -128,6 +128,7 @@ Só entram libs **100% livres** (MIT ou equivalente, sem cadastro nem chave) e c
 | [Plugin.Maui.Calendar](https://github.com/yurkinh/Plugin.Maui.Calendar) | MIT | DatePicker (agenda com eventos) |
 | [MauiIcons](https://github.com/AathifMahir/MauiIcons) | MIT | Ícones (Fluent) |
 | [SkiaSharp](https://github.com/mono/SkiaSharp) | MIT | Desenho dos níveis Custom |
+| [SkiaSharp.Skottie](https://github.com/mono/SkiaSharp) | MIT | Animação Lottie |
 | [Markdig](https://github.com/xoofx/markdig) | BSD-2-Clause | Visualizador de documentos |
 | [PDFsharp](https://github.com/empira/PDFsharp) 6.2.4 | MIT | Visualizador de PDF (cópia com marca d'água). As estáveis da 6.5 em diante são AGPL |
 | [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | MIT | ViewModels, Estados de tela, Formulário (validação e comandos) |

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
+             xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.Lotties"
+             xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             x:Class="ComponentVault.Lib.Showcase.Lotties.LottieCustomPreview">
+
+    <VerticalStackLayout Spacing="36">
+
+        <!-- snippet:lottie.scene -->
+        <!-- O dedo leva a posição, e o botão é outra animação: o triângulo vira duas barras, e volta de trás para a frente. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="{OnPlatform WinUI='Arraste para mudar a hora do dia', Default='Arraste o dedo para mudar a hora do dia'}" />
+            <Border x:Name="SceneFrame" StrokeThickness="1" StrokeShape="RoundRectangle 20" Stroke="{DynamicResource HairlineStrong}" SizeChanged="OnSceneSizeChanged">
+                <Grid theming:Drag.Axis="Horizontal" BackgroundColor="Transparent">
+                    <Grid.GestureRecognizers><PanGestureRecognizer PanUpdated="OnScenePan" /></Grid.GestureRecognizers>
+                    <local:LottieView x:Name="Scene" Source="lottie_dia.json" AutoPlay="False" InputTransparent="True"
+                                      Opened="OnSceneOpened" Moved="OnSceneMoved" PlayingChanged="OnScenePlayingChanged"
+                                      SemanticProperties.Description="O sol nasce e se põe atrás da serra" />
+                </Grid>
+            </Border>
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <Border x:Name="PlayButton" Style="{StaticResource Card}" WidthRequest="52" HeightRequest="52" StrokeShape="RoundRectangle 26" Padding="8"
+                        theming:Motion.Press="True" SemanticProperties.Description="Tocar">
+                    <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnSceneTapped" /></Border.GestureRecognizers>
+                    <local:LottieView x:Name="PlayIcon" Source="lottie_tocar.json" AutoPlay="False" Repeat="Once" UsesThemeColors="True" InputTransparent="True" />
+                </Border>
+                <Label x:Name="Clock" Grid.Column="1" Text="00:00" FontFamily="{StaticResource FontMono}" FontSize="22"
+                       TextColor="{DynamicResource Ink}" VerticalOptions="Center" />
+            </Grid>
+            <VerticalStackLayout x:Name="PlayOptions" Spacing="12">
+                <Label Style="{StaticResource Caption}" Text="Velocidade" />
+                <segmented:SegmentedControl x:Name="Speeds" SelectionChanged="OnSpeedChanged" />
+                <Label Style="{StaticResource Caption}" Text="No fim" />
+                <segmented:SegmentedControl x:Name="Repeats" SelectionChanged="OnRepeatChanged" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+        <!-- /snippet:lottie.scene -->
+
+        <!-- snippet:lottie.send -->
+        <!-- Um arquivo com três trechos: "carregando" se repete até a resposta chegar, e aí toca "certo" ou "errado". -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Um arquivo, três momentos" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="56,*" ColumnSpacing="14">
+                        <mic:MauiIcon x:Name="SendIcon" Icon="{mi:Fluent Icon=DocumentPdf24}" IconSize="30" IconColor="{DynamicResource InkSecondary}"
+                                      HeightRequest="56" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <local:LottieView x:Name="Sending" Source="lottie_enviar.json" AutoPlay="False" UsesThemeColors="True" Opacity="0"
+                                          WidthRequest="56" HeightRequest="56" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Style="{StaticResource Body}" Text="Relatório de dezembro" />
+                            <Label x:Name="SendStatus" Style="{StaticResource BodySmall}" Text="Pronto para enviar" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" theming:LargeText.Stack="True">
+                        <Button x:Name="SendButton" Style="{StaticResource PrimaryButton}" Text="Enviar" Clicked="OnSendClicked" />
+                        <Button x:Name="FailButton" Grid.Column="1" Style="{StaticResource SecondaryButton}" Text="Simular erro" Clicked="OnFailClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:lottie.send -->
+
+        <!-- snippet:lottie.like -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Liga e desliga" />
+            <Border x:Name="LikeButton" Style="{StaticResource Card}" Padding="16,8" theming:Motion.Press="True" SemanticProperties.Description="Curtir">
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnLikeTapped" /></Border.GestureRecognizers>
+                <Grid ColumnDefinitions="88,*" ColumnSpacing="8" InputTransparent="True">
+                    <local:LottieView x:Name="Like" Source="lottie_curtir.json" AutoPlay="False" UsesThemeColors="True" WidthRequest="88" HeightRequest="88" />
+                    <Label x:Name="LikeLabel" Grid.Column="1" Style="{StaticResource Body}" Text="Toque para curtir" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:lottie.like -->
+
+        <!-- snippet:lottie.theme -->
+        <!-- O mesmo arquivo duas vezes. No segundo, cada barra pega a cor de uma chave do tema e muda com ele. -->
+        <VerticalStackLayout Spacing="12">
+            <Label Style="{StaticResource FieldLabel}" Text="Cores do arquivo e cores do tema" />
+            <Border Style="{StaticResource Card}" Padding="16">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="16" theming:LargeText.Stack="True">
+                    <VerticalStackLayout Spacing="8">
+                        <local:LottieView Source="lottie_ondas.json" HeightRequest="72" />
+                        <Label Style="{StaticResource Caption}" Text="Como veio no arquivo" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="8">
+                        <local:LottieView Source="lottie_ondas.json" UsesThemeColors="True" HeightRequest="72" />
+                        <Label Style="{StaticResource Caption}" Text="Com o tema do app" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:lottie.theme -->
+
+    </VerticalStackLayout>
+
+</ContentView>

@@ -25,6 +25,8 @@
     <PackageVersion Include="Syncfusion.Maui.Toolkit" Version="1.0.12" />
     <PackageVersion Include="Plugin.Maui.Calendar" Version="3.3.0" />
     <PackageVersion Include="Microcharts.Maui" Version="2.0.0.3" />
+    <!-- Animações Lottie. Acompanha a versão do SkiaSharp, que chega pelas outras libs: suba as duas juntas. MIT. -->
+    <PackageVersion Include="SkiaSharp.Skottie" Version="3.119.4" />
     <!-- Markdown para HTML, com todas as extensões. BSD-2-Clause: livre, sem cadastro nem chave. -->
     <PackageVersion Include="Markdig" Version="1.8.0" />
     <!-- Edita PDF que já existe (marca d'água sem perder o texto). A 6.2.4 é a última MIT: as estáveis da 6.5 em diante são AGPL. Não atualizar. -->
