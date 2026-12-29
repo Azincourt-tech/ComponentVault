@@ -9,6 +9,9 @@
     <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
     <Authors>Azincourt</Authors>
     <Product>Component Gallery</Product>
+    <!-- A versão do app, e o único lugar em que ela muda. Suba a cada Release, com a tag vX.Y.Z igual. -->
+    <AppVersion>0.1.0</AppVersion>
+    <Version>$(AppVersion)</Version>
   </PropertyGroup>
 
   <!--

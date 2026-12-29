@@ -23,3 +23,6 @@ secrets.json
 *.aab
 *.msix
 *.appx
+
+# Skill sem licença publicada pelo autor: funciona na máquina, mas não pode ir para o repositório público.
+.claude/skills/better-portuguese/

@@ -34,6 +34,12 @@ dotnet build src/ComponentVault.App -f net10.0-windows10.0.19041.0 -t:Run
   - Com o Visual Studio aberto desde antes de instalar os workloads, ele sobrescreve o `obj` do App e o build da linha de comando falha sem achar os tipos do MAUI. Feche e abra o Visual Studio.
 - Antes de recompilar o app Windows, feche-o (`Get-Process ComponentVault.App | Stop-Process`). Com ele aberto, o build falha por arquivo em uso.
 
+## Versão
+
+Fica só em `AppVersion`, no `Directory.Build.props`, no formato `maior.menor.correção`. O código que o Android compara (`ApplicationVersion`) sai dela: 0.1.0 vira 100, e 1.2.3 vira 10203. Suba a versão a cada Release, senão o Android recusa a atualização.
+
+**Identificador do app:** `tech.azincourt.componentvault`, mantido pelo dono em 29/12/2026. Não troque: outro identificador é outro app no aparelho de quem já instalou, e na Play Store ele não muda mais. Não depende do e-mail da conta da loja.
+
 ## Git
 
 - Trabalhe na branch `develop`. A `main` só tem o commit inicial.
@@ -514,7 +520,7 @@ Ficam em `.claude/skills`, só texto, cada uma com a licença do autor. **As reg
 | `maui-localization` | Tradução com `.resx`. |
 | `humanizer` | Textos em inglês, depois de traduzidos. Ela não serve para português. |
 
-- **`better-portuguese`** revisa textos em português do Brasil. O autor (`rafaelquintanilha/skills`) não publicou licença, então ela não pode ir para este repositório, que é público: instale só na máquina, em `~/.claude/skills`.
+- **`better-portuguese`** revisa textos em português do Brasil. O autor (`rafaelquintanilha/skills`) não publicou licença, então ela não pode ir para este repositório, que é público. Fica em `.claude/skills/better-portuguese`, mas no `.gitignore`: em outra máquina, copie de novo.
 - **Impeccable, só os guias** (decisão do dono em 29/12/2026): a skill original baixa um programa de 28 MB, e o plugin ainda liga ganchos que rodam a cada edição. Não instale nenhum dos dois. O nosso `SKILL.md` tem um aviso no começo; ao atualizar a skill, refaça a alteração.
 - **Skill nova:** leia tudo antes de copiar, confira a licença e procure script ou gancho.
 

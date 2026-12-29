@@ -12,8 +12,9 @@
 
     <ApplicationTitle>Component Gallery</ApplicationTitle>
     <ApplicationId>tech.azincourt.componentvault</ApplicationId>
-    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
-    <ApplicationVersion>1</ApplicationVersion>
+    <!-- Vêm de AppVersion (Directory.Build.props). O Android só atualiza se o código subir: 0.1.0 vira 100, e 1.2.3 vira 10203. -->
+    <ApplicationDisplayVersion>$(AppVersion)</ApplicationDisplayVersion>
+    <ApplicationVersion>$([MSBuild]::Add($([MSBuild]::Multiply($([System.Version]::Parse('$(AppVersion)').Major), 10000)), $([MSBuild]::Add($([MSBuild]::Multiply($([System.Version]::Parse('$(AppVersion)').Minor), 100)), $([System.Version]::Parse('$(AppVersion)').Build)))))</ApplicationVersion>
 
     <!-- Desenvolvimento roda sem empacotar; o MSIX da Microsoft Store entra na Fase 5. -->
     <WindowsPackageType>None</WindowsPackageType>

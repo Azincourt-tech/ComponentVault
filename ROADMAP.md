@@ -8,12 +8,9 @@ O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou
 
 ## 1. Release no GitHub
 
-- [ ] **Permissões:** revisar câmera, microfone, internet e armazenamento no manifesto, e tirar o que não for usado.
-- [ ] **Versão:** hoje é `0.1.0`, código `1`. Definir num lugar só; o código sobe a cada Release, senão o Android recusa a atualização.
 - [ ] **CI que gera os arquivos** ao criar uma tag: o APK assinado (arm64, e x64 para emulador) e um `.zip` do Windows que roda sem instalar mais nada. Os testes e o build de Release já passam no CI.
 - [ ] **Página do app** (landing page) no GitHub Pages, que é grátis em repositório público: o que é, capturas, os quatro níveis, botão de baixar que aponta para o último Release, como instalar no Android e no Windows, e o aviso de que o app não é da Microsoft.
 - [ ] **Capturas,** usadas na página e no README: Home nos 3 temas, Detalhe com Lado a lado, Catálogo no Vidro e o celular. Guardar em `docs/images` e conferir os selos de contagem.
-- [ ] `dono` **Identificador do app** (`tech.azincourt.componentvault`): manter ou trocar, antes do primeiro Release. Trocar depois cria outro app no aparelho de quem já instalou.
 - [ ] `dono` **Chave de assinatura:** criar, guardar fora do repositório com cópia de segurança, e pôr nos segredos do GitHub. Se ela se perder, ninguém consegue atualizar o app instalado.
 - [ ] `dono` **Ligar o GitHub Pages** nas configurações do repositório.
 - [ ] `dono` **PR da `develop` para a `main`**: a `main` só tem o commit inicial, então o README novo ainda não aparece na página do repositório.
@@ -22,8 +19,17 @@ O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou
 
 ## 2. Qualidade
 
+### Revisão geral com as skills
+
+Uma passada pelo app inteiro para cada uma, com um commit por revisão. As regras do `AGENTS.md` valem mais que as das skills.
+
+- [ ] **Visual, com a `impeccable`:** Início, Catálogo, Detalhe (as quatro abas), Apresentar, Sobre e Licença, nos 3 temas, no celular e na janela larga. Olhar hierarquia, espaçamento, tipografia, contraste, estados e movimento. Listar os achados por gravidade e mostrar ao dono o que mudar a aparência antes de mexer.
+- [ ] **Leitor de tela, com a `maui-accessibility`:** `SemanticProperties` nos controles Custom, títulos, avisos do que muda na tela e ordem de foco. Conferir com o TalkBack no emulador.
+- [ ] **Textos em português, com a `better-portuguese`:** revisar o app inteiro, para ficarem naturais. Vem antes da tradução, senão o inglês herda os problemas. Nomes de API e trechos de código não mudam.
+
+### Pontos já conhecidos
+
 - [ ] **Contraste:** o texto terciário direto no fundo, no Claro e no Escuro, chega a 2,7 e 2,6:1 no pior ponto da luz. O mínimo do AA é 4,5:1, e o Vidro já está acima.
-- [ ] **Leitor de tela:** `SemanticProperties` nos controles Custom e ordem de foco.
 - [ ] **Estrelas através do vidro:** no tema Vidro, as estrelas do fundo aparecem através dos botões e cards translúcidos, como um ponto solto ao lado do texto. Avaliar apagá-las atrás das superfícies.
 - [ ] **Desempenho, no emulador:** com a estrela em cada linha, a rolagem bem rápida do catálogo ainda atrasa mais quadros (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha. A cena do Lottie tocando levou cerca de 36 ms por quadro em 29/12/2026, contra 19 ms parada.
 - [ ] `dono` **Aparelho físico,** de preferência modesto. Até aqui, tudo rodou só no emulador, que usa uma GPU traduzida. Conferir:
@@ -66,7 +72,6 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 - [ ] **Exportar snippet** como arquivo ou compartilhar (`Share`).
 - [ ] **Busca por propriedade** (ex.: "CornerRadius") usando os Docs.
 - [ ] **Versão do banco:** hoje o `AppDatabase` só cria as tabelas. Guardar a versão em `PRAGMA user_version` e aplicar as mudanças em ordem, sem adotar o EF Core. Precisa entrar antes da primeira mudança nas tabelas depois de um Release.
-- [ ] **Revisão dos textos em português** do app inteiro, para ficarem naturais, com a skill `better-portuguese`. Vem antes da tradução, senão o inglês herda os problemas. Nomes de API e trechos de código não mudam.
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD. Depois de traduzir, passar a `humanizer` nos textos em inglês.
 - [ ] **API de verdade:** ligar um exemplo de Estados de tela a uma API com `HttpClient`, no lugar dos dados simulados. Só com uma API grátis e sem chave.
 
@@ -87,7 +92,7 @@ A conta no Play Console é paga (US$ 25). Conta pessoal criada depois de 13/11/2
 - [ ] **Conta no Play Console** (feita pelo dono): pessoal ou de organização, com verificação de identidade.
 - [ ] **Descrição curta da loja** com "para .NET MAUI", que não entra no nome: a Microsoft pede nome de app sem as marcas dela. Juntar o aviso de que o app é independente.
 - [ ] **Pacote AAB** no Release, assinado. Conferir as arquiteturas (arm64 e x64), o tamanho e a API alvo (a loja exige a 36).
-- [ ] **Política de privacidade:** o texto está em [docs/politica-de-privacidade.md](docs/politica-de-privacidade.md). Falta revisar, preencher contato e data, publicar numa página aberta e pôr o link na tela Sobre, que a loja também exige.
+- [ ] **Política de privacidade:** o texto está em [docs/politica-de-privacidade.md](docs/politica-de-privacidade.md). Falta revisar, preencher contato e data (o dono põe o e-mail na hora de publicar), publicar numa página aberta e pôr o link na tela Sobre, que a loja também exige.
 - [ ] **Formulário de segurança dos dados:** rascunho das respostas em [docs/play-seguranca-dos-dados.md](docs/play-seguranca-dos-dados.md).
 - [ ] **Página da loja:** nome, descrições, ícone de 512 px, imagem de destaque e capturas do celular.
 - [ ] **Teste interno, teste fechado e produção**, nesta ordem.
