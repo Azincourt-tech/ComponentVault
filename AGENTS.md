@@ -231,7 +231,7 @@ tests/ComponentVault.Tests xUnit v3.
   - O cabeçalho que recolhe fica por cima da rolagem e informa quanto cobre (`Reveal.Cover`). Sem descontar isso, o campo parava atrás dele com o teclado aberto.
 - **Celular deitado com o teclado aberto** deixa uns 170 px de tela. O `SoftKeyboard.CrowdsScreen` avisa, e a `NavDock` e o cabeçalho do Detalhe saem até o teclado fechar.
 - **Editor em tela cheia do Android:** deitado, o sistema troca a tela por um editor dele, sem rótulo, erro nem máscara. O `BorderlessEntry` desliga isso (`NoFullscreen` e `NoExtractUi`). A marca só pega depois que o MAUI aplica as propriedades: no `AppendToMapping`, o mapeamento do próprio `Entry` entra depois e a substitui, e o `OnHandlerChanged` chega cedo demais (use `Dispatcher.Dispatch`). Os campos crus e os das bibliotecas continuam com o editor do sistema.
-- **Letra grande:** `theming:LargeText.Stack="True"` num `Grid` põe os campos lado a lado um embaixo do outro a partir de 1,3. Para o que não pode crescer sem limite, use `LargeText.Scale`.
+- **Letra grande:** `theming:LargeText.Stack="True"` num `Grid` põe os campos lado a lado um embaixo do outro a partir de 1,3. Para um título e o seu valor, diminua o espaço com `LargeText.StackSpacing="2"`. Para o que não pode crescer sem limite, use `LargeText.Scale`.
 - **`FormRules`, `CardRules`, `FormRuleAttributes`, `SignUpForm`, `FormSamples` e `TextMask` não usam MAUI** e entram nos testes por `Compile Include` com link. O projeto de testes referencia o `CommunityToolkit.Mvvm` direto: os geradores de código não passam por `ProjectReference`.
 - **`[NotifyDataErrorInfo]` confere só a própria propriedade.** Numa regra que olha dois campos, confira o outro no `On<Nome>Changed` com `ValidateProperty`. O `ObservableValidator` nasce sem erros: chame `ValidateAllProperties` antes de confiar em `HasErrors`.
 - **`field` é palavra reservada dentro de propriedade no C# 14:** usar como nome de parâmetro de lambda ali não compila (CS9273).
@@ -414,6 +414,15 @@ tests/ComponentVault.Tests xUnit v3.
 - **Mudar `Padding` dentro do `SizeChanged`** não aparece no Android até o próximo layout: adie com `Dispatcher.Dispatch`.
 - **Comparar texto com `IgnoreNonSpace` é lento no Android** (segundos num livro). Use `DocText.Find`, que tira o acento de cada letra e compara direto.
 - **Medir na tela, pelo `adb`:** o `dumpsys gfxinfo` não conta o giro. Compare capturas seguidas, com `accelerometer_rotation` em 0. Arquivo de teste some da lista de recentes do seletor se as capturas forem para o `/sdcard`: use `/data/local/tmp`.
+
+### Encontradas na List (29/12/2026)
+
+- **Linha que se escolhe:** estilo `SelectableRow` na raiz do template, com `theming:RowSelection.Mark` apontando para o elemento que aparece quando escolhida (`Lib/Theming/RowSelection.cs`), e `theming:RowSelection.HidesNative="True"` na `CollectionView`. Sem este último, o Windows desenha por cima a barra azul e uma segunda caixa de marcar.
+- **Sem `PointerOver` no estilo de linha escolhida:** ele divide o grupo de estados com o `Selected`, e a saída do mouse devolveria a linha ao `Normal`.
+- **`EmptyView` numa `CollectionView` sem altura fixa** não aparece no Android: a lista vazia encolhe até zero. Ponha o aviso fora dela, num `Grid`.
+- **`ScrollTo` só mira itens:** com `Start`, o cabeçalho do grupo fica escondido logo acima.
+- **Antes de tirar itens escolhidos,** limpe a seleção com `UpdateSelectedItems([])`.
+- **Testar o reordenar pelo `adb`:** `input motionevent DOWN`, uns 0,9 s de espera, vários `MOVE` e `UP`.
 
 ### Gerais
 

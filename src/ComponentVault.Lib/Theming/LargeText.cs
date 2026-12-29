@@ -36,6 +36,13 @@ public static class LargeText
     public static bool GetStack(BindableObject view) => (bool)view.GetValue(StackProperty);
     public static void SetStack(BindableObject view, bool value) => view.SetValue(StackProperty, value);
 
+    /// <summary>Espaço entre os empilhados. O padrão serve a campos; um título e o seu valor pedem menos.</summary>
+    public static readonly BindableProperty StackSpacingProperty = BindableProperty.CreateAttached(
+        "StackSpacing", typeof(double), typeof(LargeText), 16d);
+
+    public static double GetStackSpacing(BindableObject view) => (double)view.GetValue(StackSpacingProperty);
+    public static void SetStackSpacing(BindableObject view, double value) => view.SetValue(StackSpacingProperty, value);
+
     private static void OnStackChanged(BindableObject view, object oldValue, object newValue)
     {
         if (view is not Grid grid) return;
@@ -58,6 +65,6 @@ public static class LargeText
                 Grid.SetRow(child, row);
             }
         grid.ColumnDefinitions = [new ColumnDefinition(GridLength.Star)];
-        grid.RowSpacing = Math.Max(grid.RowSpacing, 16);
+        grid.RowSpacing = Math.Max(grid.RowSpacing, GetStackSpacing(grid));
     }
 }

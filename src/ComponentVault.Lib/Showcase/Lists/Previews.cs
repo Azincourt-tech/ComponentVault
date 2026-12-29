@@ -2,11 +2,6 @@ using System.Collections.ObjectModel;
 
 namespace ComponentVault.Lib.Showcase.Lists;
 
-[ShowcasePreview("list.base")]
-public partial class ListBasePreview : ContentView
-{
-    public ListBasePreview() => InitializeComponent();
-}
 
 public sealed record InboxItem(string Sender, string Subject, string Time)
 {
@@ -56,7 +51,11 @@ public partial class ListStyledPreview : ContentView
     }
     // /snippet:list.styled.code
 
-    public ListStyledPreview() => InitializeComponent();
+    public ListStyledPreview()
+    {
+        InitializeComponent();
+        AlertList.SelectedItem = Alerts[0];
+    }
 }
 
 /// <summary>Mensagem da caixa de entrada do exemplo de puxar para atualizar.</summary>

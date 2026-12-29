@@ -26,6 +26,7 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 - [ ] a barra que se recolhe com a roda do mouse (janela estreita) e a luz do fundo seguindo o mouse
 - [ ] arrastar a janela pela barra de título
 - [ ] arrasto com o mouse nos controles Custom (`PanGestureRecognizer`) e nas folhas inferiores
+- [ ] List: escolher uma e várias linhas, arquivar e desfazer, reordenar com o mouse, rolagem infinita e atalhos dos grupos (só o visual foi conferido)
 - [ ] abrir e fechar o Expander, o FAB (toque e rolagem) e os Chips
 - [ ] soltar arquivos no Envio de arquivos
 - [ ] leitores de PDF e de documentos: cliques e "salvar como"
@@ -53,8 +54,6 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
 Ampliar os que já existem (levantado em 29/12/2026, a partir do curso de .NET MAUI):
 
-- [ ] **List, nível Base:** hoje só tem uma `CollectionView` de textos. Incluir seleção múltipla, rolagem infinita (`RemainingItemsThreshold`), grupos e reordenar arrastando (`CanReorderItems`).
-- [ ] **List, item selecionado:** um estilo com o estado visual `Selected`, que nenhum estilo do design system usa.
 - [ ] **Layouts, `FlexLayout`:** o exemplo só muda o `JustifyContent`. Incluir `Direction`, `Grow`, `Order` e `AlignSelf` ao vivo.
 - [ ] **Form, `MultiTrigger`:** liberar o botão só com todos os campos preenchidos, sem código.
 

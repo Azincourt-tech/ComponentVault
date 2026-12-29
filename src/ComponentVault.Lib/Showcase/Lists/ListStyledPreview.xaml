@@ -9,8 +9,9 @@
              x:Class="ComponentVault.Lib.Showcase.Lists.ListStyledPreview"
              x:Name="Root">
 
-    <!-- snippet:list.styled -->
     <VerticalStackLayout Spacing="28">
+
+        <!-- snippet:list.styled -->
 
         <!-- Grupo de configurações: ícone, título, descrição e valor à direita. A linha inteira é o alvo. -->
         <VerticalStackLayout Spacing="8">
@@ -31,30 +32,37 @@
                                       IconColor="{DynamicResource InkTertiary}" VerticalOptions="Center" />
                     </Grid>
                     <BoxView Style="{StaticResource Divider}" Margin="62,0,0,0" />
-                    <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                    <!-- Com letra grande, o valor desce para baixo do título, em vez de espremê-lo. -->
+                    <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
                         <Border WidthRequest="34" HeightRequest="34" StrokeThickness="0" StrokeShape="RoundRectangle 9"
                                 BackgroundColor="{DynamicResource SurfaceAlt}" VerticalOptions="Center">
                             <mic:MauiIcon Icon="{mi:Fluent Icon=LockShield24}" IconSize="18" IconColor="{DynamicResource Ink}"
                                           HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
-                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                            <Label Style="{StaticResource Body}" Text="Segurança" />
-                            <Label Style="{StaticResource Caption}" Text="Senha e verificação em duas etapas" />
-                        </VerticalStackLayout>
-                        <Label Grid.Column="2" Style="{StaticResource BodySmall}" Text="Ativa" VerticalOptions="Center" />
-                        <mic:MauiIcon Grid.Column="3" Icon="{mi:Fluent Icon=ChevronRight20}" IconSize="16"
+                        <Grid Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="12" VerticalOptions="Center"
+                              fit:LargeText.Stack="True" fit:LargeText.StackSpacing="2">
+                            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                <Label Style="{StaticResource Body}" Text="Segurança" />
+                                <Label Style="{StaticResource Caption}" Text="Senha e verificação em duas etapas" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Style="{StaticResource BodySmall}" Text="Ativa" VerticalOptions="Center" />
+                        </Grid>
+                        <mic:MauiIcon Grid.Column="2" Icon="{mi:Fluent Icon=ChevronRight20}" IconSize="16"
                                       IconColor="{DynamicResource InkTertiary}" VerticalOptions="Center" />
                     </Grid>
                     <BoxView Style="{StaticResource Divider}" Margin="62,0,0,0" />
-                    <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                    <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
                         <Border WidthRequest="34" HeightRequest="34" StrokeThickness="0" StrokeShape="RoundRectangle 9"
                                 BackgroundColor="{DynamicResource SurfaceAlt}" VerticalOptions="Center">
                             <mic:MauiIcon Icon="{mi:Fluent Icon=LocalLanguage24}" IconSize="18" IconColor="{DynamicResource Ink}"
                                           HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
-                        <Label Grid.Column="1" Style="{StaticResource Body}" Text="Idioma" VerticalOptions="Center" />
-                        <Label Grid.Column="2" Style="{StaticResource BodySmall}" Text="Português" VerticalOptions="Center" />
-                        <mic:MauiIcon Grid.Column="3" Icon="{mi:Fluent Icon=ChevronRight20}" IconSize="16"
+                        <Grid Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="12" VerticalOptions="Center"
+                              fit:LargeText.Stack="True" fit:LargeText.StackSpacing="2">
+                            <Label Style="{StaticResource Body}" Text="Idioma" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Style="{StaticResource BodySmall}" Text="Português" VerticalOptions="Center" />
+                        </Grid>
+                        <mic:MauiIcon Grid.Column="2" Icon="{mi:Fluent Icon=ChevronRight20}" IconSize="16"
                                       IconColor="{DynamicResource InkTertiary}" VerticalOptions="Center" />
                     </Grid>
                 </VerticalStackLayout>
@@ -66,7 +74,7 @@
           e sempre com "Desfazer" em vez de diálogo de confirmação.
         -->
         <VerticalStackLayout Spacing="8">
-            <Grid ColumnDefinitions="*,Auto" Margin="4,0">
+            <Grid ColumnDefinitions="*,Auto" Margin="4,0" fit:LargeText.Stack="True" fit:LargeText.StackSpacing="2">
                 <Label Style="{StaticResource FieldLabel}" Text="Mensagens" VerticalOptions="Center" />
                 <Label Grid.Column="1" Style="{StaticResource Caption}" Text="{OnPlatform WinUI='Deslize ou clique com o botão direito', Default='Deslize para excluir'}" VerticalOptions="Center" />
             </Grid>
@@ -96,7 +104,7 @@
                                         </FlyoutBase.ContextFlyout>
                                         <Border WidthRequest="34" HeightRequest="34" StrokeThickness="0" StrokeShape="RoundRectangle 17"
                                                 BackgroundColor="{DynamicResource AccentTint}" VerticalOptions="Center">
-                                            <Label Text="{Binding Initials}" FontFamily="{StaticResource FontSemiBold}" FontSize="13"
+                                            <Label Text="{Binding Initials}" FontFamily="{StaticResource FontSemiBold}" FontSize="13" FontAutoScalingEnabled="False"
                                                    TextColor="{DynamicResource AccentText}"
                                                    HorizontalOptions="Center" VerticalOptions="Center" />
                                         </Border>
@@ -126,8 +134,80 @@
                 </Grid>
             </Border>
         </VerticalStackLayout>
+        <!-- /snippet:list.styled -->
+
+        <!-- snippet:list.selection -->
+        <!-- Escolher uma: o estilo SelectableRow pinta a linha no estado Selected e acende a marca. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Avisos" Margin="4,0" />
+            <Border Style="{StaticResource Card}">
+                <CollectionView x:Name="AlertList" SelectionMode="Single" fit:RowSelection.HidesNative="True"
+                                ItemsSource="{Binding Alerts, Source={x:Reference Root}, x:DataType=local:ListStyledPreview}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="local:AlertChoice">
+                            <Grid Style="{StaticResource SelectableRow}" ColumnDefinitions="*,24" fit:RowSelection.Mark="{x:Reference Check}">
+                                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                    <Label Style="{StaticResource Body}" Text="{Binding Title}" />
+                                    <Label Style="{StaticResource BodySmall}" Text="{Binding Detail}" />
+                                </VerticalStackLayout>
+                                <mic:MauiIcon x:Name="Check" Grid.Column="1" IsVisible="False" Icon="{mi:Fluent Icon=Checkmark24}" IconSize="20"
+                                              IconColor="{DynamicResource AccentText}" SemanticProperties.Description="Escolhida"
+                                              HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Escolher várias: a mesma linha, com o círculo à esquerda e as ações no cabeçalho. -->
+        <VerticalStackLayout Spacing="8">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="4,0" fit:LargeText.Stack="True">
+                <Label x:Name="PickCount" Style="{StaticResource FieldLabel}" Text="Escolher mensagens" VerticalOptions="Center" />
+                <Button x:Name="PickAllButton" Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Todas" Clicked="OnPickAllClicked" />
+                <Button x:Name="ArchiveButton" Grid.Column="2" Style="{StaticResource SecondaryButtonSmall}" Text="Arquivar" IsEnabled="False" Clicked="OnArchiveClicked" />
+            </Grid>
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <CollectionView x:Name="PickList" SelectionMode="Multiple" fit:RowSelection.HidesNative="True" SelectionChanged="OnPicksChanged"
+                                    ItemsSource="{Binding Picks, Source={x:Reference Root}, x:DataType=local:ListStyledPreview}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="local:InboxItem">
+                                <Grid Style="{StaticResource SelectableRow}" ColumnDefinitions="24,*,Auto" fit:RowSelection.Mark="{x:Reference Tick}">
+                                    <Border WidthRequest="24" HeightRequest="24" StrokeShape="RoundRectangle 12" StrokeThickness="1.5"
+                                            Stroke="{DynamicResource InkTertiary}" BackgroundColor="Transparent" VerticalOptions="Center" />
+                                    <Border x:Name="Tick" IsVisible="False" WidthRequest="24" HeightRequest="24" StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                                            BackgroundColor="{StaticResource Accent}" VerticalOptions="Center" SemanticProperties.Description="Escolhida">
+                                        <mic:MauiIcon Icon="{mi:Fluent Icon=Checkmark24}" IconSize="14" IconColor="White"
+                                                      HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                        <Label Style="{StaticResource Body}" FontFamily="{StaticResource FontMedium}" Text="{Binding Sender}" />
+                                        <Label Style="{StaticResource BodySmall}" Text="{Binding Subject}" MaxLines="1" LineBreakMode="TailTruncation" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2" Style="{StaticResource BodySmall}" Text="{Binding Time}" VerticalOptions="Start" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <!-- Fora da lista: sem altura fixa, ela encolhe até zero no Android e o EmptyView some junto. -->
+                    <Label x:Name="PickEmpty" IsVisible="False" Style="{StaticResource BodySmall}" Text="Tudo arquivado."
+                           Padding="16,20" HorizontalTextAlignment="Center" />
+                </Grid>
+            </Border>
+            <Border x:Name="ArchiveBar" IsVisible="False" Padding="16,10" StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{DynamicResource Ink}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label x:Name="ArchiveLabel" FontFamily="{StaticResource FontRegular}" FontSize="14"
+                           TextColor="{DynamicResource OnInk}" VerticalOptions="Center" />
+                    <Button Grid.Column="1" Text="Desfazer" Clicked="OnArchiveUndoClicked" BackgroundColor="Transparent"
+                            TextColor="{DynamicResource OnInk}" FontFamily="{StaticResource FontSemiBold}" FontSize="14"
+                            Padding="12,6" MinimumHeightRequest="36" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+        <!-- /snippet:list.selection -->
 
     </VerticalStackLayout>
-    <!-- /snippet:list.styled -->
 
 </ContentView>

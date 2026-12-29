@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.Lists"
              x:Class="ComponentVault.Lib.Showcase.Lists.ListBasePreview">
 
-    <VerticalStackLayout Spacing="24">
+    <VerticalStackLayout Spacing="28">
 
-        <VerticalStackLayout Spacing="12">
-            <Label Style="{StaticResource FieldLabel}" Text="CollectionView com strings" />
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Escolher um item" />
             <!-- snippet:list.base -->
-            <CollectionView HeightRequest="240" SelectionMode="Single">
+            <CollectionView HeightRequest="200" SelectionMode="Single" SelectionChanged="OnFolderChanged">
                 <CollectionView.ItemsSource>
                     <x:Array Type="{x:Type x:String}">
                         <x:String>Caixa de entrada</x:String>
@@ -26,10 +27,91 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
             <!-- /snippet:list.base -->
+            <Label x:Name="FolderLabel" Text="Nenhuma pasta escolhida" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Escolher vários" />
+            <!-- snippet:list.base.multiple -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Text="Todos" Clicked="OnPickAll" />
+                <Button Grid.Column="1" Text="Limpar" Clicked="OnPickNone" />
+            </Grid>
+            <CollectionView x:Name="Groceries" HeightRequest="200" SelectionMode="Multiple" SelectionChanged="OnGroceriesChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Label Text="{Binding .}" Padding="8" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Label x:Name="GroceriesLabel" Text="Nada escolhido" />
+            <!-- /snippet:list.base.multiple -->
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Rolagem infinita" />
+            <!-- snippet:list.base.endless -->
+            <!-- Faltando 4 itens para o fim, a lista pede mais. -->
+            <CollectionView x:Name="Orders" HeightRequest="240"
+                            RemainingItemsThreshold="4" RemainingItemsThresholdReached="OnNeedMore">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Label Text="{Binding .}" Padding="8" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.Footer>
+                    <Label x:Name="OrdersFooter" Padding="8" Text="Buscando mais…" />
+                </CollectionView.Footer>
+            </CollectionView>
+            <Label x:Name="OrdersLabel" />
+            <!-- /snippet:list.base.endless -->
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Grupos, com atalho para cada um" />
+            <!-- snippet:list.base.groups -->
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                <Button Text="A" Clicked="OnJump" CommandParameter="0" />
+                <Button Grid.Column="1" Text="B" Clicked="OnJump" CommandParameter="1" />
+                <Button Grid.Column="2" Text="C" Clicked="OnJump" CommandParameter="2" />
+                <Button Grid.Column="3" Text="D" Clicked="OnJump" CommandParameter="3" />
+            </Grid>
+            <CollectionView x:Name="Contacts" HeightRequest="260" IsGrouped="True">
+                <CollectionView.GroupHeaderTemplate>
+                    <DataTemplate x:DataType="local:ContactGroup">
+                        <Label Text="{Binding Letter}" FontAttributes="Bold" Padding="8,12,8,4" />
+                    </DataTemplate>
+                </CollectionView.GroupHeaderTemplate>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Label Text="{Binding .}" Padding="8" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.GroupFooterTemplate>
+                    <DataTemplate x:DataType="local:ContactGroup">
+                        <Label Text="{Binding Count, StringFormat='{0} contatos'}" FontSize="12" Padding="8,0,8,8" />
+                    </DataTemplate>
+                </CollectionView.GroupFooterTemplate>
+            </CollectionView>
+            <!-- /snippet:list.base.groups -->
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="{OnPlatform WinUI='Reordenar: arraste um item', Default='Reordenar: segure e arraste um item'}" />
+            <!-- snippet:list.base.reorder -->
+            <CollectionView x:Name="Tasks" HeightRequest="220" CanReorderItems="True" ReorderCompleted="OnReordered">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Label Text="{Binding .}" Padding="8" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Label x:Name="TasksLabel" />
+            <!-- /snippet:list.base.reorder -->
         </VerticalStackLayout>
 
         <Label Style="{StaticResource BodySmall}"
-               Text="A CollectionView virtualiza os itens, mas não traz separadores, altura mínima de toque nem destaque de seleção consistente entre plataformas." />
+               Text="A CollectionView traz tudo isso pronto e só monta o que aparece, mas não tem separadores, altura mínima de toque, alça para arrastar nem um destaque de seleção igual nas duas plataformas." />
 
     </VerticalStackLayout>
 

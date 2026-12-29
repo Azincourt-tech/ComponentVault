@@ -6,6 +6,7 @@
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
                     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
                     x:Class="ComponentVault.Lib.Resources.Theme.VaultTheme">
 
@@ -389,6 +390,29 @@
             </VisualStateGroupList>
         </Setter>
     </Style>
+
+    <!--
+      Linha escolhida numa CollectionView (SelectionMode Single ou Multiple): fundo no tom do destaque e a
+      marca de RowSelection.Mark à vista. Sem PointerOver de propósito: ao sair, o mouse devolveria a linha
+      ao Normal e apagaria a escolha.
+    -->
+    <!-- snippet:style.selectablerow -->
+    <Style x:Key="SelectableRow" TargetType="Grid" BasedOn="{StaticResource ListRow}">
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Selected">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{DynamicResource AccentTint}" />
+                            <Setter Property="theming:RowSelection.IsOn" Value="True" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+    <!-- /snippet:style.selectablerow -->
 
     <Style x:Key="Divider" TargetType="BoxView">
         <Setter Property="HeightRequest" Value="1" />

@@ -282,7 +282,7 @@ internal static partial class ComponentCatalog
             Icon = "AppsList24",
             Category = ComponentCategory.Containers,
             Summary = "Lista de itens com separadores, ícones e ações por linha.",
-            Tags = ["collectionview", "lista", "swipe", "configurações", "excluir", "desfazer"],
+            Tags = ["collectionview", "lista", "swipe", "configurações", "excluir", "desfazer", "seleção", "grupos", "reordenar", "rolagem infinita"],
             AddedOn = new DateOnly(2026, 11, 22),
             Docs = new ComponentDocs
             {
@@ -291,6 +291,12 @@ internal static partial class ComponentCatalog
                 [
                     new("ItemsSource / ItemTemplate", "Dados e o modelo visual de cada item."),
                     new("SelectionMode", "None, Single ou Multiple."),
+                    new("SelectedItems / UpdateSelectedItems", "O que está escolhido, e a troca de tudo de uma vez."),
+                    new("Estado visual Selected", "Aplicado pela lista na raiz do template do item escolhido."),
+                    new("RemainingItemsThreshold", "Quantos itens antes do fim a lista pede mais; -1 desliga."),
+                    new("IsGrouped / GroupHeaderTemplate / GroupFooterTemplate", "Itens em grupos, com cabeçalho e rodapé."),
+                    new("ScrollTo", "Rola até um item, com grupo e posição na tela."),
+                    new("CanReorderItems / ReorderCompleted", "Arrastar para mudar a ordem, e o aviso no fim."),
                     new("SwipeView.RightItems", "Ações reveladas ao deslizar a linha."),
                     new("FlyoutBase.ContextFlyout", "Menu de clique direito no Windows."),
                 ],
@@ -299,25 +305,52 @@ internal static partial class ComponentCatalog
                 [
                     "Deslizar não é descoberto com mouse: ofereça também menu de contexto.",
                     "BindableLayout não virtualiza; para centenas de itens use CollectionView.",
+                    "Reordenar só funciona arrastando: para teclado e leitor de tela, ofereça também botões de subir e descer.",
+                    "Dentro de uma página que rola, defina a altura da CollectionView: sem isso, ela monta todos os itens de uma vez.",
+                    "Grade e lista vazia não estão aqui: aparecem na Galeria e nos Estados de tela.",
                 ],
             },
             Variants =
             [
-                Base("list.base", "CollectionView de strings com o visual padrão."),
+                Base("list.base", "CollectionView com o visual padrão: seleção, rolagem infinita, grupos e reordenar.",
+                    "Escolher um ou vários, com o resultado à vista.",
+                    "Perto do fim, a lista busca a próxima página sozinha.",
+                    "Grupos com cabeçalho e rodapé, e um atalho para cada letra.",
+                    "Arrastar muda a ordem da própria ObservableCollection.") with
+                {
+                    Snippets =
+                    [
+                        Xaml("Escolher um", "list.base"),
+                        Xaml("Escolher vários", "list.base.multiple"),
+                        Xaml("Rolagem infinita", "list.base.endless"),
+                        Xaml("Grupos", "list.base.groups"),
+                        Xaml("Reordenar", "list.base.reorder"),
+                        CSharp("Código (Previews.Base.cs)", "list.base.code"),
+                    ],
+                },
                 new()
                 {
                     Id = "list.styled",
                     Title = "Estilizado",
                     Tier = VariantTier.Styled,
                     Origin = ComponentOrigin.Native,
-                    Summary = "Lista de configurações agrupada e caixa de entrada com excluir e desfazer.",
+                    Summary = "Configurações agrupadas, caixa de entrada com excluir e desfazer, e linhas para escolher uma ou várias.",
                     Highlights =
                     [
                         "Ícone, título, descrição e valor atual na linha: dá para decidir sem abrir.",
                         "Separadores recuados até o texto, alinhando a leitura.",
                         "Excluir por deslize ou clique direito, sem diálogo, e sempre com \"Desfazer\".",
+                        "A linha escolhida ganha fundo e uma marca: a cor nunca é o único sinal.",
                     ],
-                    Snippets = [Xaml("Uso", "list.styled"), CSharp("Excluir e desfazer", "list.styled.code")],
+                    Snippets =
+                    [
+                        Xaml("Uso", "list.styled"),
+                        CSharp("Excluir e desfazer", "list.styled.code"),
+                        Xaml("Escolher uma ou várias", "list.selection"),
+                        CSharp("Seleção (Previews.Selection.cs)", "list.selection.code"),
+                        Xaml("Estilo SelectableRow", "style.selectablerow"),
+                        CSharp("Marca da linha (RowSelection.cs)", "theming.rowselection"),
+                    ],
                 },
                 new()
                 {
