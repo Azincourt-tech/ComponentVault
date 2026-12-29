@@ -31,6 +31,17 @@
     <AndroidEnableProfiledAot Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' And '$(Configuration)' == 'Release'">false</AndroidEnableProfiledAot>
   </PropertyGroup>
 
+  <!--
+    Pacote do Windows para o Release: `dotnet publish -f net10.0-windows10.0.19041.0 -p:RuntimeIdentifierOverride=win-x64`.
+    Leva junto o .NET e o Windows App SDK, para a pessoa abrir sem instalar nada. Fica aqui, e não na linha de
+    comando, porque lá o `-r` e o `SelfContained` valem também para o Android e para a Lib, e a restauração falha.
+  -->
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' And '$(RuntimeIdentifierOverride)' != ''">
+    <RuntimeIdentifier>$(RuntimeIdentifierOverride)</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+
   <ItemGroup>
     <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#03071E" />
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#03071E" BaseSize="128,128" />
@@ -52,5 +63,13 @@
     <ProjectReference Include="..\ComponentVault.Core\ComponentVault.Core.csproj" />
     <ProjectReference Include="..\ComponentVault.Lib\ComponentVault.Lib.csproj" />
   </ItemGroup>
+
+  <!-- Os .pdb nativos do SkiaSharp somam 240 MB e só servem para depurar a própria lib. Os nossos ficam: dão a linha no crash.log. -->
+  <Target Name="DropNativeSymbols" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <_NativeSymbols Include="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb' And !$([System.String]::Copy('%(Filename)').StartsWith('ComponentVault.'))" />
+      <ResolvedFileToPublish Remove="@(_NativeSymbols)" />
+    </ItemGroup>
+  </Target>
 
 </Project>

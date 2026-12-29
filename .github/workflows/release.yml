@@ -1,0 +1,147 @@
+name: Release
+
+# Uma tag vX.Y.Z, igual à AppVersion do Directory.Build.props, gera os arquivos e deixa um Release em
+# rascunho: quem publica é uma pessoa, na página de Releases.
+# Mudar este arquivo na develop roda tudo sem criar Release, com uma chave de teste, só para conferir.
+on:
+  push:
+    tags: ['v*']
+    branches: [develop]
+    paths: ['.github/workflows/release.yml']
+
+permissions:
+  contents: read
+
+env:
+  # A tag usa a chave de verdade; o ensaio, a de depuração que o próprio build cria.
+  IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') }}
+
+jobs:
+  check:
+    name: Versão, chave e testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag igual à versão do app
+        if: env.IS_RELEASE == 'true'
+        run: |
+          version=$(sed -n 's:.*<AppVersion>\(.*\)</AppVersion>.*:\1:p' Directory.Build.props)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::A tag é $GITHUB_REF_NAME, mas a AppVersion é $version. Acerte o Directory.Build.props e refaça a tag."
+            exit 1
+          fi
+      - name: Chave de assinatura configurada
+        if: env.IS_RELEASE == 'true'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Falta o segredo $name no repositório (Settings, Secrets and variables, Actions)."
+              exit 1
+            fi
+          done
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Testes xUnit
+        run: dotnet test --project tests/ComponentVault.Tests -c Release
+
+  android:
+    name: APK (${{ matrix.arch }})
+    needs: check
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        # arm64 é o dos celulares; x64, o do emulador.
+        arch: [arm64, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Workload MAUI
+        run: dotnet workload install maui-windows maui-android
+      - name: Gerar o APK
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          signing=()
+          if [ "$IS_RELEASE" = true ]; then
+            store="$(cygpath -m "$RUNNER_TEMP")/release.keystore"
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$store"
+            # "env:" faz o build ler a senha do ambiente: ela não passa pela linha de comando.
+            signing=(-p:AndroidKeyStore=true "-p:AndroidSigningKeyStore=$store" "-p:AndroidSigningKeyAlias=$ANDROID_KEY_ALIAS"
+              -p:AndroidSigningStorePass=env:ANDROID_KEYSTORE_PASSWORD -p:AndroidSigningKeyPass=env:ANDROID_KEY_PASSWORD)
+          fi
+          dotnet publish src/ComponentVault.App -f net10.0-android -c Release -r android-${{ matrix.arch }} \
+            -p:AndroidPackageFormats=apk "${signing[@]}"
+          mkdir -p out
+          cp src/ComponentVault.App/bin/Release/net10.0-android/android-${{ matrix.arch }}/publish/*-Signed.apk \
+            out/ComponentGallery-android-${{ matrix.arch }}.apk
+      - name: Conferir o APK
+        shell: bash
+        run: |
+          tools=$(ls -d "$(cygpath -u "$ANDROID_HOME")"/build-tools/* | sort -V | tail -1)
+          "$tools/apksigner.bat" verify --print-certs out/*.apk
+          "$tools/aapt2.exe" dump badging out/*.apk | grep -E '^package|native-code'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ matrix.arch }}
+          path: out
+          if-no-files-found: error
+          retention-days: 7
+
+  windows:
+    name: Zip do Windows
+    needs: check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Workload MAUI
+        run: dotnet workload install maui-windows maui-android
+      - name: Gerar o app
+        run: dotnet publish src/ComponentVault.App -f net10.0-windows10.0.19041.0 -c Release -p:RuntimeIdentifierOverride=win-x64 -o "out/Component Gallery"
+      - name: Nome do programa e zip
+        shell: pwsh
+        run: |
+          # O Windows procura os recursos pelo nome do programa: sem renomear o .pri junto, o app cai ao abrir.
+          foreach ($ext in 'exe', 'pri') { Rename-Item "out/Component Gallery/ComponentVault.App.$ext" "Component Gallery.$ext" }
+          Compress-Archive "out/Component Gallery" out/ComponentGallery-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: out/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Rascunho do Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+      - name: Criar o rascunho
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd files && sha256sum ComponentGallery-* > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" files/* --draft --verify-tag \
+            --title "Component Gallery ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md --generate-notes

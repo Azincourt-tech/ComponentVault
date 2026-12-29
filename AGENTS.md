@@ -40,6 +40,15 @@ Fica só em `AppVersion`, no `Directory.Build.props`, no formato `maior.menor.co
 
 **Identificador do app:** `tech.azincourt.componentvault`, mantido pelo dono em 29/12/2026. Não troque: outro identificador é outro app no aparelho de quem já instalou, e na Play Store ele não muda mais. Não depende do e-mail da conta da loja.
 
+## Release
+
+`.github/workflows/release.yml`: uma tag `vX.Y.Z`, igual à `AppVersion`, roda os testes, gera os dois APKs (arm64 e x64) e o zip do Windows, e deixa um Release em **rascunho**, que o dono publica. O texto fica em `.github/release-notes.md`.
+
+- **Ensaio:** mudar o próprio `release.yml` na `develop` gera os arquivos sem criar Release, assinados com uma chave de teste. Eles ficam 7 dias na página da execução.
+- **Os nomes dos arquivos não levam a versão,** para o link `releases/latest/download/<arquivo>` da página do app não mudar.
+- **Zip do Windows:** use `-p:RuntimeIdentifierOverride=win-x64`, e não `-r win-x64`, que tenta restaurar também o Android e falha. Leva o .NET e o Windows App SDK.
+- **O `.exe` e o `.pri` são renomeados juntos** para "Component Gallery": o Windows procura os recursos pelo nome do programa, e só com o `.exe` renomeado o app cai ao abrir (`0xC000027B`).
+
 ## Git
 
 - Trabalhe na branch `develop`. A `main` só tem o commit inicial.

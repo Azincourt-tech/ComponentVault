@@ -8,10 +8,16 @@ O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou
 
 ## 1. Release no GitHub
 
-- [ ] **CI que gera os arquivos** ao criar uma tag: o APK assinado (arm64, e x64 para emulador) e um `.zip` do Windows que roda sem instalar mais nada. Os testes e o build de Release já passam no CI.
 - [ ] **Página do app** (landing page) no GitHub Pages, que é grátis em repositório público: o que é, capturas, os quatro níveis, botão de baixar que aponta para o último Release, como instalar no Android e no Windows, e o aviso de que o app não é da Microsoft.
 - [ ] **Capturas,** usadas na página e no README: Home nos 3 temas, Detalhe com Lado a lado, Catálogo no Vidro e o celular. Guardar em `docs/images` e conferir os selos de contagem.
-- [ ] `dono` **Chave de assinatura:** criar, guardar fora do repositório com cópia de segurança, e pôr nos segredos do GitHub. Se ela se perder, ninguém consegue atualizar o app instalado.
+- [ ] **Atualização pelo próprio app** (pedido do dono em 29/12/2026): avisar que há versão nova, baixar e abrir a instalação. Convém entrar já no primeiro Release, porque quem instalar uma versão sem isso nunca será avisado.
+  - [ ] Conferir o último Release na API do GitHub, no máximo uma vez por dia e sem atrasar a abertura. Sem internet, não dizer nada. Na tela Sobre: a versão instalada, "Procurar atualização" e um botão para desligar a conferência automática.
+  - [ ] Mostrar o que mudou e o tamanho antes de baixar, com progresso e cancelar. Conferir o arquivo pelo `SHA256SUMS.txt` antes de abrir.
+  - [ ] **Android:** pede a permissão `REQUEST_INSTALL_PACKAGES`, e a pessoa confirma a instalação numa tela do sistema. Só atualiza por cima se a chave de assinatura for a mesma.
+  - [ ] **Windows:** o app não troca os próprios arquivos enquanto está aberto. Avaliar um auxiliar que troca a pasta e reabre; se não compensar, abrir a página do Release.
+  - [ ] Rever os documentos de privacidade: o app passa a falar com o GitHub.
+  - [ ] Deixar de fora de um pacote da Play Store, que não aceita app que se atualiza por conta própria.
+- [ ] `dono` **Chave de assinatura:** criar, guardar fora do repositório com cópia de segurança, e pôr nos segredos do GitHub: `ANDROID_KEYSTORE_BASE64` (o arquivo em base64), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`. O CI do Release já lê esses nomes. Se ela se perder, ninguém consegue atualizar o app instalado.
 - [ ] `dono` **Ligar o GitHub Pages** nas configurações do repositório.
 - [ ] `dono` **PR da `develop` para a `main`**: a `main` só tem o commit inicial, então o README novo ainda não aparece na página do repositório.
 
