@@ -57,9 +57,9 @@ tests/ComponentVault.Tests xUnit v3.
   2. Crie as Views com os marcadores de snippet e o `Previews.cs` com os atributos.
   3. Adicione a entrada no `ComponentCatalog.<Categoria>.cs`.
   4. Rode os testes.
-- **Navegação:** a Home é a única raiz do Shell. O Catálogo (`catalog`) e o Detalhe (`component`) são empilhados. As barras nativas do Shell ficam escondidas, e a navegação visível é a `NavDock` (`App/Controls/NavDock.cs`). Ela tem duas formas, conforme a largura:
+- **Navegação:** a Home é a única raiz do Shell. O Catálogo (`catalog`), o Detalhe (`component`), o Sobre (`about`) e a Licença (`license`) são empilhados. As barras nativas do Shell ficam escondidas, e a navegação visível é a `NavDock` (`App/Controls/NavDock.cs`). Ela tem duas formas, conforme a largura:
   - **Média e expandida:** cápsula no topo, com voltar, seções com nome e os 3 temas.
-  - **Compacta:** barra inferior em largura total, com Início, Catálogo e Tema. Tocar em Tema troca a barra pelo seletor de temas. No Detalhe, o voltar fica no topo da página. Ao rolar para baixo, a barra se recolhe numa cápsula com a seção atual.
+  - **Compacta:** barra inferior em largura total, com Início, Catálogo, Sobre e Tema. Seção nova entra no `NavSection`, nas duas formas da barra, na cápsula recolhida (`MiniContent`) e no `UpdateSectionFromStack`. Tocar em Tema troca a barra pelo seletor de temas. No Detalhe, o voltar fica no topo da página. Ao rolar para baixo, a barra se recolhe numa cápsula com a seção atual.
 
   Página nova entra com `<controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" Section="..." />` num Grid `Auto,*,Auto`. No celular o conteúdo rola por baixo da barra: a barra leva `ZIndex="1"`, o conteúdo ocupa `Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"` com folga no fim (uns 100 px de `Padding`), e um `<controls:DockScrim Grid.Row="2" ZIndex="1" .../>` esmaece o que passa por trás (veja a Home). Dê `x:Name` aos dois e ligue a rolagem no construtor: `Dock.FoldWith(this, DockFade, ARolagem)`, com uma `ScrollView` ou `CollectionView` por aba.
 - **Cabeçalho do Detalhe:** recolhe com a rolagem, em todos os componentes e nas quatro abas (`App/Controls/CollapsingHeader.cs`). Saem o ícone, o título e o resumo; ficam os níveis, as abas e, na faixa compacta, o voltar com o nome pequeno.
@@ -435,6 +435,15 @@ tests/ComponentVault.Tests xUnit v3.
 - **Arquivo novo:** fica em `App/Resources/Raw`, com o nome `lottie_*.json`. Para seguir o tema, dê ao preenchimento ou ao traço o nome `tema:Chave`; o `LottieTests` confere se a chave existe.
 - **Fim de trecho:** o último quadro de um trecho já é o primeiro do seguinte. O `LottieFile` para um triz antes.
 - **App que some sem aviso no Android** (volta para a tela inicial) é queda nativa: `adb logcat -d -b events | grep am_crash` e as linhas `F DEBUG` do log dizem onde.
+
+### Encontradas na tela Sobre (29/12/2026)
+
+- **Biblioteca, letra ou mídia nova precisa de crédito** no `CreditList` (`Core/Services/Credits/Credits.cs`), com o nome do pacote em `Packages`. O `CreditsTests` falha se um pacote do projeto ficar de fora, e também se sobrar um que saiu.
+- **Confira a licença na fonte,** na etiqueta da versão usada: o README dizia que a UraniumUI era MIT, e ela é Apache-2.0. O PDFsharp mudou de licença entre versões.
+- **O texto da licença** fica em `Core/Resources/Licenses`, um por modelo, com `{copyright}` no lugar dos autores. As quebras de 72 colunas do original foram juntadas por parágrafo, porque partiam cada linha em duas no celular.
+- **Rolagem da página no Windows:** ela recebe o foco primeiro e ganhava um contorno branco. O `FoldWith` desliga o contorno só nela.
+- **Tempo dos quadros pelo `dumpsys gfxinfo <pacote> framestats`:** no Android 16 as colunas mudaram de posição. Leia o cabeçalho e ache `IntendedVsync` e `FrameCompleted` pelo nome.
+- **Endereço externo** abre pelo `ILinkService`, que devolve falso quando não há navegador: mostre o endereço na tela.
 
 ### Gerais
 

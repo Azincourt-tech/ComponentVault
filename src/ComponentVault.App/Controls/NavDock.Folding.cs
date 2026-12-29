@@ -41,6 +41,14 @@ public sealed partial class NavDock
         page.Loaded += (_, _) => Dispatcher.DispatchDelayed(TimeSpan.FromSeconds(1.2), () => { if (IsCompact) BuildMini(); });
         foreach (var scroll in scrolls)
         {
+#if WINDOWS
+            // A rolagem da página é a primeira a receber o foco, e o Windows a cercava com um contorno branco.
+            // Os botões e as linhas dentro dela mantêm o seu.
+            scroll.HandlerChanged += (_, _) =>
+            {
+                if (scroll.Handler?.PlatformView is Microsoft.UI.Xaml.Controls.Control native) native.UseSystemFocusVisuals = false;
+            };
+#endif
             if (scroll is ScrollView view)
             {
                 var last = 0d;
@@ -148,8 +156,12 @@ public sealed partial class NavDock
         (_miniIcon.Icon, _miniLabel.Text) = MiniContent();
     }
 
-    private (FluentIcons Glyph, string Text) MiniContent() =>
-        Section == NavSection.Catalog ? (FluentIcons.Grid24, "Catálogo") : (FluentIcons.Home24, "Início");
+    private (FluentIcons Glyph, string Text) MiniContent() => Section switch
+    {
+        NavSection.Catalog => (FluentIcons.Grid24, "Catálogo"),
+        NavSection.About => (FluentIcons.Info24, "Sobre"),
+        _ => (FluentIcons.Home24, "Início"),
+    };
 
     // Com o leitor de tela, rolar é percorrer a página item por item: a navegação precisa continuar no lugar.
     private static bool IsScreenReaderOn =>

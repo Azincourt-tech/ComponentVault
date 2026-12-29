@@ -16,6 +16,11 @@
     <PackageReference Include="sqlite-net-pcl" />
   </ItemGroup>
 
+  <!-- Textos das licenças mostrados na tela Sobre. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Licenses\*.txt" LogicalName="licenses/%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="ComponentVault.Tests" />
   </ItemGroup>

@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using ComponentVault.App.Views.About;
 using ComponentVault.App.Views.Catalog;
 using ComponentVault.Core.Navigation;
 using ComponentVault.Core.ViewModels;
@@ -14,6 +15,7 @@ public enum NavSection
 {
     Home,
     Catalog,
+    About,
 }
 
 /// <summary>
@@ -103,6 +105,7 @@ public sealed partial class NavDock : ContentView
         var navRow = new HorizontalStackLayout { Spacing = 2 };
         AddNavItem(navRow, NavSection.Home, FluentIcons.Home24, "Início", itemHeight);
         AddNavItem(navRow, NavSection.Catalog, FluentIcons.Grid24, "Catálogo", itemHeight);
+        AddNavItem(navRow, NavSection.About, FluentIcons.Info24, "Sobre", itemHeight);
         var navGroup = new Grid { Children = { navIndicator, navRow } };
         _navSlider = new SlidingIndicator(navIndicator, navRow);
         _navSlider.Measured += (_, _) => PlaceOnce();
@@ -128,16 +131,17 @@ public sealed partial class NavDock : ContentView
         return _capsule;
     }
 
-    // Compacta: barra inferior. Três colunas iguais; a pílula de tinta marca a seção ativa e desliza.
+    // Compacta: barra inferior. Quatro colunas iguais, com o Tema na ponta; a pílula de tinta marca a seção ativa e desliza.
     private Grid MobileBar()
     {
         if (_mobile is not null) return _mobile;
 
         var mobileNavIndicator = Indicator("Accent", MobileItemHeight, radius: 18);
-        var mobileNavRow = new Grid { ColumnDefinitions = [new(GridLength.Star), new(GridLength.Star), new(GridLength.Star)] };
+        var mobileNavRow = new Grid { ColumnDefinitions = [new(GridLength.Star), new(GridLength.Star), new(GridLength.Star), new(GridLength.Star)] };
         AddMobileNavItem(mobileNavRow, 0, NavSection.Home, FluentIcons.Home24, "Início");
         AddMobileNavItem(mobileNavRow, 1, NavSection.Catalog, FluentIcons.Grid24, "Catálogo");
-        AddMobileThemeEntry(mobileNavRow, 2);
+        AddMobileNavItem(mobileNavRow, 2, NavSection.About, FluentIcons.Info24, "Sobre");
+        AddMobileThemeEntry(mobileNavRow, 3);
         _mobileNav = new Grid { Children = { mobileNavIndicator, mobileNavRow } };
         _mobileNavSlider = new SlidingIndicator(mobileNavIndicator, mobileNavRow);
         _mobileNavSlider.Measured += (_, _) => { if (_mobileNavSlider.Target is null) _mobileNavSlider.JumpTo(SelectedMobileNavView()); };
@@ -328,7 +332,7 @@ public sealed partial class NavDock : ContentView
         Element? page = Parent;
         while (page is not null and not Page) page = page.Parent;
         var below = page is not null && stack.Contains(page) ? stack.TakeWhile(p => p != page) : stack;
-        Section = below.Any(p => p is CatalogPage) ? NavSection.Catalog : NavSection.Home;
+        Section = below.Any(p => p is AboutPage) ? NavSection.About : below.Any(p => p is CatalogPage) ? NavSection.Catalog : NavSection.Home;
     }
 
     private void OnAppearanceChanged(object? sender, PropertyChangedEventArgs e)
@@ -632,7 +636,12 @@ public sealed partial class NavDock : ContentView
         }
 
         // Rota absoluta: desempilha o que estiver por cima (o detalhe, por exemplo).
-        _ = shell.GoToAsync(section == NavSection.Home ? Routes.Home : Routes.CatalogRoot);
+        _ = shell.GoToAsync(section switch
+        {
+            NavSection.Catalog => Routes.CatalogRoot,
+            NavSection.About => Routes.AboutRoot,
+            _ => Routes.Home,
+        });
     }
 
     private static void OnBackTapped()

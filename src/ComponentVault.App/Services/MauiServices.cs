@@ -16,6 +16,29 @@ public sealed class MauiClipboardService : IClipboardService
     public Task SetTextAsync(string text) => Clipboard.Default.SetTextAsync(text);
 }
 
+public sealed class MauiAppInfoService : IAppInfoService
+{
+    // No Windows vem um quarto número, interno (0.1.0.1).
+    public string Version => string.Join('.', AppInfo.Current.VersionString.Split('.').Take(3));
+}
+
+public sealed class MauiLinkService : ILinkService
+{
+    public async Task<bool> OpenAsync(string url)
+    {
+        try
+        {
+            return await Browser.Default.OpenAsync(new Uri(url), BrowserLaunchMode.External);
+        }
+        catch (Exception e)
+        {
+            // Aparelho sem navegador: cada sistema avisa com uma exceção diferente.
+            System.Diagnostics.Debug.WriteLine($"[ComponentVault] Link {url}: {e.Message}");
+            return false;
+        }
+    }
+}
+
 /// <summary>Traduz a preferência do usuário para a paleta do design system (Claro, Escuro, Vidro).</summary>
 public sealed class MauiThemeApplier : IThemeApplier
 {

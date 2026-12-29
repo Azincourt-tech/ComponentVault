@@ -30,6 +30,7 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 - [ ] Layouts, nível Base: escolher um bloco com o mouse e mudar as propriedades do FlexLayout (só o visual foi conferido)
 - [ ] Form, nível Base: preencher os campos e ver o botão do MultiTrigger liberar (só o visual foi conferido)
 - [ ] Animação Lottie: arrastar a cena com o mouse, os botões e abrir um arquivo do computador (só o visual foi conferido)
+- [ ] tela Sobre: abrir pelo menu, ler uma licença, voltar e abrir o site (só o visual foi conferido)
 - [ ] abrir e fechar o Expander, o FAB (toque e rolagem) e os Chips
 - [ ] soltar arquivos no Envio de arquivos
 - [ ] leitores de PDF e de documentos: cliques e "salvar como"
@@ -60,7 +61,6 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 - [ ] **Exportar snippet** como arquivo ou compartilhar (`Share`).
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD.
 - [ ] **Busca por propriedade** (ex.: "CornerRadius") usando os Docs.
-- [ ] **Tela "Sobre"** com as libs usadas e as licenças.
 - [ ] **Versão do banco:** hoje o `AppDatabase` só cria as tabelas. Guardar a versão em `PRAGMA user_version` e aplicar as mudanças em ordem, sem adotar o EF Core.
 - [ ] **API de verdade:** ligar um exemplo de Estados de tela a uma API com `HttpClient`, no lugar dos dados simulados.
 - [ ] **Sincronizar os favoritos entre aparelhos:** depende do item anterior e exige criar um servidor, com login.
@@ -70,7 +70,7 @@ As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 - [ ] **Acessibilidade**: `SemanticProperties` nos controles Custom, contraste do texto terciário direto no fundo, no Claro e no Escuro (2,7 e 2,6:1 no pior ponto da luz; o mínimo do AA é 4,5:1, e o Vidro já está acima) e ordem de foco.
 - [ ] **Testes de UI** (Appium) para os fluxos principais, quando o bug de UIA do Windows for corrigido.
 - [ ] **CI**: o workflow atual compila e testa. Adicionar os artefatos Windows e Android (APK) e o build com `TreatWarningsAsErrors`.
-- [ ] **Desempenho**: medir a abertura e a rolagem do catálogo em aparelho Android modesto. Com a estrela em cada linha, a rolagem bem rápida ainda atrasa mais quadros no emulador (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha.
+- [ ] **Desempenho**: medir a abertura e a rolagem do catálogo em aparelho Android modesto. Com a estrela em cada linha, a rolagem bem rápida ainda atrasa mais quadros no emulador (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha. Medir também a Animação Lottie: no emulador, em 29/12/2026, a cena tocando levou cerca de 36 ms por quadro, contra 19 ms parada.
 - [ ] **PR da `develop` para a `main`**: os commits já estão na `develop` (identidade pessoal, mensagens em pt-BR); a `main` só tem o commit inicial, então o README novo ainda não aparece na página do repositório.
 - [ ] **Capturas no README** quando os componentes estiverem completos: Home nos 3 temas, Detalhe com Lado a lado, Catálogo no Vidro e o celular (390 px). Guardar em `docs/images` e atualizar os selos de contagem (componentes e variantes).
 
@@ -85,7 +85,7 @@ Pedido do dono em 23/12/2026. **O prazo depende do tipo de conta:** conta pessoa
 - [ ] **Permissões:** revisar câmera, microfone e armazenamento no manifesto, e tirar o que não for usado.
 - [ ] **Política de privacidade** numa página pública, e o formulário de segurança dos dados.
 - [ ] **Página da loja:** nome, descrições, ícone de 512 px, imagem de destaque e capturas do celular.
-- [ ] **Licenças e marcas:** créditos das bibliotecas e do Big Buck Bunny dentro do app (tela "Sobre", na seção 4).
+- [ ] **Licenças e marcas:** os créditos já estão na tela Sobre. Conferir se algo mudou desde 29/12/2026 e juntar o link da política de privacidade a ela.
 - [ ] **Teste interno, teste fechado e produção**, nesta ordem.
 
 ## 7. iOS (mais para o final)

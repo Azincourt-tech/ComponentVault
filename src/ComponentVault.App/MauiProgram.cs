@@ -1,5 +1,6 @@
 using CommunityToolkit.Maui;
 using ComponentVault.App.Services;
+using ComponentVault.App.Views.About;
 using ComponentVault.App.Views.Catalog;
 using ComponentVault.App.Views.Detail;
 using ComponentVault.App.Views.Home;
@@ -73,6 +74,8 @@ public static class MauiProgram
         services.AddSingleton<IAppPaths, MauiAppPaths>();
         services.AddSingleton<IThemeApplier, MauiThemeApplier>();
         services.AddSingleton<IClipboardService, MauiClipboardService>();
+        services.AddSingleton<IAppInfoService, MauiAppInfoService>();
+        services.AddSingleton<ILinkService, MauiLinkService>();
         services.AddSingleton<INavigationService, ShellNavigationService>();
 
         // ViewModels e páginas. A ViewModel do catálogo é singleton para manter busca e filtro ao voltar;
@@ -81,11 +84,15 @@ public static class MauiProgram
         services.AddTransient<HomeViewModel>();
         services.AddSingleton<CatalogViewModel>();
         services.AddTransient<ComponentDetailViewModel>();
+        services.AddTransient<AboutViewModel>();
+        services.AddTransient<LicenseViewModel>();
 
         services.AddSingleton<AppShell>();
         services.AddTransient<HomePage>();
         services.AddTransient<CatalogPage>();
         services.AddTransient<ComponentDetailPage>();
+        services.AddTransient<AboutPage>();
+        services.AddTransient<LicensePage>();
 
         return builder.Build();
     }

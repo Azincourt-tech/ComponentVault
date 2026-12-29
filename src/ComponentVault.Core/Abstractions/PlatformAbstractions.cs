@@ -21,6 +21,18 @@ public interface IClipboardService
     Task SetTextAsync(string text);
 }
 
+public interface ILinkService
+{
+    /// <summary>Abre o endereço no navegador. Falso quando o aparelho não tem com que abrir.</summary>
+    Task<bool> OpenAsync(string url);
+}
+
+public interface IAppInfoService
+{
+    /// <summary>Versão que a pessoa vê na loja (ex.: 0.1.0).</summary>
+    string Version { get; }
+}
+
 /// <summary>Aplica o tema escolhido na aplicação em execução.</summary>
 public interface IThemeApplier
 {

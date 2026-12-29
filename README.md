@@ -116,7 +116,7 @@ Só entram libs **100% livres** (MIT ou equivalente, sem cadastro nem chave) e c
 | Biblioteca | Licença | Usada em |
 |---|---|---|
 | [Syncfusion Toolkit](https://github.com/syncfusion/maui-toolkit) | MIT | Bottom sheet, Button, Card, Carousel, Chart, Chips, DatePicker, Entry, Expander e Accordion, Formulário, List, Menu lateral, OTP, Picker, Popup, Progress, Segmented, Skeleton, Stepper, Tabs, Toque |
-| [UraniumUI](https://github.com/enisn/UraniumUI) | MIT | Button, CheckBox, DatePicker, Entry, Estados de tela, Formulário, Layouts, Picker, RadioButton, SearchBar, Tabs, Toque |
+| [UraniumUI](https://github.com/enisn/UraniumUI) | Apache-2.0 | Button, CheckBox, DatePicker, Entry, Estados de tela, Formulário, Layouts, Picker, RadioButton, SearchBar, Tabs, Toque |
 | [CommunityToolkit.Maui](https://github.com/CommunityToolkit/Maui) | MIT | Avatar, Estados de tela, Expander, Fala para texto, Formulário (máscaras e regras), Layouts, Popup, Rating, Toast, Toque |
 | [CommunityToolkit.Maui.MediaElement](https://github.com/CommunityToolkit/Maui) | MIT | Players de vídeo e áudio |
 | [CommunityToolkit.Maui.Camera](https://github.com/CommunityToolkit/Maui) | MIT | Câmera (imagem ao vivo, foto e vídeo) |
@@ -132,6 +132,8 @@ Só entram libs **100% livres** (MIT ou equivalente, sem cadastro nem chave) e c
 | [Markdig](https://github.com/xoofx/markdig) | BSD-2-Clause | Visualizador de documentos |
 | [PDFsharp](https://github.com/empira/PDFsharp) 6.2.4 | MIT | Visualizador de PDF (cópia com marca d'água). As estáveis da 6.5 em diante são AGPL |
 | [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | MIT | ViewModels, Estados de tela, Formulário (validação e comandos) |
+
+A tela **Sobre** do app lista tudo o que ele leva de terceiros, inclusive o que vem junto com as bibliotecas, as letras, os ícones e o clipe de vídeo, com o texto de cada licença.
 
 > O **Syncfusion Toolkit** é o toolkit open source do Syncfusion, diferente da linha paga: não pede chave de licença.
 

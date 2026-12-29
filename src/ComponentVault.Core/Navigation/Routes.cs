@@ -8,6 +8,12 @@ public static class Routes
     public const string Catalog = "catalog";
     public const string ComponentDetail = "component";
 
+    public const string About = "about";
+    public const string License = "license";
+
+    /// <summary>Sobre a partir de qualquer ponto.</summary>
+    public const string AboutRoot = "//home/about";
+
     /// <summary>Catálogo a partir de qualquer ponto: desempilha o que estiver por cima dele.</summary>
     public const string CatalogRoot = "//home/catalog";
 
