@@ -31,6 +31,11 @@ public sealed partial class ComponentCardModel(ComponentItem item, bool isNew) :
 
     public string VariantCountText => Labels.Count(Item.Variants.Count, "nível", "níveis");
 
+    /// <summary>A propriedade que fez a busca trazer este componente, quando o nome e o resumo não dizem por quê.</summary>
+    public string? MatchedProperty { get; init; }
+
+    public bool HasMatchedProperty => MatchedProperty is not null;
+
     /// <summary>Ex.: "Base MAUI · Estilizado · Biblioteca".</summary>
     public string TiersText => string.Join(" · ", Item.Variants.Select(v => Labels.Tier(v.Tier)).Distinct());
 

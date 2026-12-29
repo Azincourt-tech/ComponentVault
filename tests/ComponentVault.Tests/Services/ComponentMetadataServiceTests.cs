@@ -38,6 +38,28 @@ public class ComponentMetadataServiceTests
         Assert.Contains(_service.Search(query), i => i.Id == expectedId);
     }
 
+    [Theory]
+    [InlineData("contentlayout")]
+    [InlineData("content layout")]        // separado, como se fala
+    [InlineData("button contentlayout")]  // o nome do componente ajuda a achar
+    public void Busca_encontra_pela_propriedade_e_diz_qual(string query)
+    {
+        var button = _service.GetById("button")!;
+
+        Assert.Contains(button, _service.Search(query));
+        Assert.Equal("ImageSource + ContentLayout", _service.MatchedProperty(button, query)?.Name);
+    }
+
+    [Fact]
+    public void Quem_ja_casa_pelo_nome_nao_mostra_propriedade_e_poucas_letras_nao_procuram_nelas()
+    {
+        Assert.Null(_service.MatchedProperty(_service.GetById("button")!, "button"));
+        Assert.Null(_service.MatchedProperty(_service.GetById("button")!, ""));
+
+        // Duas letras dentro de uma propriedade trariam quase o catálogo todo.
+        Assert.All(_service.Search("ut"), i => Assert.Null(_service.MatchedProperty(i, "ut")));
+    }
+
     [Fact]
     public void Busca_sem_resultado_devolve_lista_vazia()
     {

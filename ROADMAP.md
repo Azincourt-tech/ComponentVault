@@ -73,7 +73,6 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 
 ## 3. Melhorias
 
-- [ ] **Busca por propriedade** (ex.: "CornerRadius") usando os Docs.
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD. Depois de traduzir, passar a `humanizer` nos textos em inglês.
 - [ ] **API de verdade:** ligar um exemplo de Estados de tela a uma API com `HttpClient`, no lugar dos dados simulados. Só com uma API grátis e sem chave.
 

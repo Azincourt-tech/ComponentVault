@@ -138,7 +138,7 @@ public sealed partial class CatalogViewModel : BaseViewModel, INavigationAware
         _favoritesChanged = false;
         Results = _metadata.Search(SearchText, SelectedOrigin)
             .Where(i => !ShowsFavorites || _shelf.IsFavorite(i.Id))
-            .Select(i => new ComponentCardModel(i, _metadata.IsNew(i)) { IsFavorite = _shelf.IsFavorite(i.Id) })
+            .Select(i => new ComponentCardModel(i, _metadata.IsNew(i)) { IsFavorite = _shelf.IsFavorite(i.Id), MatchedProperty = _metadata.MatchedProperty(i, SearchText)?.Name })
             .ToArray();
 
         Groups = Results

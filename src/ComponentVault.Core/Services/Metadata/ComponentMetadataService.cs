@@ -12,10 +12,13 @@ public interface IComponentMetadataService
     ComponentItem? GetById(string id);
 
     /// <summary>
-    /// Filtra por texto (nome, tags, resumo, título e pacote das variantes) e, opcionalmente,
+    /// Filtra por texto (nome, tags, resumo, título e pacote das variantes, propriedades dos Docs) e, opcionalmente,
     /// pelas origens: o componente entra se tiver pelo menos uma variante com a origem pedida.
     /// </summary>
     IReadOnlyList<ComponentItem> Search(string? query, ComponentOrigin? origin = null);
+
+    /// <summary>A propriedade que fez o componente aparecer na busca. Nulo quando o nome, o resumo ou uma tag já explicam.</summary>
+    DocProperty? MatchedProperty(ComponentItem item, string? query);
 
     IReadOnlyList<ComponentItem> GetRecent(int count);
 
@@ -30,6 +33,8 @@ public sealed class ComponentMetadataService : IComponentMetadataService
 {
     /// <summary>Por quantos dias um componente recém-adicionado exibe o badge "Novo".</summary>
     public const int NewBadgeDays = 30;
+
+    private const int MinPropertyLetters = 3;
 
     private readonly IReadOnlyList<ComponentItem> _items;
     private readonly Dictionary<string, ComponentItem> _byId;
@@ -54,12 +59,35 @@ public sealed class ComponentMetadataService : IComponentMetadataService
 
     public IReadOnlyList<ComponentItem> Search(string? query, ComponentOrigin? origin = null)
     {
-        var terms = Normalize(query).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var terms = Terms(query);
 
         return _items
             .Where(i => origin is null || i.Variants.Any(v => v.Origin == origin))
-            .Where(i => terms.Length == 0 || terms.All(t => SearchText(i).Contains(t, StringComparison.Ordinal)))
+            .Where(i => Matches(i, terms) || Property(i, terms) is not null)
             .ToArray();
+    }
+
+    public DocProperty? MatchedProperty(ComponentItem item, string? query)
+    {
+        var terms = Terms(query);
+        return Matches(item, terms) ? null : Property(item, terms);
+    }
+
+    private static string[] Terms(string? query) => Normalize(query).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+    private bool Matches(ComponentItem item, string[] terms) => terms.All(t => SearchText(item).Contains(t, StringComparison.Ordinal));
+
+    // Todos os termos na mesma propriedade: "corner radius" acha CornerRadius. Com menos de 3 letras quase tudo casaria,
+    // e a lista encheria no começo da digitação. O texto solto pode completar: "border cornerradius" acha a Border.
+    private DocProperty? Property(ComponentItem item, string[] terms)
+    {
+        if (!terms.Any(t => t.Length >= MinPropertyLetters)) return null;
+        return item.Docs.Properties.FirstOrDefault(p =>
+        {
+            var name = Normalize(p.Name);
+            return terms.Any(t => t.Length >= MinPropertyLetters && name.Contains(t, StringComparison.Ordinal))
+                && terms.All(t => name.Contains(t, StringComparison.Ordinal) || SearchText(item).Contains(t, StringComparison.Ordinal));
+        });
     }
 
     public IReadOnlyList<ComponentItem> GetRecent(int count) =>
