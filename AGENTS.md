@@ -49,6 +49,28 @@ Fica só em `AppVersion`, no `Directory.Build.props`, no formato `maior.menor.co
 - **Zip do Windows:** use `-p:RuntimeIdentifierOverride=win-x64`, e não `-r win-x64`, que tenta restaurar também o Android e falha. Leva o .NET e o Windows App SDK.
 - **O `.exe` e o `.pri` são renomeados juntos** para "Component Gallery": o Windows procura os recursos pelo nome do programa, e só com o `.exe` renomeado o app cai ao abrir (`0xC000027B`).
 
+## Página do app
+
+A pasta `site` é a página inteira: HTML, CSS e três scripts, sem etapa de build. O `pagina.js` cuida dos temas, da abertura e dos botões de baixar; o `vitrine.js`, do celular do catálogo; o `ao-vivo.js`, dos componentes que funcionam dentro dele. Abra o `site/index.html` direto no navegador para ver. O `pages.yml` publica quando ela muda na `main`. Não publique antes do primeiro Release: os botões de baixar ainda não têm para onde ir.
+
+- **A ideia:** as quatro camadas do ícone se abrem com a rolagem e viram os quatro níveis do seletor de data. A placa é a cor cheia do nível, com só o controle em cima, e os quatro recortes têm a mesma escala. No CSS, a posição final é a normal da página; o `pagina.js` calcula de onde cada camada sai. Sem script, ou com "reduzir movimento", os níveis já nascem abertos.
+- **O palco precisa caber na tela,** também com a barra do navegador do celular à vista. Confira em 390x664, 360x740, 1366x650 e 1440x900.
+- **GSAP** (com o ScrollTrigger) fica em `site/gsap`, copiado do npm. É gratuito para um site como este, com licença própria, e o aviso de autoria no começo dos arquivos não pode sair. Não use no app.
+- **Sem Three.js** (avaliado em 29/12/2026): são 199 KB compactados, contra 46 KB do GSAP, e o que a página precisa de profundidade o CSS já faz. Só valeria por vidro com refração de verdade.
+- **Movimento da vitrine:** a tela gruda no dedo e, ao soltar, uma mola segue na velocidade que ele tinha (`criarMola`). Um novo gesto pega a tela no meio do caminho. Escolher na lista troca na hora, sem animação: é ação repetida.
+- **Componente novo no `ao-vivo.js`:** a chave é o id do catálogo. O ponto verde na lista e o aviso ao leitor de tela saem dela.
+- **Demo na placa Custom:** Quantidade e Progresso funcionam ali mesmo (`vivasNaPlaca`, no `pagina.js`), com o mesmo código do catálogo. Só entram se a placa tiver 230 px ou mais; abaixo disso, fica a foto.
+- **Pilha fechada:** enquanto as camadas não se abrem (`.presa` sem `.aberta`), o seletor e as legendas têm opacidade 0, e não `visibility: hidden`, para o Tab e o leitor de tela chegarem a eles. Eles e a demo ficam com `pointer-events: none`, senão tapam as placas. O foco que entra no seletor abre a pilha.
+- **Classe `pronto`:** a pilha só aparece depois que o script a põe no lugar. Se ele não chegar em 4 s, a página fica na versão parada, com os níveis abertos. Sem isso, a rede lenta mostrava as placas abertas e elas saltavam.
+- **Texto só para leitor de tela (`.so-leitor`)** dentro de uma linha que rola precisa de um pai com `position: relative`. Sem isso, ele alargava a página no celular (1353 px numa tela de 390).
+- **Nada muda de altura ao trocar de componente:** a legenda e o "Funciona aqui" guardam o lugar mesmo vazios. A página pulava embaixo do dedo.
+- **Medir e filmar:** no painel do navegador do Claude, a página fica em segundo plano e quase não anima. Use o Edge sem janela (`--headless=new` com `--remote-debugging-port`) e chame `Page.bringToFront` depois de abrir a página. Compare versões alternadas: a mesma página variou de 0 a 12% de quadros lentos.
+- **Página no Chrome do emulador:** o endereço é `http://10.0.2.2:<porta>/`. Com outro navegador animando ao mesmo tempo, a memória de vídeo acaba e as capturas saem em branco; só reiniciar o emulador resolve.
+- **No GSAP, a rotação vem antes do achatamento:** deitar uma camada como no ícone pede dois elementos, um que achata (`.plano`) e um que gira (`.placa`).
+- **`SiteTests`** prende a página ao app: cores das paletas, lista, resumos e contagem do catálogo, uma captura por componente em cada tema e o trecho de código. Componente novo falha até a página ter o nome e as duas capturas.
+- **Capturas** são do app de verdade. Para refazer as do catálogo, abra cada componente no modo Apresentar pelo link direto, uma passada por tema: trocar o tema a cada captura sai no meio da transição. São 360x800, em `site/img/componentes/claro` e `escuro`. Barra de status limpa no emulador: `adb shell settings put global sysui_demo_allowed 1` e `am broadcast -a com.android.systemui.demo -e command enter`.
+- **Vícios a evitar,** da crítica de 29/12/2026: componente que parece funcionar e é foto, texto que passa por trás da barra, luz desfocada em toda seção, título com número e a mesma seção repetida.
+
 ## Git
 
 - Trabalhe na branch `develop`. A `main` só tem o commit inicial.

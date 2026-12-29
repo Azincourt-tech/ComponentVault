@@ -8,8 +8,6 @@ O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou
 
 ## 1. Release no GitHub
 
-- [ ] **Página do app** (landing page) no GitHub Pages, que é grátis em repositório público: o que é, capturas, os quatro níveis, botão de baixar que aponta para o último Release, como instalar no Android e no Windows, e o aviso de que o app não é da Microsoft.
-- [ ] **Capturas,** usadas na página e no README: Home nos 3 temas, Detalhe com Lado a lado, Catálogo no Vidro e o celular. Guardar em `docs/images` e conferir os selos de contagem.
 - [ ] **Atualização pelo próprio app** (pedido do dono em 29/12/2026): avisar que há versão nova, baixar e abrir a instalação. Convém entrar já no primeiro Release, porque quem instalar uma versão sem isso nunca será avisado.
   - [ ] Conferir o último Release na API do GitHub, no máximo uma vez por dia e sem atrasar a abertura. Sem internet, não dizer nada. Na tela Sobre: a versão instalada, "Procurar atualização" e um botão para desligar a conferência automática.
   - [ ] Mostrar o que mudou e o tamanho antes de baixar, com progresso e cancelar. Conferir o arquivo pelo `SHA256SUMS.txt` antes de abrir.
@@ -18,7 +16,7 @@ O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou
   - [ ] Rever os documentos de privacidade: o app passa a falar com o GitHub.
   - [ ] Deixar de fora de um pacote da Play Store, que não aceita app que se atualiza por conta própria.
 - [ ] `dono` **Chave de assinatura:** criar, guardar fora do repositório com cópia de segurança, e pôr nos segredos do GitHub: `ANDROID_KEYSTORE_BASE64` (o arquivo em base64), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`. O CI do Release já lê esses nomes. Se ela se perder, ninguém consegue atualizar o app instalado.
-- [ ] `dono` **Ligar o GitHub Pages** nas configurações do repositório.
+- [ ] `dono` **Ligar o GitHub Pages** (Settings, Pages, Source "GitHub Actions"), depois do PR para a `main` e do primeiro Release: a página é publicada da `main`, e os botões de baixar apontam para o Release.
 - [ ] `dono` **PR da `develop` para a `main`**: a `main` só tem o commit inicial, então o README novo ainda não aparece na página do repositório.
 
 **Instalar fora da loja, no Brasil:** a verificação de desenvolvedor do Android vale desde 30/09/2026 só para as lojas participantes, e ainda não para o APK baixado direto. Ela se amplia em 2027. Daí em diante, sem registro, a pessoa libera a instalação uma vez no aparelho, com um dia de espera. A conta limitada é grátis e serve até 50 aparelhos ([perguntas frequentes do Google](https://developer.android.com/developer-verification/guides/faq)).
@@ -32,7 +30,7 @@ Uma passada pelo app inteiro para cada uma, com um commit por revisão. As regra
 - [ ] **Visual, com a `impeccable`:** Início, Catálogo, Detalhe (as quatro abas), Apresentar, Sobre e Licença, nos 3 temas, no celular e na janela larga. Olhar hierarquia, espaçamento, tipografia, contraste, estados e movimento. Listar os achados por gravidade e mostrar ao dono o que mudar a aparência antes de mexer.
 - [ ] **Temas e paleta, com a `impeccable`,** no app e no site (pedido do dono em 29/12/2026): conferir se o Claro, o Escuro e o Vidro têm cara própria ou parecem interface feita por IA. A skill cita como visuais gastos o fundo quase preto com um destaque forte e o creme com terracota, e os nossos passam perto. Conferir também se o site e o app usam as mesmas cores (o `site/estilo.css` repete as da paleta à mão). Mudança de cor só com o dono vendo antes.
 - [ ] **Leitor de tela, com a `maui-accessibility`:** `SemanticProperties` nos controles Custom, títulos, avisos do que muda na tela e ordem de foco. Conferir com o TalkBack no emulador.
-- [ ] **Textos em português, com a `better-portuguese`:** revisar o app inteiro, para ficarem naturais. Vem antes da tradução, senão o inglês herda os problemas. Nomes de API e trechos de código não mudam.
+- [ ] **Textos em português, com a `better-portuguese`:** revisar o app inteiro, para ficarem naturais. Vem antes da tradução, senão o inglês herda os problemas. Nomes de API e trechos de código não mudam. Sobrou o nome antigo em dois exemplos: "Componentes no vault" (Glass) e "vault" no cartão (Card).
 
 ### Pontos já conhecidos
 

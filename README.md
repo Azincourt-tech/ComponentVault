@@ -24,6 +24,10 @@
 [Começando](#começando) ·
 [Roadmap](ROADMAP.md)
 
+<img src="site/img/janela-escuro.jpg" alt="Catálogo no Windows, no tema Escuro" width="100%">
+
+<img src="site/img/celular-claro.jpg" alt="Início no Android, tema Claro" width="32%"> <img src="site/img/celular-escuro.jpg" alt="Início no Android, tema Escuro" width="32%"> <img src="site/img/celular-vidro.jpg" alt="Início no Android, tema Vidro" width="32%">
+
 </div>
 
 ---
@@ -39,7 +43,7 @@ Cada componente tem quatro abas:
 | **Preview** | O componente funcionando, para tocar, digitar e arrastar. |
 | **Lado a lado** | Todos os níveis juntos, para comparar de relance. |
 | **Docs** | Propriedades, quando usar, limitações e as decisões de design e usabilidade. |
-| **Código** | O XAML e o C# com realce de sintaxe e botão de copiar. |
+| **Código** | O XAML e o C# com realce de sintaxe, para copiar ou mandar como arquivo. |
 
 E um modo **Apresentar**, em tela cheia, que troca de nível com as setas do teclado ou deslizando o dedo.
 
