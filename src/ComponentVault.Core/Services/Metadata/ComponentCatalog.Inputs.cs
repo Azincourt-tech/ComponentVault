@@ -837,6 +837,7 @@ internal static partial class ComponentCatalog
                 Overview = "O MAUI não tem um controle de formulário: ele tem os campos. Um formulário completo junta quatro partes. A máscara dá forma ao que se digita, a regra diz o que está errado, a tela decide quando mostrar e o comando envia. Aqui as regras são C# puro, com testes, e servem a todos os níveis: muda só quem desenha e quem confere.",
                 Properties =
                 [
+                    new("DataTrigger, MultiTrigger (MAUI)", "Mudam um elemento quando uma condição vale, ou quando todas valem juntas. BindingCondition olha outro elemento, e PropertyCondition, o próprio."),
                     new("[ObservableProperty], [NotifyDataErrorInfo] (Mvvm)", "A propriedade confere as próprias regras a cada mudança."),
                     new("[NotifyCanExecuteChangedFor] (Mvvm)", "Avisa o comando para perguntar de novo se o botão pode habilitar."),
                     new("[RelayCommand(IncludeCancelCommand = true)] (Mvvm)", "Gera o comando de enviar e o de cancelar. IsRunning diz se está no meio."),
@@ -861,6 +862,7 @@ internal static partial class ComponentCatalog
                 ],
                 Limitations =
                 [
+                    "Os gatilhos só comparam igualdade: sabem que o campo tem texto, e não que o texto está certo.",
                     "As regras conferem a conta dos dígitos, e não se o CPF, o CNPJ ou o cartão existe: isso só um serviço sabe.",
                     "O servidor é de mentira: o envio, o CEP e o nome de usuário respondem depois de uma pausa. Só três CEPs trazem a rua; os outros, a capital do estado.",
                     "O MaskedBehavior aceita letras num campo de números, não troca de desenho entre telefone fixo e celular e não aceita um dígito fixo na máscara, como o +55. No Android, texto com letras que chega de uma vez só, como o de um leitor de mesa, pode perder um caractere. Para isso existe a TextMask.",
@@ -879,10 +881,10 @@ internal static partial class ComponentCatalog
             [
                 Base("form.base", "Entry, Picker e CheckBox crus, com a conferência no envio.",
                     "Teclado certo para cada campo e a tecla Próximo levando ao seguinte.",
-                    "Botão que habilita só com gatilhos no XAML.",
+                    "Botão que habilita só com gatilhos no XAML: DataTrigger para um campo vazio, MultiTrigger para todos juntos.",
                     "O aviso de erro do próprio Android e do Windows, pelo Handler.") with
                 {
-                    Snippets = [Xaml("Uso", "form.base"), CSharp("Conferir no envio (Previews.cs)", "form.base.code"), CSharp("Regras (FormRules.cs)", "form.rules")],
+                    Snippets = [Xaml("Uso", "form.base"), Xaml("Esperar todos os campos (MultiTrigger)", "form.base.multitrigger"), Xaml("Aviso do sistema", "form.base.native"), CSharp("Conferir no envio (Previews.cs)", "form.base.code"), CSharp("Regras (FormRules.cs)", "form.rules")],
                 },
                 new()
                 {

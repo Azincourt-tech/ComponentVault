@@ -422,6 +422,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **`EmptyView` numa `CollectionView` sem altura fixa** não aparece no Android: a lista vazia encolhe até zero. Ponha o aviso fora dela, num `Grid`.
 - **`ScrollTo` só mira itens:** com `Start`, o cabeçalho do grupo fica escondido logo acima.
 - **Exemplo de `FlexLayout`:** os blocos precisam de alturas diferentes. Com alturas iguais, `AlignItems` e `AlignSelf` mudam e nada se mexe.
+- **`MultiTrigger` só compara igualdade:** não sabe dizer "tem texto". Sem código, um `DataTrigger` mostra um aviso no campo vazio, e a condição olha se o aviso sumiu (veja o `FormBasePreview`).
 - **Antes de tirar itens escolhidos,** limpe a seleção com `UpdateSelectedItems([])`.
 - **Testar o reordenar pelo `adb`:** `input motionevent DOWN`, uns 0,9 s de espera, vários `MOVE` e `UP`.
 

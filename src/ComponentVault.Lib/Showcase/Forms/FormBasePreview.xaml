@@ -63,13 +63,80 @@
             </Button>
         </VerticalStackLayout>
 
+        <!-- /snippet:form.base -->
+
+        <!-- snippet:form.base.multitrigger -->
+        <!--
+          O contrário do exemplo de cima: o botão nasce desabilitado, e o MultiTrigger o libera quando todas as
+          condições valem juntas. A condição só compara igualdade e não sabe dizer "tem texto". Por isso ela olha o
+          aviso de cada campo, que some quando há o que ler.
+        -->
+        <VerticalStackLayout Spacing="4">
+            <Label Style="{StaticResource FieldLabel}" Text="Botão que espera todos os campos (MultiTrigger)" Margin="0,0,0,8" />
+            <!-- No primeiro campo, um segundo uso: o exemplo só aparece com foco e sem texto, as duas coisas juntas. -->
+            <Entry x:Name="GuestField" Text="" Placeholder="Nome" ReturnType="Next">
+                <Entry.Triggers>
+                    <MultiTrigger TargetType="Entry">
+                        <MultiTrigger.Conditions>
+                            <PropertyCondition Property="IsFocused" Value="True" />
+                            <PropertyCondition Property="Text" Value="" />
+                        </MultiTrigger.Conditions>
+                        <Setter Property="Placeholder" Value="Como está no documento" />
+                    </MultiTrigger>
+                </Entry.Triggers>
+            </Entry>
+            <Label x:Name="GuestMissing" Text="Falta preencher" FontSize="12" IsVisible="False">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" x:DataType="Entry" Binding="{Binding Text.Length, Source={x:Reference GuestField}}" Value="0">
+                        <Setter Property="IsVisible" Value="True" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+            <Entry x:Name="CityField" Text="" Placeholder="Cidade" ReturnType="Next" />
+            <Label x:Name="CityMissing" Text="Falta preencher" FontSize="12" IsVisible="False">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" x:DataType="Entry" Binding="{Binding Text.Length, Source={x:Reference CityField}}" Value="0">
+                        <Setter Property="IsVisible" Value="True" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+            <Entry x:Name="PhoneField" Text="" Placeholder="Telefone" Keyboard="Telephone" ReturnType="Done" />
+            <Label x:Name="PhoneMissing" Text="Falta preencher" FontSize="12" IsVisible="False">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" x:DataType="Entry" Binding="{Binding Text.Length, Source={x:Reference PhoneField}}" Value="0">
+                        <Setter Property="IsVisible" Value="True" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+            <HorizontalStackLayout Spacing="4">
+                <CheckBox x:Name="RulesBox" SemanticProperties.Description="Li as regras do evento" />
+                <Label Text="Li as regras do evento" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <Button Text="Falta completar" IsEnabled="False" HorizontalOptions="Start" Margin="0,8,0,0">
+                <Button.Triggers>
+                    <MultiTrigger TargetType="Button">
+                        <MultiTrigger.Conditions>
+                            <BindingCondition x:DataType="Label" Binding="{Binding IsVisible, Source={x:Reference GuestMissing}}" Value="False" />
+                            <BindingCondition x:DataType="Label" Binding="{Binding IsVisible, Source={x:Reference CityMissing}}" Value="False" />
+                            <BindingCondition x:DataType="Label" Binding="{Binding IsVisible, Source={x:Reference PhoneMissing}}" Value="False" />
+                            <BindingCondition x:DataType="CheckBox" Binding="{Binding IsChecked, Source={x:Reference RulesBox}}" Value="True" />
+                        </MultiTrigger.Conditions>
+                        <Setter Property="IsEnabled" Value="True" />
+                        <Setter Property="Text" Value="Confirmar presença" />
+                    </MultiTrigger>
+                </Button.Triggers>
+            </Button>
+        </VerticalStackLayout>
+        <!-- /snippet:form.base.multitrigger -->
+
+        <!-- snippet:form.base.native -->
         <!-- O MAUI não expõe o aviso de erro de cada sistema, mas dá para chegar nele pelo Handler. -->
         <VerticalStackLayout Spacing="4">
             <Label Style="{StaticResource FieldLabel}" Text="O aviso de erro do próprio sistema" Margin="0,0,0,8" />
             <Entry x:Name="NativeEntry" Placeholder="CEP" Keyboard="Numeric" MaxLength="8" />
             <Button Text="Conferir" Clicked="OnNativeCheck" HorizontalOptions="Start" Margin="0,8,0,0" />
         </VerticalStackLayout>
-        <!-- /snippet:form.base -->
+        <!-- /snippet:form.base.native -->
 
         <Label Style="{StaticResource BodySmall}"
                Text="O MAUI não tem um controle de formulário nem validação: são campos soltos, e o código confere um por um. Já vêm prontos o teclado de cada campo, a tecla Próximo, o tamanho máximo e os gatilhos. No Android, o aviso do sistema é um balão com ícone; no Windows, uma frase embaixo da caixa." />
