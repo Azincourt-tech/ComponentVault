@@ -479,7 +479,8 @@ internal static partial class ComponentCatalog
                 Properties =
                 [
                     new("Grid.ColumnDefinitions, RowDefinitions (MAUI)", "Número é fixo, Auto é o tamanho do conteúdo, e * divide o que sobra."),
-                    new("FlexLayout.Wrap, JustifyContent, Grow, Order (MAUI)", "Quebra a linha, reparte a sobra, estica um item e muda a ordem."),
+                    new("FlexLayout.Direction, Wrap, JustifyContent, AlignItems, AlignContent (MAUI)", "Do contêiner: para onde a fila anda, se quebra, como reparte a sobra e como alinha os itens e as linhas."),
+                    new("FlexLayout.Grow, Shrink, Order, AlignSelf (MAUI)", "De um item: quanto da sobra ele leva, quanto encolhe, a posição na fila e um alinhamento só dele."),
                     new("AbsoluteLayout.LayoutBounds, LayoutFlags (MAUI)", "Posição e tamanho em pontos ou de 0 a 1 em relação ao pai."),
                     new("DockLayout.DockPosition (Toolkit)", "Top, Bottom, Left, Right ou None. A ordem dos filhos decide quem fica com o canto."),
                     new("DockLayout.ShouldExpandLastChild, HorizontalSpacing, VerticalSpacing (Toolkit)", "O último filho ocupa o resto, e o vão entre os elementos."),
@@ -500,6 +501,8 @@ internal static partial class ComponentCatalog
                     "Nenhum destes reaproveita elementos: para listas longas, use o CollectionView.",
                     "O UniformItemsLayout não tem vão entre as células. Cada item traz a própria folga.",
                     "O FlexLayout usa a margem dos itens como vão, e ela não entra na conta da altura.",
+                    "No FlexLayout, o AlignContent só aparece quando há mais de uma linha, e o Shrink, quando falta espaço com NoWrap.",
+                    "Fora dos exemplos: FlexLayout.Basis. O tamanho em pontos faz o papel do WidthRequest, e a porcentagem não funciona no Windows.",
                     "O GridLayout da UraniumUI não move os itens quando o ColumnCount muda: sem refazer as posições, eles se empilham.",
                     "O mural não mantém a ordem de leitura: o próximo item vai para a coluna mais curta, e não para o lado.",
                     "Fora dos exemplos: o SfCardLayout da Syncfusion é uma pilha de cartões, e está em Card.",
@@ -509,8 +512,11 @@ internal static partial class ComponentCatalog
             [
                 Base("layout.base", "Os quatro layouts do MAUI, com blocos de cor no lugar do conteúdo.",
                     "Pilha para uma direção, Grid para linhas e colunas, Flex para o que quebra e Absolute para posições exatas.",
-                    "O JustifyContent do FlexLayout muda ao vivo.",
-                    "O HorizontalStackLayout corta o que não cabe."),
+                    "No FlexLayout, as propriedades do contêiner e as de um item mudam ao vivo: toque num bloco para escolhê-lo.",
+                    "O HorizontalStackLayout corta o que não cabe.") with
+                {
+                    Snippets = [Xaml("Pilha, grade e posições exatas", "layout.base"), Xaml("FlexLayout", "layout.base.flex"), CSharp("FlexLayout ao vivo (Previews.cs)", "layout.base.flex.code")],
+                },
                 new()
                 {
                     Id = "layout.styled",

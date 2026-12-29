@@ -10,19 +10,66 @@ namespace ComponentVault.Lib.Showcase.Layouts;
 [ShowcasePreview("layout.base")]
 public partial class LayoutBasePreview : ContentView
 {
-    private static readonly FlexJustify[] Options = [FlexJustify.Start, FlexJustify.Center, FlexJustify.End, FlexJustify.SpaceBetween, FlexJustify.SpaceAround, FlexJustify.SpaceEvenly];
+    // snippet:layout.base.flex.code
+    private Label? _picked;
 
     public LayoutBasePreview()
     {
         InitializeComponent();
-        Justify.ItemsSource = Options.Select(option => option.ToString()).ToList();
-        Justify.SelectedIndex = 0;
+        Fill(DirectionPicker, FlexDirection.Row);
+        Fill(WrapPicker, FlexWrap.Wrap);
+        Fill(JustifyPicker, FlexJustify.Start);
+        Fill(ItemsPicker, FlexAlignItems.Start);
+        Fill(ContentPicker, FlexAlignContent.Start);
+        Fill(SelfPicker, FlexAlignSelf.Auto);
+        Pick((Label)Flex.Children[1]);
     }
 
-    private void OnJustifyChanged(object? sender, EventArgs e)
+    private static void Fill<T>(Picker picker, T selected) where T : struct, Enum
     {
-        if (Justify.SelectedIndex >= 0) Flex.JustifyContent = Options[Justify.SelectedIndex];
+        picker.ItemsSource = Enum.GetValues<T>();
+        picker.SelectedItem = selected;
     }
+
+    private void OnFlexChanged(object? sender, EventArgs e)
+    {
+        if (DirectionPicker.SelectedItem is FlexDirection direction) Flex.Direction = direction;
+        if (WrapPicker.SelectedItem is FlexWrap wrap) Flex.Wrap = wrap;
+        if (JustifyPicker.SelectedItem is FlexJustify justify) Flex.JustifyContent = justify;
+        if (ItemsPicker.SelectedItem is FlexAlignItems items) Flex.AlignItems = items;
+        if (ContentPicker.SelectedItem is FlexAlignContent content) Flex.AlignContent = content;
+    }
+
+    private void OnBlockTapped(object? sender, TappedEventArgs e)
+    {
+        if (sender is Label block) Pick(block);
+    }
+
+    // Os controles passam a mostrar os valores do bloco tocado. Só depois ele vira o escolhido: antes disso,
+    // cada controle que muda gravaria o valor no bloco anterior.
+    private void Pick(Label block)
+    {
+        if (_picked is { } before) before.FontAttributes = FontAttributes.None;
+        _picked = null;
+        GrowStepper.Value = FlexLayout.GetGrow(block);
+        ShrinkStepper.Value = FlexLayout.GetShrink(block);
+        OrderStepper.Value = FlexLayout.GetOrder(block);
+        SelfPicker.SelectedItem = FlexLayout.GetAlignSelf(block);
+        block.FontAttributes = FontAttributes.Bold;
+        ItemTitle.Text = $"Só no bloco {block.Text[0]} (toque em outro para trocar)";
+        _picked = block;
+    }
+
+    private void OnItemChanged(object? sender, EventArgs e)
+    {
+        if (_picked is not { } block) return;
+
+        FlexLayout.SetGrow(block, (float)GrowStepper.Value);
+        FlexLayout.SetShrink(block, (float)ShrinkStepper.Value);
+        FlexLayout.SetOrder(block, (int)OrderStepper.Value);
+        if (SelfPicker.SelectedItem is FlexAlignSelf self) FlexLayout.SetAlignSelf(block, self);
+    }
+    // /snippet:layout.base.flex.code
 }
 
 [ShowcasePreview("layout.styled")]

@@ -415,12 +415,13 @@ tests/ComponentVault.Tests xUnit v3.
 - **Comparar texto com `IgnoreNonSpace` é lento no Android** (segundos num livro). Use `DocText.Find`, que tira o acento de cada letra e compara direto.
 - **Medir na tela, pelo `adb`:** o `dumpsys gfxinfo` não conta o giro. Compare capturas seguidas, com `accelerometer_rotation` em 0. Arquivo de teste some da lista de recentes do seletor se as capturas forem para o `/sdcard`: use `/data/local/tmp`.
 
-### Encontradas na List (29/12/2026)
+### Encontradas na List, no FlexLayout e nos gatilhos (29/12/2026)
 
 - **Linha que se escolhe:** estilo `SelectableRow` na raiz do template, com `theming:RowSelection.Mark` apontando para o elemento que aparece quando escolhida (`Lib/Theming/RowSelection.cs`), e `theming:RowSelection.HidesNative="True"` na `CollectionView`. Sem este último, o Windows desenha por cima a barra azul e uma segunda caixa de marcar.
 - **Sem `PointerOver` no estilo de linha escolhida:** ele divide o grupo de estados com o `Selected`, e a saída do mouse devolveria a linha ao `Normal`.
 - **`EmptyView` numa `CollectionView` sem altura fixa** não aparece no Android: a lista vazia encolhe até zero. Ponha o aviso fora dela, num `Grid`.
 - **`ScrollTo` só mira itens:** com `Start`, o cabeçalho do grupo fica escondido logo acima.
+- **Exemplo de `FlexLayout`:** os blocos precisam de alturas diferentes. Com alturas iguais, `AlignItems` e `AlignSelf` mudam e nada se mexe.
 - **Antes de tirar itens escolhidos,** limpe a seleção com `UpdateSelectedItems([])`.
 - **Testar o reordenar pelo `adb`:** `input motionevent DOWN`, uns 0,9 s de espera, vários `MOVE` e `UP`.
 

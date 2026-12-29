@@ -35,25 +35,6 @@
             </Grid>
         </VerticalStackLayout>
 
-        <!-- Wrap passa para a linha de baixo, e JustifyContent reparte a sobra. O vão é a margem de cada item. -->
-        <VerticalStackLayout Spacing="8">
-            <Label Style="{StaticResource FieldLabel}" Text="Que quebra a linha (FlexLayout)" />
-            <Picker x:Name="Justify" Title="JustifyContent" SelectedIndexChanged="OnJustifyChanged" />
-            <FlexLayout x:Name="Flex" Wrap="Wrap" JustifyContent="Start">
-                <BoxView Color="SteelBlue" WidthRequest="90" HeightRequest="40" Margin="0,0,6,6" />
-                <BoxView Color="SeaGreen" WidthRequest="60" HeightRequest="40" Margin="0,0,6,6" />
-                <BoxView Color="IndianRed" WidthRequest="120" HeightRequest="40" Margin="0,0,6,6" />
-                <BoxView Color="Goldenrod" WidthRequest="80" HeightRequest="40" Margin="0,0,6,6" />
-                <BoxView Color="SlateGray" WidthRequest="50" HeightRequest="40" Margin="0,0,6,6" />
-            </FlexLayout>
-            <!-- Grow fica com a sobra, e Order muda a ordem sem mexer na marcação. -->
-            <FlexLayout HeightRequest="40">
-                <BoxView Color="SteelBlue" WidthRequest="60" Margin="0,0,6,0" />
-                <BoxView Color="SeaGreen" FlexLayout.Grow="1" Margin="0,0,6,0" />
-                <BoxView Color="IndianRed" WidthRequest="60" Margin="0,0,6,0" FlexLayout.Order="-1" />
-            </FlexLayout>
-        </VerticalStackLayout>
-
         <!-- De 0 a 1 em relação ao pai: 1,0 é o canto de cima à direita, sem passar da borda. -->
         <VerticalStackLayout Spacing="8">
             <Label Style="{StaticResource FieldLabel}" Text="Em posições exatas (AbsoluteLayout)" />
@@ -64,6 +45,73 @@
             </AbsoluteLayout>
         </VerticalStackLayout>
         <!-- /snippet:layout.base -->
+
+        <!-- snippet:layout.base.flex -->
+        <!-- As cinco propriedades do contêiner valem para todos os itens. O vão é a margem de cada um. -->
+        <VerticalStackLayout Spacing="8">
+            <Label Style="{StaticResource FieldLabel}" Text="Em fila que quebra (FlexLayout)" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8" fit:LargeText.Stack="True">
+                <VerticalStackLayout>
+                    <Label Text="Direction" />
+                    <Picker x:Name="DirectionPicker" SelectedIndexChanged="OnFlexChanged" SemanticProperties.Description="Direction" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Wrap" />
+                    <Picker x:Name="WrapPicker" SelectedIndexChanged="OnFlexChanged" SemanticProperties.Description="Wrap" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="1">
+                    <Label Text="JustifyContent" />
+                    <Picker x:Name="JustifyPicker" SelectedIndexChanged="OnFlexChanged" SemanticProperties.Description="JustifyContent" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                    <Label Text="AlignItems" />
+                    <Picker x:Name="ItemsPicker" SelectedIndexChanged="OnFlexChanged" SemanticProperties.Description="AlignItems" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="2">
+                    <Label Text="AlignContent" />
+                    <Picker x:Name="ContentPicker" SelectedIndexChanged="OnFlexChanged" SemanticProperties.Description="AlignContent" />
+                </VerticalStackLayout>
+            </Grid>
+            <!-- O bloco 3 é mais alto de propósito: com alturas iguais, AlignItems e AlignSelf não mudariam nada. -->
+            <FlexLayout x:Name="Flex" HeightRequest="220" BackgroundColor="Gainsboro" Padding="6,6,0,0">
+                <Label Text="1" BackgroundColor="SteelBlue" TextColor="White" Padding="14,10" Margin="0,0,6,6">
+                    <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnBlockTapped" /></Label.GestureRecognizers>
+                </Label>
+                <Label Text="2 médio" BackgroundColor="SeaGreen" TextColor="White" Padding="14,10" Margin="0,0,6,6">
+                    <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnBlockTapped" /></Label.GestureRecognizers>
+                </Label>
+                <Label Text="3 bem mais largo&#10;e mais alto" BackgroundColor="IndianRed" TextColor="White" Padding="14,10" Margin="0,0,6,6">
+                    <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnBlockTapped" /></Label.GestureRecognizers>
+                </Label>
+                <Label Text="4 último" BackgroundColor="SlateGray" TextColor="White" Padding="14,10" Margin="0,0,6,6">
+                    <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnBlockTapped" /></Label.GestureRecognizers>
+                </Label>
+            </FlexLayout>
+        </VerticalStackLayout>
+
+        <!-- E quatro são de um item só, em propriedades anexadas: FlexLayout.Grow, Shrink, Order e AlignSelf. -->
+        <VerticalStackLayout Spacing="8">
+            <Label x:Name="ItemTitle" Style="{StaticResource FieldLabel}" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="8" fit:LargeText.Stack="True">
+                <VerticalStackLayout>
+                    <Label Text="{Binding Value, Source={x:Reference GrowStepper}, x:DataType=Stepper, StringFormat='Grow: {0}'}" />
+                    <Stepper x:Name="GrowStepper" Minimum="0" Maximum="3" ValueChanged="OnItemChanged" HorizontalOptions="Start" SemanticProperties.Description="Grow" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="{Binding Value, Source={x:Reference ShrinkStepper}, x:DataType=Stepper, StringFormat='Shrink: {0}'}" />
+                    <Stepper x:Name="ShrinkStepper" Minimum="0" Maximum="3" ValueChanged="OnItemChanged" HorizontalOptions="Start" SemanticProperties.Description="Shrink" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="1">
+                    <Label Text="{Binding Value, Source={x:Reference OrderStepper}, x:DataType=Stepper, StringFormat='Order: {0}'}" />
+                    <Stepper x:Name="OrderStepper" Minimum="-3" Maximum="3" ValueChanged="OnItemChanged" HorizontalOptions="Start" SemanticProperties.Description="Order" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                    <Label Text="AlignSelf" />
+                    <Picker x:Name="SelfPicker" SelectedIndexChanged="OnItemChanged" SemanticProperties.Description="AlignSelf" />
+                </VerticalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+        <!-- /snippet:layout.base.flex -->
 
     </VerticalStackLayout>
 
