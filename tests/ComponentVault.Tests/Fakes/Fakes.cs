@@ -37,9 +37,9 @@ internal sealed class FakeFileExport : IFileExportService
 {
     public List<(string Name, string Content)> Files { get; } = [];
 
-    public Func<Task<ExportOutcome>> Answer { get; set; } = () => Task.FromResult(ExportOutcome.Shared);
+    public Func<Task<ExportResult>> Answer { get; set; } = () => Task.FromResult(new ExportResult(ExportOutcome.Shared));
 
-    public Task<ExportOutcome> ExportAsync(string fileName, string content)
+    public Task<ExportResult> ExportAsync(string fileName, string content)
     {
         Files.Add((fileName, content));
         return Answer();

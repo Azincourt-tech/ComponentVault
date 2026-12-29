@@ -18,16 +18,16 @@ public sealed class MauiClipboardService : IClipboardService
 
 public sealed class MauiFileExportService : IFileExportService
 {
-    public async Task<ExportOutcome> ExportAsync(string fileName, string content)
+    public async Task<ExportResult> ExportAsync(string fileName, string content)
     {
         try
         {
 #if WINDOWS
             using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(content));
             var result = await CommunityToolkit.Maui.Storage.FileSaver.Default.SaveAsync(fileName, stream, CancellationToken.None);
-            if (result.IsSuccessful) return ExportOutcome.Saved;
+            if (result.IsSuccessful) return new(ExportOutcome.Saved, Path.GetFileName(result.FilePath));
             // Fechar a janela também chega como falha: só um erro de gravação é erro de verdade.
-            return result.Exception is IOException or UnauthorizedAccessException ? ExportOutcome.Failed : ExportOutcome.Canceled;
+            return new(result.Exception is IOException or UnauthorizedAccessException ? ExportOutcome.Failed : ExportOutcome.Canceled);
 #else
             var folder = Path.Combine(FileSystem.Current.CacheDirectory, "codigo");
             Directory.CreateDirectory(folder);
@@ -35,13 +35,13 @@ public sealed class MauiFileExportService : IFileExportService
             await File.WriteAllTextAsync(path, content);
             // Como texto puro: poucos apps dizem aceitar .cs ou .xaml, e quase todos aceitam texto.
             await Share.Default.RequestAsync(new ShareFileRequest(fileName, new ShareFile(path, "text/plain")));
-            return ExportOutcome.Shared;
+            return new(ExportOutcome.Shared);
 #endif
         }
         catch (Exception e)
         {
             System.Diagnostics.Debug.WriteLine($"[ComponentVault] Exportar {fileName}: {e.Message}");
-            return ExportOutcome.Failed;
+            return new(ExportOutcome.Failed);
         }
     }
 }

@@ -302,7 +302,7 @@ public class ComponentDetailViewModelTests
         Assert.Equal(("button-base.xaml", "<Button Text=\"Ok\" />"), Assert.Single(_files.Files));
         Assert.False(_vm.HasCopyFeedback);
 
-        _files.Answer = () => Task.FromResult(ExportOutcome.Saved);
+        _files.Answer = () => Task.FromResult(new ExportResult(ExportOutcome.Saved));
         var save = _vm.ExportSnippetCommand.ExecuteAsync(_vm.SnippetModels[0]);
         Assert.Equal("button-base.xaml salvo", _vm.CopyFeedback);
         Assert.False(_vm.SnippetModels[0].IsCopied);
@@ -310,7 +310,14 @@ public class ComponentDetailViewModelTests
         await save;
         Assert.False(_vm.HasCopyFeedback);
 
-        _files.Answer = () => Task.FromResult(ExportOutcome.Failed);
+        // Quem salvou com outro nome vê o nome que escolheu.
+        _files.Answer = () => Task.FromResult(new ExportResult(ExportOutcome.Saved, "meu-botao.xaml"));
+        save = _vm.ExportSnippetCommand.ExecuteAsync(_vm.SnippetModels[0]);
+        Assert.Equal("meu-botao.xaml salvo", _vm.CopyFeedback);
+        _time.Advance(ComponentDetailViewModel.CopyFeedbackDuration);
+        await save;
+
+        _files.Answer = () => Task.FromResult(new ExportResult(ExportOutcome.Failed));
         _ = _vm.ExportSnippetCommand.ExecuteAsync(_vm.SnippetModels[0]);
         Assert.StartsWith("Não deu", _vm.CopyFeedback);
     }
@@ -319,17 +326,17 @@ public class ComponentDetailViewModelTests
     public async Task Segundo_toque_no_exportar_nao_abre_outra_janela()
     {
         Open("button");
-        var window = new TaskCompletionSource<ExportOutcome>();
+        var window = new TaskCompletionSource<ExportResult>();
         _files.Answer = () => window.Task;
 
         var first = _vm.ExportSnippetCommand.ExecuteAsync(_vm.SnippetModels[0]);
         await _vm.ExportSnippetCommand.ExecuteAsync(_vm.SnippetModels[0]);
         Assert.Single(_files.Files);
 
-        window.SetResult(ExportOutcome.Canceled);
+        window.SetResult(new(ExportOutcome.Canceled));
         await first;
         Assert.False(_vm.HasCopyFeedback);
-        _files.Answer = () => Task.FromResult(ExportOutcome.Shared);
+        _files.Answer = () => Task.FromResult(new ExportResult(ExportOutcome.Shared));
         await _vm.ExportSnippetCommand.ExecuteAsync(_vm.SnippetModels[0]);
         Assert.Equal(2, _files.Files.Count);
     }

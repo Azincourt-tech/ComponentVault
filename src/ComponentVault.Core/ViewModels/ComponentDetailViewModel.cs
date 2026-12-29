@@ -230,18 +230,18 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
         if (snippet is null || snippet.IsMissing || SelectedVariant is null || _exporting) return;
 
         var name = SnippetFileName.For(SelectedVariant.Id, snippet.Title, snippet.Language);
-        ExportOutcome outcome;
+        ExportResult result;
         _exporting = true;
         try
         {
-            outcome = await _files.ExportAsync(name, snippet.Code);
+            result = await _files.ExportAsync(name, snippet.Code);
         }
         finally
         {
             _exporting = false;
         }
-        if (outcome == ExportOutcome.Saved) await ShowFeedbackAsync($"{name} salvo");
-        else if (outcome == ExportOutcome.Failed) await ShowFeedbackAsync("Não deu para criar o arquivo. O botão Copiar continua valendo.");
+        if (result.Outcome == ExportOutcome.Saved) await ShowFeedbackAsync($"{result.FileName ?? name} salvo");
+        else if (result.Outcome == ExportOutcome.Failed) await ShowFeedbackAsync("Não deu para criar o arquivo. O botão Copiar continua valendo.");
     }
 
     private async Task ShowFeedbackAsync(string text, CodeSnippetModel? copied = null)

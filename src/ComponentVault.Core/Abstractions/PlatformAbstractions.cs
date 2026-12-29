@@ -34,10 +34,13 @@ public enum ExportOutcome
     Failed,
 }
 
+/// <param name="FileName">O nome com que o arquivo ficou, que a pessoa pode ter mudado na hora de salvar.</param>
+public readonly record struct ExportResult(ExportOutcome Outcome, string? FileName = null);
+
 public interface IFileExportService
 {
     /// <summary>Entrega um arquivo de texto à pessoa, do jeito do aparelho: compartilhar no celular, salvar no computador.</summary>
-    Task<ExportOutcome> ExportAsync(string fileName, string content);
+    Task<ExportResult> ExportAsync(string fileName, string content);
 }
 
 public interface ILinkService
