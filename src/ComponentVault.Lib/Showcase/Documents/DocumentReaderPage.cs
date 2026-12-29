@@ -31,7 +31,7 @@ public partial class DocumentReaderPage : ContentPage
     private Func<bool> _isComplete = () => true; // tudo o que há no arquivo está montado
     private Func<string> _allText = () => ""; // o texto inteiro, para contar os resultados sem montar tudo
     private Action? _openTree; // a busca abre a árvore do JSON inteira
-    private DocumentView? _document;
+    private DocumentList? _document; // Markdown, Word e texto; o resto fica na rolagem comum
     private CsvTable? _table;
     private bool _source;
     private bool _closing;
@@ -60,7 +60,7 @@ public partial class DocumentReaderPage : ContentPage
             Build();
             await Task.Delay(80); // a rolagem só aceita o destino depois de medir o conteúdo
             var place = Preferences.Default.Get(_placeKey, 0d);
-            if (place is > 0.01 and < 0.99) await _scroll.ScrollToAsync(0, place * Range, false);
+            if (place is > 0 and < 0.99) await ReturnToAsync(place);
         };
         Unloaded += (_, _) => ThemeColors.PaletteChanged -= OnPaletteChanged;
         ThemeColors.PaletteChanged += OnPaletteChanged;
@@ -115,6 +115,8 @@ public partial class DocumentReaderPage : ContentPage
     {
         StopReading();
         ClearHits();
+        if (_document is not null) _root.Remove(_document);
+        _scroll.IsVisible = true;
         _content.Clear();
         _content.Padding = new Thickness(20, 20, 20, 48);
         _document = null;
@@ -146,14 +148,17 @@ public partial class DocumentReaderPage : ContentPage
         switch (kind)
         {
             case DocumentKind.Markdown or DocumentKind.Word or DocumentKind.Text:
-                var document = _document = new DocumentView();
-                document.LinkTapped += (_, link) => _ = FollowAsync(link);
-                stack.Add(document);
                 // No texto simples, cada linha vazia separa um parágrafo e as quebras são mantidas.
-                document.Show(kind != DocumentKind.Text ? _file.Blocks
-                    : [.. _file.Text.Replace("\r\n", "\n").Split("\n\n", StringSplitOptions.RemoveEmptyEntries).Select(p => new DocParagraph([new DocRun(p.Trim('\n'))]))], _look);
-                _pieces = () => document.Pieces;
-                (_showMore, _isComplete, _allText) = (document.ShowMore, () => document.IsComplete, () => document.PlainText);
+                var blocks = kind != DocumentKind.Text ? _file.Blocks
+                    : [.. _file.Text.Replace("\r\n", "\n").Split("\n\n", StringSplitOptions.RemoveEmptyEntries).Select(p => new DocParagraph([new DocRun(p.Trim('\n'))]))];
+                if (notice is not null) blocks = [new DocQuote("WARNING", [new DocParagraph([new DocRun(notice)])]), .. blocks];
+                var document = _document = new DocumentList(blocks, _look);
+                document.LinkTapped += link => _ = FollowAsync(link);
+                document.Scrolled += (_, _) => OnScrolled();
+                document.SizeChanged += (_, _) => Dispatcher.Dispatch(OnScrolled);
+                _scroll.IsVisible = false; // a lista rola sozinha: dentro de outra rolagem, montaria tudo
+                _root.Insert(0, document);
+                Grid.SetRow(document, 1);
                 break;
             case DocumentKind.Code:
                 var code = new CodeBlock();
@@ -234,9 +239,16 @@ public partial class DocumentReaderPage : ContentPage
     private void OnScrolled()
     {
         if (_closing) return;
+        if (_document is { } document) { _progress.ScaleX = document.Progress; return; }
         var place = Math.Clamp(_scroll.ScrollY / Range, 0, 1);
         _progress.ScaleX = _content.Height > _scroll.Height + 1 ? place : 0;
     }
+
+    // Onde a leitura está, de 0 a 1; 1 é o fim, e quem terminou volta a abrir do começo.
+    private double Place => _document is { } document ? document.IsAtEnd ? 1 : document.Place
+        : _content.Height > _scroll.Height + 1 ? Math.Clamp(_scroll.ScrollY / Range, 0, 1) : 0;
+
+    private Task ReturnToAsync(double place) => _document?.ReturnToAsync(place) ?? _scroll.ScrollToAsync(0, place * Range, false);
 
     // Posição de um elemento dentro do conteúdo que rola.
     private double Top(VisualElement view)
@@ -254,7 +266,7 @@ public partial class DocumentReaderPage : ContentPage
         if (link.StartsWith('#') && _document is { } document)
         {
             var target = document.Headings.FirstOrDefault(h => Slug(DocText.Plain(h.Heading.Runs)) == Slug(Uri.UnescapeDataString(link[1..])));
-            if (target.View is { } view) await ScrollToAsync(Top(view) - 12);
+            if (target.Heading is not null) await document.GoToBlockAsync(target.Block);
             return;
         }
         if (Uri.TryCreate(link, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https" or "mailto"
@@ -268,7 +280,7 @@ public partial class DocumentReaderPage : ContentPage
     private async Task CloseAsync()
     {
         if (_closing) return;
-        Preferences.Default.Set(_placeKey, _content.Height > _scroll.Height + 1 ? Math.Clamp(_scroll.ScrollY / Range, 0, 1) : 0);
+        Preferences.Default.Set(_placeKey, Place);
         _closing = true;
         StopReading();
         Immersive.Set(false);

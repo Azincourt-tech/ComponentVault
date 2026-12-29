@@ -164,4 +164,45 @@ public class DocumentReaderTests
         Assert.Equal(after, string.Join('\n', diff.Where(l => l.Kind != DiffKind.Removed).Select(l => l.Text)));
         Assert.Equal(3, diff.Count(l => l.Kind != DiffKind.Same));
     }
+
+    // A busca e a voz olham os blocos, e não a tela: os trechos precisam sair na ordem em que são desenhados.
+    [Fact]
+    public void Trechos_do_bloco_na_ordem_da_tela()
+    {
+        var blocks = MarkdownReader.Read("> um\n>\n> - dois\n\n| a | b |\n|---|---|\n| c | d |");
+        Assert.Equal(["um", "dois"], DocText.Pieces(blocks[0]));
+        Assert.Equal(["a", "b", "c", "d"], DocText.Pieces(blocks[1]));
+        Assert.Empty(DocText.Pieces(new DocRule()));
+    }
+
+    [Fact]
+    public void Codigo_longo_vira_trechos_sem_perder_linhas()
+    {
+        var code = string.Join("\r\n", Enumerable.Range(1, 95).Select(n => $"\tlinha {n}")) + "\r\n\r\n";
+        var pieces = DocText.Pieces(new DocCode("txt", code)).ToList();
+        Assert.Equal([40, 40, 15], pieces.Select(p => p.Split((char)10).Length));
+        Assert.StartsWith("    linha 41", pieces[1]);
+        Assert.EndsWith("linha 95", pieces[2]);
+    }
+
+    [Fact]
+    public void Titulos_e_tarefas_dentro_de_citacao_tambem_contam()
+    {
+        var blocks = MarkdownReader.Read("# Um\n\ntexto\n\n> ## Dois\n>\n> - [x] feita\n\n- [ ] falta\n- comum");
+        Assert.Equal([("Um", 0), ("Dois", 2)], DocText.Headings(blocks).Select(h => (DocText.Plain(h.Heading.Runs), h.Block)));
+        Assert.Equal([true, false], DocText.Tasks(blocks).Select(t => t.Checked!.Value));
+    }
+
+    [Theory]
+    [InlineData("A trilha, a TRILHA e a trílha", "trilha", new[] { 2, 12, 23 })]
+    [InlineData("coração", "CORACAO", new[] { 0 })]
+    [InlineData("coracao", "coração", new[] { 0 })]
+    [InlineData("aaaa", "aa", new[] { 0, 2 })]
+    [InlineData("nada aqui", "tudo", new int[0])]
+    public void Busca_ignora_maiusculas_e_acentos(string text, string term, int[] starts) =>
+        Assert.Equal(starts, DocText.Find(text, term).Select(f => f.Start));
+
+    [Fact]
+    public void Busca_acha_acento_escrito_a_parte() =>
+        Assert.Equal((2, 8), Assert.Single(DocText.Find("o corac\u0327ao", "coração")));
 }

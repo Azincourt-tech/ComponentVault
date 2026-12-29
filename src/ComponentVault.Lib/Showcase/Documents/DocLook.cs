@@ -68,14 +68,18 @@ public sealed record DocLook(double Size = 16, DocFont Font = DocFont.Sans, doub
 /// cada Span, trocar o tema travaria a tela) e refeitas de uma vez em <see cref="Paint"/>, que também pinta
 /// os resultados da busca.
 /// </summary>
-public sealed class TextPiece(Label label, VisualElement owner, IReadOnlyList<(string Text, Action<Span, Func<string, Color>> Style)> parts)
+/// <param name="lineHeight">Para um Label reusado, que já entregou a entrelinha dele; 0 usa a do Label.</param>
+public sealed class TextPiece(Label label, VisualElement owner, IReadOnlyList<(string Text, Action<Span, Func<string, Color>> Style)> parts, double lineHeight = 0)
 {
     private static readonly Color Found = Color.FromArgb("#80FFBA08");
     private static readonly Color Current = Color.FromArgb("#E85D04");
 
-    private readonly double _lineHeight = TakeLineHeight(label);
+    private readonly double _lineHeight = lineHeight > 0 ? lineHeight : TakeLineHeight(label);
 
     public Label Label { get; } = label;
+
+    /// <summary>Cor de fundo própria (célula de tabela), para repor depois de um destaque.</summary>
+    public string? Fill { get; set; }
 
     public string Text { get; } = string.Concat(parts.Select(p => p.Text));
 
@@ -93,21 +97,7 @@ public sealed class TextPiece(Label label, VisualElement owner, IReadOnlyList<(s
     /// <summary>Onde o termo aparece no texto, sem diferenciar maiúsculas nem acentos.</summary>
     public IReadOnlyList<(int Start, int Length)> Find(string? term) => Find(Text, term);
 
-    public static IReadOnlyList<(int Start, int Length)> Find(string text, string? term)
-    {
-        var found = new List<(int, int)>();
-        if (string.IsNullOrEmpty(term)) return found;
-        var compare = System.Globalization.CultureInfo.InvariantCulture.CompareInfo;
-        const System.Globalization.CompareOptions Loose = System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.IgnoreNonSpace;
-        for (var from = 0; from < text.Length;)
-        {
-            var at = compare.IndexOf(text.AsSpan(from), term, Loose, out var length);
-            if (at < 0 || length == 0) break;
-            found.Add((from + at, length));
-            from += at + length;
-        }
-        return found;
-    }
+    public static IReadOnlyList<(int Start, int Length)> Find(string text, string? term) => DocText.Find(text, term);
 
     public void Paint(string? term = null, int current = -1)
     {

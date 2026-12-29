@@ -18,7 +18,6 @@ O que ainda falta no ComponentVault, em ordem de prioridade. Só entram itens pe
   - [ ] impressão do PDF numa impressora de verdade
   - [ ] tempo de abertura no Release: o do emulador muda com a velocidade da máquina e só serve para comparar versões
 - [ ] **Modo Apresentar da câmera.**
-- [ ] **Documento muito longo:** o leitor não recicla os blocos que saem da tela. Com mais de mil montados, girar o aparelho engasga uns 4 s no Release (emulador), e a busca de um termo do fim leva uns 15 s. O próximo passo seria uma lista virtualizada (`CollectionView`).
 
 ### Windows, à mão
 

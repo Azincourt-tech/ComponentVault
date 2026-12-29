@@ -12,6 +12,7 @@ namespace ComponentVault.Lib.Showcase.Documents;
 public partial class DocumentReaderPage
 {
     private readonly List<(TextPiece Piece, int Index, int Start)> _hits = [];
+    private List<(int Block, int Nth)> _places = []; // os resultados num documento em lista: em que bloco, e qual dentro dele
     private VaultTextField? _searchField;
     private Label? _searchCount;
     private Grid? _searchBar;
@@ -32,7 +33,7 @@ public partial class DocumentReaderPage
         if (_searchBar is null)
         {
             _searchField = new VaultTextField { Placeholder = "Buscar no documento", ReturnType = ReturnType.Search };
-            _searchField.Completed += (_, _) => { if (_hits.Count > 0 && _term == _searchField.Text?.Trim()) NextHit(); else Search(); };
+            _searchField.Completed += (_, _) => { if (_hits.Count + _places.Count > 0 && _term == _searchField.Text?.Trim()) NextHit(); else Search(); };
             _searchField.TextChanged += async (_, _) =>
             {
                 // Procura enquanto a pessoa digita, com uma pausa para não refazer a cada letra.
@@ -80,6 +81,21 @@ public partial class DocumentReaderPage
         if (_term.Length == 0) return;
 
         var version = _searching;
+        if (_document is { } document)
+        {
+            var (blocks, wanted) = (document.Blocks, _term);
+            _searchCount!.Text = "…";
+            var places = await Task.Run(() => blocks.SelectMany((block, index) =>
+                Enumerable.Range(0, DocText.Pieces(block).Sum(text => TextPiece.Find(text, wanted).Count)).Select(nth => (Block: index, Nth: nth))).ToList());
+            if (version != _searching || _closing) return;
+            _places = places;
+            SemanticScreenReader.Announce(places.Count == 0 ? "Nada encontrado" : $"{places.Count} resultados");
+            if (places.Count == 0) { _searchCount!.Text = "Nada"; return; }
+            // Começa pelo primeiro a partir do que está na tela.
+            var here = document.BlockAt(0);
+            ShowPlace(Math.Max(0, places.FindIndex(p => p.Block >= here)));
+            return;
+        }
         _openTree?.Invoke();
         if (!_isComplete())
         {
@@ -133,6 +149,7 @@ public partial class DocumentReaderPage
 
     private async void NextHit()
     {
+        if (_places.Count > 0) { ShowPlace(_hit + 1); return; }
         if (_hits.Count == 0 || _looking) return;
         if (_hit + 1 < _hits.Count || _isComplete()) { ShowHit(_hit + 1); return; }
         _looking = true;
@@ -151,6 +168,7 @@ public partial class DocumentReaderPage
 
     private async void ShowHit(int index)
     {
+        if (_places.Count > 0) { ShowPlace(index); return; }
         if (_hits.Count == 0) return;
         var before = _hit;
         _hit = index = (index + _hits.Count) % _hits.Count;
@@ -169,8 +187,20 @@ public partial class DocumentReaderPage
         await ScrollToAsync(Top(piece.Label) + part * piece.Label.Height - _scroll.Height / 3);
     }
 
+    private void ShowPlace(int index)
+    {
+        if (_document is not { } document) return;
+        _hit = (index + _places.Count) % _places.Count;
+        var (block, nth) = _places[_hit];
+        _searchCount!.Text = $"{_hit + 1} de {_places.Count}{(_file.Truncated ? "+" : "")}";
+        document.Mark(_term, block, nth);
+        _ = document.GoToHitAsync(block, nth, document.Height / 3);
+    }
+
     private void ClearHits()
     {
+        if (_places.Count > 0) _document?.Mark(null);
+        _places = [];
         _searching++; // para uma busca que ainda esteja montando o resto
         foreach (var piece in _hits.Select(h => h.Piece).Distinct()) piece.Paint();
         _hits.Clear();
@@ -219,27 +249,42 @@ public partial class DocumentReaderPage
     private void OpenOutline()
     {
         if (_document is not { } document) return;
-        document.ShowAll();
-        var current = document.Headings.Where(h => Top(h.View) <= _scroll.ScrollY + _scroll.Height / 3).Select(h => h.View).LastOrDefault() ?? document.Headings[0].View;
-        var rows = new VerticalStackLayout { Padding = new Thickness(0, 10) };
+        var here = document.BlockAt(document.Height / 3);
+        var current = Math.Max(0, document.Headings.Count(h => h.Block <= here) - 1);
         var least = document.Headings.Min(h => h.Heading.Level);
-        foreach (var (heading, view) in document.Headings)
+        // Um livro tem centenas de títulos: a lista só monta os que aparecem.
+        var rows = new CollectionView
         {
-            var on = view == current;
+            ItemsSource = Enumerable.Range(0, document.Headings.Count).ToList(),
+            ItemTemplate = new DataTemplate(() =>
+            {
+                var cell = new ContentView();
+                cell.BindingContextChanged += (_, _) => { if (cell.BindingContext is int index) cell.Content = Row(index); };
+                return cell;
+            }),
+            Margin = new Thickness(0, 10),
+            HeightRequest = Math.Min(document.Headings.Count * 44, _root.Height * 0.65),
+        };
+        OpenOverlay(rows, LayoutOptions.End, LayoutOptions.Start, new Thickness(12, _top.Height + 4, 12, 12), 320);
+        rows.Loaded += (_, _) => rows.ScrollTo(current, position: ScrollToPosition.Center, animate: false);
+
+        Grid Row(int index)
+        {
+            var (heading, block) = document.Headings[index];
+            var on = index == current;
             var label = Text(DocText.Plain(heading.Runs), on ? "AccentText" : heading.Level - least > 1 ? "InkSecondary" : "Ink", 15, on || heading.Level == least ? "JakartaSemiBold" : "JakartaRegular");
             var row = new Grid { HeightRequest = 44, Padding = new Thickness(20 + (heading.Level - least) * 16, 0, 20, 0), BackgroundColor = Colors.Transparent, Children = { label } };
             SemanticProperties.SetDescription(row, label.Text + (on ? ", parte atual" : ""));
-            OnTap(row, () => { CloseOverlay(); _ = ScrollToAsync(Top(view) - 12); });
-            rows.Add(row);
+            OnTap(row, () => { CloseOverlay(); _ = document.GoToBlockAsync(block); });
+            return row;
         }
-        OpenOverlay(new ScrollView { Content = rows, HeightRequest = Math.Min(document.Headings.Count * 44 + 20, _root.Height * 0.65) }, LayoutOptions.End, LayoutOptions.Start, new Thickness(12, _top.Height + 4, 12, 12), 320);
     }
 
     private void OpenMenu()
     {
         var rows = new VerticalStackLayout { Padding = new Thickness(0, 6) };
         if (HasSource)
-            Row(FluentIcons.Code24, _source ? "Ver formatado" : "Ver o texto original", () => { _source = !_source; ApplyLook(); return Task.CompletedTask; });
+            Row(FluentIcons.Code24, _source ? "Ver formatado" : "Ver o texto original", () => { _source = !_source; Rebuild(); return Task.CompletedTask; });
         if (_document is not null)
             Row(_speaking is null ? FluentIcons.Speaker224 : FluentIcons.SpeakerOff24, _speaking is null ? "Ouvir a partir daqui" : "Parar de ouvir", SpeakAsync);
         if (HasText)
@@ -350,15 +395,21 @@ public partial class DocumentReaderPage
         ApplyLook();
     }
 
-    // Refaz o documento e volta para a mesma parte dele.
-    private async void ApplyLook()
+    private void ApplyLook()
     {
         if (_closing) return;
-        var place = Math.Clamp(_scroll.ScrollY / Range, 0, 1);
         Resources = _look.Colors();
+        if (_document is { } document) document.Restyle(_look); // só o que está montado, sem sair do lugar
+        else Rebuild();
+    }
+
+    // Refaz o documento e volta para a mesma parte dele.
+    private async void Rebuild()
+    {
+        var place = Place;
         Build();
         await Task.Delay(48);
-        await _scroll.ScrollToAsync(0, place * Range, false);
+        await ReturnToAsync(place);
     }
 
     // ----- Ouvir -----
@@ -367,30 +418,28 @@ public partial class DocumentReaderPage
     private async Task SpeakAsync()
     {
         if (_speaking is not null) { StopReading(); return; }
+        if (_document is not { } document) return;
         var speaking = _speaking = new CancellationTokenSource();
         try
         {
             var voices = await TextToSpeech.Default.GetLocalesAsync();
             var voice = voices.FirstOrDefault(v => v.Language.StartsWith("pt", StringComparison.OrdinalIgnoreCase));
-            foreach (var piece in _pieces().Where(p => p.Text.Trim().Length > 0 && Top(p.Label) >= _scroll.ScrollY - 4).ToList())
+            for (var block = document.FirstWhole; block < document.Blocks.Count; block++)
             {
-                if (speaking.IsCancellationRequested) break;
-                piece.Label.SetThemeColor(BackgroundColorProperty, "AccentTint");
-                try
+                foreach (var (piece, text) in DocText.Pieces(document.Blocks[block]).Index())
                 {
-                    await ScrollToAsync(Top(piece.Label) - _scroll.Height / 3);
-                    await TextToSpeech.Default.SpeakAsync(piece.Text, new SpeechOptions { Locale = voice }, speaking.Token);
-                }
-                finally
-                {
-                    piece.Label.RemoveDynamicResource(BackgroundColorProperty);
-                    piece.Label.BackgroundColor = Colors.Transparent;
+                    if (speaking.IsCancellationRequested) return;
+                    if (string.IsNullOrWhiteSpace(text)) continue;
+                    document.Speak(block, piece);
+                    await document.GoToPieceAsync(block, piece, document.Height / 3);
+                    await TextToSpeech.Default.SpeakAsync(text, new SpeechOptions { Locale = voice }, speaking.Token);
                 }
             }
         }
         catch (OperationCanceledException) { }
         finally
         {
+            if (_speaking is null || _speaking == speaking) document.Speak(); // outra leitura pode já ter começado
             if (_speaking == speaking) _speaking = null;
         }
     }

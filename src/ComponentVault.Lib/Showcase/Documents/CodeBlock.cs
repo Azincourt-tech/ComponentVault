@@ -12,7 +12,7 @@ namespace ComponentVault.Lib.Showcase.Documents;
 /// </summary>
 public class CodeBlock : ContentView
 {
-    private const int Part = 40; // linhas por Label: a busca e a rolagem acertam o lugar, e montar fica leve
+    private const int Part = DocText.CodePart; // linhas por Label: a busca e a rolagem acertam o lugar, e montar fica leve
 
     private readonly VerticalStackLayout _body = new();
     private readonly Label _name = new() { FontFamily = "JakartaMedium", FontSize = 13, VerticalOptions = LayoutOptions.Center };
@@ -71,12 +71,20 @@ public class CodeBlock : ContentView
     /// <summary>O código foi montado de novo: quem busca precisa procurar outra vez.</summary>
     public event EventHandler? PiecesChanged;
 
-    public void Show(string code, string language, double size = 13)
+    /// <summary>Quem está lendo pediu mais linhas.</summary>
+    public event EventHandler? Grown;
+
+    /// <summary>Até quantas linhas podem aparecer agora.</summary>
+    public int VisibleLines => _limit;
+
+    /// <param name="lines">Linhas de início, para voltar a um código que já estava aberto; 0 usa LineLimit.</param>
+    public void Show(string code, string language, double size = 13, int lines = 0, bool wrap = false)
     {
-        _code = code.Replace("\r\n", "\n").Replace("\t", "    ").TrimEnd('\n');
+        _wrap = wrap;
+        _code = DocText.Code(code);
         _language = language;
         _size = size;
-        _limit = LineLimit;
+        _limit = Math.Max(LineLimit, lines);
         _total = _code.AsSpan().Count((char)10) + 1;
         _name.Text = CodeColors.Name(language);
         Build();
@@ -140,7 +148,7 @@ public class CodeBlock : ContentView
         if (IsComplete) return;
         _more = new Button { Text = $"Mostrar mais ({_total - _shown} linhas)", Margin = new Thickness(12, 0, 12, 12), HorizontalOptions = LayoutOptions.Start };
         if (Application.Current!.Resources.TryGetValue("SecondaryButtonSmall", out var style)) _more.Style = (Style)style;
-        _more.Clicked += (_, _) => ShowMore();
+        _more.Clicked += (_, _) => { ShowMore(); Grown?.Invoke(this, EventArgs.Empty); };
         _body.Add(_more);
     }
 

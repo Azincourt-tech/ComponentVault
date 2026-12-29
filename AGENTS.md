@@ -404,6 +404,17 @@ tests/ComponentVault.Tests xUnit v3.
 - **Lista que encurta com um filtro:** a barra precisa abrir, porque não há mais o que rolar. O aviso de rolagem que chega nessa hora pode vir com `VerticalDelta` 0: não o descarte.
 - **Leitor de tela no emulador:** `adb shell settings put secure enabled_accessibility_services com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService` e `accessibility_enabled 1`. Ele pede para mandar notificações, e essa janela toma o foco: feche com o voltar. Para rolar com ele ligado, `adb shell input mouse scroll X Y --axis VSCROLL,-4`. No fim, apague a primeira opção e volte a segunda para 0.
 
+### Encontradas no documento longo (29/12/2026)
+
+- **Quem faz o quê:** o `DocRenderer` desenha os blocos; o `DocumentView` mostra um texto curto dentro de uma tela, montado de uma vez; o `DocumentList` (um `CollectionView`) mostra o arquivo inteiro e só monta o que aparece. Código e registro continuam no `CodeBlock`, em partes.
+- **Busca, sumário e voz olham os blocos** (`DocText.Pieces`, `Headings`), e não a tela. A ordem dos trechos precisa ser a mesma em que o `DocRenderer` desenha: bloco novo entra nos dois.
+- **O que a pessoa muda fica no `DocRenderer`** (tarefa marcada, código aberto): a linha que sai da tela é descartada.
+- **Linha reusada aproveita os controles:** há um molde por tipo de bloco (`Templates`), e o `TryReuse` só troca o texto. Recriar o `Label` a cada linha atrasava 23% dos quadros numa rolagem bem rápida; reusando, 14 a 17% (e 3% no ritmo de leitura). O que ainda pesa é tabela, código e tarefa, desenhados do zero.
+- **O Android descarta linhas da lista** e a view do MAUI continua existindo: ler qualquer coisa da nativa derruba o app (`ObjectDisposedException`). Confira com `NativeList.IsAlive`.
+- **Mudar `Padding` dentro do `SizeChanged`** não aparece no Android até o próximo layout: adie com `Dispatcher.Dispatch`.
+- **Comparar texto com `IgnoreNonSpace` é lento no Android** (segundos num livro). Use `DocText.Find`, que tira o acento de cada letra e compara direto.
+- **Medir na tela, pelo `adb`:** o `dumpsys gfxinfo` não conta o giro. Compare capturas seguidas, com `accelerometer_rotation` em 0. Arquivo de teste some da lista de recentes do seletor se as capturas forem para o `/sdcard`: use `/data/local/tmp`.
+
 ### Gerais
 
 
