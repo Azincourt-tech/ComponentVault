@@ -92,7 +92,7 @@ tests/ComponentVault.Tests xUnit v3.
 ## Design system
 
 - **Três temas:** Claro "Pérola", Escuro "Titânio" e Vidro.
-  - **Claro e Escuro são metalizados.** Os cards usam um degradê de cima para baixo (`CardFill`) e uma aresta com brilho em cima e sombra embaixo (`CardStroke`): bronze claro no Claro, metal noturno no Escuro. A luz ambiente é de pôr do sol: suave no Claro (açafrão, ocre e âmbar) e de brasa no Escuro (Oxblood, Cayenne e açafrão).
+  - **Claro e Escuro são metalizados.** Os cards usam um degradê de cima para baixo (`CardFill`) e uma aresta com brilho em cima e sombra embaixo (`CardStroke`): bronze claro no Claro, metal noturno no Escuro. A luz ambiente é de pôr do sol: suave no Claro (açafrão, Cayenne e âmbar) e de brasa no Escuro (Oxblood, Cayenne e açafrão).
   - **Vidro:** superfícies de vidro fumê (azul-noite translúcido, `CardFill`, `Surface*`) sobre luzes Red Ochre, Deep Saffron e Oxblood. As chaves `AmbientBlue/Teal/Rose` mantêm o nome antigo, mas as cores são as da paleta.
     - **Todo texto fica em 4,5:1 ou mais no pior ponto da luz,** e o `ThemeContrastTests` confere. Não volte ao vidro branco: ele clareia a luz justamente atrás do texto (a legenda chegava a 1,3:1).
     - **Para a luz ficar mais viva,** aumente o vermelho, que é vivo e escuro ao mesmo tempo. Laranja e amarelo clareiam muito o fundo e só cabem em dose baixa.
@@ -395,7 +395,7 @@ tests/ComponentVault.Tests xUnit v3.
 
 - **O fundo é calculado, não medido na tela:** o `AmbientScene` tem o caminho das manchas em C# puro, usado pelo app e pelo teste. O `ThemeLight` (nos testes) percorre o ciclo inteiro, as 8 categorias e o dedo em 12 pontos, no celular e na janela larga, e acha a cor mais clara que pode aparecer atrás de um texto. Mexeu na luz, no movimento ou na paleta, rode o `ThemeContrastTests`: ele diz qual texto falhou, sobre qual fundo e por quanto.
 - **Superfície nova em que se escreve** entra em `s_places`; fundo de estado, em `s_states`.
-- **Claro e Escuro ainda não chegam a 4,5:1** no texto terciário direto no fundo, onde as manchas se cruzam (2,7 e 2,6). O teste só impede que piorem.
+- **Os três temas passam de 4,5:1 em todo texto** (29/12/2026): direto no fundo, nos cards, nos fundos de estado e nas cores do código. No Claro e no Escuro, o texto secundário e o terciário ficaram mais fortes, e a luz laranja, mais fraca; no Escuro, o vermelho subiu para compensar.
 - **`[math]::Max($m, 0.17)` no PowerShell** com `$m` inteiro devolve 0: declare `[double]$m`.
 
 ### Encontradas no fundo que reage e no botão copiar (28/12/2026)

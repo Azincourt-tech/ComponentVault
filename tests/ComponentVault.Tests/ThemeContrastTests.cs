@@ -45,36 +45,27 @@ public class ThemeContrastTests
         return theme.IsLight == phone.Luminance < wide.Luminance ? phone : wide;
     }
 
-    [Fact]
-    public void No_vidro_todo_texto_se_le_onde_a_luz_estiver()
+    [Theory]
+    [InlineData("Light")]
+    [InlineData("Dark")]
+    [InlineData("Glass")]
+    public void Todo_texto_se_le_onde_a_luz_estiver(string name)
     {
-        var glass = Load("Glass");
-        var ground = Worst("Glass");
+        var theme = Load(name);
+        var ground = Worst(name);
 
         var pairs = s_places.Select(place => (Place: place, Text: place is ["CardFill", "SurfaceAlt"] ? [.. s_text, .. s_syntax] : s_text))
             .Concat(from state in s_states from under in new[] { "CardFill", "Surface" } select (Place: new[] { under, state.Tint }, Text: new[] { "Ink", "InkSecondary", state.Text }));
         var failures =
             from pair in pairs
             let place = pair.Place
-            let back = glass.Stack(ground, place)
+            let back = theme.Stack(ground, place)
             from key in pair.Text
-            let contrast = glass[key].On(back)
+            let contrast = theme[key].On(back)
             where contrast < Minimum
             select $"{key} sobre fundo{string.Concat(place.Select(p => " + " + p))}: {contrast:0.00}:1 ({back})";
 
         Assert.True(!failures.Any(), $"Pior fundo: {ground}\n" + string.Join('\n', failures));
-    }
-
-    // No Claro e no Escuro, o texto terciário direto no fundo ainda não chega a 4,5:1 onde as manchas se cruzam.
-    // Enquanto isso não é resolvido, não pode piorar.
-    [Theory]
-    [InlineData("Light", 2.65)]
-    [InlineData("Dark", 2.6)]
-    public void No_claro_e_no_escuro_o_contraste_nao_piora(string name, double floor)
-    {
-        var theme = Load(name);
-        var ground = Worst(name);
-        Assert.All(s_text, key => Assert.True(theme[key].On(ground) >= floor, $"{key}: {theme[key].On(ground):0.00}:1 sobre {ground}"));
     }
 
     [Fact]

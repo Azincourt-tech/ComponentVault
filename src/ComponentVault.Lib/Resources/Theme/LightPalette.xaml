@@ -11,8 +11,8 @@
     <Color x:Key="Ink">#03071E</Color>
     <Color x:Key="InkHover">#1C2038</Color>
     <Color x:Key="OnInk">#FFFFFF</Color>
-    <Color x:Key="InkSecondary">#4E4F63</Color>
-    <Color x:Key="InkTertiary">#6E6F82</Color>
+    <Color x:Key="InkSecondary">#404156</Color>
+    <Color x:Key="InkTertiary">#565769</Color>
 
     <Color x:Key="Ground">#F6F1EC</Color>
     <Color x:Key="Surface">#FFFFFF</Color>
@@ -47,8 +47,8 @@
     <!-- Rótulo do campo da Syncfusion em foco: sem esta chave, ele sai no lilás do Material 3. -->
     <Color x:Key="SfTextInputLayoutFocusedHintTextColor">#9D0208</Color>
     <Color x:Key="AccentTint">#1FE85D04</Color>
-    <Color x:Key="SuccessText">#18704A</Color>
-    <Color x:Key="WarningText">#9A4A00</Color>
+    <Color x:Key="SuccessText">#0F5637</Color>
+    <Color x:Key="WarningText">#7A3A00</Color>
     <Color x:Key="DangerText">#9D0208</Color>
     <Color x:Key="SuccessTint">#EAF5EF</Color>
     <Color x:Key="WarningTint">#FDF1DE</Color>
@@ -57,24 +57,24 @@
 
     <Color x:Key="SyntaxPlain">#03071E</Color>
     <Color x:Key="SyntaxKeyword">#9D0208</Color>
-    <Color x:Key="SyntaxType">#0F7A75</Color>
-    <Color x:Key="SyntaxString">#1B7A50</Color>
-    <Color x:Key="SyntaxNumber">#C24E00</Color>
-    <Color x:Key="SyntaxComment">#85808A</Color>
-    <Color x:Key="SyntaxElement">#DC2F02</Color>
+    <Color x:Key="SyntaxType">#0C6A66</Color>
+    <Color x:Key="SyntaxString">#156541</Color>
+    <Color x:Key="SyntaxNumber">#A34100</Color>
+    <Color x:Key="SyntaxComment">#686370</Color>
+    <Color x:Key="SyntaxElement">#B92702</Color>
     <Color x:Key="SyntaxAttribute">#6A040F</Color>
-    <Color x:Key="SyntaxPunctuation">#85808A</Color>
+    <Color x:Key="SyntaxPunctuation">#686370</Color>
 
-    <!-- Pôr do sol suave: açafrão, ocre e âmbar, bem mais discretos que no Vidro -->
+    <!-- Pôr do sol suave: açafrão, Cayenne e âmbar, bem mais discretos que no Vidro. Mais forte que isto, o texto do fundo cai de 4,5:1 -->
     <RadialGradientBrush x:Key="AmbientBlue" Center="0.5,0.5" Radius="0.5">
-        <GradientStop Color="#33F48C06" Offset="0" />
-        <GradientStop Color="#12F48C06" Offset="0.5" />
+        <GradientStop Color="#30F48C06" Offset="0" />
+        <GradientStop Color="#11F48C06" Offset="0.5" />
         <GradientStop Color="#00F48C06" Offset="1" />
     </RadialGradientBrush>
     <RadialGradientBrush x:Key="AmbientTeal" Center="0.5,0.5" Radius="0.5">
-        <GradientStop Color="#29DC2F02" Offset="0" />
-        <GradientStop Color="#0EDC2F02" Offset="0.5" />
-        <GradientStop Color="#00DC2F02" Offset="1" />
+        <GradientStop Color="#1CE85D04" Offset="0" />
+        <GradientStop Color="#09E85D04" Offset="0.5" />
+        <GradientStop Color="#00E85D04" Offset="1" />
     </RadialGradientBrush>
     <RadialGradientBrush x:Key="AmbientRose" Center="0.5,0.5" Radius="0.5">
         <GradientStop Color="#2EFFBA08" Offset="0" />
