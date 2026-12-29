@@ -4,7 +4,7 @@ Contexto para quem (pessoa ou agente de IA) for continuar este trabalho em outra
 
 ## O projeto
 
-O **Component Gallery** é uma vitrine de componentes .NET MAUI (.NET 10) para Android e Windows. ComponentVault é o nome antigo: continua no repositório, nos projetos, nos namespaces, nas variáveis `COMPONENTVAULT_*` e no identificador do app, e não deve aparecer em nada que a pessoa leia. O nome não leva ".NET MAUI" por causa das regras de marca da Microsoft e do limite de 30 caracteres da loja. Cada componente aparece em até quatro níveis:
+O **Component Gallery** é uma vitrine de componentes .NET MAUI (.NET 10) para Android e Windows. ComponentVault é o nome antigo: continua no repositório, nos projetos, nos namespaces, nas variáveis `COMPONENTVAULT_*` e no identificador do app, e não deve aparecer em nada que a pessoa leia. O nome não leva ".NET MAUI" por causa das regras de marca da Microsoft e do limite de 30 caracteres da loja. Embaixo do ícone do Android aparece "Components" (`Label` na `MainActivity`), porque o nome inteiro era cortado. Cada componente aparece em até quatro níveis:
 
 1. **Base MAUI**: o controle cru.
 2. **Estilizado**: o mesmo controle levado ao limite com os tokens.
