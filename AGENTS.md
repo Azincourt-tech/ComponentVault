@@ -150,7 +150,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Teclado:** a janela usa `WindowSoftInputModeAdjust.Resize` (`App.xaml.cs`), e as páginas com campo reservam a área do teclado com `SafeAreaEdges="Container, Container, Container, All"`. A barra inferior some com o teclado aberto (`SoftKeyboard`, avisado pela `MainActivity`). Página nova com campo precisa do `SafeAreaEdges`.
 - **Fonte grande do sistema:** a caixa do `MauiIcon` cresce com a fonte mesmo com `IconAutoScaling = false`. Em lugar de altura fixa, fixe também o `HeightRequest` do ícone. Teste com `adb shell settings put system font_scale 2.0` (e `1.0` no fim).
 - **Degradê no `GraphicsView`:** depois de um `canvas.SetFillPaint(...)`, o `FillColor` não desliga o degradê no Android, e o que vem depois sai pintado com ele. Ponha os degradês entre `SaveState()` e `RestoreState()` (veja `HsvColorPicker`). O `StrokeColor` do `ICanvas` também não pode ser lido: passe a cor adiante.
-- **Celular deitado:** a largura cai na faixa média, mas a altura fica em uns 400 px. O Detalhe se ajusta pela altura (`ApplyHeight`, abaixo de 520 px). Para girar: `adb shell settings put system accelerometer_rotation 0` e `user_rotation 1` (`0` volta em pé).
+- **Celular deitado:** a largura cai na faixa média, mas a altura fica em uns 400 px. O Detalhe se ajusta pela altura (`ApplyHeight`, abaixo de 520 px), inclusive o respiro da moldura do Apresentar, que não está no XAML. Preview com altura própria precisa caber nessa faixa: limite pela `Window.Height` (veja `CameraToolkitPreview.OnFrameSizeChanged`). Para girar: `adb shell settings put system accelerometer_rotation 0` e `user_rotation 1` (`0` volta em pé).
 
 ### Encontradas nos players (21/12/2026)
 

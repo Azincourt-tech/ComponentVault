@@ -17,7 +17,6 @@ O que ainda falta no ComponentVault, em ordem de prioridade. Só entram itens pe
   - [ ] fala para texto com a voz ao vivo: volume na esfera, palpites e ditado seguido (no emulador, só gravação e frases de exemplo)
   - [ ] impressão do PDF numa impressora de verdade
   - [ ] tempo de abertura no Release: o do emulador muda com a velocidade da máquina e só serve para comparar versões
-- [ ] **Modo Apresentar da câmera.**
 
 ### Windows, à mão
 

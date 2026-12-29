@@ -436,7 +436,7 @@
                         </FormattedString>
                     </Label.FormattedText>
                 </Label>
-                <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                <HorizontalStackLayout x:Name="PresentPosition" Spacing="8" HorizontalOptions="Center">
                     <Ellipse WidthRequest="8" HeightRequest="8" VerticalOptions="Center"
                              Fill="{Binding SelectedVariant.Tier, Converter={StaticResource TierBrush}}" />
                     <Label Style="{StaticResource Caption}" Text="{Binding PositionText}" VerticalOptions="Center" />
@@ -446,13 +446,12 @@
             <!--
               O componente. A moldura abraça o conteúdo e, se ele for mais alto que a tela, rola por dentro em
               vez de sair cortado (a altura da rolagem é calculada no code-behind: sozinha, ela ocuparia a
-              tela toda no Android). O palco deixa passar o toque, para o gesto de trocar de nível, e a
+              tela toda no Android). O respiro da moldura também vem do code-behind: depende da largura e da altura. O palco deixa passar o toque, para o gesto de trocar de nível, e a
               rolagem repassa o deslizar para os lados feito sobre o próprio componente (GestureScrollView).
             -->
             <Grid x:Name="PresentStage" Grid.Row="1" Margin="0,24" InputTransparent="True" CascadeInputTransparent="False"
                   SizeChanged="OnPresentSizeChanged">
-                <Border x:Name="PresentFrame" Style="{StaticResource PreviewCanvas}" MaximumWidthRequest="760" VerticalOptions="Center"
-                        Padding="{adaptive:OnWidth Compact=24, Default=48}">
+                <Border x:Name="PresentFrame" Style="{StaticResource PreviewCanvas}" MaximumWidthRequest="760" VerticalOptions="Center">
                     <controls:GestureScrollView x:Name="PresentScroll" VerticalScrollBarVisibility="Never"
                                               Swiped="OnPresentSwiped">
                         <controls:PreviewHost x:Name="PresentHost" VariantId="{Binding PresentVariantId}"

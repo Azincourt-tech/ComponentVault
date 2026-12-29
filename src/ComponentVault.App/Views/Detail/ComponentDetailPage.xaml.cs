@@ -72,6 +72,19 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         HeaderStack.Spacing = isShort ? 10 : 18;
         PresentHint.IsVisible = !isShort;
         PresentStage.Margin = isShort ? new Thickness(0, 8) : new Thickness(0, 24);
+        PresentPosition.IsVisible = !isShort; // os pontos do controle, embaixo, já dizem a posição
+
+        // O respiro da moldura é por dentro do palco: com 48 em cima e embaixo, o celular deitado mostrava
+        // uns 140px do componente. Adiado: posto no meio do layout, o Android só o aplicaria no próximo.
+        var padding = isShort ? new Thickness(24, 16) : new Thickness(Width < Lib.Theming.Adaptive.CompactMax ? 24 : 48);
+        if (PresentFrame.Padding != padding)
+        {
+            Dispatcher.Dispatch(() =>
+            {
+                PresentFrame.Padding = padding;
+                OnPresentSizeChanged(null, EventArgs.Empty);
+            });
+        }
 
         if (sideBySide == NavRows.ColumnDefinitions.Count > 1) return;
         NavRows.ColumnDefinitions = sideBySide ? [new(GridLength.Star), new(GridLength.Auto)] : [];

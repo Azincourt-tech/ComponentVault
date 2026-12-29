@@ -382,7 +382,9 @@ public partial class CameraToolkitPreview : ContentView
 
     private void OnFrameSizeChanged(object? sender, EventArgs e)
     {
-        var height = Math.Round(Math.Min(LiveFrame.Width * 4 / 3, 460));
+        // Celular deitado: a imagem precisa caber inteira, com a ponta dos botões à vista para mostrar que há mais abaixo.
+        var room = Window is { Height: > 0 } window ? Math.Max(140, window.Height - 226) : 460;
+        var height = Math.Round(Math.Min(LiveFrame.Width * 4 / 3, Math.Min(460, room)));
         if (LiveFrame.Width > 0 && Math.Abs(LiveFrame.HeightRequest - height) > 1) LiveFrame.HeightRequest = height;
     }
 
