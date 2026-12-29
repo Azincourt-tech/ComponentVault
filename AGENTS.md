@@ -528,6 +528,7 @@ Ficam em `.claude/skills`, só texto, cada uma com a licença do autor. **As reg
 |---|---|
 | `grill-me` | O dono pede: perguntas para fechar um plano antes de fazer. Usa a `grilling`. |
 | `impeccable` | Página do app e revisão visual (crítica, contraste, tipografia, acabamento). |
+| `apple-design`, `gestures` | Movimento e gesto na página: arrasto que segue o dedo, mola, inércia, resistência na borda. De Emil Kowalski, escritas para a web; no app valem como ideia, não como código. |
 | `maui-accessibility` | Leitor de tela e ordem de foco. |
 | `maui-localization` | Tradução com `.resx`. |
 | `humanizer` | Textos em inglês, depois de traduzidos. Ela não serve para português. |
