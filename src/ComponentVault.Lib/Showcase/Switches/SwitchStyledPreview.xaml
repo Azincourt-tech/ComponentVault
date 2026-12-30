@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
              x:Class="ComponentVault.Lib.Showcase.Switches.SwitchStyledPreview">
 
     <VerticalStackLayout Spacing="12">
@@ -11,7 +12,8 @@
         <Border Style="{StaticResource Card}">
             <VerticalStackLayout>
 
-                <Grid Style="{StaticResource ListRow}" ColumnDefinitions="*,Auto">
+                <Grid Style="{StaticResource ListRow}" ColumnDefinitions="*,Auto"
+                      theming:Accessible.Role="Toggle" theming:Accessible.IsOn="{Binding IsToggled, Source={x:Reference NotificationsSwitch}}">
                     <Grid.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnRowTapped" CommandParameter="{x:Reference NotificationsSwitch}" />
                     </Grid.GestureRecognizers>
@@ -20,12 +22,13 @@
                         <Label Style="{StaticResource BodySmall}" Text="Avisar quando chegar um componente novo" />
                     </VerticalStackLayout>
                     <Switch x:Name="NotificationsSwitch" Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" InputTransparent="True"
-                            SemanticProperties.Description="Notificações" />
+                            AutomationProperties.IsInAccessibleTree="False" />
                 </Grid>
 
                 <BoxView Style="{StaticResource Divider}" Margin="16,0" />
 
-                <Grid Style="{StaticResource ListRow}" ColumnDefinitions="*,Auto">
+                <Grid Style="{StaticResource ListRow}" ColumnDefinitions="*,Auto"
+                      theming:Accessible.Role="Toggle" theming:Accessible.IsOn="{Binding IsToggled, Source={x:Reference SummarySwitch}}">
                     <Grid.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnRowTapped" CommandParameter="{x:Reference SummarySwitch}" />
                     </Grid.GestureRecognizers>
@@ -34,7 +37,7 @@
                         <Label Style="{StaticResource BodySmall}" Text="Um e-mail na segunda com o que mudou" />
                     </VerticalStackLayout>
                     <Switch x:Name="SummarySwitch" Grid.Column="1" Style="{StaticResource VaultSwitch}" InputTransparent="True"
-                            SemanticProperties.Description="Resumo semanal" />
+                            AutomationProperties.IsInAccessibleTree="False" />
                 </Grid>
 
                 <BoxView Style="{StaticResource Divider}" Margin="16,0" />

@@ -257,10 +257,11 @@ internal sealed class MenuRowView : Grid
         SemanticProperties.SetDescription(this, string.Join(", ", new[]
         {
             Node.Title,
-            Node.IsGroup ? row.IsOpen ? "grupo aberto" : "grupo fechado" : null,
             count switch { 0 => null, 1 => "1 novo", _ => $"{count} novos" },
-            here ? "você está aqui" : null,
         }.Where(part => part is not null)));
+        Accessible.SetRole(this, TouchRole.Button);
+        Accessible.SetIsOpen(this, Node.IsGroup ? row.IsOpen : null);
+        Accessible.SetState(this, here ? "você está aqui" : null);
     }
 
     public void Settle(double openness)
@@ -269,6 +270,7 @@ internal sealed class MenuRowView : Grid
         HeightRequest = _full * amount * (Depth == 0 ? Reveal : 1);
         Opacity = Depth == 0 ? Reveal : amount;
         InputTransparent = Opacity < 0.5;
+        AutomationProperties.SetExcludedWithChildren(this, Opacity < 0.5); // recolhida, a linha não é lida
         _title.Opacity = _count.Opacity = _chevron.Opacity = openness;
         _dot.Opacity = Node.Total > 0 ? 1 - openness : 0;
     }

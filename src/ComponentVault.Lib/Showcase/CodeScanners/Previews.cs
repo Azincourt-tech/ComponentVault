@@ -340,6 +340,7 @@ public partial class BarcodeCustomPreview : ContentView
         tile.SetThemeColor(BackgroundColorProperty, "SurfaceAlt");
         Motion.SetPress(tile, true);
         SemanticProperties.SetDescription(tile, kind.Name);
+        Accessible.SetRole(tile, TouchRole.Choice);
         tile.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => SelectKind(kind)) });
         return tile;
     }
@@ -351,7 +352,7 @@ public partial class BarcodeCustomPreview : ContentView
         {
             var on = ReferenceEquals(tile.BindingContext, kind);
             tile.SetThemeBrush(Border.StrokeProperty, on ? "AccentText" : "Hairline");
-            SemanticProperties.SetHint(tile, on ? "Escolhido" : "");
+            Accessible.SetIsOn(tile, on);
         }
         Fields.Clear();
         foreach (var (label, text, keyboard) in kind.Fields)
@@ -371,6 +372,7 @@ public partial class BarcodeCustomPreview : ContentView
         var dot = new Border { WidthRequest = 34, HeightRequest = 34, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 17 }, Background = fill, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
         var ring = new Border { WidthRequest = 46, HeightRequest = 46, Padding = 0, StrokeThickness = 2, StrokeShape = new RoundRectangle { CornerRadius = 23 }, BackgroundColor = Colors.Transparent, Content = dot };
         SemanticProperties.SetDescription(ring, name);
+        Accessible.SetRole(ring, TouchRole.Choice);
         ring.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { SelectColor(index); Remake(); }) });
         return ring;
     }
@@ -383,7 +385,7 @@ public partial class BarcodeCustomPreview : ContentView
             var ring = (Border)Swatches.Children[i];
             if (i == index) ring.SetThemeBrush(Border.StrokeProperty, "AccentText");
             else ring.Stroke = Colors.Transparent;
-            SemanticProperties.SetHint(ring, i == index ? "Escolhida" : "");
+            Accessible.SetIsOn(ring, i == index);
         }
     }
 

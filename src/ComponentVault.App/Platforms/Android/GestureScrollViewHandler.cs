@@ -75,6 +75,15 @@ internal sealed class GestureAwareScrollView : MauiScrollView
         });
     }
 
+    // O leitor de tela pede só que o item em foco apareça, e voltando para cima ele parava atrás do cabeçalho que flutua aqui.
+    protected override int ComputeScrollDeltaToGetChildRectOnScreen(Android.Graphics.Rect? rect)
+    {
+        var delta = base.ComputeScrollDeltaToGetChildRectOnScreen(rect);
+        if (rect is null || !Accessible.IsReaderOn || Owner?.Invoke() is not { } owner) return delta;
+        var cover = (int)((Math.Max(0, Reveal.GetCover(owner)) + 8) * _density);
+        return rect.Top - ScrollY - delta < cover ? Math.Max(-ScrollY, rect.Top - ScrollY - cover) : delta;
+    }
+
     public override bool OnInterceptTouchEvent(MotionEvent? ev)
     {
         if (ev is null) return base.OnInterceptTouchEvent(ev);

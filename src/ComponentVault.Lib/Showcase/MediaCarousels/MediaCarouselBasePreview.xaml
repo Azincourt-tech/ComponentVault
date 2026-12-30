@@ -14,7 +14,7 @@
                     <CarouselView.ItemTemplate>
                         <DataTemplate x:DataType="local:MediaSlide">
                             <Grid>
-                                <Image Source="{Binding Image}" Aspect="AspectFill" />
+                                <Image AutomationProperties.IsInAccessibleTree="False" Source="{Binding Image}" Aspect="AspectFill" />
                                 <VerticalStackLayout VerticalOptions="End" Padding="12">
                                     <Label Text="{Binding Title}" TextColor="White" />
                                     <Label Text="{Binding Text}" TextColor="White" />

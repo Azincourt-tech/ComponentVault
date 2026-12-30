@@ -122,7 +122,7 @@
 
             <!-- A linha toda marca a caixa: o alvo é maior que o quadradinho. -->
             <VerticalStackLayout Spacing="6">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4" MinimumHeightRequest="44">
+                <Grid AutomationProperties.IsInAccessibleTree="False" ColumnDefinitions="Auto,*" ColumnSpacing="4" MinimumHeightRequest="44">
                     <Grid.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnTermsTapped" />
                     </Grid.GestureRecognizers>

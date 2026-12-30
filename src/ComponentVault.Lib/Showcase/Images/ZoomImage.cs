@@ -24,6 +24,7 @@ public class ZoomImage : ContentView
 
     public ZoomImage()
     {
+        AutomationProperties.SetIsInAccessibleTree(_image, false); // o nome fica no ZoomImage, com as ações de ampliar
         Content = new Grid { IsClippedToBounds = true, Children = { _image } };
         Drag.SetAxis(this, DragAxis.Both); // a rolagem da página não toma a pinça nem o arrasto
 
@@ -38,7 +39,8 @@ public class ZoomImage : ContentView
         GestureRecognizers.Add(pan);
         GestureRecognizers.Add(doubleTap);
 
-        SemanticProperties.SetHint(this, "Pinça para ampliar; toque duplo amplia ou volta");
+        Accessible.SetRole(this, TouchRole.Image);
+        Accessible.SetActions(this, new("Ampliar", () => ZoomBy(1.6)), new("Reduzir", () => ZoomBy(1 / 1.6)), new("Tamanho normal", Reset));
         SizeChanged += (_, _) => Apply(_scale, _x, _y);
     }
 

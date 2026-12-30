@@ -18,6 +18,15 @@ public class GestureScrollView : ScrollView
 {
     private EventHandler<SwipeDirection>? _swiped;
 
+#if WINDOWS
+    // Pelo Tab, a rolagem recebe o foco para as setas a moverem, e o Windows cercava a moldura inteira com um contorno.
+    protected override void OnHandlerChanged()
+    {
+        base.OnHandlerChanged();
+        if (Handler?.PlatformView is Microsoft.UI.Xaml.Controls.Control native) native.UseSystemFocusVisuals = false;
+    }
+#endif
+
     /// <summary>O dedo deslizou para a esquerda ou para a direita sobre a rolagem.</summary>
     public event EventHandler<SwipeDirection>? Swiped
     {

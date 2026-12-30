@@ -59,7 +59,12 @@ public class HoldButton : ContentView, IDrawable
             InputTransparent = true, Children = { _icon, _label },
         };
         Content = new Grid { Children = { _canvas, face } };
-        SemanticProperties.SetHint(this, "Toque e segure para confirmar");
+        // Segurar não existe no leitor de tela nem no teclado, e um toque só tiraria a proteção: ali são dois.
+        SemanticProperties.SetHint(this, "Ative duas vezes para confirmar");
+        Accessible.SetRole(this, TouchRole.Button);
+        Accessible.SetActivate(this, ConfirmByTouch);
+        Accessible.Hide(_canvas);
+        Accessible.Hide(face);
         UpdateLabel();
 
         Loaded += (_, _) => ThemeColors.PaletteChanged += OnPaletteChanged;
@@ -105,6 +110,17 @@ public class HoldButton : ContentView, IDrawable
         this.AbortAnimation(FillAnimation);
         this.Animate(FillAnimation, v => { _progress = v; Redraw(); }, _progress, 0, length: 260, easing: Easing.CubicOut);
     }
+
+    private void ConfirmByTouch()
+    {
+        if (_done) return;
+        var armed = Environment.TickCount64 - _askedAt < 6000;
+        _askedAt = Environment.TickCount64;
+        if (armed) Complete();
+        else SemanticScreenReader.Announce("Ative de novo para confirmar");
+    }
+
+    private long _askedAt = -6000;
 
     private void Complete()
     {

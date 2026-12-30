@@ -1,5 +1,6 @@
-using MauiIcons.Fluent;
 using System.Globalization;
+using ComponentVault.Lib.Theming;
+using MauiIcons.Fluent;
 
 namespace ComponentVault.Lib.Showcase.Sliders;
 
@@ -23,6 +24,7 @@ public partial class SliderStyledPreview : ContentView
         var value = VolumeSlider.Value;
         VolumeValue.Text = value <= 0 ? "Mudo" : $"{value:F0}%";
         // O ícone da esquerda acompanha o nível: cortado no mudo, uma onda no volume baixo.
+        Accessible.SetIsOn(MuteButton, value <= 0);
         MuteIcon.Icon = value <= 0 ? FluentIcons.SpeakerMute20 : value < 50 ? FluentIcons.Speaker120 : FluentIcons.Speaker020;
     }
 

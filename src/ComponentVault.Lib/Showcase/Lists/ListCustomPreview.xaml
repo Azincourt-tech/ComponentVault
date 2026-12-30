@@ -23,7 +23,7 @@
                             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="14,12">
                                 <Border WidthRequest="38" HeightRequest="38" StrokeThickness="0" StrokeShape="RoundRectangle 19"
                                         BackgroundColor="{DynamicResource AccentTint}" VerticalOptions="Center">
-                                    <Label Text="{Binding Initials}" FontFamily="{StaticResource FontSemiBold}" FontSize="13"
+                                    <Label AutomationProperties.IsInAccessibleTree="False" Text="{Binding Initials}" FontFamily="{StaticResource FontSemiBold}" FontSize="13"
                                            TextColor="{DynamicResource AccentText}"
                                            HorizontalOptions="Center" VerticalOptions="Center" />
                                 </Border>

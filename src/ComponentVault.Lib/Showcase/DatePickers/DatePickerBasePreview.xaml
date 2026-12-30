@@ -9,8 +9,8 @@
             <Label Style="{StaticResource FieldLabel}" Text="Padrão da plataforma" />
             <!-- snippet:datepicker.base -->
             <VerticalStackLayout Spacing="12">
-                <DatePicker Format="dd/MM/yyyy" />
-                <TimePicker Format="HH:mm" />
+                <DatePicker SemanticProperties.Description="Data" Format="dd/MM/yyyy" />
+                <TimePicker SemanticProperties.Description="Horário" Format="HH:mm" />
             </VerticalStackLayout>
             <!-- /snippet:datepicker.base -->
         </VerticalStackLayout>

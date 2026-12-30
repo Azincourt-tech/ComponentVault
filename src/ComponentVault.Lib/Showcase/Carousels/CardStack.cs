@@ -32,6 +32,7 @@ public class CardStack : ContentView
         pan.PanUpdated += OnPanUpdated;
         GestureRecognizers.Add(pan);
         Theming.Drag.SetAxis(this, Theming.DragAxis.Horizontal);
+        Theming.Accessible.SetActions(this, new("Próximo cartão", Next), new("Cartão anterior", Previous));
     }
 
     public ObservableCollection<View> Cards { get; } = [];
@@ -86,6 +87,7 @@ public class CardStack : ContentView
             var scale = 1 - ShrinkPerLevel * depth;
             var opacity = level <= VisibleBehind ? 1 : 0;
             card.InputTransparent = level != 0;
+            AutomationProperties.SetExcludedWithChildren(card, level != 0); // só o de cima é lido
             if (animated)
             {
                 _ = card.TranslateToAsync(0, y, 200, Easing.CubicOut);
@@ -150,7 +152,7 @@ public class CardStack : ContentView
 
     private void Changed()
     {
-        if (_order.Count > 0) SemanticProperties.SetDescription(this, $"Cartão {CurrentIndex + 1} de {_order.Count}");
+        if (_order.Count > 0) Theming.Accessible.SetState(this, $"cartão {CurrentIndex + 1} de {_order.Count}");
         CurrentChanged?.Invoke(this, EventArgs.Empty);
     }
 }

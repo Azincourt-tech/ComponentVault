@@ -9,10 +9,10 @@
             <Label Style="{StaticResource FieldLabel}" Text="Padrão da plataforma" />
             <!-- snippet:switch.base -->
             <VerticalStackLayout Spacing="8">
-                <Switch x:Name="DemoSwitch" HorizontalOptions="Start" />
+                <Switch x:Name="DemoSwitch" SemanticProperties.Description="Exemplo" HorizontalOptions="Start" />
                 <Label x:DataType="Switch"
                        Text="{Binding IsToggled, Source={x:Reference DemoSwitch}, StringFormat='IsToggled = {0}'}" />
-                <Switch IsToggled="True" IsEnabled="False" HorizontalOptions="Start" />
+                <Switch SemanticProperties.Description="Exemplo desabilitado" IsToggled="True" IsEnabled="False" HorizontalOptions="Start" />
             </VerticalStackLayout>
             <!-- /snippet:switch.base -->
         </VerticalStackLayout>

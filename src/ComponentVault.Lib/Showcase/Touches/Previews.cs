@@ -99,6 +99,7 @@ public partial class TouchStyledPreview : ContentView
         foreach (var (from, text) in Mails)
         {
             var row = new MailRow(from, text);
+            LongPress.SetHeldName(row, "Selecionar");
             LongPress.SetHeld(row, _hold);
             LongPress.SetTapped(row, _tap);
             LongPress.SetParameter(row, row);

@@ -25,7 +25,10 @@ public class SignaturePad : GraphicsView, IDrawable
         BackgroundColor = Colors.Transparent;
         Drag.SetAxis(this, DragAxis.Both); // a rolagem da página não toma o traço
         SemanticProperties.SetDescription(this, "Campo de assinatura");
-        SemanticProperties.SetHint(this, "Desenhe a assinatura com o dedo ou o mouse");
+        SemanticProperties.SetHint(this, "Desenhe com o dedo ou o mouse. Com o leitor de tela, toque duas vezes e segure antes de mover");
+        Accessible.SetRole(this, TouchRole.Image);
+        Accessible.SetState(this, "em branco");
+        Changed += (_, _) => Accessible.SetState(this, IsEmpty ? "em branco" : "assinado");
 
         StartInteraction += (_, e) => Begin(e.Touches[0]);
         DragInteraction += (_, e) => Extend(e.Touches[0]);

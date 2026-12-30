@@ -30,7 +30,7 @@ public class MorphButton : ContentView, IDrawable
     private readonly GraphicsView _canvas;
     private readonly Label _label = new()
     {
-        FontFamily = "JakartaSemiBold", FontSize = 16, TextColor = Colors.White, InputTransparent = true,
+        FontFamily = "JakartaSemiBold", FontSize = 16, InputTransparent = true,
         HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, HorizontalTextAlignment = TextAlignment.Center,
     };
     private double _open = 1; // 1: botão inteiro; 0: só o círculo
@@ -78,7 +78,7 @@ public class MorphButton : ContentView, IDrawable
         UpdateLabel();
         this.AbortAnimation(SpinAnimation);
         if (State == MorphState.Busy) Spin();
-        if (State == MorphState.Done) Haptics.Confirm();
+        if (State == MorphState.Done) { Haptics.Confirm(); SemanticScreenReader.Announce(DoneText); }
 
         var (open, check) = (State == MorphState.Busy ? 0d : 1, State == MorphState.Done ? 1d : 0);
         this.AbortAnimation(ShapeAnimation);
@@ -104,8 +104,11 @@ public class MorphButton : ContentView, IDrawable
     private void UpdateLabel()
     {
         _label.Text = State == MorphState.Done ? DoneText : Text;
+        // Tinta sobre o laranja, branco sobre o verde: é o que dá para ler em cada um.
+        if (State == MorphState.Done) _label.TextColor = Colors.White;
+        else _label.SetThemeColor(Label.TextColorProperty, "OnAccent");
         _label.Margin = State == MorphState.Done ? new Thickness(23, 0, 0, 0) : 0; // o lugar da marca: 15 dela e 8 de folga
-        SemanticProperties.SetDescription(this, State switch { MorphState.Busy => "Enviando. Toque para cancelar", MorphState.Done => DoneText, _ => Text });
+        SemanticProperties.SetDescription(this, State switch { MorphState.Busy => "Enviando, cancelar", MorphState.Done => DoneText, _ => Text });
     }
 
     public void Draw(ICanvas canvas, RectF rect)

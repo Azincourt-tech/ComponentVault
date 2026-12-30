@@ -30,6 +30,7 @@ public class BottomSheet : Grid
         var outside = new TapGestureRecognizer();
         outside.Tapped += (_, _) => Close();
         _scrim.GestureRecognizers.Add(outside);
+        SemanticProperties.SetDescription(_scrim, "Fechar");
 
         // Alça: faixa de 28px de altura para arrastar, mais fácil de pegar que o traço fino.
         var handle = new Grid
@@ -63,6 +64,9 @@ public class BottomSheet : Grid
 
         Children.Add(_scrim);
         Children.Add(_sheet);
+        // Aberta, o leitor de tela e o Tab ficam na folha; ao fechar, voltam para quem a abriu.
+        Accessible.SetIsLayer(this, true);
+        Accessible.SetClose(this, Close);
     }
 
     public View? SheetContent { get => (View?)GetValue(SheetContentProperty); set => SetValue(SheetContentProperty, value); }
@@ -80,7 +84,6 @@ public class BottomSheet : Grid
         await Task.WhenAll(
             _scrim.FadeToAsync(0.45, 220),
             _sheet.TranslateToAsync(0, 0, 260, Easing.CubicOut));
-        SemanticScreenReader.Announce("Opções de compartilhamento abertas");
     }
 
     public async void Close()

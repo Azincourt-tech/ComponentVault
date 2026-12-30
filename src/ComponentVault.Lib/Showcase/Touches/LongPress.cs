@@ -15,6 +15,12 @@ public static class LongPress
     public static readonly BindableProperty ParameterProperty = BindableProperty.CreateAttached("Parameter", typeof(object), typeof(LongPress), null);
     private static readonly BindableProperty WatcherProperty = BindableProperty.CreateAttached("Watcher", typeof(Watcher), typeof(LongPress), null);
 
+    /// <summary>O que o toque longo faz, em uma ou duas palavras: entra no menu de ações do leitor de tela.</summary>
+    public static readonly BindableProperty HeldNameProperty = BindableProperty.CreateAttached("HeldName", typeof(string), typeof(LongPress), "Segurar", propertyChanged: OnChanged);
+
+    public static string GetHeldName(BindableObject view) => (string)view.GetValue(HeldNameProperty);
+    public static void SetHeldName(BindableObject view, string value) => view.SetValue(HeldNameProperty, value);
+
     public static ICommand? GetHeld(BindableObject view) => (ICommand?)view.GetValue(HeldProperty);
     public static void SetHeld(BindableObject view, ICommand? value) => view.SetValue(HeldProperty, value);
     public static ICommand? GetTapped(BindableObject view) => (ICommand?)view.GetValue(TappedProperty);
@@ -24,7 +30,17 @@ public static class LongPress
 
     private static void OnChanged(BindableObject bindable, object oldValue, object newValue)
     {
-        if (bindable is View view && view.GetValue(WatcherProperty) is null) view.SetValue(WatcherProperty, new Watcher(view));
+        if (bindable is not View view) return;
+        if (view.GetValue(WatcherProperty) is null) view.SetValue(WatcherProperty, new Watcher(view));
+        // O leitor de tela não segura: o toque duplo dele é o toque, e o longo é uma ação.
+        Accessible.SetActivate(view, () => Run(view, GetTapped(view)));
+        if (GetHeld(view) is not null) Accessible.SetActions(view, new AccessibleAction(GetHeldName(view), () => Run(view, GetHeld(view))));
+    }
+
+    private static void Run(View view, ICommand? command)
+    {
+        var parameter = GetParameter(view);
+        if (command?.CanExecute(parameter) == true) command.Execute(parameter);
     }
 
     private sealed class Watcher
@@ -95,7 +111,7 @@ public static class LongPress
             _clock.Stop();
             _held = true;
             Haptics.Confirm(); // o dedo ainda está em cima: a vibração avisa que já valeu
-            Run(GetHeld(_view));
+            Run(_view, GetHeld(_view));
         }
 
         private void Release(double x, double y)
@@ -103,8 +119,8 @@ public static class LongPress
             var reading = _reader.Up(x, y, Now);
             Rest();
             if (_held) return;
-            if (reading.Kind is TouchKind.Tap or TouchKind.DoubleTap) Run(GetTapped(_view));
-            else if (reading.Kind == TouchKind.LongPress) Run(GetHeld(_view));
+            if (reading.Kind is TouchKind.Tap or TouchKind.DoubleTap) Run(_view, GetTapped(_view));
+            else if (reading.Kind == TouchKind.LongPress) Run(_view, GetHeld(_view));
         }
 
         private void Cancel()
@@ -119,11 +135,6 @@ public static class LongPress
             _ = _view.ScaleToAsync(1, 160, Easing.CubicOut);
         }
 
-        private void Run(ICommand? command)
-        {
-            var parameter = GetParameter(_view);
-            if (command?.CanExecute(parameter) == true) command.Execute(parameter);
-        }
     }
 }
 // /snippet:control.longpress

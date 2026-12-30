@@ -22,6 +22,9 @@ public sealed partial class ComponentCardModel(ComponentItem item, bool isNew) :
 
     public bool IsNew { get; } = isNew;
 
+    /// <summary>A linha inteira para o leitor de tela, que para nela uma vez só.</summary>
+    public string SpokenName => string.Join(". ", new[] { IsNew ? $"{Name}, novo" : Name, Summary.TrimEnd('.'), HasMatchedProperty ? $"Propriedade {MatchedProperty}" : null }.OfType<string>());
+
     public string CategoryText => Labels.Category(Item.Category);
 
     public string VariantCountText => Labels.Count(Item.Variants.Count, "versão", "versões");

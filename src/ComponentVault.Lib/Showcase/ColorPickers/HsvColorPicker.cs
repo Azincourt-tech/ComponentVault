@@ -32,6 +32,10 @@ public class HsvColorPicker : GraphicsView, IDrawable
         Drag.SetAxis(this, DragAxis.Both); // a rolagem da página não toma o arrasto
         OnColorSet(Color);
         SemanticProperties.SetDescription(this, "Seletor de cor");
+        Accessible.SetRole(this, TouchRole.Slider);
+        Accessible.SetActions(this,
+            new("Mais viva", () => Tune(0, 0.1f, 0)), new("Mais apagada", () => Tune(0, -0.1f, 0)),
+            new("Mais clara", () => Tune(0, 0, 0.1f)), new("Mais escura", () => Tune(0, 0, -0.1f)));
 
         StartInteraction += (_, e) =>
         {
@@ -53,7 +57,18 @@ public class HsvColorPicker : GraphicsView, IDrawable
     {
         if (_updating) return;
         (_hue, _saturation, _value) = ToHsv(color);
+        Describe();
         Invalidate();
+    }
+
+    // O ajuste do leitor de tela, e as setas do teclado, giram o matiz; a saturação e o brilho são ações.
+    private void Describe() => Accessible.SetRange(this, new AccessibleRange(
+        0, 1, _hue, $"{ColorWords.Name(_hue, _saturation, _value)}, {Color.ToHex()}", by => Tune(by / 24f, 0, 0)));
+
+    private void Tune(float hue, float saturation, float value)
+    {
+        (_hue, _saturation, _value) = ((_hue + hue + 1) % 1, Math.Clamp(_saturation + saturation, 0, 1), Math.Clamp(_value + value, 0, 1));
+        Publish();
     }
 
     /// <summary>Matiz, saturação e brilho de uma cor, cada um de 0 a 1.</summary>
@@ -106,9 +121,15 @@ public class HsvColorPicker : GraphicsView, IDrawable
             _value = 1 - Math.Clamp((point.Y - Inset) / Math.Max(1, SquareHeight), 0, 1);
         }
 
+        Publish();
+    }
+
+    private void Publish()
+    {
         _updating = true;
         Color = FromHsv(_hue, _saturation, _value);
         _updating = false;
+        Describe();
         ColorChanged?.Invoke(this, Color);
         Invalidate();
     }

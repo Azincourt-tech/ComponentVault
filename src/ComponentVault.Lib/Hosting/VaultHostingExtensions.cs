@@ -67,6 +67,8 @@ public static class VaultHostingExtensions
         FillCameraFrame();
         LineSpacing.Register();
         ButtonIconColor.Register();
+        Accessible.Register();
+        Showcase.Forms.UraniumForms.NameFields();
 #if ANDROID
         builder.ConfigureMauiHandlers(handlers => handlers
             // A área que arrasta (menu lateral) precisa ver o toque antes dos filhos.

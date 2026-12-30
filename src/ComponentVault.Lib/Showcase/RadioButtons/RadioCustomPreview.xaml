@@ -2,6 +2,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.RadioButtons"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
              x:Class="ComponentVault.Lib.Showcase.RadioButtons.RadioCustomPreview">
 
     <ContentView.Resources>
@@ -25,7 +26,7 @@
               Cada opção é um card inteiro tocável. O escolhido ganha contorno e fundo no tom do destaque,
               e o ponto do marcador cresce com uma mola curta.
             -->
-            <Border x:Name="StandardOption" Style="{StaticResource ShippingOption}">
+            <Border x:Name="StandardOption" Style="{StaticResource ShippingOption}" theming:Accessible.Role="Choice">
                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOptionTapped" CommandParameter="0" /></Border.GestureRecognizers>
                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
                     <local:AnimatedRadio x:Name="StandardRadio" VerticalOptions="Center" />
@@ -37,7 +38,7 @@
                 </Grid>
             </Border>
 
-            <Border x:Name="ExpressOption" Style="{StaticResource ShippingOption}">
+            <Border x:Name="ExpressOption" Style="{StaticResource ShippingOption}" theming:Accessible.Role="Choice">
                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOptionTapped" CommandParameter="1" /></Border.GestureRecognizers>
                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
                     <local:AnimatedRadio x:Name="ExpressRadio" VerticalOptions="Center" />
@@ -49,7 +50,7 @@
                 </Grid>
             </Border>
 
-            <Border x:Name="PickupOption" Style="{StaticResource ShippingOption}">
+            <Border x:Name="PickupOption" Style="{StaticResource ShippingOption}" theming:Accessible.Role="Choice">
                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOptionTapped" CommandParameter="2" /></Border.GestureRecognizers>
                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
                     <local:AnimatedRadio x:Name="PickupRadio" VerticalOptions="Center" />

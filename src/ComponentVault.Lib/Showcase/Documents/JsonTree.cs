@@ -130,7 +130,8 @@ public class JsonTree : ContentView
         {
             if (open && !_filled) { _filled = true; fill(); }
             IsOpen = inside.IsVisible = open;
-            SemanticProperties.SetDescription(row, $"{text}, {(open ? "aberto" : "fechado")}");
+            SemanticProperties.SetDescription(row, text);
+            Accessible.SetIsOpen(row, open);
             if (animated && !ReducedMotion.IsOn) _ = chevron.RotateToAsync(open ? 90 : 0, 140, Easing.CubicOut);
             else chevron.Rotation = open ? 90 : 0;
         }

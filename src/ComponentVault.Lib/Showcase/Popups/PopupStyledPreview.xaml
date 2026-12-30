@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
              xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
              xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
              x:Class="ComponentVault.Lib.Showcase.Popups.PopupStyledPreview">
@@ -24,11 +25,11 @@
                 </VerticalStackLayout>
 
                 <!-- Fundo escurecido: tocar fora cancela. -->
-                <BoxView x:Name="Scrim" Color="Black" Opacity="0" IsVisible="False">
+                <BoxView x:Name="Scrim" theming:Accessible.IsWayOut="True" SemanticProperties.Description="Cancelar" Color="Black" Opacity="0" IsVisible="False">
                     <BoxView.GestureRecognizers><TapGestureRecognizer Tapped="OnCancelClicked" /></BoxView.GestureRecognizers>
                 </BoxView>
 
-                <Border x:Name="Dialog" IsVisible="False" Opacity="0" Margin="20" Padding="22,20"
+                <Border x:Name="Dialog" theming:Accessible.IsLayer="True" IsVisible="False" Opacity="0" Margin="20" Padding="22,20"
                         VerticalOptions="Center" StrokeThickness="1" StrokeShape="RoundRectangle 20"
                         BackgroundColor="{DynamicResource SurfaceRaised}" Stroke="{DynamicResource Hairline}">
                     <VerticalStackLayout Spacing="14">

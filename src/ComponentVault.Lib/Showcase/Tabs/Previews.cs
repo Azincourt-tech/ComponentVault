@@ -32,7 +32,7 @@ public partial class TabsCustomPreview : ContentView
             var active = i == index;
             // Selecionada em tinta; as outras em cinza legível (4.5:1), nunca só pela cor do sublinhado.
             Tabs[i].SetThemeColor(Label.TextColorProperty, active ? "Ink" : "InkSecondary");
-            SemanticProperties.SetDescription(Tabs[i], active ? $"{Tabs[i].Text}, aba selecionada" : Tabs[i].Text);
+            Accessible.SetIsOn(Tabs[i], active);
             Panels[i].IsVisible = active;
         }
 

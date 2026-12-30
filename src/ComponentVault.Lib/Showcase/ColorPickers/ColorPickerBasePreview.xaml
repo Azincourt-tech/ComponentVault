@@ -13,11 +13,11 @@
                     <BoxView x:Name="Preview" HeightRequest="56" Color="#E85D04" />
                     <Label x:Name="HexLabel" Text="#E85D04" />
                     <Label Text="Vermelho" />
-                    <Slider x:Name="Red" Maximum="255" Value="232" ValueChanged="OnChannelChanged" />
+                    <Slider x:Name="Red" SemanticProperties.Description="Vermelho" Maximum="255" Value="232" ValueChanged="OnChannelChanged" />
                     <Label Text="Verde" />
-                    <Slider x:Name="Green" Maximum="255" Value="93" ValueChanged="OnChannelChanged" />
+                    <Slider x:Name="Green" SemanticProperties.Description="Verde" Maximum="255" Value="93" ValueChanged="OnChannelChanged" />
                     <Label Text="Azul" />
-                    <Slider x:Name="Blue" Maximum="255" Value="4" ValueChanged="OnChannelChanged" />
+                    <Slider x:Name="Blue" SemanticProperties.Description="Azul" Maximum="255" Value="4" ValueChanged="OnChannelChanged" />
                 </VerticalStackLayout>
                 <!-- /snippet:colorpicker.base -->
             </VerticalStackLayout>

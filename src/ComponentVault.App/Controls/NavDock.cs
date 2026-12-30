@@ -413,15 +413,17 @@ public sealed partial class NavDock : ContentView
 
     private void UpdateNavItems()
     {
-        foreach (var (section, _, icon, label) in _navItems)
+        foreach (var (section, view, icon, label) in _navItems)
         {
+            Accessible.SetIsOn(view, section == Section);
             var key = section == Section ? "OnAccent" : "InkSecondary";
             icon.SetThemeColor(MauiIcon.IconColorProperty, key);
             label.SetThemeColor(Label.TextColorProperty, key);
         }
 
-        foreach (var (section, _, icon, label) in _mobileNavItems)
+        foreach (var (section, view, icon, label) in _mobileNavItems)
         {
+            Accessible.SetIsOn(view, section == Section);
             var key = section == Section ? "OnAccent" : "InkSecondary";
             icon.SetThemeColor(MauiIcon.IconColorProperty, key);
             label.SetThemeColor(Label.TextColorProperty, key);
@@ -430,13 +432,15 @@ public sealed partial class NavDock : ContentView
 
     private void UpdateThemeItems()
     {
-        foreach (var (option, _, icon) in _themeItems)
+        foreach (var (option, view, icon) in _themeItems)
         {
+            Accessible.SetIsOn(view, option.IsSelected);
             icon.SetThemeColor(MauiIcon.IconColorProperty, option.IsSelected ? "Ink" : "InkTertiary");
         }
 
-        foreach (var (option, _, icon, label) in _mobileThemeItems)
+        foreach (var (option, view, icon, label) in _mobileThemeItems)
         {
+            Accessible.SetIsOn(view, option.IsSelected);
             var key = option.IsSelected ? "Ink" : "InkSecondary";
             icon.SetThemeColor(MauiIcon.IconColorProperty, key);
             label.SetThemeColor(Label.TextColorProperty, key);
@@ -454,6 +458,7 @@ public sealed partial class NavDock : ContentView
     private void AddMobileNavItem(Grid row, int column, NavSection section, FluentIcons glyph, string text)
     {
         var (item, icon, label) = MobileItem(glyph, text);
+        Accessible.SetRole(item, TouchRole.Tab);
         item.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => OnSectionTapped(section)) });
         Grid.SetColumn(item, column);
         row.Add(item);
@@ -475,6 +480,7 @@ public sealed partial class NavDock : ContentView
     {
         var (item, icon, label) = MobileItem(Enum.TryParse<FluentIcons>(option.Icon, out var glyph) ? glyph : FluentIcons.Color24, option.Label);
         SemanticProperties.SetDescription(item, $"Tema {option.Label.ToLowerInvariant()}");
+        Accessible.SetRole(item, TouchRole.Choice);
         item.GestureRecognizers.Add(new TapGestureRecognizer
         {
             Command = new Command(async () =>
@@ -548,6 +554,7 @@ public sealed partial class NavDock : ContentView
             Children = { icon, label },
         };
         SemanticProperties.SetDescription(item, text);
+        Accessible.SetRole(item, TouchRole.Tab);
         ToolTipProperties.SetText(item, text);
         Motion.SetPress(item, true);
         item.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => OnSectionTapped(section)) });
@@ -569,6 +576,7 @@ public sealed partial class NavDock : ContentView
         var item = new Grid { WidthRequest = size, HeightRequest = height, Children = { icon } };
         var description = $"Tema {option.Label.ToLowerInvariant()}";
         SemanticProperties.SetDescription(item, description);
+        Accessible.SetRole(item, TouchRole.Choice);
         ToolTipProperties.SetText(item, description);
         Motion.SetPress(item, true);
         item.GestureRecognizers.Add(new TapGestureRecognizer

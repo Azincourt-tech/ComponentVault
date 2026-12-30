@@ -81,7 +81,8 @@ public partial class DataGridStyledPreview : ContentView
             // O toque vale na célula inteira do cabeçalho, não só no texto: alvo da altura da linha.
             var cell = new Grid { BackgroundColor = Colors.Transparent, Children = { label } };
             cell.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => Sort(index)) });
-            SemanticProperties.SetDescription(cell, c == _sort ? $"{title}, ordenado" : $"Ordenar por {title}");
+            SemanticProperties.SetDescription(cell, $"Ordenar por {title}");
+            if (c == _sort) Accessible.SetState(cell, _ascending ? "ordem crescente" : "ordem decrescente");
             Header.Add(cell, c);
         }
 
@@ -102,6 +103,8 @@ public partial class DataGridStyledPreview : ContentView
         row.Add(Text(stat.Variants.ToString(SampleStats.PtBr), "InkSecondary", true), 2);
         if (ColumnCount == 4) row.Add(Text(stat.Updated.ToString("dd/MM", SampleStats.PtBr), "InkSecondary", true), 3);
 
+        SemanticProperties.SetDescription(row, $"{stat.Name}, {stat.Tier}, {stat.Variants} variantes, atualizado em {stat.Updated.ToString("dd/MM", SampleStats.PtBr)}");
+        if (index == _selected) Accessible.SetIsOn(row, true);
         row.GestureRecognizers.Add(new TapGestureRecognizer
         {
             Command = new Command(() =>

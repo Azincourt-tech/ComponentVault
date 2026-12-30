@@ -12,7 +12,7 @@
         <Border x:Name="PhotoFrame" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="0"
                 BackgroundColor="{DynamicResource SurfaceAlt}" SizeChanged="OnFrameSizeChanged">
             <Grid>
-                <local:ZoomImage x:Name="Viewer" Source="cena_cidade.jpg" ZoomChanged="OnZoomChanged" />
+                <local:ZoomImage x:Name="Viewer" SemanticProperties.Description="Foto da cidade" Source="cena_cidade.jpg" ZoomChanged="OnZoomChanged" />
                 <!-- O quanto está ampliado, num selo que não pega o toque. -->
                 <Border Margin="12" Padding="10,4" StrokeThickness="0" StrokeShape="RoundRectangle 12"
                         BackgroundColor="#99000000" HorizontalOptions="End" VerticalOptions="Start" InputTransparent="True">

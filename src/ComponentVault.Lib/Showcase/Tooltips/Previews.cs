@@ -13,11 +13,16 @@ public partial class TooltipStyledPreview : ContentView
 {
     private CancellationTokenSource? _autoHide;
 
-    public TooltipStyledPreview() => InitializeComponent();
+    public TooltipStyledPreview()
+    {
+        InitializeComponent();
+        Accessible.SetClose(Menu, HideAll);
+    }
 
     private void OnInfoTapped(object? sender, TappedEventArgs e)
     {
         Show(Bubble, InfoButton, above: true);
+        SemanticScreenReader.Announce(BubbleText.Text); // o balão some logo: quem ouve recebe o texto na hora
         // A dica some sozinha depois de 4 segundos, se ninguém tocar fora antes.
         _autoHide?.Cancel();
         _autoHide = new CancellationTokenSource();

@@ -11,7 +11,7 @@ namespace ComponentVault.Lib.Showcase.Audios;
 public class WaveformView : GraphicsView, IDrawable
 {
     public static readonly BindableProperty ProgressProperty = BindableProperty.Create(
-        nameof(Progress), typeof(double), typeof(WaveformView), 0d, propertyChanged: (b, _, _) => ((WaveformView)b).Invalidate());
+        nameof(Progress), typeof(double), typeof(WaveformView), 0d, propertyChanged: (b, o, n) => ((WaveformView)b).OnProgressChanged((double)o, (double)n));
 
     /// <summary>Cor do que falta tocar. Sem ela, a do tema.</summary>
     public static readonly BindableProperty RestColorProperty = BindableProperty.Create(
@@ -29,9 +29,21 @@ public class WaveformView : GraphicsView, IDrawable
         StartInteraction += (_, e) => Seek(e.Touches[0].X);
         DragInteraction += (_, e) => Seek(e.Touches[0].X);
         SemanticProperties.SetDescription(this, "Posição na faixa");
+        Accessible.SetRole(this, TouchRole.Slider);
+        Describe();
         Loaded += (_, _) => ThemeColors.PaletteChanged += OnPaletteChanged;
         Unloaded += (_, _) => ThemeColors.PaletteChanged -= OnPaletteChanged;
     }
+
+    private void OnProgressChanged(double from, double to)
+    {
+        Invalidate();
+        if ((int)(from * 100) != (int)(to * 100)) Describe();
+    }
+
+    // Quieto: a posição anda sozinha enquanto toca, e o leitor de tela falaria por cima da música.
+    private void Describe() => Accessible.SetRange(this, new AccessibleRange(
+        0, 1, Progress, $"{Progress:P0}", by => SeekRequested?.Invoke(this, Math.Clamp(Progress + by * 0.05, 0, 1))) { IsQuiet = true });
 
     /// <summary>Pediram para pular até este ponto (0 a 1).</summary>
     public event EventHandler<double>? SeekRequested;

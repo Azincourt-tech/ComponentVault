@@ -43,6 +43,7 @@ public class SnapSheet : Grid
 
     private readonly BoxView _scrim;
     private readonly Border _sheet;
+    private readonly Grid _grabber;
     private readonly ContentView _header = new();
     private readonly ContentView _body = new();
     private double _startY;
@@ -55,6 +56,7 @@ public class SnapSheet : Grid
         var scrimTap = new TapGestureRecognizer();
         scrimTap.Tapped += (_, _) => Stop = SheetStop.Half;
         _scrim.GestureRecognizers.Add(scrimTap);
+        Accessible.Hide(_scrim); // a alça já faz o mesmo
 
         var grabber = new Border
         {
@@ -66,9 +68,14 @@ public class SnapSheet : Grid
             Margin = new Thickness(0, 10, 0, 6),
         };
         grabber.SetThemeColor(BackgroundColorProperty, "HairlineStrong");
+        // Quem não arrasta ajusta a altura pela alça. O cabeçalho continua sendo lido por inteiro, com o que tiver dentro.
+        _grabber = new Grid { Children = { grabber }, BackgroundColor = Colors.Transparent };
+        SemanticProperties.SetDescription(_grabber, "Altura do painel");
+        Accessible.SetRole(_grabber, TouchRole.Slider);
 
         // Área de arrasto: alça e cabeçalho. A lista embaixo continua rolando normalmente.
-        var handle = new VerticalStackLayout { Children = { grabber, _header }, BackgroundColor = Colors.Transparent };
+        var handle = new VerticalStackLayout { Children = { _grabber, _header }, BackgroundColor = Colors.Transparent };
+        AutomationProperties.SetIsInAccessibleTree(handle, false);
         var pan = new PanGestureRecognizer();
         pan.PanUpdated += OnPanUpdated;
         handle.GestureRecognizers.Add(pan);
@@ -143,6 +150,7 @@ public class SnapSheet : Grid
         var progress = half <= 0 ? 0 : Math.Clamp(1 - (offset / half), 0, 1);
         // Nesta ordem: no Android, mudar InputTransparent troca a view por baixo e perde a opacidade posta antes. Sem
         // animações, não há um quadro seguinte para corrigir, e o fundo ficava preto sólido.
+        if (Accessible.IsReaderOn) _scrim.IsVisible = progress > 0; // invisível, ele segurava o dedo de quem explora a tela pelo toque
         _scrim.InputTransparent = progress < 0.5;
         _scrim.Opacity = 0.4 * progress;
     }
@@ -186,11 +194,8 @@ public class SnapSheet : Grid
         else Stop = next;
     }
 
-    private void UpdateSemantics() => SemanticProperties.SetDescription(_header, Stop switch
-    {
-        SheetStop.Peek => "Painel recolhido. Toque para abrir até a metade",
-        SheetStop.Half => "Painel na metade. Toque para abrir inteiro",
-        _ => "Painel aberto. Toque para recolher",
-    });
+    private void UpdateSemantics() => Accessible.SetRange(_grabber, new AccessibleRange(0, 2, (int)Stop,
+        Stop switch { SheetStop.Peek => "recolhido", SheetStop.Half => "pela metade", _ => "aberto" },
+        by => Stop = (SheetStop)Math.Clamp((int)Stop + by, 0, 2)));
 }
 // /snippet:control.snapsheet

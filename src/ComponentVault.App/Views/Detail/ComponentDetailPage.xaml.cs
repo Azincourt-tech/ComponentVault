@@ -293,6 +293,8 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
             TierScroller.Reveal(SelectedTierView());
             ShowAboutTier();
             _header.Restart();
+            // Na apresentação, quem troca o nível é o gesto ou a seta, e nada em foco muda.
+            if (_viewModel is { IsPresentationMode: true, SelectedVariant: { } shown }) SemanticScreenReader.Announce($"{shown.Title}, {_viewModel.PositionText}");
         }
         else if (e.PropertyName == nameof(ComponentDetailViewModel.IsPresentationMode))
         {

@@ -23,7 +23,8 @@ public partial class VaultTextField : ContentView, IFormField
         propertyChanged: (b, o, n) => ((VaultTextField)b).OnTextChanged((string?)o, (string?)n));
 
     public static readonly BindableProperty PlaceholderProperty = BindableProperty.Create(
-        nameof(Placeholder), typeof(string), typeof(VaultTextField));
+        nameof(Placeholder), typeof(string), typeof(VaultTextField), null,
+        propertyChanged: (b, _, _) => ((VaultTextField)b).UpdateVisuals());
 
     public static readonly BindableProperty HintProperty = BindableProperty.Create(
         nameof(Hint), typeof(string), typeof(VaultTextField), null,
@@ -247,7 +248,7 @@ public partial class VaultTextField : ContentView, IFormField
         var message = string.IsNullOrEmpty(Error) ? Hint : Error;
         HintLabel.Text = message;
         HintLabel.IsVisible = !string.IsNullOrEmpty(message);
-        SemanticProperties.SetHint(Input, string.Join(". ", new[] { Label, message }.Where(part => !string.IsNullOrEmpty(part))));
+        Accessible.NameField(Input, Label ?? Placeholder, message);
 
         var (stateKey, hintKey) = (string.IsNullOrEmpty(Error) ? State : FieldState.Error) switch
         {

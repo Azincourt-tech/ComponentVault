@@ -17,7 +17,7 @@
         <!-- Peça das faixas: vistos por último e favoritos -->
         <DataTemplate x:Key="ShelfTile" x:DataType="vm:ShelfTileModel">
             <Border Style="{StaticResource Card}" WidthRequest="148" Padding="14" motion:Motion.Press="True" controls:Hero.Source="True"
-                    SemanticProperties.Description="{Binding Name}" SemanticProperties.Hint="{Binding Caption}">
+                    SemanticProperties.Description="{Binding SpokenName}">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding OpenTileCommand, Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, x:DataType=vm:HomeViewModel}"
                                           CommandParameter="{Binding .}" />
@@ -115,7 +115,7 @@
                                   RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto,Auto,Auto'}">
                                 <lib:OriginBadge Kind="Base" HorizontalOptions="Start" />
                                 <Grid Grid.Row="{adaptive:OnWidth Compact=0, Default=1}" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"
-                                      Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><controls:NativeLook VerticalOptions="Center"><Switch HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></controls:NativeLook></Grid>
+                                      Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><controls:NativeLook VerticalOptions="Center"><Switch SemanticProperties.Description="Exemplo do nível Base MAUI" HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></controls:NativeLook></Grid>
                                 <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource BodySmall}" Text="{Binding Tiers[0].Description}" />
                             </Grid>
                             <BoxView Style="{StaticResource Divider}" Grid.Row="1" VerticalOptions="Start" Margin="18,0"
@@ -127,7 +127,7 @@
                                   RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto,Auto,Auto'}">
                                 <lib:OriginBadge Kind="Styled" HorizontalOptions="Start" />
                                 <Grid Grid.Row="{adaptive:OnWidth Compact=0, Default=1}" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"
-                                      Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><Switch Style="{StaticResource VaultSwitch}" HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
+                                      Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><Switch SemanticProperties.Description="Exemplo do nível Estilizado" Style="{StaticResource VaultSwitch}" HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
                                 <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource BodySmall}" Text="{Binding Tiers[1].Description}" />
                             </Grid>
                             <BoxView Style="{StaticResource Divider}" Grid.Row="2" VerticalOptions="Start" Margin="18,0"
@@ -139,7 +139,7 @@
                                   RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto,Auto,Auto'}">
                                 <lib:OriginBadge Kind="Custom" HorizontalOptions="Start" />
                                 <Grid Grid.Row="{adaptive:OnWidth Compact=0, Default=1}" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"
-                                      Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><lib:VaultToggle HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
+                                      Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><lib:VaultToggle SemanticProperties.Description="Exemplo do nível Custom" HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
                                 <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource BodySmall}" Text="{Binding Tiers[2].Description}" />
                             </Grid>
                             <BoxView Style="{StaticResource Divider}" Grid.Row="3" VerticalOptions="Start" Margin="18,0"
@@ -199,7 +199,7 @@
                             <Grid ColumnDefinitions="*,Auto">
                                 <Label Style="{StaticResource SectionHeader}" Text="Adicionados recentemente" VerticalOptions="Center" />
                                 <Button Grid.Column="1" Text="Ver todos" Style="{StaticResource TertiaryButton}" Margin="0,0,-12,0"
-                                        Command="{Binding OpenCatalogCommand}" />
+                                        Command="{Binding OpenCatalogCommand}" SemanticProperties.Description="Ver todos os componentes" />
                             </Grid>
                             <Border Style="{StaticResource Card}">
                                 <!-- A margem tira da vista a linha que fecharia o último item. -->
@@ -209,7 +209,7 @@
                                             <VerticalStackLayout>
                                                 <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto"
                                                       motion:Motion.Press="True" controls:Hero.Source="True"
-                                                      SemanticProperties.Description="{Binding Name}">
+                                                      SemanticProperties.Description="{Binding SpokenName}">
                                                     <Grid.GestureRecognizers>
                                                         <TapGestureRecognizer Command="{Binding OpenComponentCommand, Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, x:DataType=vm:HomeViewModel}"
                                                                               CommandParameter="{Binding .}" />

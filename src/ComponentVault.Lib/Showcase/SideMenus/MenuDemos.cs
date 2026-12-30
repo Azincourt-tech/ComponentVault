@@ -81,6 +81,7 @@ public class MailPane : ContentView
             StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 20 }, WidthRequest = 40, HeightRequest = 40, BackgroundColor = tone, VerticalOptions = LayoutOptions.Center,
             Content = new Label { Text = initials.ToUpperInvariant(), FontAutoScalingEnabled = false, TextColor = Colors.White, FontFamily = "JakartaSemiBold", FontSize = 14, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center },
         };
+        Accessible.Hide(avatar); // o nome vem logo ao lado
         var from = new Label { Text = mail.From, FontFamily = "JakartaSemiBold", FontSize = 15, LineBreakMode = LineBreakMode.TailTruncation };
         from.SetThemeColor(Label.TextColorProperty, "Ink");
         var subject = new Label { Text = mail.Subject, FontFamily = "JakartaRegular", FontSize = 14, LineBreakMode = LineBreakMode.TailTruncation };
@@ -108,6 +109,7 @@ public class MenuProfile : Grid
             Background = new LinearGradientBrush([new GradientStop(Color.FromArgb("#FAA307"), 0), new GradientStop(Color.FromArgb("#DC2F02"), 1)], new Point(0, 0), new Point(1, 1)),
             Content = new Label { Text = "LP", FontAutoScalingEnabled = false, TextColor = Color.FromArgb("#370617"), FontFamily = "JakartaBold", FontSize = 15, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center },
         };
+        Accessible.Hide(avatar);
         var name = new Label { Text = "Lia Prado", FontFamily = "JakartaSemiBold", FontSize = 17 };
         name.SetThemeColor(Label.TextColorProperty, "Ink");
         var account = new Label { Text = "Conta pessoal", FontFamily = "JakartaRegular", FontSize = 13 };

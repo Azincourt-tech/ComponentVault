@@ -33,7 +33,9 @@ public class HoldToTalk : GraphicsView, IDrawable
         Loaded += (_, _) => ThemeColors.PaletteChanged += OnPaletteChanged;
         Unloaded += (_, _) => ThemeColors.PaletteChanged -= OnPaletteChanged;
         SemanticProperties.SetDescription(this, "Falar a mensagem");
-        SemanticProperties.SetHint(this, "Segure para falar e solte para terminar. Um toque curto também liga.");
+        SemanticProperties.SetHint(this, "Ative para falar, e de novo para terminar");
+        Accessible.SetRole(this, TouchRole.Button);
+        Accessible.SetActivate(this, async () => { if (_ear is not null) await _ear.ToggleAsync(); });
     }
 
     /// <summary>De 0 a 1, o quanto falta para desistir, para a tela mostrar.</summary>
@@ -46,7 +48,7 @@ public class HoldToTalk : GraphicsView, IDrawable
         {
             _ear = value;
             if (value is null) return;
-            value.Changed += () => { if (!value.IsOn) _level = 0; Invalidate(); };
+            value.Changed += () => { if (!value.IsOn) _level = 0; Accessible.SetState(this, value.IsOn ? "ouvindo" : null); Invalidate(); };
             value.Level += level => { _level = level; Invalidate(); };
         }
     }

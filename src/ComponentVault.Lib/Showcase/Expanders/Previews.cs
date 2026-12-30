@@ -27,7 +27,6 @@ public partial class ExpanderStyledPreview : ContentView
         var open = !body.IsVisible;
         var chevron = header.Children.OfType<MauiIcon>().First();
         _ = chevron.RotateToAsync(open ? 180 : 0, 200, Easing.CubicOut);
-        SemanticProperties.SetHint(header, open ? "Aberta. Toque para fechar" : "Fechada. Toque para abrir");
 
         if (open)
         {
@@ -60,7 +59,7 @@ public partial class ExpanderSyncfusionPreview : ContentView
     public ExpanderSyncfusionPreview() => InitializeComponent();
 
     private void OnExpandedChanged(object? sender, ExpandedAndCollapsedEventArgs e) =>
-        SemanticProperties.SetHint(Filters, Filters.IsExpanded ? "Aberto" : "Fechado");
+        SemanticScreenReader.Announce(Filters.IsExpanded ? "Filtros abertos" : "Filtros fechados");
 
     // O resumo no cabeçalho conta os filtros ligados: dá para saber sem abrir.
     private void OnFilterToggled(object? sender, ToggledEventArgs e)

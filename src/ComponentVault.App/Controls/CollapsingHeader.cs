@@ -33,6 +33,9 @@ public sealed class CollapsingHeader
         collapsing.HandlerChanged += (_, _) => EdgeClip.AfterLayout(collapsing, () => EdgeClip.Top(collapsing, _offset));
         foreach (var scroll in scrolls)
         {
+            // O leitor de tela lê primeiro o que começa mais alto na tela e, no empate, o maior: sem esta folga, o conteúdo
+            // vinha antes do título e das abas.
+            scroll.Margin = new Thickness(0, 1, 0, 0);
             scroll.Scrolled += (_, _) =>
             {
                 if (!scroll.IsVisible) return;

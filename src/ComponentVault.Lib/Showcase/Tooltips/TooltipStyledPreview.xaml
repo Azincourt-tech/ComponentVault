@@ -74,18 +74,18 @@
             </VerticalStackLayout>
 
             <!-- Camada: pega o toque fora para fechar, e por cima dela o balão ou o menu. -->
-            <Grid x:Name="Catcher" IsVisible="False" BackgroundColor="Transparent">
+            <Grid x:Name="Catcher" motion:Accessible.IsWayOut="True" SemanticProperties.Description="Fechar" IsVisible="False" BackgroundColor="Transparent">
                 <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnOutsideTapped" /></Grid.GestureRecognizers>
             </Grid>
 
             <Border x:Name="Bubble" IsVisible="False" Opacity="0" HorizontalOptions="Start" VerticalOptions="Start"
                     MaximumWidthRequest="260" Padding="12,10" StrokeThickness="0" StrokeShape="RoundRectangle 10"
                     BackgroundColor="{DynamicResource Ink}">
-                <Label Text="Tamanho máximo de cada arquivo. Arquivos maiores podem ir por link."
+                <Label x:Name="BubbleText" Text="Tamanho máximo de cada arquivo. Arquivos maiores podem ir por link."
                        TextColor="{DynamicResource Ground}" FontSize="14" />
             </Border>
 
-            <Border x:Name="Menu" IsVisible="False" Opacity="0" HorizontalOptions="Start" VerticalOptions="Start"
+            <Border x:Name="Menu" motion:Accessible.IsLayer="True" IsVisible="False" Opacity="0" HorizontalOptions="Start" VerticalOptions="Start"
                     WidthRequest="220" Padding="0,6" StrokeThickness="1" StrokeShape="RoundRectangle 14"
                     Stroke="{DynamicResource Hairline}" BackgroundColor="{DynamicResource SurfaceOpaque}">
                 <Border.Shadow><Shadow Brush="Black" Opacity="0.22" Radius="24" Offset="0,8" /></Border.Shadow>

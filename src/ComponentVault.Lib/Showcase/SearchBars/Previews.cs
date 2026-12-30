@@ -1,4 +1,5 @@
 using System.Globalization;
+using ComponentVault.Lib.Theming;
 using MauiIcons.Fluent;
 
 namespace ComponentVault.Lib.Showcase.SearchBars;
@@ -86,6 +87,13 @@ public partial class SearchBarStyledPreview : ContentView
         OnPropertyChanged(nameof(HasResults));
         OnPropertyChanged(nameof(IsEmpty));
         OnPropertyChanged(nameof(EmptyText));
+        Accessible.AnnounceWhenStill(this, () => Query.Trim().Length == 0 ? null : IsEmpty ? EmptyText : ListTitle);
+    }
+
+    // Tocar numa sugestão a leva para o campo, como nas buscas dos navegadores.
+    private void OnResultTapped(object? sender, TappedEventArgs e)
+    {
+        if ((sender as BindableObject)?.BindingContext is SearchResult result) Query = result.Before + result.Match + result.After;
     }
 }
 

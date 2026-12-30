@@ -15,6 +15,7 @@ public class MicButton : ContentView
     private const string BreathAnimation = "MicBreath";
     private readonly Border _halo;
     private readonly Border _face;
+    private readonly Grid _button;
     private readonly MauiIcon _icon;
     private VoiceEar? _ear;
 
@@ -32,7 +33,7 @@ public class MicButton : ContentView
         var tap = new TapGestureRecognizer();
         tap.Tapped += async (_, _) => { if (_ear is not null) await _ear.ToggleAsync(); };
         // O alvo do toque tem 48, e o halo cresce só até aí: dentro de um campo, passar disso seria cortado.
-        var target = new Grid { MinimumWidthRequest = 48, MinimumHeightRequest = 48, GestureRecognizers = { tap }, Children = { _halo, _face } };
+        var target = _button = new Grid { MinimumWidthRequest = 48, MinimumHeightRequest = 48, GestureRecognizers = { tap }, Children = { _halo, _face } };
         Content = target;
         HorizontalOptions = LayoutOptions.Center;
         Unloaded += (_, _) => this.AbortAnimation(BreathAnimation);
@@ -71,12 +72,12 @@ public class MicButton : ContentView
         // Ligando ou terminando, o microfone fica apagado: falar agora não adianta.
         _face.Opacity = state is EarState.Starting or EarState.Finishing ? 0.55 : 1;
         _halo.Opacity = on ? 0.22 : 0;
-        SemanticProperties.SetDescription(this, state switch
+        SemanticProperties.SetDescription(_button, state switch
         {
             EarState.Idle => Description,
             EarState.Starting => "Ligando o microfone",
             EarState.Finishing => "Terminando de ouvir",
-            _ => "Ouvindo. Toque para terminar",
+            _ => "Ouvindo, terminar",
         });
 
         // Ninguém falou ainda: o halo respira, para mostrar que o microfone está ligado.

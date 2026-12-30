@@ -16,7 +16,7 @@
                 BackgroundColor="{DynamicResource SurfaceAlt}" SizeChanged="OnFrameSizeChanged">
             <Grid>
                 <Grid x:Name="Placeholder" BackgroundColor="{DynamicResource SurfaceHover}" />
-                <Image x:Name="Photo" Aspect="AspectFill" Opacity="0" />
+                <Image x:Name="Photo" SemanticProperties.Description="Serra ao entardecer" Aspect="AspectFill" Opacity="0" />
                 <Grid VerticalOptions="End" Padding="18,48,18,16" InputTransparent="True">
                     <Grid.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">

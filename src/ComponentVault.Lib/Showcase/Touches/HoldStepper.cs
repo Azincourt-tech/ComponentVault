@@ -18,6 +18,7 @@ public class HoldStepper : ContentView
     private readonly Button _minus;
     private readonly Button _plus;
     private readonly IDispatcherTimer _timer;
+    private bool _pressed;
     private int _direction;
     private int _repeat;
 
@@ -48,8 +49,14 @@ public class HoldStepper : ContentView
         button.SetDynamicResource(StyleProperty, "SecondaryButton");
         SemanticProperties.SetDescription(button, description);
         // O Released também chega quando a rolagem toma o gesto: o número nunca fica andando sozinho.
-        button.Pressed += (_, _) => Start(direction);
+        button.Pressed += (_, _) => { _pressed = true; Start(direction); };
         button.Released += (_, _) => Stop();
+        // O leitor de tela e o teclado clicam sem apertar: sem isto, o botão não fazia nada para eles.
+        button.Clicked += (_, _) =>
+        {
+            if (!_pressed) { _direction = direction; Move(1); Stop(); }
+            _pressed = false;
+        };
         return button;
     }
 

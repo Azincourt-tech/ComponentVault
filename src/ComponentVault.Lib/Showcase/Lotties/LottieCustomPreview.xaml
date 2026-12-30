@@ -15,11 +15,12 @@
         <VerticalStackLayout Spacing="12">
             <Label Style="{StaticResource FieldLabel}" Text="{OnPlatform WinUI='Arraste para mudar a hora do dia', Default='Arraste o dedo para mudar a hora do dia'}" />
             <Border x:Name="SceneFrame" StrokeThickness="1" StrokeShape="RoundRectangle 20" Stroke="{DynamicResource HairlineStrong}" SizeChanged="OnSceneSizeChanged">
-                <Grid theming:Drag.Axis="Horizontal" BackgroundColor="Transparent">
+                <Grid x:Name="SceneArea" theming:Drag.Axis="Horizontal" BackgroundColor="Transparent"
+                      SemanticProperties.Description="Hora do dia: o sol nasce e se põe atrás da serra" theming:Accessible.Role="Slider">
                     <Grid.GestureRecognizers><PanGestureRecognizer PanUpdated="OnScenePan" /></Grid.GestureRecognizers>
                     <local:LottieView x:Name="Scene" Source="lottie_dia.json" AutoPlay="False" InputTransparent="True"
                                       Opened="OnSceneOpened" Moved="OnSceneMoved" PlayingChanged="OnScenePlayingChanged"
-                                      SemanticProperties.Description="O sol nasce e se põe atrás da serra" />
+                                      AutomationProperties.IsInAccessibleTree="False" />
                 </Grid>
             </Border>
             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
@@ -68,7 +69,7 @@
         <!-- snippet:lottie.like -->
         <VerticalStackLayout Spacing="12">
             <Label Style="{StaticResource FieldLabel}" Text="Liga e desliga" />
-            <Border x:Name="LikeButton" Style="{StaticResource Card}" Padding="16,8" theming:Motion.Press="True" SemanticProperties.Description="Curtir">
+            <Border x:Name="LikeButton" Style="{StaticResource Card}" Padding="16,8" theming:Motion.Press="True" SemanticProperties.Description="Curtir" theming:Accessible.Role="Toggle" theming:Accessible.IsOn="False">
                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnLikeTapped" /></Border.GestureRecognizers>
                 <Grid ColumnDefinitions="88,*" ColumnSpacing="8" InputTransparent="True">
                     <local:LottieView x:Name="Like" Source="lottie_curtir.json" AutoPlay="False" UsesThemeColors="True" WidthRequest="88" HeightRequest="88" />

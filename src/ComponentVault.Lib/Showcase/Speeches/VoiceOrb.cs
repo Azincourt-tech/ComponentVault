@@ -60,7 +60,7 @@ public class VoiceOrb : GraphicsView, IDrawable
         EarState.Idle => "Falar",
         EarState.Starting => "Ligando o microfone",
         EarState.Finishing => "Terminando de ouvir",
-        _ => "Ouvindo. Toque para terminar",
+        _ => "Ouvindo, terminar",
     });
 
     private void OnClock()

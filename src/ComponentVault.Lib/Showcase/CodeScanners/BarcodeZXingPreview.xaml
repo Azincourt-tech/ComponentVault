@@ -35,21 +35,21 @@
                 </VerticalStackLayout>
                 <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
                     <Label Text="IsDetecting: lendo" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
-                    <Switch x:Name="DetectingSwitch" Grid.Column="1" IsToggled="True" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
+                    <Switch x:Name="DetectingSwitch" SemanticProperties.Description="Lendo" Grid.Column="1" IsToggled="True" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
                     <Label Grid.Row="1" Text="Multiple: vários por quadro" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
-                    <Switch x:Name="MultipleSwitch" Grid.Row="1" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
+                    <Switch x:Name="MultipleSwitch" SemanticProperties.Description="Vários por quadro" Grid.Row="1" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
                     <Label Grid.Row="2" Text="TryHarder: insistir mais" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
-                    <Switch x:Name="HarderSwitch" Grid.Row="2" Grid.Column="1" IsToggled="True" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
+                    <Switch x:Name="HarderSwitch" SemanticProperties.Description="Insistir mais" Grid.Row="2" Grid.Column="1" IsToggled="True" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
                     <Label Grid.Row="3" Text="TryInverted: claro no escuro" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
-                    <Switch x:Name="InvertedSwitch" Grid.Row="3" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
+                    <Switch x:Name="InvertedSwitch" SemanticProperties.Description="Claro no escuro" Grid.Row="3" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
                     <Label Grid.Row="4" Text="AutoRotate: barras de lado" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
-                    <Switch x:Name="RotateSwitch" Grid.Row="4" Grid.Column="1" IsToggled="True" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
+                    <Switch x:Name="RotateSwitch" SemanticProperties.Description="Barras de lado" Grid.Row="4" Grid.Column="1" IsToggled="True" Style="{StaticResource VaultSwitch}" Toggled="OnOptionChanged" />
                     <Label Grid.Row="5" Text="IsTorchOn: lanterna" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
-                    <Switch x:Name="TorchSwitch" Grid.Row="5" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnTorchToggled" />
+                    <Switch x:Name="TorchSwitch" SemanticProperties.Description="Lanterna" Grid.Row="5" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnTorchToggled" />
                 </Grid>
                 <VerticalStackLayout Spacing="6">
                     <Label x:Name="ZoomLabel" Text="ZoomFactor: 1×" Style="{StaticResource FieldLabel}" />
-                    <Slider Minimum="1" Maximum="5" Value="1" Style="{StaticResource VaultSlider}" ValueChanged="OnZoomChanged" />
+                    <Slider SemanticProperties.Description="Aproximar" Minimum="1" Maximum="5" Value="1" Style="{StaticResource VaultSlider}" ValueChanged="OnZoomChanged" />
                 </VerticalStackLayout>
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                     <Button Text="Focar" Style="{StaticResource SecondaryButton}" Clicked="OnFocusClicked" />

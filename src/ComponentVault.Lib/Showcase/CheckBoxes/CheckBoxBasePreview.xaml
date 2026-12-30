@@ -10,15 +10,15 @@
             <!-- snippet:checkbox.base -->
             <VerticalStackLayout Spacing="4">
                 <HorizontalStackLayout Spacing="4">
-                    <CheckBox x:Name="TermsCheck" />
+                    <CheckBox x:Name="TermsCheck" SemanticProperties.Description="Aceito os termos de uso" />
                     <Label Text="Aceito os termos de uso" VerticalOptions="Center" />
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Spacing="4">
-                    <CheckBox IsChecked="True" />
+                    <CheckBox SemanticProperties.Description="Receber novidades" IsChecked="True" />
                     <Label Text="Receber novidades" VerticalOptions="Center" />
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Spacing="4">
-                    <CheckBox IsChecked="True" IsEnabled="False" />
+                    <CheckBox SemanticProperties.Description="Desabilitado" IsChecked="True" IsEnabled="False" />
                     <Label Text="Desabilitado" VerticalOptions="Center" />
                 </HorizontalStackLayout>
             </VerticalStackLayout>

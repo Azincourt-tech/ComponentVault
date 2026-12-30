@@ -34,7 +34,9 @@ public class VaultToggle : GraphicsView, IDrawable
         EndInteraction += OnEndInteraction;
         Loaded += (_, _) => { ThemeColors.PaletteChanged += OnThemeChanged; };
         Unloaded += (_, _) => { ThemeColors.PaletteChanged -= OnThemeChanged; };
-        SemanticProperties.SetHint(this, "Toque para alternar");
+        Accessible.SetRole(this, TouchRole.Toggle);
+        Accessible.SetIsOn(this, false);
+        Accessible.SetActivate(this, () => IsToggled = !IsToggled);
     }
 
     public event EventHandler<ToggledEventArgs>? Toggled;
@@ -91,7 +93,7 @@ public class VaultToggle : GraphicsView, IDrawable
     private void OnIsToggledChanged(bool value)
     {
         Toggled?.Invoke(this, new ToggledEventArgs(value));
-        SemanticProperties.SetDescription(this, value ? "Ligado" : "Desligado");
+        Accessible.SetIsOn(this, value);
 
         var target = value ? 1f : 0f;
         this.AbortAnimation(AnimationName);

@@ -9,12 +9,12 @@
             <Label Style="{StaticResource FieldLabel}" Text="Um Entry por dígito" />
             <!-- snippet:otp.base -->
             <HorizontalStackLayout x:Name="Boxes" Spacing="8">
-                <Entry WidthRequest="44" MaxLength="1" Keyboard="Numeric" HorizontalTextAlignment="Center" TextChanged="OnDigitChanged" />
-                <Entry WidthRequest="44" MaxLength="1" Keyboard="Numeric" HorizontalTextAlignment="Center" TextChanged="OnDigitChanged" />
-                <Entry WidthRequest="44" MaxLength="1" Keyboard="Numeric" HorizontalTextAlignment="Center" TextChanged="OnDigitChanged" />
-                <Entry WidthRequest="44" MaxLength="1" Keyboard="Numeric" HorizontalTextAlignment="Center" TextChanged="OnDigitChanged" />
-                <Entry WidthRequest="44" MaxLength="1" Keyboard="Numeric" HorizontalTextAlignment="Center" TextChanged="OnDigitChanged" />
-                <Entry WidthRequest="44" MaxLength="1" Keyboard="Numeric" HorizontalTextAlignment="Center" TextChanged="OnDigitChanged" />
+                <Entry SemanticProperties.Hint="Dígito 1" WidthRequest="44" MaxLength="1" Keyboard="Numeric" HorizontalTextAlignment="Center" TextChanged="OnDigitChanged" />
+                <Entry SemanticProperties.Hint="Dígito 2" WidthRequest="44" MaxLength="1" Keyboard="Numeric" HorizontalTextAlignment="Center" TextChanged="OnDigitChanged" />
+                <Entry SemanticProperties.Hint="Dígito 3" WidthRequest="44" MaxLength="1" Keyboard="Numeric" HorizontalTextAlignment="Center" TextChanged="OnDigitChanged" />
+                <Entry SemanticProperties.Hint="Dígito 4" WidthRequest="44" MaxLength="1" Keyboard="Numeric" HorizontalTextAlignment="Center" TextChanged="OnDigitChanged" />
+                <Entry SemanticProperties.Hint="Dígito 5" WidthRequest="44" MaxLength="1" Keyboard="Numeric" HorizontalTextAlignment="Center" TextChanged="OnDigitChanged" />
+                <Entry SemanticProperties.Hint="Dígito 6" WidthRequest="44" MaxLength="1" Keyboard="Numeric" HorizontalTextAlignment="Center" TextChanged="OnDigitChanged" />
             </HorizontalStackLayout>
             <!-- /snippet:otp.base -->
             <Label x:Name="CodeLabel" Text="Código: ______" />

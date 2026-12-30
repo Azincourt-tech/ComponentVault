@@ -26,7 +26,7 @@ public class FlipCard : ContentView
         var tap = new TapGestureRecognizer();
         tap.Tapped += async (_, _) => await FlipAsync();
         GestureRecognizers.Add(tap);
-        SemanticProperties.SetHint(this, "Toque para virar");
+        SemanticProperties.SetHint(this, "Vira o cartão");
     }
 
     public View? Front { get => (View?)GetValue(FrontProperty); set => SetValue(FrontProperty, value); }

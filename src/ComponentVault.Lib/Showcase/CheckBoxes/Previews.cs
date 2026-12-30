@@ -58,8 +58,7 @@ public partial class CheckBoxStyledPreview : ContentView
             SelectAllBox.SetThemeBrush(Border.StrokeProperty, "Accent");
         }
 
-        SemanticProperties.SetDescription(SelectAllBox,
-            count == 0 ? "Nenhum selecionado" : all ? "Todos selecionados" : $"{count} de {Items.Length} selecionados");
+        Accessible.SetIsOn(SelectAllRow, count == 0 ? false : all ? true : null);
     }
 }
 
@@ -101,5 +100,6 @@ public partial class CheckBoxCustomPreview : ContentView
         var marked = Items.Count(c => c.IsChecked);
         AllCheck.IsIndeterminate = marked > 0 && marked < Items.Length;
         AllCheck.IsChecked = marked == Items.Length;
+        Accessible.SetIsOn(AllRow, AllCheck.IsIndeterminate ? null : AllCheck.IsChecked);
     }
 }

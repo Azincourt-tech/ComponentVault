@@ -36,6 +36,11 @@ public class RangeSlider : GraphicsView, IDrawable
         StartInteraction += (_, e) => Begin(e.Touches[0].X);
         DragInteraction += (_, e) => Move(e.Touches[0].X);
         EndInteraction += (_, _) => { _draggingLower = null; Invalidate(); };
+        // Dois polegares num elemento só: as setas ajustam um, e o toque duplo (ou o Enter) passa para o outro.
+        Accessible.SetRole(this, TouchRole.Slider);
+        Accessible.SetActivate(this, () => { _speaksUpper = !_speaksUpper; Describe(); });
+        SemanticProperties.SetHint(this, "Ative para trocar entre o mínimo e o máximo");
+        Describe();
         Loaded += (_, _) => { ThemeColors.PaletteChanged += OnThemeChanged; };
         Unloaded += (_, _) => { ThemeColors.PaletteChanged -= OnThemeChanged; };
     }
@@ -129,9 +134,22 @@ public class RangeSlider : GraphicsView, IDrawable
     private static void OnValueChanged(BindableObject bindable, object oldValue, object newValue)
     {
         var slider = (RangeSlider)bindable;
-        SemanticProperties.SetDescription(slider, $"De {slider.LowerValue:0} a {slider.UpperValue:0}");
+        slider.Describe();
         slider.ValuesChanged?.Invoke(slider, EventArgs.Empty);
         slider.Invalidate();
+    }
+
+    private bool _speaksUpper;
+
+    private void Describe() => Accessible.SetRange(this, new AccessibleRange(
+        Minimum, Maximum, _speaksUpper ? UpperValue : LowerValue,
+        $"{(_speaksUpper ? "máximo" : "mínimo")} {(_speaksUpper ? UpperValue : LowerValue):0}, de {LowerValue:0} a {UpperValue:0}", Nudge));
+
+    private void Nudge(int by)
+    {
+        var amount = by * Math.Max(Step, (Maximum - Minimum) / 20);
+        if (_speaksUpper) UpperValue = Math.Clamp(UpperValue + amount, LowerValue, Maximum);
+        else LowerValue = Math.Clamp(LowerValue + amount, Minimum, UpperValue);
     }
 
     private static void Redraw(BindableObject bindable, object oldValue, object newValue) => ((RangeSlider)bindable).Invalidate();

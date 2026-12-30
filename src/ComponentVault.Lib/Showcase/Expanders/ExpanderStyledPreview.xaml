@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
              xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
              x:Class="ComponentVault.Lib.Showcase.Expanders.ExpanderStyledPreview">
 
     <ContentView.Resources>
@@ -33,7 +34,7 @@
         <Border Style="{StaticResource Card}">
             <VerticalStackLayout>
 
-                <Grid Style="{StaticResource ExpHeader}">
+                <Grid Style="{StaticResource ExpHeader}" theming:Accessible.IsOpen="{Binding IsVisible, Source={x:Reference NotificationsBody}}">
                     <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnHeaderTapped" CommandParameter="{x:Reference NotificationsBody}" /></Grid.GestureRecognizers>
                     <Label Style="{StaticResource SectionTitle}" Text="Notificações" />
                     <Label Grid.Column="1" Style="{StaticResource SectionSummary}" Text="Push e e-mail" />
@@ -43,17 +44,17 @@
                 <VerticalStackLayout x:Name="NotificationsBody" Padding="18,0,18,14" Spacing="4">
                     <Grid Style="{StaticResource SettingRow}">
                         <Label Style="{StaticResource Body}" LineHeight="1" Text="Notificações push" VerticalOptions="Center" />
-                        <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" />
+                        <Switch SemanticProperties.Description="Notificações push" Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" />
                     </Grid>
                     <Grid Style="{StaticResource SettingRow}">
                         <Label Style="{StaticResource Body}" LineHeight="1" Text="Resumo semanal por e-mail" VerticalOptions="Center" />
-                        <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" />
+                        <Switch SemanticProperties.Description="Resumo semanal por e-mail" Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" />
                     </Grid>
                 </VerticalStackLayout>
 
                 <BoxView Style="{StaticResource Divider}" />
 
-                <Grid Style="{StaticResource ExpHeader}">
+                <Grid Style="{StaticResource ExpHeader}" theming:Accessible.IsOpen="{Binding IsVisible, Source={x:Reference PrivacyBody}}">
                     <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnHeaderTapped" CommandParameter="{x:Reference PrivacyBody}" /></Grid.GestureRecognizers>
                     <Label Style="{StaticResource SectionTitle}" Text="Privacidade" />
                     <Label Grid.Column="1" Style="{StaticResource SectionSummary}" Text="Perfil público" />
@@ -63,13 +64,13 @@
                 <VerticalStackLayout x:Name="PrivacyBody" IsVisible="False" Padding="18,0,18,14" Spacing="4">
                     <Grid Style="{StaticResource SettingRow}">
                         <Label Style="{StaticResource Body}" LineHeight="1" Text="Mostrar perfil para todos" VerticalOptions="Center" />
-                        <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" />
+                        <Switch SemanticProperties.Description="Mostrar perfil para todos" Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" />
                     </Grid>
                 </VerticalStackLayout>
 
                 <BoxView Style="{StaticResource Divider}" />
 
-                <Grid Style="{StaticResource ExpHeader}">
+                <Grid Style="{StaticResource ExpHeader}" theming:Accessible.IsOpen="{Binding IsVisible, Source={x:Reference StorageBody}}">
                     <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnHeaderTapped" CommandParameter="{x:Reference StorageBody}" /></Grid.GestureRecognizers>
                     <Label Style="{StaticResource SectionTitle}" Text="Armazenamento" />
                     <Label Grid.Column="1" Style="{StaticResource SectionSummary}" Text="2,4 de 5 GB" />
@@ -77,7 +78,7 @@
                                   IconColor="{DynamicResource InkSecondary}" VerticalOptions="Center" />
                 </Grid>
                 <VerticalStackLayout x:Name="StorageBody" IsVisible="False" Padding="18,0,18,18" Spacing="8">
-                    <ProgressBar Style="{StaticResource VaultProgressBar}" Progress="0.48" />
+                    <ProgressBar AutomationProperties.IsInAccessibleTree="False" Style="{StaticResource VaultProgressBar}" Progress="0.48" />
                     <Label Style="{StaticResource Caption}" Text="Fotos ocupam 1,6 GB. Os arquivos da lixeira saem em 30 dias." />
                 </VerticalStackLayout>
 

@@ -67,7 +67,7 @@ public class SwipeRow : ContentView, IDrawable
         FlyoutBase.SetContextFlyout(_front, new MenuFlyout { archive, delete });
 
         Content = new Grid { Children = { _reveal, _archiveIcon, _deleteIcon, _front } };
-        SemanticProperties.SetHint(this, "Deslize para a direita para arquivar ou para a esquerda para excluir");
+        Accessible.SetActions(this, new("Arquivar", () => Perform(SwipeAction.Archive)), new("Excluir", () => Perform(SwipeAction.Delete)));
         Loaded += (_, _) => ThemeColors.PaletteChanged += OnPaletteChanged;
         Unloaded += (_, _) => { ThemeColors.PaletteChanged -= OnPaletteChanged; this.AbortAnimation(FillAnimation); };
     }

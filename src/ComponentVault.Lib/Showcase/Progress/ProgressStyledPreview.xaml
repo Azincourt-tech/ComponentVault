@@ -18,7 +18,7 @@
                         <Label x:Name="PercentLabel" Grid.Column="1" Style="{StaticResource Body}"
                                FontFamily="{StaticResource FontSemiBold}" Text="0%" />
                     </Grid>
-                    <ProgressBar x:Name="UploadBar" Style="{StaticResource VaultProgressBar}" Progress="0" />
+                    <ProgressBar x:Name="UploadBar" SemanticProperties.Description="Envio do arquivo" Style="{StaticResource VaultProgressBar}" Progress="0" />
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                         <Label x:Name="DetailLabel" Style="{StaticResource Caption}"
                                Text="0 MB de 5 MB" VerticalOptions="Center" />

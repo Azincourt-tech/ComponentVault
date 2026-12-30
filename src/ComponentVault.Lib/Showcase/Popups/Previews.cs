@@ -126,7 +126,11 @@ public partial class PopupCustomPreview : ContentView
 [ShowcasePreview("popup.styled")]
 public partial class PopupStyledPreview : ContentView
 {
-    public PopupStyledPreview() => InitializeComponent();
+    public PopupStyledPreview()
+    {
+        InitializeComponent();
+        Accessible.SetClose(Dialog, () => Close("Nada foi excluído."));
+    }
 
     private async void OnOpenClicked(object? sender, EventArgs e)
     {
@@ -136,7 +140,6 @@ public partial class PopupStyledPreview : ContentView
             Scrim.FadeToAsync(0.45, 180),
             Dialog.FadeToAsync(1, 180),
             Dialog.ScaleToAsync(1, 220, Easing.CubicOut));
-        SemanticScreenReader.Announce("Excluir o projeto Atlas?");
     }
 
     private void OnCancelClicked(object? sender, EventArgs e) => Close("Nada foi excluído.");

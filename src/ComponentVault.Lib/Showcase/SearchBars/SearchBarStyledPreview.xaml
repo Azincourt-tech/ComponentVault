@@ -25,6 +25,7 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="local:SearchResult">
                         <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto" MinimumHeightRequest="48">
+                            <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnResultTapped" /></Grid.GestureRecognizers>
                             <mic:MauiIcon Icon="{Binding Icon}" IconSize="18"
                                           IconColor="{DynamicResource InkTertiary}" VerticalOptions="Center" />
                             <Label Grid.Column="1" VerticalOptions="Center"
@@ -39,7 +40,7 @@
                                     </FormattedString>
                                 </Label.FormattedText>
                             </Label>
-                            <mic:MauiIcon Grid.Column="2" Icon="{mi:Fluent Icon=ChevronRight20}" IconSize="16"
+                            <mic:MauiIcon Grid.Column="2" Icon="{mi:Fluent Icon=ArrowUpLeft20}" IconSize="16"
                                           IconColor="{DynamicResource InkTertiary}" VerticalOptions="Center" />
                         </Grid>
                     </DataTemplate>

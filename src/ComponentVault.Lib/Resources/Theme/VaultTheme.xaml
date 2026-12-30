@@ -24,6 +24,7 @@
     <!-- ===== Tipografia (Plus Jakarta Sans, sentence case, corpo 16) ===== -->
 
     <Style x:Key="Display" TargetType="Label">
+        <Setter Property="SemanticProperties.HeadingLevel" Value="Level1" />
         <Setter Property="FontFamily" Value="{StaticResource FontBold}" />
         <Setter Property="FontSize" Value="{StaticResource TextDisplay}" />
         <Setter Property="CharacterSpacing" Value="-0.4" />
@@ -31,6 +32,7 @@
     </Style>
 
     <Style x:Key="PageTitle" TargetType="Label">
+        <Setter Property="SemanticProperties.HeadingLevel" Value="Level1" />
         <Setter Property="FontFamily" Value="{StaticResource FontBold}" />
         <Setter Property="FontSize" Value="{StaticResource TextTitle}" />
         <Setter Property="CharacterSpacing" Value="-0.5" />
@@ -38,6 +40,7 @@
     </Style>
 
     <Style x:Key="SectionHeader" TargetType="Label">
+        <Setter Property="SemanticProperties.HeadingLevel" Value="Level2" />
         <Setter Property="FontFamily" Value="{StaticResource FontSemiBold}" />
         <Setter Property="FontSize" Value="{StaticResource TextHeadline}" />
         <Setter Property="CharacterSpacing" Value="-0.2" />

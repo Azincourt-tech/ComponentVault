@@ -3,6 +3,7 @@ using ComponentVault.App.Views.About;
 using ComponentVault.App.Views.Catalog;
 using ComponentVault.App.Views.Detail;
 using ComponentVault.Core.Navigation;
+using ComponentVault.Lib.Theming;
 using ComponentVault.Core.ViewModels;
 
 namespace ComponentVault.App;
@@ -104,13 +105,19 @@ public partial class AppShell : Shell
         if (FlyoutBehavior != behavior) FlyoutBehavior = behavior;
     }
 
+    protected override void OnNavigating(ShellNavigatingEventArgs args)
+    {
+        base.OnNavigating(args);
+        if (CurrentPage is { } page) Accessible.Leave(page);
+    }
+
     protected override void OnNavigated(ShellNavigatedEventArgs args)
     {
         base.OnNavigated(args);
         MarkPlace();
 #if ANDROID
         if (CurrentPage is not { } page) return;
-        if (page.IsLoaded) QuietFrames(page);
+        if (page.IsLoaded) Settle(page);
         else page.Loaded += OnPageLoaded;
 #endif
     }
@@ -120,7 +127,13 @@ public partial class AppShell : Shell
     {
         var page = (Page)sender!;
         page.Loaded -= OnPageLoaded;
+        Settle(page);
+    }
+
+    private static void Settle(Page page)
+    {
         QuietFrames(page);
+        Accessible.Arrive(page);
     }
 
     // Com teclado físico ou leitor de mesa, o foco pode cair numa das molduras que o Shell põe em volta da página, do

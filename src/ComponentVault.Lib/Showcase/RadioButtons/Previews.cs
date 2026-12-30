@@ -64,7 +64,7 @@ public partial class RadioCustomPreview : ContentView
             options[i].Card.SetThemeBrush(Border.StrokeProperty, selected ? "Accent" : "Hairline");
             options[i].Card.StrokeThickness = selected ? 1.5 : 1;
             options[i].Card.SetThemeColor(VisualElement.BackgroundColorProperty, selected ? "AccentTint" : "Surface");
-            SemanticProperties.SetHint(options[i].Card, selected ? "Selecionada" : "Não selecionada");
+            Accessible.SetIsOn(options[i].Card, selected);
         }
         SummaryLabel.Text = Summaries[index];
     }

@@ -64,6 +64,10 @@ public class StoryView : ContentView
 
         _progress.Completed += (_, _) => Go(1);
         _progress.Advanced += (_, value) => { if (Current is { } photo) photo.Scale = 1 + 0.08 * value; };
+        // Tocar nos lados, deslizar e segurar viram um ajuste (anterior, próxima) e uma ação.
+        Accessible.SetRole(this, TouchRole.Slider);
+        Accessible.SetActivate(this, () => IsPaused = !IsPaused);
+        SemanticProperties.SetHint(this, "Ative para pausar ou tocar");
         Loaded += (_, _) => UpdatePlayback();
         Unloaded += (_, _) => Release(cancelled: true);
     }
@@ -119,7 +123,9 @@ public class StoryView : ContentView
         _progress.Show(index);
         _title.Text = _slides[index].Title;
         _text.Text = _slides[index].Text;
-        SemanticProperties.SetDescription(this, $"{index + 1} de {_slides.Count}: {_title.Text}. {_text.Text}");
+        SemanticProperties.SetDescription(this, $"{_title.Text}. {_text.Text}");
+        // Quieto: as fotos passam sozinhas, e cada uma cortaria o que está sendo lido.
+        Accessible.SetRange(this, new AccessibleRange(-1, _slides.Count, index, $"foto {index + 1} de {_slides.Count}", Go) { IsQuiet = true });
 
         // A foto nova entra por cima da anterior; as outras somem já, para toques seguidos não se misturarem.
         foreach (var child in _photos.Children)

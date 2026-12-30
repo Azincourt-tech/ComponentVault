@@ -12,6 +12,9 @@ public sealed record Credit(string Id, string Name, string Use, string License, 
     /// <summary>Nome do texto em Resources/Licenses; nulo quando a licença só pede a indicação.</summary>
     public string? TextName { get; init; }
 
+    /// <summary>A linha inteira para o leitor de tela.</summary>
+    public string SpokenName => $"{Name}. {Use.TrimEnd('.')}. Licença {License}";
+
     /// <summary>O que é preciso saber além da licença.</summary>
     public string? Note { get; init; }
 

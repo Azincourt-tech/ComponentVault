@@ -63,8 +63,11 @@ public class AnimatedCheck : GraphicsView, IDrawable
         this.Animate(AnimationName, v => { _shown = v; Invalidate(); }, _shown, target, length: 220, easing: Easing.CubicOut);
     }
 
-    private void UpdateSemantics() => SemanticProperties.SetHint(this,
-        IsIndeterminate ? "Parcialmente marcado" : IsChecked ? "Marcado" : "Desmarcado");
+    private void UpdateSemantics()
+    {
+        Accessible.SetRole(this, TouchRole.Check);
+        Accessible.SetIsOn(this, IsIndeterminate ? null : IsChecked);
+    }
 
     public void Draw(ICanvas canvas, RectF rect)
     {

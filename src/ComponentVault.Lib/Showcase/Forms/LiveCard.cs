@@ -72,6 +72,8 @@ public class LiveCard : ContentView
         _flip.Back = _back = Face(back);
         _flip.GestureRecognizers.Clear(); // quem vira é o foco do campo, e não o toque
         Content = _flip;
+        AutomationProperties.SetExcludedWithChildren(_flip, true); // é um desenho do que está nos campos: um resumo basta
+        Accessible.SetRole(this, TouchRole.Image);
         // Proporção de um cartão de verdade: 85,6 x 54 mm.
         SizeChanged += (_, _) => { if (Width > 0) HeightRequest = Math.Round(Width / 1.586); };
         BindingContextChanged += (_, _) => Connect();
@@ -106,7 +108,8 @@ public class LiveCard : ContentView
         _holder.Text = string.IsNullOrWhiteSpace(_form?.Holder) ? "Como está no cartão" : _form.Holder.ToUpperInvariant();
         _expiry.Text = Fill(_form?.Expiry, "MM/AA");
         _code.Text = Fill(_form?.Code, new string('•', CardRules.CodeLength(brand)));
-        SemanticProperties.SetDescription(this, $"Cartão {Looks[brand].Name}, final {(_form?.Number is { Length: > 14 } number ? number[^4..] : "a preencher")}");
+        var name = brand == CardBrand.Unknown ? "Cartão" : $"Cartão {Looks[brand].Name}";
+        SemanticProperties.SetDescription(this, _form?.Number is { Length: > 14 } number ? $"{name}, final {number[^4..]}" : $"{name}, por preencher");
 
         if (brand == _shown) return;
         _shown = brand;

@@ -34,6 +34,9 @@ public class SpotlightTour : Grid, IDrawable
         _scrim = new GraphicsView { Drawable = this, BackgroundColor = Colors.Transparent };
         // O escuro segura o toque: durante o tour, a tela de baixo não responde.
         _scrim.GestureRecognizers.Add(new TapGestureRecognizer());
+        Accessible.Hide(_scrim);
+        Accessible.SetIsLayer(this, true);
+        Accessible.SetClose(this, Finish);
 
         var skip = new Button { Text = "Pular", Style = Find("TertiaryButton") };
         skip.Clicked += (_, _) => Finish();
@@ -92,6 +95,7 @@ public class SpotlightTour : Grid, IDrawable
         if (index >= _steps.Count) { Finish(); return; }
         _index = index;
         Show();
+        SemanticScreenReader.Announce($"{_counter.Text}. {_title.Text}. {_text.Text}");
         Place(animate: true);
     }
 
@@ -102,7 +106,6 @@ public class SpotlightTour : Grid, IDrawable
         _text.Text = step.Text;
         _counter.Text = $"{_index + 1} de {_steps.Count}";
         _next.Text = _index == _steps.Count - 1 ? "Concluir" : "Próximo";
-        SemanticScreenReader.Announce($"{step.Title}. {step.Text}");
     }
 
     private async void Finish()

@@ -62,6 +62,7 @@ public partial class CatalogPage : ContentPage, IQueryAttributable
     private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(CatalogViewModel.SelectedCategory)) Cascade.Begin();
+        else if (e.PropertyName == nameof(CatalogViewModel.Results)) Accessible.AnnounceWhenStill(this, () => _viewModel.ResultSummary);
     }
 
     // Só layout: no Windows a CollectionView recorta itens quando tem MaximumWidthRequest,

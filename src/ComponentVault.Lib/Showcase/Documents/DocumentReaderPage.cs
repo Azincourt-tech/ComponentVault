@@ -193,7 +193,9 @@ public partial class DocumentReaderPage : ContentPage
                 _content.Padding = 0;
                 _content.MaximumWidthRequest = double.PositiveInfinity;
                 _content.Clear();
-                _content.Add(new ZoomImage { Source = ImageSource.FromFile(_file.FilePath), HeightRequest = Math.Max(240, _scroll.Height) });
+                var picture = new ZoomImage { Source = ImageSource.FromFile(_file.FilePath), HeightRequest = Math.Max(240, _scroll.Height) };
+                SemanticProperties.SetDescription(picture, _file.Name);
+                _content.Add(picture);
                 break;
             default:
                 stack.Add(Unknown());

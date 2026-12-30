@@ -23,18 +23,18 @@
         -->
         <Grid x:Name="Mosaic" ColumnDefinitions="2*,*" RowDefinitions="*,*" ColumnSpacing="6" RowSpacing="6"
               SizeChanged="OnMosaicSizeChanged">
-            <Border Grid.RowSpan="2" Style="{StaticResource Tile}">
+            <Border Grid.RowSpan="2" Style="{StaticResource Tile}" SemanticProperties.Description="Foto: pôr do sol">
                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTileTapped" CommandParameter="Pôr do sol" /></Border.GestureRecognizers>
-                <Image Source="cena_por_do_sol.jpg" Aspect="AspectFill" />
+                <Image AutomationProperties.IsInAccessibleTree="False" Source="cena_por_do_sol.jpg" Aspect="AspectFill" />
             </Border>
-            <Border Grid.Column="1" Style="{StaticResource Tile}">
+            <Border Grid.Column="1" Style="{StaticResource Tile}" SemanticProperties.Description="Foto: cidade à noite">
                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTileTapped" CommandParameter="Cidade" /></Border.GestureRecognizers>
-                <Image Source="cena_cidade.jpg" Aspect="AspectFill" />
+                <Image AutomationProperties.IsInAccessibleTree="False" Source="cena_cidade.jpg" Aspect="AspectFill" />
             </Border>
-            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Tile}">
+            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Tile}" SemanticProperties.Description="Mais 2 fotos">
                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTileTapped" CommandParameter="mais 2 fotos" /></Border.GestureRecognizers>
                 <Grid>
-                    <Image Source="cena_serra.jpg" Aspect="AspectFill" />
+                    <Image AutomationProperties.IsInAccessibleTree="False" Source="cena_serra.jpg" Aspect="AspectFill" />
                     <Grid BackgroundColor="#8C03071E">
                         <Label Text="+2" TextColor="White" FontFamily="{StaticResource FontSemiBold}" FontSize="22"
                                HorizontalOptions="Center" VerticalOptions="Center" />

@@ -101,6 +101,7 @@ public partial class PdfReaderPage : ContentPage
         tap.Tapped += OnTap;
         var twice = new TapGestureRecognizer { NumberOfTapsRequired = 2 };
         twice.Tapped += OnDoubleTap;
+        AutomationProperties.SetIsInAccessibleTree(_content, false); // o toque aqui só esconde as barras: o que se lê são as páginas
         _content.GestureRecognizers.Add(pinch);
         _content.GestureRecognizers.Add(tap);
         _content.GestureRecognizers.Add(twice);
@@ -124,8 +125,13 @@ public partial class PdfReaderPage : ContentPage
 
         // As folhas vão até as bordas da tela; só o conteúdo das barras desvia da câmera e dos cantos.
         _top.SafeAreaEdges = _bottom.SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.Container);
-        _root = new Grid { SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.None), Children = { _scroll, _top, _bottom } };
+        _root = new Grid { SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.None), Children = { _top, _scroll, _bottom } };
         Content = _root;
+        // As folhas passam por trás das barras. O leitor de tela lê primeiro o que começa mais alto na tela, e no empate, o
+        // maior: com 1 de folga, a barra de cima vem antes delas.
+        _scroll.Margin = new Thickness(0, 1, 0, 0);
+        if (DeviceInfo.Platform != DevicePlatform.WinUI) _top.ZIndex = 1;
+        Accessible.SetIsFirst(_top, true);
 
         // Girar a tela traz as barras do sistema de volta: esconde de novo.
         SizeChanged += (_, _) => { if (!_closing) Immersive.Set(true); };
@@ -426,7 +432,10 @@ public partial class PdfReaderPage : ContentPage
         _previousArrow.Opacity = index > 0 ? 1 : 0.35;
         _nextArrow.Opacity = index < _pages.Count - 1 ? 1 : 0.35;
         _position.Text = $"{index + 1} de {_pages.Count}";
-        SemanticProperties.SetDescription(_position, $"Página {index + 1} de {_pages.Count}" + (_options.InOrder ? "" : ". Toque para ir a outra"));
+        _previousArrow.IsEnabled = index > 0;
+        _nextArrow.IsEnabled = index < _pages.Count - 1;
+        SemanticProperties.SetDescription(_position, $"Página {index + 1} de {_pages.Count}");
+        if (!_options.InOrder) SemanticProperties.SetHint(_position, "Ir para outra página");
         UpdateMarks();
         // A miniatura da página atual fica à vista, perto do meio da faixa.
         var x = index * (ThumbWidth + 8) - (_thumbScroll.Width - ThumbWidth) / 2;
@@ -441,11 +450,13 @@ public partial class PdfReaderPage : ContentPage
         {
             _thumbs[i].SetThemeBrush(Border.StrokeProperty, i == _current ? "Accent" : "Hairline");
             _thumbs[i].StrokeThickness = i == _current ? 2 : 1;
+            Accessible.SetState(_thumbs[i], string.Join(", ", new[] { i == _current ? "página atual" : null, marks.Contains(i) ? "marcada" : null }.OfType<string>()));
             if (_thumbs[i].Content is Grid { Children: [.., View ribbon] }) ribbon.IsVisible = marks.Contains(i);
         }
         var marked = marks.Contains(_current);
         _markIcon.Icon = marked ? FluentIcons.Bookmark24 : FluentIcons.BookmarkAdd24;
         _markIcon.SetThemeColor(MauiIcon.IconColorProperty, marked ? "AccentText" : "Ink");
+        if (_markIcon.Parent is Border mark) Accessible.SetIsOn(mark, marked);
     }
 
     private void ToggleMark()
@@ -461,6 +472,7 @@ public partial class PdfReaderPage : ContentPage
         _paper = (PdfPaper)(((int)_paper + 1) % 3);
         _paperIcon.Icon = _paper switch { PdfPaper.White => FluentIcons.WeatherMoon24, PdfPaper.Sepia => FluentIcons.DarkTheme24, _ => FluentIcons.WeatherSunny24 };
         foreach (var sheet in _items) sheet.View.BackgroundColor = PaperColor(_paper);
+        if (_paperIcon.Parent is Border button) Accessible.SetState(button, _paper switch { PdfPaper.White => "branco", PdfPaper.Sepia => "sépia", _ => "noturno" });
         OnScrolled();
     }
 
@@ -493,7 +505,12 @@ public partial class PdfReaderPage : ContentPage
 
         var actions = new HorizontalStackLayout { Children = { _position } };
         if (PdfPages.ReadsText && !_options.InOrder) actions.Add(Round(Icon(FluentIcons.Search24), "Buscar no documento", () => OpenSearch("")));
-        if (!_options.InOrder) actions.Add(Round(_markIcon, "Marcar ou desmarcar a página", ToggleMark));
+        if (!_options.InOrder)
+        {
+            var mark = Round(_markIcon, "Marcar a página", ToggleMark);
+            Accessible.SetRole(mark, TouchRole.Toggle);
+            actions.Add(mark);
+        }
         actions.Add(Round(Icon(FluentIcons.MoreVertical24), "Mais opções", OpenMenu));
 
         var bar = Bar(new Thickness(8), LayoutOptions.Start);
@@ -520,7 +537,7 @@ public partial class PdfReaderPage : ContentPage
                 _nextArrow,
                 Round(Icon(FluentIcons.ZoomOut24), "Reduzir", () => ZoomBy(1 / 1.5)),
                 Round(Icon(FluentIcons.ZoomIn24), "Ampliar", () => ZoomBy(1.5)),
-                Round(_paperIcon, "Trocar o papel: branco, sépia ou noturno", NextPaper),
+                Round(_paperIcon, "Trocar o papel", NextPaper),
             },
         }, 2);
         return bar;

@@ -62,6 +62,7 @@ public partial class ColorPickerStyledPreview : ContentView
             };
             Motion.SetPress(swatch, true);
             SemanticProperties.SetDescription(swatch, name);
+            Accessible.SetRole(swatch, TouchRole.Choice);
             swatch.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => Select(color)) });
             _swatches.Add((swatch, check, color));
         }
@@ -85,6 +86,7 @@ public partial class ColorPickerStyledPreview : ContentView
         {
             var chosen = swatchColor.ToArgbHex() == color.ToArgbHex();
             check.IsVisible = chosen;
+            Accessible.SetIsOn(swatch, chosen);
             swatch.StrokeThickness = chosen ? 3 : 0;
             if (chosen) swatch.SetThemeBrush(Border.StrokeProperty, "Ink");
         }

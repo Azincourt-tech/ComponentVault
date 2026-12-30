@@ -18,12 +18,12 @@
                         Margin="16" Clicked="OnOpenClicked" />
 
                 <!-- Fundo que escurece: tocar fora fecha. -->
-                <BoxView x:Name="Scrim" Color="Black" Opacity="0" IsVisible="False">
+                <BoxView x:Name="Scrim" fit:Accessible.IsWayOut="True" SemanticProperties.Description="Fechar o painel" Color="Black" Opacity="0" IsVisible="False">
                     <BoxView.GestureRecognizers><TapGestureRecognizer Tapped="OnCloseTapped" /></BoxView.GestureRecognizers>
                 </BoxView>
 
                 <!-- Folha com alça, cantos de cima arredondados e tokens; sobe da borda em 260ms. -->
-                <Border x:Name="Sheet" IsVisible="False" VerticalOptions="End" Padding="20,0,20,20"
+                <Border x:Name="Sheet" fit:Accessible.IsLayer="True" IsVisible="False" VerticalOptions="End" Padding="20,0,20,20"
                         StrokeThickness="1" StrokeShape="RoundRectangle 24,24,0,0"
                         BackgroundColor="{DynamicResource SurfaceOpaque}" Stroke="{DynamicResource Hairline}">
                     <VerticalStackLayout Spacing="14">

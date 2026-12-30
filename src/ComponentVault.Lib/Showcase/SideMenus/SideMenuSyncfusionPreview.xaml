@@ -64,11 +64,11 @@
 
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <Label Style="{StaticResource Body}" LineHeight="1.2" Text="Abrir arrastando (EnableSwipeGesture)" VerticalOptions="Center" />
-            <Switch Grid.Column="1" IsToggled="True" Style="{StaticResource VaultSwitch}" Toggled="OnSwipeToggled" VerticalOptions="Center" />
+            <Switch SemanticProperties.Description="Abrir arrastando" Grid.Column="1" IsToggled="True" Style="{StaticResource VaultSwitch}" Toggled="OnSwipeToggled" VerticalOptions="Center" />
         </Grid>
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <Label Style="{StaticResource Body}" LineHeight="1.2" Text="Só fechar depois de escolher (DrawerClosing)" VerticalOptions="Center" />
-            <Switch x:Name="MustChoose" Grid.Column="1" Style="{StaticResource VaultSwitch}" VerticalOptions="Center" />
+            <Switch x:Name="MustChoose" SemanticProperties.Description="Só fechar depois de escolher" Grid.Column="1" Style="{StaticResource VaultSwitch}" VerticalOptions="Center" />
         </Grid>
 
     </VerticalStackLayout>

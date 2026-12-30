@@ -169,6 +169,9 @@ public partial class PdfReaderPage
         // Tocar fora fecha.
         _menu = new Grid { SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.None), BackgroundColor = Color.FromArgb("#4003071E"), Children = { panel } };
         _menu.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => CloseMenu()) });
+        SemanticProperties.SetDescription(_menu, "Fechar o menu");
+        Accessible.SetIsLayer(_menu, true);
+        Accessible.SetClose(_menu, () => CloseMenu());
         _root.Add(_menu);
         if (ReducedMotion.IsOn) return;
         _menu.Opacity = 0;

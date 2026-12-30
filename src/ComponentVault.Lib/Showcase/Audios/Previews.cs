@@ -44,6 +44,7 @@ public partial class AudioStyledPreview : ContentView
         Dispatcher.Dispatch(() =>
         {
             PlayIcon.Icon = Player.CurrentState == MediaElementState.Playing ? FluentIcons.Pause24 : FluentIcons.Play24;
+            SemanticProperties.SetDescription(PlayButton, Player.CurrentState == MediaElementState.Playing ? "Pausar" : "Tocar");
             PositionLabel.Text = AudioTime.Format(Player.Position);
             DurationLabel.Text = AudioTime.Format(Player.Duration);
             if (!_seeking && Player.Duration > TimeSpan.Zero) Seek.Value = Math.Clamp(Player.Position / Player.Duration, 0, 1);
@@ -72,6 +73,7 @@ public partial class AudioStyledPreview : ContentView
         _speed = (_speed + 1) % Speeds.Length;
         Player.Speed = Speeds[_speed];
         SpeedLabel.Text = Speeds[_speed].ToString("0.##", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")) + "×";
+        Accessible.SetState(SpeedChip, SpeedLabel.Text);
         if (_speed == 0) SpeedLabel.SetThemeColor(Label.TextColorProperty, "InkSecondary");
         else SpeedLabel.SetThemeColor(Label.TextColorProperty, "Accent");
     }
@@ -79,6 +81,7 @@ public partial class AudioStyledPreview : ContentView
     private void OnLoopTapped(object? sender, TappedEventArgs e)
     {
         Player.ShouldLoopPlayback = !Player.ShouldLoopPlayback;
+        Accessible.SetIsOn(LoopButton, Player.ShouldLoopPlayback);
         LoopIcon.Icon = Player.ShouldLoopPlayback ? FluentIcons.ArrowRepeatAll24 : FluentIcons.ArrowRepeatAllOff24;
         LoopIcon.SetThemeColor(MauiIcons.Core.MauiIcon.IconColorProperty, Player.ShouldLoopPlayback ? "Accent" : "InkSecondary");
     }
@@ -246,6 +249,7 @@ public partial class AudioCustomPreview : ContentView
         {
             var playing = Player.CurrentState == MediaElementState.Playing;
             PlayIcon.Icon = playing ? FluentIcons.Pause24 : FluentIcons.Play24;
+            SemanticProperties.SetDescription(PlayButton, playing ? "Pausar" : "Tocar");
             if (Player.Duration > TimeSpan.Zero) Wave.Progress = Math.Clamp(Player.Position / Player.Duration, 0, 1);
             // Parado, mostra a duração; tocando, quanto falta.
             TimeLabel.Text = playing || Player.Position > TimeSpan.Zero
@@ -273,5 +277,6 @@ public partial class AudioCustomPreview : ContentView
         _speed = (_speed + 1) % Speeds.Length;
         Player.Speed = Speeds[_speed];
         SpeedLabel.Text = Speeds[_speed].ToString("0.##", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")) + "×";
+        Accessible.SetState(SpeedChip, SpeedLabel.Text);
     }
 }

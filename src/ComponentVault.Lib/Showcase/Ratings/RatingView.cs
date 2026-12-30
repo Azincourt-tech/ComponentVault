@@ -21,10 +21,10 @@ public class RatingView : GraphicsView, IDrawable
         nameof(StarSize), typeof(double), typeof(RatingView), 32d, propertyChanged: Resize);
 
     public static readonly BindableProperty AllowHalfProperty = BindableProperty.Create(
-        nameof(AllowHalf), typeof(bool), typeof(RatingView), false);
+        nameof(AllowHalf), typeof(bool), typeof(RatingView), false, propertyChanged: (b, _, _) => ((RatingView)b).Describe());
 
     public static readonly BindableProperty IsReadOnlyProperty = BindableProperty.Create(
-        nameof(IsReadOnly), typeof(bool), typeof(RatingView), false);
+        nameof(IsReadOnly), typeof(bool), typeof(RatingView), false, propertyChanged: (b, _, _) => ((RatingView)b).Describe());
 
     private const float Spacing = 6f;
     private double? _hover;
@@ -34,6 +34,7 @@ public class RatingView : GraphicsView, IDrawable
         Drawable = this;
         HorizontalOptions = LayoutOptions.Start;
         UpdateSize();
+        Describe();
         EndInteraction += (_, e) => { if (CanEdit && e.Touches.Length > 0) Value = ValueAt(e.Touches[0].X); };
         MoveHoverInteraction += (_, e) => { if (CanEdit && e.Touches.Length > 0) { _hover = ValueAt(e.Touches[0].X); Invalidate(); } };
         EndHoverInteraction += (_, _) => { _hover = null; Invalidate(); };
@@ -112,8 +113,19 @@ public class RatingView : GraphicsView, IDrawable
 
     private void OnValueChanged()
     {
-        SemanticProperties.SetDescription(this, $"Avaliação: {Value:0.#} de {Maximum}");
+        Describe();
         Invalidate();
+    }
+
+    // Só leitura: uma figura com a nota. Para avaliar: um valor que as setas, ou o gesto de ajustar, mudam.
+    private void Describe()
+    {
+        var text = $"{Value:0.#} de {Maximum} estrelas";
+        var step = AllowHalf ? 0.5 : 1;
+        Accessible.SetRole(this, CanEdit ? TouchRole.Slider : TouchRole.Image);
+        Accessible.SetState(this, CanEdit ? null : text);
+        Accessible.SetRange(this, CanEdit ? new AccessibleRange(step, Maximum, Value, text, by => Value = Math.Clamp(Value + by * step, step, Maximum)) : null);
+        if (string.IsNullOrEmpty(SemanticProperties.GetDescription(this))) SemanticProperties.SetDescription(this, "Avaliação");
     }
 
     private void UpdateSize()

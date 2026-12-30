@@ -29,15 +29,15 @@
                         <VerticalStackLayout Padding="18,0,18,18" Spacing="4">
                             <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="44">
                                 <Label Style="{StaticResource Body}" LineHeight="1" Text="Só voos diretos" VerticalOptions="Center" />
-                                <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" Toggled="OnFilterToggled" />
+                                <Switch SemanticProperties.Description="Só voos diretos" Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" Toggled="OnFilterToggled" />
                             </Grid>
                             <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="44">
                                 <Label Style="{StaticResource Body}" LineHeight="1" Text="Bagagem incluída" VerticalOptions="Center" />
-                                <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" Toggled="OnFilterToggled" />
+                                <Switch SemanticProperties.Description="Bagagem incluída" Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="True" Toggled="OnFilterToggled" />
                             </Grid>
                             <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="44">
                                 <Label Style="{StaticResource Body}" LineHeight="1" Text="Remarcação grátis" VerticalOptions="Center" />
-                                <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnFilterToggled" />
+                                <Switch SemanticProperties.Description="Remarcação grátis" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnFilterToggled" />
                             </Grid>
                         </VerticalStackLayout>
                     </exp:SfExpander.Content>

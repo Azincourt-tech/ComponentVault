@@ -48,7 +48,7 @@
                 </Grid>
 
                 <VerticalStackLayout Spacing="2">
-                    <Slider x:Name="Seek" Minimum="0" Maximum="1" DragStarted="OnSeekStarted" DragCompleted="OnSeekCompleted"
+                    <Slider x:Name="Seek" SemanticProperties.Description="Posição na faixa" Minimum="0" Maximum="1" DragStarted="OnSeekStarted" DragCompleted="OnSeekCompleted"
                             MinimumTrackColor="{StaticResource Accent}" MaximumTrackColor="{DynamicResource HairlineStrong}"
                             ThumbColor="{StaticResource Accent}" />
                     <Grid ColumnDefinitions="*,*" Padding="4,0">
@@ -59,7 +59,7 @@
                 </VerticalStackLayout>
 
                 <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
-                    <Border Style="{StaticResource RoundHit}" SemanticProperties.Description="Velocidade">
+                    <Border x:Name="SpeedChip" Style="{StaticResource RoundHit}" SemanticProperties.Description="Velocidade" motion:Accessible.State="1×">
                         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnSpeedTapped" /></Border.GestureRecognizers>
                         <Label x:Name="SpeedLabel" Text="1×" FontFamily="{StaticResource FontSemiBold}" FontSize="14"
                                TextColor="{DynamicResource InkSecondary}" HorizontalOptions="Center" VerticalOptions="Center" />
@@ -70,7 +70,7 @@
                                       HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
                     <Border x:Name="PlayButton" WidthRequest="60" HeightRequest="60" StrokeThickness="0" StrokeShape="RoundRectangle 30"
-                            BackgroundColor="{StaticResource Accent}" motion:Motion.Press="True" SemanticProperties.Description="Tocar ou pausar">
+                            BackgroundColor="{StaticResource Accent}" motion:Motion.Press="True" SemanticProperties.Description="Tocar">
                         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnPlayTapped" /></Border.GestureRecognizers>
                         <mic:MauiIcon x:Name="PlayIcon" Icon="{mi:Fluent Icon=Play24}" IconSize="26" IconColor="{StaticResource OnAccent}"
                                       HorizontalOptions="Center" VerticalOptions="Center" />
@@ -80,7 +80,7 @@
                         <mic:MauiIcon Icon="{mi:Fluent Icon=SkipForward1024}" IconSize="24" IconColor="{DynamicResource Ink}"
                                       HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
-                    <Border Style="{StaticResource RoundHit}" SemanticProperties.Description="Repetir">
+                    <Border x:Name="LoopButton" Style="{StaticResource RoundHit}" SemanticProperties.Description="Repetir" motion:Accessible.Role="Toggle" motion:Accessible.IsOn="False">
                         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnLoopTapped" /></Border.GestureRecognizers>
                         <mic:MauiIcon x:Name="LoopIcon" Icon="{mi:Fluent Icon=ArrowRepeatAllOff24}" IconSize="20" IconColor="{DynamicResource InkSecondary}"
                                       HorizontalOptions="Center" VerticalOptions="Center" />
@@ -136,7 +136,7 @@
                                 <Label Text="Último trem" FontFamily="{StaticResource FontSemiBold}" FontSize="15" TextColor="{DynamicResource Ink}" />
                                 <Label x:Name="StickyPart" Style="{StaticResource BodySmall}" LineBreakMode="TailTruncation" />
                             </VerticalStackLayout>
-                            <ProgressBar x:Name="StickyProgress" Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource VaultProgressBar}" />
+                            <ProgressBar x:Name="StickyProgress" AutomationProperties.IsInAccessibleTree="False" Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource VaultProgressBar}" />
                         </Grid>
                     </Border>
                 </Grid>

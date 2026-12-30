@@ -10,20 +10,20 @@
     <VerticalStackLayout Spacing="0">
 
         <!-- Abas de largura igual; o sublinhado é um único elemento que desliza (TranslateTo, 200ms). -->
-        <Grid x:Name="TabStrip" ColumnDefinitions="*,*,*" RowDefinitions="44,2">
-            <Label x:Name="Tab0" Text="Visão geral" Style="{StaticResource Body}" FontFamily="{StaticResource FontSemiBold}"
+        <Grid x:Name="TabStrip" fit:Accessible.IsGroup="True" ColumnDefinitions="*,*,*" RowDefinitions="44,2">
+            <Label x:Name="Tab0" fit:Accessible.Role="Tab" Text="Visão geral" Style="{StaticResource Body}" FontFamily="{StaticResource FontSemiBold}"
                    FontSize="15" HorizontalTextAlignment="Center" VerticalTextAlignment="Center">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnTabTapped" CommandParameter="0" />
                 </Label.GestureRecognizers>
             </Label>
-            <Label x:Name="Tab1" Grid.Column="1" Text="Atividade" Style="{StaticResource Body}" FontFamily="{StaticResource FontSemiBold}"
+            <Label x:Name="Tab1" fit:Accessible.Role="Tab" Grid.Column="1" Text="Atividade" Style="{StaticResource Body}" FontFamily="{StaticResource FontSemiBold}"
                    FontSize="15" HorizontalTextAlignment="Center" VerticalTextAlignment="Center">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnTabTapped" CommandParameter="1" />
                 </Label.GestureRecognizers>
             </Label>
-            <Label x:Name="Tab2" Grid.Column="2" Text="Membros" Style="{StaticResource Body}" FontFamily="{StaticResource FontSemiBold}"
+            <Label x:Name="Tab2" fit:Accessible.Role="Tab" Grid.Column="2" Text="Membros" Style="{StaticResource Body}" FontFamily="{StaticResource FontSemiBold}"
                    FontSize="15" HorizontalTextAlignment="Center" VerticalTextAlignment="Center">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnTabTapped" CommandParameter="2" />

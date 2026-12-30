@@ -81,6 +81,7 @@ public class AlertStack : ContentView
             wrapper.SetThemeColor(Border.StrokeProperty, "ChromeStroke");
 
             // Recolhida, tocar no aviso da frente abre a pilha (os botões dele continuam valendo).
+            AutomationProperties.SetIsInAccessibleTree(wrapper, false); // o botão "Mostrar todos" já faz isso, e tem nome
             wrapper.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { if (!_expanded) SetExpanded(true); }) });
             wrapper.SizeChanged += (_, _) => Dispatcher.Dispatch(() => Relayout(animated: false));
             item.Dismissed += (_, _) => Relayout(animated: true);
@@ -126,6 +127,7 @@ public class AlertStack : ContentView
             // Recolhida, só o da frente recebe toque; os de trás são só profundidade: a placa
             // aparece, o conteúdo não (senão o texto vaza pelo tom translúcido do da frente).
             card.InputTransparent = !_expanded && i > 0;
+            AutomationProperties.SetExcludedWithChildren(card, !_expanded && i > 0);
             card.ZIndex = count - i;
             Move(card, y, scale, opacity, animated);
             Fade(visible[i], _expanded || i == 0 ? 1 : 0, animated);

@@ -25,6 +25,8 @@ public class WormIndicator : GraphicsView, IDrawable
         HeightRequest = 24;
         BackgroundColor = Colors.Transparent;
         HorizontalOptions = LayoutOptions.Center;
+        SemanticProperties.SetDescription(this, "Página");
+        Accessible.SetRole(this, TouchRole.Slider);
         Resize();
         EndInteraction += (_, e) =>
         {
@@ -48,7 +50,8 @@ public class WormIndicator : GraphicsView, IDrawable
     private void Resize()
     {
         WidthRequest = Count * Dot + (Count - 1) * Spacing + 16;
-        SemanticProperties.SetDescription(this, $"Página {Math.Round(Position) + 1} de {Count}");
+        var page = (int)Math.Round(Position);
+        Accessible.SetRange(this, new AccessibleRange(1, Math.Max(1, Count), page + 1, $"{page + 1} de {Count}", by => PageRequested?.Invoke(this, Math.Clamp(page + by, 0, Count - 1))));
         Invalidate();
     }
 

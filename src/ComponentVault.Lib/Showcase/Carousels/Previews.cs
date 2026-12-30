@@ -42,11 +42,11 @@ public partial class CarouselStyledPreview : ContentView
                 StrokeThickness = 0,
                 StrokeShape = new RoundRectangle { CornerRadius = DotSize / 2 },
             };
-            SemanticProperties.SetDescription(dot, $"Ir para o slide {index + 1}");
             dot.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => Carousel.ScrollTo(index)) });
             Dots.Children.Add(dot);
         }
 
+        Accessible.Hide(Dots); // pontos de 8 px: quem ouve usa os botões, e a lista diz a posição
         UpdateIndicator(0, animate: false);
     }
 

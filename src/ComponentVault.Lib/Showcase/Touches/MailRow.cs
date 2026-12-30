@@ -49,7 +49,8 @@ public class MailRow : Border
         if (_isSelected) this.SetThemeColor(BackgroundColorProperty, "AccentTint"); else BackgroundColor = Colors.Transparent;
         _check.SetThemeColor(BackgroundColorProperty, _isSelected ? "Accent" : "FieldFill");
         _check.SetThemeBrush(StrokeProperty, _isSelected ? "Accent" : "HairlineStrong");
-        SemanticProperties.SetDescription(this, _isSelected ? $"{_description}, selecionada" : _description);
-        SemanticProperties.SetHint(this, _showsCheck ? "Toque para escolher" : "Toque para ler, segure para selecionar");
+        SemanticProperties.SetDescription(this, _isRead ? _description : $"{_description}, não lida");
+        Accessible.SetRole(this, _showsCheck ? TouchRole.Check : TouchRole.Button);
+        Accessible.SetIsOn(this, _showsCheck ? _isSelected : null);
     }
 }

@@ -56,7 +56,7 @@
             <!-- Content (um DataTemplate): qualquer layout dentro do botão, aqui título e detalhe em duas linhas. -->
             <VerticalStackLayout Spacing="10">
                 <Label Style="{StaticResource FieldLabel}" Text="Conteúdo livre" />
-                <sfb:SfButton HeightRequest="64" CornerRadius="14" StrokeThickness="1"
+                <sfb:SfButton HeightRequest="64" CornerRadius="14" StrokeThickness="1" SemanticProperties.Description="Baixar relatório, PDF de 2,4 MB"
                               Background="{DynamicResource Surface}" Stroke="{DynamicResource Hairline}">
                     <sfb:SfButton.Content>
                         <DataTemplate>

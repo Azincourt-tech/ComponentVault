@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using ComponentVault.Lib.Theming;
 
 namespace ComponentVault.Lib.Showcase.Lists;
 
@@ -6,6 +7,9 @@ namespace ComponentVault.Lib.Showcase.Lists;
 public sealed record InboxItem(string Sender, string Subject, string Time)
 {
     public string Initials => string.Concat(Sender.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(w => w[0]));
+
+    /// <summary>A linha inteira, para o leitor de tela ler de uma vez.</summary>
+    public string Spoken => $"{Sender}. {Subject}. {Time}";
 }
 
 [ShowcasePreview("list.styled")]
@@ -20,6 +24,12 @@ public partial class ListStyledPreview : ContentView
         new("Bruno Lima", "Fotos do evento de sábado", "Ontem"),
         new("Carla Mendes", "Orçamento aprovado, podemos seguir", "Seg"),
     ];
+
+    // Deslizar e o botão direito não existem para o leitor de tela: a mesma ação entra no menu dele.
+    private void OnRowLoaded(object? sender, EventArgs e)
+    {
+        if (sender is BindableObject row) Accessible.SetActions(row, new AccessibleAction("Excluir", () => Delete(row.BindingContext as InboxItem)));
+    }
 
     private void OnDeleteInvoked(object? sender, EventArgs e) =>
         Delete((sender as BindableObject)?.BindingContext as InboxItem);
@@ -38,6 +48,7 @@ public partial class ListStyledPreview : ContentView
         Messages.RemoveAt(index);
         _lastDeleted = (item, index);
         UndoLabel.Text = $"Mensagem de {item.Sender} excluída";
+        SemanticScreenReader.Announce($"{UndoLabel.Text}. Dá para desfazer.");
         UndoBar.IsVisible = true;
     }
 

@@ -126,7 +126,7 @@ public sealed class TextPiece(Label label, VisualElement owner, IReadOnlyList<(s
                 if (mark >= 0)
                 {
                     span.BackgroundColor = mark == current ? Current : Found;
-                    if (mark == current) span.TextColor = Colors.White;
+                    if (mark == current) span.TextColor = ThemeColors.Resolve("OnAccent", Colors.Black);
                 }
                 text.Spans.Add(span);
                 at = end;

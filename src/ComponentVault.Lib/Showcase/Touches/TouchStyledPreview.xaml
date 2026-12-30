@@ -14,7 +14,7 @@
         <VerticalStackLayout Spacing="12">
             <Label Style="{StaticResource FieldLabel}" Text="Cartão que responde" />
             <Border Style="{StaticResource InteractiveCard}" Padding="16" fit:Motion.Press="True"
-                    SemanticProperties.Hint="Toque para guardar a trilha">
+                    SemanticProperties.Hint="Guarda a trilha">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnCardTapped" />
                 </Border.GestureRecognizers>

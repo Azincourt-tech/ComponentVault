@@ -67,6 +67,12 @@ public class DateRangeStrip : ContentView, IDrawable
                 VerticalTextAlignment = TextAlignment.Center,
             };
             SemanticProperties.SetDescription(label, day.ToString("dddd, d 'de' MMMM", PtBr));
+            var index = i;
+            if (i >= _today)
+            {
+                Accessible.SetRole(label, TouchRole.Button);
+                Accessible.SetActivate(label, () => PickDay(index));
+            }
             _labels.Add(label);
             cells.Add(label, i % Days, i / Days);
         }
@@ -87,6 +93,8 @@ public class DateRangeStrip : ContentView, IDrawable
             Children = { month, header, new Grid { Children = { _canvas, cells } } },
         };
 
+        Accessible.SetIsGroup(cells, true);
+        Accessible.Hide(_canvas);
         UpdateLabels();
         Loaded += (_, _) => ThemeColors.PaletteChanged += OnPaletteChanged;
         Unloaded += (_, _) =>
@@ -145,6 +153,16 @@ public class DateRangeStrip : ContentView, IDrawable
         Select(index, index);
     }
 
+    // Sem arrastar: um dia para a ida, outro para a volta.
+    private void PickDay(int index)
+    {
+        if (index < _today) return;
+        if (_awaitingEnd && _start is int start && index > start) Select(start, index);
+        else Select(index, index);
+        _awaitingEnd = _start == _end;
+        SemanticScreenReader.Announce(EndDate is DateTime end ? $"De {Day(StartDate!.Value)} a {Day(end)}" : $"Ida em {Day(StartDate!.Value)}, escolha a volta");
+    }
+
     private void OnDrag(PointF point)
     {
         var index = IndexAt(point);
@@ -183,9 +201,6 @@ public class DateRangeStrip : ContentView, IDrawable
             }, length: 180, easing: Easing.CubicOut);
         }
 
-        SemanticProperties.SetDescription(this, EndDate is DateTime end
-            ? $"De {Day(StartDate!.Value)} a {Day(end)}"
-            : $"Ida em {Day(StartDate!.Value)}, escolha a volta");
         RangeChanged?.Invoke(this, EventArgs.Empty);
     }
 
@@ -202,6 +217,7 @@ public class DateRangeStrip : ContentView, IDrawable
             label.SetThemeColor(Label.TextColorProperty,
                 endpoint ? "OnAccent" : inside ? "AccentText" : i < _today ? "InkTertiary" : "Ink");
             label.Opacity = i < _today ? 0.5 : 1;
+            Accessible.SetState(label, i == _start ? "ida" : i == _end ? "volta" : inside ? "dentro do período" : i == _today ? "hoje" : i < _today ? "já passou" : null);
         }
     }
 

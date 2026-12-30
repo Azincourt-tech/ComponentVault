@@ -45,7 +45,7 @@ public class Callout : ContentView
     private readonly Label _title = new() { FontFamily = "JakartaSemiBold", FontSize = 15 };
     private readonly Label _message = new() { FontFamily = "JakartaRegular", FontSize = 14, LineHeight = 1.4 };
     // BorderWidth 0: sem isso o botão do Windows desenha um contorno retangular em volta do texto.
-    private readonly Button _action = new() { Padding = new Thickness(0), FontFamily = "JakartaSemiBold", FontSize = 14, BorderWidth = 0, BackgroundColor = Colors.Transparent, HorizontalOptions = LayoutOptions.Start, MinimumHeightRequest = 32 };
+    private readonly Button _action = new() { Padding = new Thickness(0), FontFamily = "JakartaSemiBold", FontSize = 14, BorderWidth = 0, BackgroundColor = Colors.Transparent, HorizontalOptions = LayoutOptions.Start, MinimumHeightRequest = DeviceInfo.Idiom == DeviceIdiom.Desktop ? 32 : 44 };
     private readonly Button _dismiss = new() { Text = "✕", FontSize = 14, Padding = new Thickness(0), WidthRequest = 44, HeightRequest = 44, BorderWidth = 0, CornerRadius = 22, BackgroundColor = Colors.Transparent, VerticalOptions = LayoutOptions.Start, Margin = new Thickness(0, -10, 0, 0) };
 
     public Callout()
@@ -116,8 +116,12 @@ public class Callout : ContentView
         _action.Text = ActionText;
         _action.IsVisible = !string.IsNullOrEmpty(ActionText);
         _dismiss.IsVisible = IsDismissible;
+        // No celular o botão tem 44 de altura para o dedo: a folga que ele já traz embaixo sai da moldura.
+        _frame.Padding = new Thickness(14, 12, 4, _action.IsVisible && DeviceInfo.Idiom != DeviceIdiom.Desktop ? 4 : 12);
 
-        SemanticProperties.SetDescription(this, $"{Kind}: {Title}. {Message}");
+        // A cor e o ícone dizem o tipo a quem vê; quem ouve recebe a palavra, antes do título.
+        var kind = Kind switch { CalloutKind.Success => "Sucesso", CalloutKind.Warning => "Atenção", CalloutKind.Danger => "Erro", _ => "Aviso" };
+        SemanticProperties.SetDescription(_title.IsVisible ? _title : _message, $"{kind}: {(_title.IsVisible ? Title : Message)}");
     }
 }
 // /snippet:control.callout

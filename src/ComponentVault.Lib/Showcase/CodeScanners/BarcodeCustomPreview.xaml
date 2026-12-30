@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
              xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
              xmlns:segmented="clr-namespace:ComponentVault.Lib.Showcase.Segmented"
              xmlns:codes="clr-namespace:ComponentVault.Lib.Showcase.CodeScanners"
@@ -44,7 +45,7 @@
         <!-- O gerador: escolha o tipo, preencha e mude a aparência. -->
         <VerticalStackLayout Spacing="16">
             <Label Text="Criar um código" Style="{StaticResource FieldLabel}" />
-            <Grid x:Name="Kinds" ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8" />
+            <Grid x:Name="Kinds" theming:Accessible.IsGroup="True" ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8" />
             <VerticalStackLayout x:Name="Fields" Spacing="12" />
             <Border Style="{StaticResource Card}" Padding="18">
                 <VerticalStackLayout Spacing="16">
@@ -58,11 +59,11 @@
                     </VerticalStackLayout>
                     <VerticalStackLayout Spacing="12">
                         <Label Text="Cor" Style="{StaticResource FieldLabel}" />
-                        <HorizontalStackLayout x:Name="Swatches" Spacing="10" />
+                        <HorizontalStackLayout x:Name="Swatches" theming:Accessible.IsGroup="True" Spacing="10" />
                     </VerticalStackLayout>
                     <Grid x:Name="MarkRow" ColumnDefinitions="*,Auto">
                         <Label Text="Marca no centro" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
-                        <Switch x:Name="MarkSwitch" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnLookChanged" />
+                        <Switch x:Name="MarkSwitch" SemanticProperties.Description="Marca no centro" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnLookChanged" />
                     </Grid>
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                         <Button x:Name="SaveButton" Text="Salvar" Style="{StaticResource PrimaryButton}" Clicked="OnSaveClicked" />

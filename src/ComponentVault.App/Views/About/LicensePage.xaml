@@ -58,7 +58,7 @@
 
                 <!-- O texto fica no idioma original: é ele que vale. -->
                 <VerticalStackLayout Spacing="12" IsVisible="{Binding HasText}">
-                    <Label Style="{StaticResource FieldLabel}" Text="Texto da licença, no original" />
+                    <Label Style="{StaticResource FieldLabel}" Text="Texto da licença, no original" SemanticProperties.HeadingLevel="Level2" />
                     <Border Style="{StaticResource Card}" Padding="16">
                         <Label Style="{StaticResource BodySmall}" Text="{Binding Text}" />
                     </Border>

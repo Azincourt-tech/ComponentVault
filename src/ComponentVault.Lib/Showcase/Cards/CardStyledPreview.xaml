@@ -27,7 +27,7 @@
                         <Label Style="{StaticResource PageTitle}" Text="8 de 10" />
                         <Label Style="{StaticResource BodySmall}" Text="assentos em uso" VerticalOptions="End" Margin="0,0,0,4" />
                     </HorizontalStackLayout>
-                    <ProgressBar Progress="0.8" ProgressColor="{StaticResource Accent}" HeightRequest="6" />
+                    <ProgressBar AutomationProperties.IsInAccessibleTree="False" Progress="0.8" ProgressColor="{StaticResource Accent}" HeightRequest="6" />
                     <Button Text="Gerenciar assentos" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" />
                 </VerticalStackLayout>
             </Border>

@@ -55,6 +55,8 @@ public partial class CameraPage
         // Sem esta camada receber toques, eles passariam para os botões da câmera, embaixo.
         _review = new Grid { BackgroundColor = Colors.Black, InputTransparent = false, SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.None), RowSpacing = 10, RowDefinitions = [new(GridLength.Auto), new(GridLength.Star), new(GridLength.Auto), new(GridLength.Auto)] };
         _review.GestureRecognizers.Add(new TapGestureRecognizer());
+        AutomationProperties.SetIsInAccessibleTree(_review, false);
+        Accessible.SetIsLayer(_review, true);
         Grid.SetRowSpan(_review, 3);
         Grid.SetColumnSpan(_review, 2);
         _review.Add(body);
@@ -98,13 +100,18 @@ public partial class CameraPage
             var name = White(filter.Name, 12, "JakartaMedium");
             var item = new VerticalStackLayout { Spacing = 5, Children = { frame, name }, BindingContext = filter };
             SemanticProperties.SetDescription(item, $"Filtro {filter.Name}");
+            Accessible.SetRole(item, TouchRole.Choice);
             item.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { _filter = filter; Mark(); _editing = EditAsync(); }) });
             strip.Add(item);
         }
         void Mark()
         {
             foreach (var item in strip.Children.Cast<VerticalStackLayout>())
-                ((Border)item[0]).Stroke = new SolidColorBrush((PhotoFilter)item.BindingContext == _filter ? Color.FromArgb("#E85D04") : Colors.Transparent);
+            {
+                var on = (PhotoFilter)item.BindingContext == _filter;
+                ((Border)item[0]).Stroke = new SolidColorBrush(on ? Color.FromArgb("#E85D04") : Colors.Transparent);
+                Accessible.SetIsOn(item, on);
+            }
         }
         Mark();
         _filters = new ScrollView { Orientation = ScrollOrientation.Horizontal, HorizontalScrollBarVisibility = ScrollBarVisibility.Never, HeightRequest = 86, Content = strip };

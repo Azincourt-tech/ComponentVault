@@ -104,6 +104,10 @@ public partial class CameraPage : ContentPage
         _timer = Round(Icon(FluentIcons.Timer24), "Temporizador", NextTimer);
         _grid = Round(Icon(FluentIcons.Grid24), "Grade e nível", ToggleGrid);
         _ratio = Round(White(Ratios[0].Name, 14, "JakartaSemiBold"), "Proporção da foto", NextRatio);
+        Accessible.SetState(_timer, "desligado");
+        Accessible.SetRole(_grid, TouchRole.Toggle);
+        Accessible.SetIsOn(_grid, false);
+        Accessible.SetState(_ratio, Ratios[0].Name);
         _side = Round(Icon(FluentIcons.Image24), "Escolher da galeria", OnSideTapped, 52, "#33FFFFFF");
         _switch = Round(Icon(FluentIcons.CameraSwitch24, 26), "Trocar de câmera", SwitchCamera, 52, "#33FFFFFF");
         _timePill = new Border { IsVisible = false, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 14 }, BackgroundColor = Color.FromArgb("#D00000"), Padding = new Thickness(12, 4), HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, Content = _time };
@@ -153,6 +157,9 @@ public partial class CameraPage : ContentPage
         tap.Tapped += (_, e) => { if (e.GetPosition(_overlay) is { } point) _ = FocusAsync(point); };
         var pinch = new PinchGestureRecognizer();
         pinch.PinchUpdated += (_, e) => { if (e.Status == GestureStatus.Running) SetZoom(_zoom * e.Scale); };
+        SemanticProperties.SetDescription(_overlay, "Imagem da câmera");
+        SemanticProperties.SetHint(_overlay, "Foca no meio");
+        Accessible.SetActivate(_overlay, () => _ = FocusAsync(new Point(_overlay.Width / 2, _overlay.Height / 2)));
         _overlay.GestureRecognizers.Add(tap);
         _overlay.GestureRecognizers.Add(pinch);
 
@@ -433,15 +440,16 @@ public partial class CameraPage : ContentPage
         ((MauiIcon)_flash.Content!).Icon = _videoMode
             ? _camera?.IsTorchOn == true ? FluentIcons.Flashlight24 : FluentIcons.FlashlightOff24
             : _flashMode switch { CameraFlashMode.On => FluentIcons.Flash24, CameraFlashMode.Auto => FluentIcons.FlashAuto24, _ => FluentIcons.FlashOff24 };
-        SemanticProperties.SetDescription(_flash, _videoMode
-            ? _camera?.IsTorchOn == true ? "Lanterna acesa" : "Lanterna apagada"
-            : _flashMode switch { CameraFlashMode.On => "Flash ligado", CameraFlashMode.Auto => "Flash automático", _ => "Flash desligado" });
+        SemanticProperties.SetDescription(_flash, _videoMode ? "Lanterna" : "Flash");
+        Accessible.SetState(_flash, _videoMode
+            ? _camera?.IsTorchOn == true ? "ligada" : "desligada"
+            : _flashMode switch { CameraFlashMode.On => "ligado", CameraFlashMode.Auto => "automático", _ => "desligado" });
         for (var i = 0; i < _modes.Count; i++)
         {
             var selected = i == 1 == _videoMode;
             var chip = (Border)_modes[i];
             chip.BackgroundColor = selected ? Color.FromArgb("#E85D04") : Colors.Transparent;
-            SemanticProperties.SetHint(chip, selected ? "Modo atual" : "Trocar para este modo");
+            Accessible.SetIsOn(chip, selected);
         }
     }
 
@@ -468,21 +476,21 @@ public partial class CameraPage : ContentPage
         var icon = (MauiIcon)_timer.Content!;
         icon.Icon = _delay switch { 3 => FluentIcons.Timer324, 10 => FluentIcons.Timer1024, _ => FluentIcons.Timer24 };
         icon.IconColor = _delay > 0 ? Color.FromArgb("#FFBA08") : Colors.White;
-        SemanticProperties.SetDescription(_timer, _delay > 0 ? $"Temporizador de {_delay} segundos" : "Temporizador desligado");
+        Accessible.SetState(_timer, _delay > 0 ? $"{_delay} segundos" : "desligado");
     }
 
     private void ToggleGrid()
     {
         _overlay.ShowGrid = !_overlay.ShowGrid;
         ((MauiIcon)_grid.Content!).IconColor = _overlay.ShowGrid ? Color.FromArgb("#FFBA08") : Colors.White;
-        SemanticProperties.SetDescription(_grid, _overlay.ShowGrid ? "Grade e nível ligados" : "Grade e nível desligados");
+        Accessible.SetIsOn(_grid, _overlay.ShowGrid);
     }
 
     private void NextRatio()
     {
         _ratioIndex = (_ratioIndex + 1) % Ratios.Length;
         ((Label)_ratio.Content!).Text = Ratios[_ratioIndex].Name;
-        SemanticProperties.SetDescription(_ratio, $"Proporção {Ratios[_ratioIndex].Name}");
+        Accessible.SetState(_ratio, Ratios[_ratioIndex].Name);
         FitStage();
     }
 
@@ -490,6 +498,7 @@ public partial class CameraPage : ContentPage
     {
         var chip = new Border { StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 18 }, HeightRequest = 36, Padding = new Thickness(18, 0), Content = White(name, 14, "JakartaSemiBold") };
         SemanticProperties.SetDescription(chip, name);
+        Accessible.SetRole(chip, TouchRole.Choice);
         chip.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => _ = SetModeAsync(video)) });
         return chip;
     }
@@ -535,6 +544,7 @@ public partial class CameraPage : ContentPage
     {
         var chip = new Border { StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 19 }, WidthRequest = 44, HeightRequest = 38, Padding = 0, Content = White("", 13, "JakartaSemiBold"), BindingContext = value };
         chip.Content!.HorizontalOptions = LayoutOptions.Center;
+        Accessible.SetRole(chip, TouchRole.Choice);
         chip.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { Haptics.Tick(); SetZoom(value); }) });
         return chip;
     }
@@ -559,6 +569,7 @@ public partial class CameraPage : ContentPage
             label.TextColor = on ? Color.FromArgb("#FFBA08") : Colors.White;
             label.Text = $"{(on ? _zoom : (double)chip.BindingContext):0.#}×";
             SemanticProperties.SetDescription(chip, $"Zoom {label.Text}");
+            Accessible.SetIsOn(chip, on);
         }
     }
 

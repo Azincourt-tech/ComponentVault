@@ -36,6 +36,9 @@ public class TouchPad : ContentView, IDrawable
         Drag.SetAxis(this, DragAxis.Both);
         HeightRequest = 220;
         Content = _canvas;
+        SemanticProperties.SetDescription(this, "Área de gestos");
+        SemanticProperties.SetHint(this, "Diz o nome de cada gesto feito aqui. Com o leitor de tela, toque duas vezes e segure antes de mover");
+        Accessible.SetRole(this, TouchRole.Image);
 
         Loaded += (_, _) => ThemeColors.PaletteChanged += OnPaletteChanged;
         Unloaded += (_, _) =>

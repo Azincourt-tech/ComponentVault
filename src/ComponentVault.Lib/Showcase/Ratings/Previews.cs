@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using ComponentVault.Lib.Theming;
 
 namespace ComponentVault.Lib.Showcase.Ratings;
 
@@ -36,7 +37,27 @@ public partial class RatingToolkitPreview : ContentView
 {
     private static readonly string[] Meanings = ["Sem nota", "Ruim", "Regular", "Bom", "Muito bom", "Excelente"];
 
-    public RatingToolkitPreview() => InitializeComponent();
+    public RatingToolkitPreview()
+    {
+        InitializeComponent();
+        foreach (var rating in new[] { DeliveryRating, HeartRating })
+        {
+            Loaded += (_, _) => NameShapes(rating);
+            rating.RatingChanged += (_, _) => NameShapes(rating);
+        }
+    }
+
+    // Cada figura da lib recebe o toque, mas não tem nome: o leitor de tela diria cinco vezes "sem rótulo".
+    private static void NameShapes(CommunityToolkit.Maui.Views.RatingView rating)
+    {
+        var shapes = rating.GetVisualTreeDescendants().OfType<Border>().Where(b => b.GestureRecognizers.Count > 0).ToList();
+        foreach (var (index, shape) in shapes.Index())
+        {
+            SemanticProperties.SetDescription(shape, $"{index + 1} de {shapes.Count}");
+            Accessible.SetRole(shape, TouchRole.Choice);
+            Accessible.SetIsOn(shape, index + 1 == (int)Math.Ceiling(rating.Rating));
+        }
+    }
 
     private void OnRatingChanged(object? sender, CommunityToolkit.Maui.Core.RatingChangedEventArgs e)
     {

@@ -114,7 +114,7 @@ public partial class SideMenuCustomPreview : ContentView
             {
                 label.FontFamily = label == chosen ? "JakartaBold" : "JakartaRegular";
                 label.TextColor = label == chosen ? Color.FromArgb("#FFBA08") : Colors.White;
-                SemanticProperties.SetDescription(label, label == chosen ? $"{label.Text}, você está aqui" : label.Text);
+                Accessible.SetState(label, label == chosen ? "você está aqui" : null);
             }
         }
     }

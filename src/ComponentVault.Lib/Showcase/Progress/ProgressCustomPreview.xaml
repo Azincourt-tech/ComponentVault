@@ -43,7 +43,7 @@
 
         <VerticalStackLayout Spacing="6">
             <Label Style="{StaticResource FieldLabel}" Text="Arraste para mudar o armazenamento" />
-            <Slider x:Name="StorageSlider" Style="{StaticResource VaultSlider}" Minimum="0" Maximum="100" Value="72"
+            <Slider x:Name="StorageSlider" SemanticProperties.Description="Armazenamento usado" Style="{StaticResource VaultSlider}" Minimum="0" Maximum="100" Value="72"
                     ValueChanged="OnStorageChanged" />
         </VerticalStackLayout>
 

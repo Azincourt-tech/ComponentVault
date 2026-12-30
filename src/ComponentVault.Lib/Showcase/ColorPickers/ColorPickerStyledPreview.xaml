@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
              xmlns:controls="clr-namespace:ComponentVault.Lib.Controls"
              x:Class="ComponentVault.Lib.Showcase.ColorPickers.ColorPickerStyledPreview">
 
@@ -15,7 +16,7 @@
             -->
             <VerticalStackLayout Spacing="16">
                 <Label Style="{StaticResource FieldLabel}" Text="Cor da etiqueta" />
-                <Grid x:Name="SwatchGrid" ColumnSpacing="10" RowSpacing="10" />
+                <Grid x:Name="SwatchGrid" theming:Accessible.IsGroup="True" ColumnSpacing="10" RowSpacing="10" />
 
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
                     <Border x:Name="Chosen" WidthRequest="48" HeightRequest="48" StrokeShape="RoundRectangle 14"

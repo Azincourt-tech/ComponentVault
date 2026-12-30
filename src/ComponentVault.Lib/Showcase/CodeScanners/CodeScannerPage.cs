@@ -101,8 +101,11 @@ public class CodeScannerPage : ContentPage
         SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.None);
         Shell.SetPresentationMode(this, PresentationMode.ModalNotAnimated);
 
-        _torch = Tool(FluentIcons.FlashlightOff24, "Lanterna apagada", ToggleTorch);
-        _zoomButton = Tool(FluentIcons.ZoomIn24, "Zoom 1×", () => SetZoom(_zoom < 1.9 ? 2 : 1));
+        _torch = Tool(FluentIcons.FlashlightOff24, "Lanterna", ToggleTorch);
+        Accessible.SetRole(_torch, TouchRole.Toggle);
+        Accessible.SetIsOn(_torch, false);
+        _zoomButton = Tool(FluentIcons.ZoomIn24, "Zoom", () => SetZoom(_zoom < 1.9 ? 2 : 1));
+        Accessible.SetState(_zoomButton, "1×");
         _zoomButton.Content = CameraPage.White("1×", 15, "JakartaSemiBold");
         _switch = Tool(FluentIcons.CameraSwitch24, "Trocar de câmera", SwitchCamera);
         _reply = new Border { IsVisible = false, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 18 }, Padding = new Thickness(16, 12), HorizontalOptions = LayoutOptions.Center };
@@ -158,6 +161,9 @@ public class CodeScannerPage : ContentPage
         tap.Tapped += (_, e) => { if (e.GetPosition(_overlay) is { } point) OnTapped(point); };
         var pinch = new PinchGestureRecognizer();
         pinch.PinchUpdated += (_, e) => { if (e.Status == GestureStatus.Running) SetZoom(_zoom * e.Scale); };
+        SemanticProperties.SetDescription(_overlay, "Imagem da câmera");
+        SemanticProperties.SetHint(_overlay, "Foca no meio");
+        Accessible.SetActivate(_overlay, () => OnTapped(new Point(_overlay.Width / 2, _overlay.Height / 2)));
         _overlay.GestureRecognizers.Add(tap);
         _overlay.GestureRecognizers.Add(pinch);
 
@@ -508,7 +514,7 @@ public class CodeScannerPage : ContentPage
         var icon = (MauiIcon)_torch.Content!;
         icon.Icon = on ? FluentIcons.Flashlight24 : FluentIcons.FlashlightOff24;
         icon.IconColor = on ? Color.FromArgb("#FFBA08") : Colors.White;
-        SemanticProperties.SetDescription(_torch, on ? "Lanterna acesa" : "Lanterna apagada");
+        Accessible.SetIsOn(_torch, on);
     }
 
     private void SetZoom(double zoom)
@@ -519,7 +525,7 @@ public class CodeScannerPage : ContentPage
         var label = (Label)_zoomButton.Content!;
         label.Text = $"{_zoom:0.#}×";
         label.TextColor = _zoom > 1.05 ? Color.FromArgb("#FFBA08") : Colors.White;
-        SemanticProperties.SetDescription(_zoomButton, $"Zoom {label.Text}");
+        Accessible.SetState(_zoomButton, label.Text);
     }
 
     private void SwitchCamera()

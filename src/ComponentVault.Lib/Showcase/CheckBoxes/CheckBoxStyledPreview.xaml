@@ -2,6 +2,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
              x:Class="ComponentVault.Lib.Showcase.CheckBoxes.CheckBoxStyledPreview">
 
     <VerticalStackLayout Spacing="12">
@@ -12,7 +13,7 @@
             <VerticalStackLayout>
 
                 <!-- Cabeçalho com estado triplo: vazio, traço (alguns) e marcado (todos). -->
-                <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto">
+                <Grid x:Name="SelectAllRow" Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto" theming:Accessible.Role="Check">
                     <Grid.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnSelectAllTapped" />
                     </Grid.GestureRecognizers>
@@ -31,39 +32,42 @@
 
                 <BoxView Style="{StaticResource Divider}" />
 
-                <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*">
+                <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*"
+                      theming:Accessible.Role="Check" theming:Accessible.IsOn="{Binding IsChecked, Source={x:Reference EmailCheck}}">
                     <Grid.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnRowTapped" CommandParameter="{x:Reference EmailCheck}" />
                     </Grid.GestureRecognizers>
                     <CheckBox x:Name="EmailCheck" Style="{StaticResource VaultCheckBox}" IsChecked="True"
                               InputTransparent="True" VerticalOptions="Start" CheckedChanged="OnItemChanged"
-                              SemanticProperties.Description="Respostas por e-mail" />
+                              AutomationProperties.IsInAccessibleTree="False" />
                     <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
                         <Label Style="{StaticResource Body}" Text="Respostas por e-mail" />
                         <Label Style="{StaticResource BodySmall}" Text="Quando alguém comentar no seu componente" />
                     </VerticalStackLayout>
                 </Grid>
 
-                <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*">
+                <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*"
+                      theming:Accessible.Role="Check" theming:Accessible.IsOn="{Binding IsChecked, Source={x:Reference DigestCheck}}">
                     <Grid.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnRowTapped" CommandParameter="{x:Reference DigestCheck}" />
                     </Grid.GestureRecognizers>
                     <CheckBox x:Name="DigestCheck" Style="{StaticResource VaultCheckBox}"
                               InputTransparent="True" VerticalOptions="Start" CheckedChanged="OnItemChanged"
-                              SemanticProperties.Description="Resumo semanal" />
+                              AutomationProperties.IsInAccessibleTree="False" />
                     <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
                         <Label Style="{StaticResource Body}" Text="Resumo semanal" />
                         <Label Style="{StaticResource BodySmall}" Text="Os componentes mais vistos da semana" />
                     </VerticalStackLayout>
                 </Grid>
 
-                <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*">
+                <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*"
+                      theming:Accessible.Role="Check" theming:Accessible.IsOn="{Binding IsChecked, Source={x:Reference ReleaseCheck}}">
                     <Grid.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnRowTapped" CommandParameter="{x:Reference ReleaseCheck}" />
                     </Grid.GestureRecognizers>
                     <CheckBox x:Name="ReleaseCheck" Style="{StaticResource VaultCheckBox}" IsChecked="True"
                               InputTransparent="True" VerticalOptions="Start" CheckedChanged="OnItemChanged"
-                              SemanticProperties.Description="Novas versões" />
+                              AutomationProperties.IsInAccessibleTree="False" />
                     <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
                         <Label Style="{StaticResource Body}" Text="Novas versões" />
                         <Label Style="{StaticResource BodySmall}" Text="Quando uma biblioteca usada for atualizada" />

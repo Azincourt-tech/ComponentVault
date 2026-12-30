@@ -163,6 +163,9 @@ public sealed class ComponentGroup(string title, IReadOnlyList<ComponentCardMode
     public string Title { get; } = title;
 
     public string CountText => Labels.Count(Count, "componente", "componentes");
+
+    /// <summary>O título para o leitor de tela: sozinho, "4" não diz de quê.</summary>
+    public string SpokenTitle => $"{Title}, {CountText}";
 }
 
 public sealed partial class CatalogFilterOption(ComponentCategory? category, string label, bool isFavorites = false) : ObservableObject

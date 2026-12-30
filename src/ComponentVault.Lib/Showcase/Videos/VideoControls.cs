@@ -56,6 +56,12 @@ public class VideoControls : Grid
     private readonly View _back10;
     private readonly View _forward10;
     private IDispatcherTimer? _hideTimer;
+    private readonly Border _speedChip;
+    private readonly Border _play;
+    private readonly Border _loop;
+    private readonly Border _aspect;
+    private readonly Border _full;
+    private readonly Border _sound;
     private bool _seeking;
     private int _speedIndex;
 
@@ -69,6 +75,7 @@ public class VideoControls : Grid
         single.Tapped += (_, _) => ShowControls(Player?.CurrentState != MediaElementState.Playing || !_bar!.IsVisible);
         var twice = new TapGestureRecognizer { NumberOfTapsRequired = 2 };
         twice.Tapped += OnDoubleTap;
+        AutomationProperties.SetIsInAccessibleTree(this, false); // com o leitor de tela os botões não somem: não há o que mostrar
         GestureRecognizers.Add(single);
         GestureRecognizers.Add(twice);
 
@@ -100,9 +107,13 @@ public class VideoControls : Grid
             Content = _speed,
             VerticalOptions = LayoutOptions.Center,
         };
+        _speedChip = speedChip;
         speedChip.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(CycleSpeed) });
         SemanticProperties.SetDescription(speedChip, "Velocidade");
         Motion.SetPress(speedChip, true);
+        (_loop, _aspect, _full) = (Round(_loopIcon, 40, "Repetir", ToggleLoop), Round(_aspectIcon, 40, "Preencher a tela", ToggleAspect), Round(_fullIcon, 40, "Tela cheia", ToggleFullScreen));
+        Accessible.SetRole(_loop, TouchRole.Toggle);
+        Accessible.SetRole(_aspect, TouchRole.Toggle);
         _top = new HorizontalStackLayout
         {
             Spacing = 2,
@@ -112,9 +123,9 @@ public class VideoControls : Grid
             Children =
             {
                 speedChip,
-                Round(_loopIcon, 40, "Repetir", ToggleLoop),
-                Round(_aspectIcon, 40, "Encaixar ou preencher", ToggleAspect),
-                Round(_fullIcon, 40, "Tela cheia", ToggleFullScreen),
+                _loop,
+                _aspect,
+                _full,
             },
         };
 
@@ -148,12 +159,17 @@ public class VideoControls : Grid
                 [new GradientStop(Colors.Black.WithAlpha(0), 0), new GradientStop(Colors.Black.WithAlpha(0.72f), 1)],
                 new Point(0, 0), new Point(0, 1)),
         };
-        _bar.Add(Round(_playIcon, 40, "Tocar ou pausar", TogglePlay));
+        (_play, _sound) = (Round(_playIcon, 40, "Tocar", TogglePlay), Round(_soundIcon, 40, "Som", ToggleMute));
+        Accessible.SetRole(_sound, TouchRole.Toggle);
+        SemanticProperties.SetDescription(_seek, "Posição no vídeo");
+        SemanticProperties.SetDescription(_volume, "Volume");
+        SemanticProperties.SetDescription(_loading, "Carregando o vídeo");
+        _bar.Add(_play);
         _bar.Add(_back10, 1);
         _bar.Add(_forward10, 2);
         _bar.Add(_time, 3);
         _bar.Add(_seek, 4);
-        _bar.Add(Round(_soundIcon, 40, "Ligar ou desligar o som", ToggleMute), 5);
+        _bar.Add(_sound, 5);
         _bar.Add(_volume, 6);
 
         Add(_loading);
@@ -219,6 +235,12 @@ public class VideoControls : Grid
         _aspectIcon.Icon = player?.Aspect == Aspect.AspectFill ? FluentIcons.ScaleFit24 : FluentIcons.ScaleFill24;
         _fullIcon.Icon = IsFullScreen ? FluentIcons.FullScreenMinimize24 : FluentIcons.FullScreenMaximize24;
         _speed.Text = (player?.Speed ?? 1).ToString("0.##", PtBr) + "×";
+        Describe(_play, playing ? "Pausar" : "Tocar");
+        Describe(_full, IsFullScreen ? "Sair da tela cheia" : "Tela cheia");
+        Accessible.SetIsOn(_sound, player?.ShouldMute != true && _volume.Value > 0);
+        Accessible.SetIsOn(_loop, player?.ShouldLoopPlayback == true);
+        Accessible.SetIsOn(_aspect, player?.Aspect == Aspect.AspectFill);
+        Accessible.SetState(_speedChip, _speed.Text);
 
         // ±10 s e volume aparecem quando há espaço; no celular em pé, o toque duplo faz o ±10.
         var roomy = !Adaptive.Current.IsCompact || IsFullScreen;
@@ -234,6 +256,12 @@ public class VideoControls : Grid
         _time.Text = $"{Format(position)} / {Format(duration)}";
         if (!_seeking && duration > TimeSpan.Zero) _seek.Value = Math.Clamp(position / duration, 0, 1);
         if (!playing) ShowControls(true);
+    }
+
+    // A posição muda várias vezes por segundo: o nome só é trocado quando é outro.
+    private static void Describe(View button, string name)
+    {
+        if (SemanticProperties.GetDescription(button) != name) SemanticProperties.SetDescription(button, name);
     }
 
     private void TogglePlay()
@@ -348,7 +376,7 @@ public class VideoControls : Grid
 
     private void OnHideTick(object? sender, EventArgs e)
     {
-        if (Player?.CurrentState == MediaElementState.Playing && !_seeking) ShowControls(false);
+        if (Player?.CurrentState == MediaElementState.Playing && !_seeking && !Accessible.IsReaderOn) ShowControls(false);
     }
 
     private void ShowControls(bool show)

@@ -74,6 +74,7 @@ public class SideMenu : DragSurface, IDrawable
     private double _fingerY = double.NaN;
     private double _wobble;
     private bool _settling;
+    private bool _covers; // aberto por cima do conteúdo
 
     public SideMenu()
     {
@@ -238,7 +239,14 @@ public class SideMenu : DragSurface, IDrawable
         // Nesta ordem: no Android, mudar InputTransparent troca a view por baixo, e a opacidade posta antes se perderia.
         _scrim.InputTransparent = inside < 0.5;
         _scrim.Opacity = (Look == MenuLook.Shrink ? 0 : 0.45) * inside;
-        AutomationProperties.SetExcludedWithChildren(_body, inside >= 0.5);
+        // O escuro invisível de um menu fechado segurava o dedo de quem explora a tela pelo toque.
+        if (Accessible.IsReaderOn) _scrim.IsVisible = inside > 0;
+        var covers = inside >= 0.5;
+        if (covers && !_covers) Accessible.StepInto(_panel);
+        AutomationProperties.SetExcludedWithChildren(_body, covers);
+        if (!covers && _covers) Accessible.StepOut(_panel);
+        _covers = covers;
+        AutomationProperties.SetIsInAccessibleTree(_scrim, inside >= 0.5); // fechado, não há o que fechar
         Moved?.Invoke(this, _plan.Shape == MenuShape.Fixed ? 1 : open);
     }
 

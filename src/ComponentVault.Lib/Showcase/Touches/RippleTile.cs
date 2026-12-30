@@ -54,6 +54,9 @@ public class RippleTile : ContentView, IDrawable
                 new VerticalStackLayout { Padding = 16, Spacing = 2, InputTransparent = true, Children = { _icon, new BoxView { HeightRequest = 12, Color = Colors.Transparent }, _title, _status } },
             },
         };
+        Accessible.SetRole(this, TouchRole.Toggle);
+        Accessible.SetActivate(this, Toggle);
+        Accessible.Hide(_canvas);
         ShowState();
 
         Loaded += (_, _) => { ThemeColors.PaletteChanged += OnPaletteChanged; _canvas.Invalidate(); };
@@ -82,13 +85,14 @@ public class RippleTile : ContentView, IDrawable
     {
         if (!_pressed) return;
         _pressed = false;
-        if (inside)
-        {
-            IsOn = !IsOn;
-            Toggled?.Invoke(this, IsOn);
-            SemanticScreenReader.Announce($"{Title}, {_status.Text}");
-        }
+        if (inside) Toggle();
         else _canvas.Invalidate();
+    }
+
+    private void Toggle()
+    {
+        IsOn = !IsOn;
+        Toggled?.Invoke(this, IsOn);
     }
 
     // Mudou pelo código, sem dedo: a onda sai do centro.
@@ -121,8 +125,8 @@ public class RippleTile : ContentView, IDrawable
             _status.SetThemeColor(Label.TextColorProperty, "InkSecondary");
             _icon.SetDynamicResource(MauiIcon.IconColorProperty, "InkSecondary");
         }
-        SemanticProperties.SetDescription(this, $"{Title}, {_status.Text}");
-        SemanticProperties.SetHint(this, IsOn ? "Toque para desligar" : "Toque para ligar");
+        SemanticProperties.SetDescription(this, Title);
+        Accessible.SetIsOn(this, IsOn);
     }
 
     public void Draw(ICanvas canvas, RectF rect)

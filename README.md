@@ -116,6 +116,7 @@ O destaque é o **Cayenne `#E85D04`**, de propósito longe do azul nativo do Win
 - **Movimento curto:** press de 90ms, transição de página com elemento compartilhado (Hero) e entrada em cascata nas listas.
 - **Responsivo pela largura, não pelo aparelho:** três faixas (compacta, média e expandida) que mudam ao vivo quando a janela muda de tamanho.
 - **Estilos sempre nomeados**, nunca implícitos, para o nível Base continuar cru.
+- **Leitor de tela e teclado:** o que é desenhado à mão diz o nome, o papel e o estado, e aceita passos no lugar do arrasto. Conferido com o TalkBack; no Windows, com o Tab, o Enter e as setas.
 
 As cores trocáveis ficam em três paletas com as mesmas chaves, consumidas por `{DynamicResource}`. Um teste garante que as três têm as mesmas chaves e que toda chave usada no XAML existe.
 

@@ -41,7 +41,7 @@
                         <Grid>
                             <!-- Aparece quando é vídeo, que não tem miniatura. -->
                             <mic:MauiIcon Icon="{mi:Fluent Icon=Video24}" IconSize="26" HeightRequest="26" IconColor="{DynamicResource AccentText}" HorizontalOptions="Center" VerticalOptions="Center" />
-                            <Image x:Name="ResultImage" Aspect="AspectFill" />
+                            <Image x:Name="ResultImage" SemanticProperties.Description="A foto tirada" Aspect="AspectFill" />
                         </Grid>
                     </Border>
                     <Label x:Name="ResultLabel" Grid.Column="1" Style="{StaticResource Body}" LineHeight="1.3" VerticalOptions="Center" />
@@ -58,7 +58,7 @@
                     <Label Text="ZoomFactor: aproximar" Style="{StaticResource FieldLabel}" />
                     <Label x:Name="ZoomLabel" Grid.Column="1" Style="{StaticResource Caption}" />
                 </Grid>
-                <Slider x:Name="ZoomSlider" Style="{StaticResource VaultSlider}" ValueChanged="OnZoomChanged" />
+                <Slider x:Name="ZoomSlider" SemanticProperties.Description="Aproximar" Style="{StaticResource VaultSlider}" ValueChanged="OnZoomChanged" />
             </VerticalStackLayout>
 
             <VerticalStackLayout x:Name="FlashRow" Spacing="10">
@@ -66,7 +66,7 @@
                 <segmented:SegmentedControl x:Name="FlashPicker" />
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="IsTorchOn: lanterna acesa" Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" />
-                    <Switch x:Name="TorchSwitch" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnTorchToggled" />
+                    <Switch x:Name="TorchSwitch" SemanticProperties.Description="Lanterna" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnTorchToggled" />
                 </Grid>
             </VerticalStackLayout>
 

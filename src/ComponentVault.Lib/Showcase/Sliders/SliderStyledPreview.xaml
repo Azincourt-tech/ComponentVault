@@ -37,11 +37,12 @@
                 </Border>
             </Grid>
             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
-                <Grid WidthRequest="32" HeightRequest="32" VerticalOptions="Center" SemanticProperties.Description="Silenciar">
+                <Grid x:Name="MuteButton" WidthRequest="44" HeightRequest="44" VerticalOptions="Center" BackgroundColor="Transparent"
+                      SemanticProperties.Description="Silenciar" fit:Accessible.Role="Toggle" fit:Accessible.IsOn="False">
                     <Grid.GestureRecognizers><TapGestureRecognizer Tapped="OnMuteTapped" /></Grid.GestureRecognizers>
                     <mic:MauiIcon x:Name="MuteIcon" Icon="{mi:Fluent Icon=Speaker020}" IconSize="18"
                                   IconColor="{DynamicResource InkSecondary}"
-                                  HorizontalOptions="Center" VerticalOptions="Center" />
+                                  HorizontalOptions="Start" Margin="7,0,0,0" VerticalOptions="Center" />
                 </Grid>
                 <Slider x:Name="VolumeSlider" Grid.Column="1" Style="{StaticResource VaultSlider}"
                         Minimum="0" Maximum="100" Value="65"

@@ -12,7 +12,7 @@
             <!-- Estrelas interativas com as cores do design system. -->
             <VerticalStackLayout Spacing="10">
                 <Label Style="{StaticResource FieldLabel}" Text="Avalie a entrega" />
-                <toolkit:RatingView Rating="4"
+                <toolkit:RatingView x:Name="DeliveryRating" SemanticProperties.Description="Avalie a entrega" Rating="4"
                                     MaximumRating="5"
                                     Shape="Star"
                                     ShapeDiameter="32"
@@ -29,7 +29,7 @@
             <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
                 <VerticalStackLayout Spacing="10">
                     <Label Style="{StaticResource FieldLabel}" Text="Coração" />
-                    <toolkit:RatingView Rating="3" Shape="Heart" ShapeDiameter="24" Spacing="4"
+                    <toolkit:RatingView x:Name="HeartRating" SemanticProperties.Description="Coração" Rating="3" Shape="Heart" ShapeDiameter="24" Spacing="4"
                                         FillColor="{StaticResource Danger}"
                                         EmptyShapeColor="{DynamicResource SurfaceAlt}"
                                         ShapeBorderColor="{DynamicResource HairlineStrong}" ShapeBorderThickness="1" />
@@ -37,7 +37,7 @@
                 <VerticalStackLayout Grid.Column="1" Spacing="10">
                     <Label Style="{StaticResource FieldLabel}" Text="Média (só leitura)" />
                     <HorizontalStackLayout Spacing="8">
-                        <toolkit:RatingView Rating="4.3" IsReadOnly="True" Shape="Star" ShapeDiameter="18" Spacing="2"
+                        <toolkit:RatingView SemanticProperties.Description="Média (só leitura)" Rating="4.3" IsReadOnly="True" Shape="Star" ShapeDiameter="18" Spacing="2"
                                             FillColor="{StaticResource Accent}"
                                             EmptyShapeColor="{DynamicResource SurfaceAlt}"
                                             ShapeBorderColor="{DynamicResource HairlineStrong}" ShapeBorderThickness="1"

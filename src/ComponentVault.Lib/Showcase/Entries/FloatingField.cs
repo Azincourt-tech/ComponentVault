@@ -12,7 +12,7 @@ namespace ComponentVault.Lib.Showcase.Entries;
 public class FloatingField : ContentView, IFormField
 {
     public static readonly BindableProperty LabelProperty = BindableProperty.Create(
-        nameof(Label), typeof(string), typeof(FloatingField), "", propertyChanged: (b, _, n) => ((FloatingField)b)._title.Text = (string)n);
+        nameof(Label), typeof(string), typeof(FloatingField), "", propertyChanged: (b, _, n) => ((FloatingField)b).OnLabelChanged((string)n));
 
     public static readonly BindableProperty TextProperty = BindableProperty.Create(
         nameof(Text), typeof(string), typeof(FloatingField), null, BindingMode.TwoWay,
@@ -78,6 +78,8 @@ public class FloatingField : ContentView, IFormField
         var tap = new TapGestureRecognizer();
         tap.Tapped += (_, _) => _input.Focus();
         _frame.GestureRecognizers.Add(tap);
+        AutomationProperties.SetIsInAccessibleTree(_frame, false);
+        AutomationProperties.SetIsInAccessibleTree(_title, false);
 
         _message = new Label { FontFamily = "JakartaMedium", FontSize = 13, IsVisible = false };
 
@@ -113,6 +115,15 @@ public class FloatingField : ContentView, IFormField
     public bool IsApproved { get; set; }
 
     public void FocusInput() => _input.Focus();
+
+    private void OnLabelChanged(string label)
+    {
+        _title.Text = label;
+        NameInput();
+    }
+
+    // O leitor de tela lê o campo com o rótulo e o erro juntos; o rótulo solto, por cima, seria uma repetição.
+    private void NameInput() => Accessible.NameField(_input, Label, _hasError ? _message.Text : null);
 
     private void OnFocusChanged(object? sender, FocusEventArgs e)
     {
@@ -156,6 +167,7 @@ public class FloatingField : ContentView, IFormField
 
     private void UpdateVisuals(bool animated)
     {
+        NameInput();
         if (_frame is null) return;
         var focused = _input.IsFocused;
         var shouldFloat = focused || !string.IsNullOrEmpty(Text);

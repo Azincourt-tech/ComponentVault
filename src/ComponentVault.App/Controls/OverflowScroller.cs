@@ -140,7 +140,8 @@ public sealed class OverflowScroller : Grid
             Children = { circle },
         };
         arrow.CascadeInputTransparent = true;
-        SemanticProperties.SetDescription(arrow, description);
+        ToolTipProperties.SetText(arrow, description);
+        Accessible.Hide(arrow); // o leitor de tela rola a faixa sozinho ao passar pelos itens
         Motion.SetPress(arrow, true);
 
         var tap = new TapGestureRecognizer();

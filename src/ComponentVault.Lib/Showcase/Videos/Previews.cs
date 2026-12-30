@@ -110,6 +110,7 @@ public partial class VideoCustomPreview : ContentView
         chip.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => Choose(key)) });
         Motion.SetPress(chip, true);
         SemanticProperties.SetDescription(chip, $"Origem: {title}");
+        Accessible.SetRole(chip, TouchRole.Choice);
         _chips.Add((chip, text, key));
         Sources.Add(chip);
     }
@@ -121,6 +122,7 @@ public partial class VideoCustomPreview : ContentView
         {
             var on = chipKey == key;
             chip.SetThemeColor(BackgroundColorProperty, on ? "Accent" : "SurfaceAlt");
+            Accessible.SetIsOn(chip, on);
             text.SetThemeColor(Label.TextColorProperty, on ? "OnAccent" : "Ink");
         }
 

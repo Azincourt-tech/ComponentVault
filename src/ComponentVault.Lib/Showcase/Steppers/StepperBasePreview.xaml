@@ -9,7 +9,7 @@
             <Label Style="{StaticResource FieldLabel}" Text="Padrão da plataforma" />
             <!-- snippet:stepper.base -->
             <HorizontalStackLayout Spacing="16">
-                <Stepper x:Name="QuantityStepper" Minimum="1" Maximum="10" Increment="1" Value="1" />
+                <Stepper x:Name="QuantityStepper" SemanticProperties.Description="Quantidade" Minimum="1" Maximum="10" Increment="1" Value="1" />
                 <Label x:DataType="Stepper"
                        Text="{Binding Value, Source={x:Reference QuantityStepper}, StringFormat='Quantidade: {0}'}"
                        VerticalOptions="Center" />

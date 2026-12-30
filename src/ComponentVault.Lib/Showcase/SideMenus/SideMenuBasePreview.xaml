@@ -10,12 +10,12 @@
         <Picker x:Name="Behavior" Title="FlyoutLayoutBehavior" />
 
         <HorizontalStackLayout Spacing="8">
-            <Switch x:Name="Swipe" IsToggled="True" />
+            <Switch x:Name="Swipe" SemanticProperties.Description="Abrir arrastando" IsToggled="True" />
             <Label Text="IsGestureEnabled: abrir arrastando" VerticalOptions="Center" />
         </HorizontalStackLayout>
 
         <HorizontalStackLayout Spacing="8" IsVisible="{OnPlatform WinUI=True, Default=False}">
-            <Switch x:Name="Strip" />
+            <Switch x:Name="Strip" SemanticProperties.Description="Faixa de ícones" />
             <Label Text="CollapseStyle: deixar uma faixa quando fechado" VerticalOptions="Center" />
         </HorizontalStackLayout>
 

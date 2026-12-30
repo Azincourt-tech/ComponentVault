@@ -148,16 +148,19 @@ public partial class CameraStyledPreview : ContentView
     {
         PhotosLabel.Text = $"{_photos.Count} de {MaxPhotos}";
         Photos.Clear();
-        foreach (var photo in _photos)
+        foreach (var (index, photo) in _photos.Index())
         {
-            var tile = PhotoTiles.Tile(new Image { Source = ImageSource.FromStream(() => new MemoryStream(photo)), Aspect = Aspect.AspectFill }, "Foto do anúncio");
-            var remove = new Border
+            var tile = PhotoTiles.Tile(new Image { Source = ImageSource.FromStream(() => new MemoryStream(photo)), Aspect = Aspect.AspectFill }, $"Foto {index + 1} do anúncio");
+            Accessible.SetRole(tile, TouchRole.Image);
+            var cross = new Border
             {
-                WidthRequest = 30, HeightRequest = 30, Margin = 6, Padding = 0, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 15 },
-                BackgroundColor = Color.FromArgb("#B303071E"), HorizontalOptions = LayoutOptions.End, VerticalOptions = LayoutOptions.Start,
+                WidthRequest = 30, HeightRequest = 30, Padding = 0, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 15 },
+                BackgroundColor = Color.FromArgb("#B303071E"), HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center,
                 Content = new MauiIcon { Icon = FluentIcons.Dismiss16, IconSize = 14, IconColor = Colors.White, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center },
             };
-            SemanticProperties.SetDescription(remove, "Tirar esta foto");
+            // O desenho é pequeno, para não tapar a foto; o toque pega 44 em volta dele.
+            var remove = new Grid { WidthRequest = 44, HeightRequest = 44, BackgroundColor = Colors.Transparent, HorizontalOptions = LayoutOptions.End, VerticalOptions = LayoutOptions.Start, Children = { cross } };
+            SemanticProperties.SetDescription(remove, $"Tirar a foto {index + 1}");
             remove.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { _photos.Remove(photo); ShowPhotos(); }) });
             PhotoTiles.Add(Photos, new Grid { Children = { tile, remove } });
         }
@@ -302,7 +305,7 @@ public partial class CameraCustomPreview : ContentView
         Captures.IsVisible = _shots.Count > 0;
         CountLabel.Text = _shots.Count == 1 ? _shots[0].Details : $"{_shots.Count} arquivos · {CameraShot.Size(_shots.Sum(s => s.Bytes))}";
         Shots.Clear();
-        foreach (var shot in _shots)
+        foreach (var (index, shot) in _shots.Index())
         {
             View content = new Image { Source = shot.IsVideo ? null : ImageSource.FromFile(shot.Path), Aspect = Aspect.AspectFill };
             if (shot.IsVideo)
@@ -311,7 +314,7 @@ public partial class CameraCustomPreview : ContentView
                 play.SetThemeColor(MauiIcon.IconColorProperty, "AccentText");
                 content = play;
             }
-            var tile = PhotoTiles.Tile(content, shot.IsVideo ? $"Vídeo de {shot.Duration:m\\:ss}" : "Abrir a foto");
+            var tile = PhotoTiles.Tile(content, shot.IsVideo ? $"Abrir o vídeo {index + 1}, de {shot.Duration:m\\:ss}" : $"Abrir a foto {index + 1}");
             Motion.SetPress(tile, true);
             tile.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => _ = ShowAsync(shot)) });
             PhotoTiles.Add(Shots, tile);

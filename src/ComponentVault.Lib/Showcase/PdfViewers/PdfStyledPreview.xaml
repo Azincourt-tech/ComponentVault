@@ -62,9 +62,9 @@
         <VerticalStackLayout Spacing="12">
             <Label Style="{StaticResource FieldLabel}" Text="Papel branco, sépia e noturno" />
             <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="6">
-                <Border Style="{StaticResource PaperFrame}" BackgroundColor="White" SizeChanged="OnPaperSizeChanged"><Image x:Name="WhitePaper" Aspect="AspectFill" /></Border>
-                <Border Grid.Column="1" Style="{StaticResource PaperFrame}" BackgroundColor="#F6E9D2" SizeChanged="OnPaperSizeChanged"><Image x:Name="SepiaPaper" Aspect="AspectFill" /></Border>
-                <Border Grid.Column="2" Style="{StaticResource PaperFrame}" BackgroundColor="#12141F" SizeChanged="OnPaperSizeChanged"><Image x:Name="NightPaper" Aspect="AspectFill" /></Border>
+                <Border Style="{StaticResource PaperFrame}" BackgroundColor="White" SizeChanged="OnPaperSizeChanged"><Image x:Name="WhitePaper" SemanticProperties.Description="Página em papel branco" Aspect="AspectFill" /></Border>
+                <Border Grid.Column="1" Style="{StaticResource PaperFrame}" BackgroundColor="#F6E9D2" SizeChanged="OnPaperSizeChanged"><Image x:Name="SepiaPaper" SemanticProperties.Description="Página em papel sépia" Aspect="AspectFill" /></Border>
+                <Border Grid.Column="2" Style="{StaticResource PaperFrame}" BackgroundColor="#12141F" SizeChanged="OnPaperSizeChanged"><Image x:Name="NightPaper" SemanticProperties.Description="Página em papel noturno" Aspect="AspectFill" /></Border>
                 <Label Grid.Row="1" Style="{StaticResource Caption}" Text="Branco" HorizontalOptions="Center" />
                 <Label Grid.Row="1" Grid.Column="1" Style="{StaticResource Caption}" Text="Sépia" HorizontalOptions="Center" />
                 <Label Grid.Row="1" Grid.Column="2" Style="{StaticResource Caption}" Text="Noturno" HorizontalOptions="Center" />

@@ -51,6 +51,7 @@ public class TiltCard : ContentView, IDrawable
             if (_card.Handler?.PlatformView is Android.Views.View native) native.SetCameraDistance(8000 * (native.Resources?.DisplayMetrics?.Density ?? 1));
         };
 #endif
+        Accessible.Hide(touch); // a inclinação é só para os olhos: o que há no cartão continua sendo lido
         Drag.SetAxis(this, DragAxis.Both);
         Content = new Grid { Children = { _card, touch } };
         Unloaded += (_, _) => this.AbortAnimation(TiltAnimation);

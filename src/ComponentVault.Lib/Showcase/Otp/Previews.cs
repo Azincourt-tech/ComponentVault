@@ -48,6 +48,15 @@ public partial class OtpSyncfusionPreview : ContentView
         {
             if (Width > 0) SmsCode.BoxWidth = Math.Clamp(Math.Floor((Width - 16) / SmsCode.Length - 10), 30, 48);
         };
+        // As caixas da lib não têm nome: o leitor de tela diria seis vezes "caixa de edição".
+        Loaded += (_, _) =>
+        {
+            foreach (var code in new[] { SmsCode, PinCode })
+            {
+                var boxes = code.GetVisualTreeDescendants().OfType<InputView>().ToList();
+                foreach (var (index, box) in boxes.Index()) Accessible.NameField(box, $"Dígito {index + 1} de {boxes.Count}");
+            }
+        };
     }
 
     // Com as 6 caixas preenchidas, a dica vira confirmação (num app real, aqui o código é enviado).

@@ -149,7 +149,13 @@ public class StepForm : ContentView
             dot.SetThemeBrush(Border.StrokeProperty, done || current ? "Accent" : "HairlineStrong");
             number.SetThemeColor(Label.TextColorProperty, done || current ? "OnAccent" : "InkSecondary");
             title.SetThemeColor(Label.TextColorProperty, current ? "Ink" : "InkSecondary");
-            SemanticProperties.SetDescription(dot, $"Etapa {i + 1}, {Steps[i].Title}{(done ? ", pronta" : current ? ", aberta" : "")}");
+            // A etapa inteira é um elemento só: o ponto, o número e o nome. Só dá para voltar às que já ficaram prontas.
+            if (dot.Parent is Grid cell)
+            {
+                SemanticProperties.SetDescription(cell, $"Etapa {i + 1}, {Steps[i].Title}");
+                Accessible.SetState(cell, done ? "pronta" : current ? "aberta" : "falta preencher");
+                cell.IsEnabled = done;
+            }
             if (line is null) continue;
             line.CancelAnimations();
             if (animated && !ReducedMotion.IsOn) _ = line.ScaleXToAsync(done ? 1 : 0, 260, Easing.CubicInOut);

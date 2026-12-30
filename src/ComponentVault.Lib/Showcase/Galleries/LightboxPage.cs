@@ -34,7 +34,11 @@ public class LightboxPage : ContentPage
             HorizontalScrollBarVisibility = ScrollBarVisibility.Never,
             ItemTemplate = new DataTemplate(BuildPhoto),
         };
-        _carousel.PositionChanged += (_, e) => UpdateCounter(e.CurrentPosition);
+        _carousel.PositionChanged += (_, e) =>
+        {
+            UpdateCounter(e.CurrentPosition);
+            SemanticScreenReader.Announce(SemanticProperties.GetDescription(_counter));
+        };
 
         var close = new Border
         {
@@ -127,6 +131,7 @@ public class LightboxPage : ContentPage
     private View BuildPhoto()
     {
         var image = new Image { Aspect = Aspect.AspectFit };
+        SemanticProperties.SetDescription(image, "Foto"); // qual delas, o contador diz ao passar
         image.SetBinding(Image.SourceProperty, new Binding("."));
         var holder = new Grid { Children = { image } };
 

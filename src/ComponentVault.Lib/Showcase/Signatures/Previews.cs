@@ -37,26 +37,34 @@ public partial class SignatureToolkitPreview : ContentView
 
         // Cores da tinta: a do tema e três da paleta. A escolhida ganha um anel.
         AddSwatch(ThemeColors.Resolve("Ink", Colors.Black), "Tinta do tema");
-        AddSwatch(Color.FromArgb("#E85D04"), "Cayenne");
-        AddSwatch(Color.FromArgb("#14A394"), "Verde-água");
-        AddSwatch(Color.FromArgb("#9D0208"), "Vermelho");
+        AddSwatch(Color.FromArgb("#E85D04"), "Tinta Cayenne");
+        AddSwatch(Color.FromArgb("#14A394"), "Tinta verde-água");
+        AddSwatch(Color.FromArgb("#9D0208"), "Tinta vermelha");
         Select(_swatches[0]);
     }
 
     private void AddSwatch(Color color, string name)
     {
         var swatch = new Border { Style = (Style)Resources["InkSwatch"], BackgroundColor = color };
-        SemanticProperties.SetDescription(swatch, $"Tinta {name}");
-        swatch.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => Select(swatch)) });
+        // O ponto tem 32, e o toque pega 44 em volta dele.
+        var cell = new Grid { WidthRequest = 44, HeightRequest = 44, BackgroundColor = Colors.Transparent, Children = { swatch } };
+        SemanticProperties.SetDescription(cell, name);
+        Accessible.SetRole(cell, TouchRole.Choice);
+        cell.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => Select(swatch)) });
         _swatches.Add(swatch);
-        Swatches.Add(swatch);
+        Swatches.Add(cell);
     }
 
     private void Select(Border chosen)
     {
         Drawing.LineColor = chosen.BackgroundColor;
         var ring = ThemeColors.Resolve("Ink", Colors.Black);
-        foreach (var swatch in _swatches) swatch.Stroke = ReferenceEquals(swatch, chosen) ? ring.WithAlpha(0.85f) : Colors.Transparent;
+        foreach (var swatch in _swatches)
+        {
+            var on = ReferenceEquals(swatch, chosen);
+            swatch.Stroke = on ? ring.WithAlpha(0.85f) : Colors.Transparent;
+            if (swatch.Parent is Grid cell) Accessible.SetIsOn(cell, on);
+        }
     }
 
     private void OnLineCompleted(object? sender, CommunityToolkit.Maui.Core.DrawingLineCompletedEventArgs e) =>

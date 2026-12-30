@@ -96,7 +96,8 @@
                                             </SwipeItemView>
                                         </SwipeItems>
                                     </SwipeView.RightItems>
-                                    <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12"
+                                          SemanticProperties.Description="{Binding Spoken}" Loaded="OnRowLoaded">
                                         <FlyoutBase.ContextFlyout>
                                             <MenuFlyout>
                                                 <MenuFlyoutItem Text="Excluir" Clicked="OnDeleteMenuClicked" />
@@ -104,7 +105,7 @@
                                         </FlyoutBase.ContextFlyout>
                                         <Border WidthRequest="34" HeightRequest="34" StrokeThickness="0" StrokeShape="RoundRectangle 17"
                                                 BackgroundColor="{DynamicResource AccentTint}" VerticalOptions="Center">
-                                            <Label Text="{Binding Initials}" FontFamily="{StaticResource FontSemiBold}" FontSize="13" FontAutoScalingEnabled="False"
+                                            <Label AutomationProperties.IsInAccessibleTree="False" Text="{Binding Initials}" FontFamily="{StaticResource FontSemiBold}" FontSize="13" FontAutoScalingEnabled="False"
                                                    TextColor="{DynamicResource AccentText}"
                                                    HorizontalOptions="Center" VerticalOptions="Center" />
                                         </Border>

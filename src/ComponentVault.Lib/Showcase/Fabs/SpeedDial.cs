@@ -42,6 +42,7 @@ public class SpeedDial : Grid
         var scrimTap = new TapGestureRecognizer();
         scrimTap.Tapped += (_, _) => Close();
         _scrim.GestureRecognizers.Add(scrimTap);
+        Accessible.Hide(_scrim); // o próprio botão fecha
         Children.Add(_scrim);
 
         _plus = new MauiIcon { Icon = FluentIcons.Add24, IconSize = 26, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
@@ -60,7 +61,7 @@ public class SpeedDial : Grid
         };
         _fab.SetThemeColor(BackgroundColorProperty, "Accent");
         SemanticProperties.SetDescription(_fab, "Criar");
-        SemanticProperties.SetHint(_fab, "Abre as opções de criação");
+        Accessible.SetIsOpen(_fab, false);
         var tap = new TapGestureRecognizer();
         tap.Tapped += (_, _) => { if (_open) Close(); else Open(); };
         _fab.GestureRecognizers.Add(tap);
@@ -78,7 +79,11 @@ public class SpeedDial : Grid
             _items.Clear();
             foreach (var action in value) _items.Add(Item(action));
             // Os itens ficam abaixo do FAB na pilha, para saírem "de dentro" dele.
-            for (var i = 0; i < _items.Count; i++) Children.Insert(1 + i, _items[i]);
+            for (var i = 0; i < _items.Count; i++)
+            {
+                Children.Insert(1 + i, _items[i]);
+                Accessible.SetReadAfter(_items[i], i == 0 ? _fab : _items[i - 1]); // e, para o leitor de tela, depois dele
+            }
         }
     }
 
@@ -147,7 +152,7 @@ public class SpeedDial : Grid
     {
         if (_open) return;
         _open = true;
-        SemanticProperties.SetHint(_fab, "Fecha as opções de criação");
+        Accessible.SetIsOpen(_fab, true);
         _scrim.IsVisible = true;
         _ = _scrim.FadeToAsync(0.45, 200);
         _ = _plus.RotateToAsync(45, 220, Easing.CubicOut);
@@ -171,7 +176,7 @@ public class SpeedDial : Grid
     {
         if (!_open) return;
         _open = false;
-        SemanticProperties.SetHint(_fab, "Abre as opções de criação");
+        Accessible.SetIsOpen(_fab, false);
         _ = _scrim.FadeToAsync(0, 160);
         _ = _plus.RotateToAsync(0, 200, Easing.CubicOut);
 

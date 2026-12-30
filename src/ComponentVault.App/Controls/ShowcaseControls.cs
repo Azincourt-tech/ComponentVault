@@ -67,6 +67,7 @@ public sealed class PreviewHost : ContentView
 
         var next = Build(variantId);
         Note = next is null ? null : TakeNote(next);
+        if (next is not null) MarkTitles(next);
         NoteChanged?.Invoke(this, EventArgs.Empty);
         if (next is null)
         {
@@ -106,6 +107,19 @@ public sealed class PreviewHost : ContentView
         var note = preview.GetVisualTreeDescendants().OfType<Label>().FirstOrDefault(l => ReferenceEquals(l.Style, style));
         (note?.Parent as Layout)?.Remove(note);
         return note?.Text;
+    }
+
+    // O nome de cada exemplo vira título, para o leitor de tela pular de um para outro. É o primeiro texto do grupo; o
+    // rótulo de um campo usa o mesmo estilo, mas fica mais para dentro.
+    private static void MarkTitles(View preview)
+    {
+        var style = (Style)Application.Current!.Resources["FieldLabel"];
+        foreach (var title in preview.GetVisualTreeDescendants().OfType<Label>())
+        {
+            if (ReferenceEquals(title.Style, style) && title.Parent is VerticalStackLayout { Children: [var first, _, ..] } group
+                && ReferenceEquals(first, title) && group.Parent is VerticalStackLayout or ContentView)
+                SemanticProperties.SetHeadingLevel(title, SemanticHeadingLevel.Level3);
+        }
     }
 
     private static Label Message(string text) => new()

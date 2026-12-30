@@ -3,6 +3,7 @@ using System.Reflection;
 using ComponentVault.Lib.Theming;
 using InputKit.Shared.Controls;
 using InputKit.Shared.Validations;
+using Microsoft.Maui.Handlers;
 using UraniumUI.Material.Controls;
 using UraniumUI.Options;
 using CheckBox = UraniumUI.Material.Controls.CheckBox;
@@ -56,6 +57,21 @@ public static class UraniumForms
         options.ValidationFactory = AnnotationValidation.For;
         options.PostEditorActions.Add((editor, _) => Dress(editor));
     }
+
+    /// <summary>
+    /// Os campos da biblioteca desenham o título por fora do campo do sistema, e o leitor de tela dizia só "caixa de edição".
+    /// Aqui o título vira o nome dele.
+    /// </summary>
+    public static void NameFields() => ViewHandler.ViewMapper.AppendToMapping("TitledField", (_, view) =>
+    {
+        if (view is not (InputView or UraniumUI.Controls.AutoCompleteView)) return;
+        for (var (above, steps) = (((Element)view).Parent, 0); above is not null && steps < 5; (above, steps) = (above.Parent, steps + 1))
+        {
+            if (above is not InputField field) continue;
+            Accessible.NameField((BindableObject)view, field.Title);
+            return;
+        }
+    });
 
     // Os campos nascem com as cores do Material, que o app não tem. Aqui eles passam para as do design system.
     private static void Dress(View editor)

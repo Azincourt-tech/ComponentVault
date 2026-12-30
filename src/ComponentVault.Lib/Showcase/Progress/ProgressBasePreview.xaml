@@ -9,7 +9,7 @@
             <Label Style="{StaticResource FieldLabel}" Text="Padrão da plataforma" />
             <!-- snippet:progress.base -->
             <VerticalStackLayout Spacing="16">
-                <ProgressBar x:Name="Bar" Progress="0.4" />
+                <ProgressBar x:Name="Bar" SemanticProperties.Description="Progresso" Progress="0.4" />
                 <ActivityIndicator IsRunning="True" HorizontalOptions="Start" />
                 <Button Text="Animar até 100%" Clicked="OnAnimateClicked" HorizontalOptions="Start" />
             </VerticalStackLayout>

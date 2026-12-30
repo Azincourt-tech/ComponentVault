@@ -33,6 +33,7 @@ public class Collapsible : ContentView, IDrawable
     private readonly Label _summary;
     private readonly GraphicsView _icon;
     private readonly Grid _clip;
+    private readonly Grid _header;
     private readonly ContentView _body = new();
     private float _t;   // 0 = "+" (fechada), 1 = "−" (aberta)
 
@@ -46,7 +47,7 @@ public class Collapsible : ContentView, IDrawable
         _summary.SetThemeColor(Label.TextColorProperty, "InkSecondary");
         _icon = new GraphicsView { Drawable = this, WidthRequest = 28, HeightRequest = 28, BackgroundColor = Colors.Transparent, InputTransparent = true };
 
-        var header = new Grid
+        var header = _header = new Grid
         {
             ColumnDefinitions = [new(GridLength.Star), new(GridLength.Auto), new(GridLength.Auto)],
             ColumnSpacing = 12,
@@ -130,8 +131,9 @@ public class Collapsible : ContentView, IDrawable
 
     private void UpdateSemantics()
     {
-        SemanticProperties.SetDescription(this, $"{Title}, {Summary}, {(IsExpanded ? "aberta" : "fechada")}");
-        SemanticProperties.SetHint(this, IsExpanded ? "Toque para fechar" : "Toque para abrir");
+        SemanticProperties.SetDescription(_header, $"{Title}, {Summary}");
+        Accessible.SetIsOpen(_header, IsExpanded);
+        AutomationProperties.SetExcludedWithChildren(_clip, !IsExpanded); // fechada, o que há dentro não é lido
     }
 
     // "+" num círculo: a barra vertical gira 90° e encolhe até sumir, deixando o "−".

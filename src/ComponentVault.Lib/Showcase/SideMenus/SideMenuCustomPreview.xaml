@@ -58,15 +58,15 @@
                             <VerticalStackLayout Grid.Row="1" Spacing="6" Padding="0,14">
                                 <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="52">
                                     <Label Style="{StaticResource Body}" LineHeight="1" Text="Até 5 km" VerticalOptions="Center" />
-                                    <Switch x:Name="ShortOnly" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnFilterToggled" VerticalOptions="Center" />
+                                    <Switch x:Name="ShortOnly" SemanticProperties.Description="Até 5 km" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnFilterToggled" VerticalOptions="Center" />
                                 </Grid>
                                 <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="52">
                                     <Label Style="{StaticResource Body}" LineHeight="1" Text="Com cachoeira" VerticalOptions="Center" />
-                                    <Switch x:Name="WaterOnly" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnFilterToggled" VerticalOptions="Center" />
+                                    <Switch x:Name="WaterOnly" SemanticProperties.Description="Com cachoeira" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnFilterToggled" VerticalOptions="Center" />
                                 </Grid>
                                 <Grid ColumnDefinitions="*,Auto" MinimumHeightRequest="52">
                                     <Label Style="{StaticResource Body}" LineHeight="1" Text="Aceita cães" VerticalOptions="Center" />
-                                    <Switch x:Name="DogsOnly" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnFilterToggled" VerticalOptions="Center" />
+                                    <Switch x:Name="DogsOnly" SemanticProperties.Description="Aceita cães" Grid.Column="1" Style="{StaticResource VaultSwitch}" Toggled="OnFilterToggled" VerticalOptions="Center" />
                                 </Grid>
                             </VerticalStackLayout>
                             <Button x:Name="ShowTrails" Grid.Row="2" Style="{StaticResource PrimaryButton}" Clicked="OnShowTrailsClicked" />

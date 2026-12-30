@@ -144,6 +144,9 @@ public sealed partial class HomeViewModel : BaseViewModel
 public sealed record ShelfTileModel(string Id, string Name, string? Icon, string? VariantId, VariantTier? Tier, string Caption)
 {
     public bool HasTier => Tier is not null;
+
+    /// <summary>A peça inteira para o leitor de tela.</summary>
+    public string SpokenName => $"{Name}, {Caption}";
 }
 
 public sealed record StatModel(int Value, string Label);

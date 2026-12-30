@@ -117,6 +117,10 @@ public sealed class DocRenderer(VisualElement owner)
         var piece = new TextPiece(label, owner, [.. runs.Select(run => (run.Text, (Action<Span, Func<string, Color>>)((span, resolve) => Style(span, run, resolve))))], reuse is null ? 0 : lineHeight);
         drawing.Pieces.Add(piece);
         piece.Paint();
+        // Um link no meio da frase não tem lugar próprio para o foco: ele entra no menu de ações do parágrafo.
+        var links = runs.Where(run => run.Link is not null).GroupBy(run => run.Link!).ToList();
+        if (links.Count > 0 || reuse is not null)
+            Accessible.SetActions(label, [.. links.Select(link => new AccessibleAction($"Abrir {string.Concat(link.Select(run => run.Text)).Trim()}", () => OpenLink(link.Key)))]);
         return label;
 
         void Style(Span span, DocRun run, Func<string, Color> resolve)
@@ -178,6 +182,7 @@ public sealed class DocRenderer(VisualElement owner)
         row.Add(box);
         row.BackgroundColor = Colors.Transparent; // a linha inteira recebe o toque
         row.MinimumHeightRequest = DeviceInfo.Idiom == DeviceIdiom.Desktop ? 28 : 36;
+        Accessible.SetRole(row, TouchRole.Check);
         Update();
         row.GestureRecognizers.Add(new TapGestureRecognizer
         {
@@ -197,7 +202,8 @@ public sealed class DocRenderer(VisualElement owner)
             box.SetThemeColor(VisualElement.BackgroundColorProperty, done ? "Accent" : "SurfaceOpaque");
             box.SetThemeBrush(Border.StrokeProperty, done ? "Accent" : "HairlineStrong");
             text.Opacity = done ? 0.62 : 1;
-            SemanticProperties.SetDescription(row, $"{string.Concat(text.FormattedText.Spans.Select(s => s.Text))}, {(done ? "feito" : "a fazer")}");
+            SemanticProperties.SetDescription(row, string.Concat(text.FormattedText.Spans.Select(s => s.Text)));
+            Accessible.SetIsOn(row, done);
         }
     }
 

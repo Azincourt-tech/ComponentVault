@@ -22,15 +22,15 @@
             <!-- snippet:chips.base.filter -->
             <FlexLayout Wrap="Wrap">
                 <HorizontalStackLayout Margin="0,0,16,0">
-                    <CheckBox IsChecked="True" />
+                    <CheckBox SemanticProperties.Description="Android" IsChecked="True" />
                     <Label Text="Android" VerticalOptions="Center" />
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="0,0,16,0">
-                    <CheckBox IsChecked="True" />
+                    <CheckBox SemanticProperties.Description="Windows" IsChecked="True" />
                     <Label Text="Windows" VerticalOptions="Center" />
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="0,0,16,0">
-                    <CheckBox />
+                    <CheckBox SemanticProperties.Description="iOS" />
                     <Label Text="iOS" VerticalOptions="Center" />
                 </HorizontalStackLayout>
             </FlexLayout>

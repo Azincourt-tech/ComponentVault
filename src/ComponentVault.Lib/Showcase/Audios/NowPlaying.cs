@@ -121,7 +121,7 @@ public class NowPlaying : DragSurface, IDrawable
         _track = track;
         _cover.Track = track;
         (_title.Text, _artist.Text) = (track.Title, track.Artist);
-        SemanticProperties.SetDescription(_bar, $"Tocando agora: {track.Title}, de {track.Artist}. Toque para abrir o player");
+        SemanticProperties.SetDescription(_bar, $"Tocando agora: {track.Title}, de {track.Artist}. Abrir o player");
         _back.Invalidate();
         if (_sink <= 0) return;
         IsVisible = true;

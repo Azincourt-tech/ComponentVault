@@ -9,10 +9,10 @@
             <Label Style="{StaticResource FieldLabel}" Text="Padrão da plataforma" />
             <!-- snippet:slider.base -->
             <VerticalStackLayout Spacing="8">
-                <Slider x:Name="DemoSlider" Minimum="0" Maximum="100" Value="40" />
+                <Slider x:Name="DemoSlider" SemanticProperties.Description="Valor" Minimum="0" Maximum="100" Value="40" />
                 <Label x:DataType="Slider"
                        Text="{Binding Value, Source={x:Reference DemoSlider}, StringFormat='Value = {0:F2}'}" />
-                <Slider Value="0.7" IsEnabled="False" />
+                <Slider SemanticProperties.Description="Valor, desabilitado" Value="0.7" IsEnabled="False" />
             </VerticalStackLayout>
             <!-- /snippet:slider.base -->
         </VerticalStackLayout>

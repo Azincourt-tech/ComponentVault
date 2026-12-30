@@ -106,13 +106,14 @@ tests/ComponentVault.Tests xUnit v3.
 ```
 
 - **Injeção:** serviço, ViewModel ou página nova entra no `App/Hosting/ServiceRegistration.cs`, num dos três métodos (Core, plataforma, telas). O `MauiProgram` só os chama. As bibliotecas ficam no `MauiProgram`: o CommunityToolkit só compila com as chamadas dele na mesma cadeia do `UseMauiApp`.
-- **Catálogo:** `Core/Services/ComponentCatalog*.cs` (um arquivo parcial por categoria). Cada variante aponta para um preview (`[ShowcasePreview("id")]` em `Lib/Showcase/<Pasta>/Previews.cs`) e para snippets.
+- **Catálogo:** `Core/Services/Metadata/ComponentCatalog*.cs` (um arquivo parcial por categoria). Cada variante aponta para um preview (`[ShowcasePreview("id")]` em `Lib/Showcase/<Pasta>/Previews.cs`) e para snippets.
 - **Snippets:** são extraídos do próprio código. A Lib embute os `.xaml`/`.cs` como recurso, e as regiões ficam entre `<!-- snippet:id -->` / `<!-- /snippet:id -->` ou `// snippet:id` / `// /snippet:id`. O `CatalogConsistencyTests` falha se um snippet ou preview citado não existir.
 - **Adicionar um componente:**
   1. Crie a pasta em `Lib/Showcase/<NomeNoPlural>`. Use o plural para não colidir com o nome do tipo (ex.: `Buttons`, não `Button`).
   2. Crie as Views com os marcadores de snippet e o `Previews.cs` com os atributos. A explicação do exemplo vai num `Label` no fim, fora do snippet, com o estilo `PreviewNote`: o `PreviewHost` a tira dali, o Detalhe a mostra embaixo da moldura, e no Apresentar e no Lado a lado ela não aparece. Instrução de uso ("toque duplo amplia") não é explicação: fica junto do controle, em outro estilo.
-  3. Adicione a entrada no `ComponentCatalog.<Categoria>.cs`.
-  4. Rode os testes.
+  3. Dê nome, papel e estado ao que não é um controle pronto (veja "Encontradas no leitor de tela").
+  4. Adicione a entrada no `ComponentCatalog.<Categoria>.cs`.
+  5. Rode os testes.
 - **Navegação:** a Home é a única raiz do Shell. O Catálogo (`catalog`), o Detalhe (`component`), o Sobre (`about`) e a Licença (`license`) são empilhados. As barras nativas do Shell ficam escondidas, e a navegação visível é a `NavDock` (`App/Controls/NavDock.cs`). Ela tem duas formas, conforme a largura:
   - **Média e expandida, só no Android** (celular deitado, tablet): cápsula no topo, com voltar, seções com nome e os 3 temas. No Windows ela fica vazia, porque quem navega é o painel lateral (veja "Painel lateral da janela").
   - **Compacta:** barra inferior em largura total, com Início, Catálogo, Sobre e Tema. Seção nova entra no `NavSection`, nas duas formas da barra, na cápsula recolhida (`MiniContent`) e no `UpdateSectionFromStack`. Tocar em Tema troca a barra pelo seletor de temas. No Detalhe, o voltar fica no topo da página. Ao rolar para baixo, a barra se recolhe numa cápsula com a seção atual.
@@ -465,7 +466,7 @@ tests/ComponentVault.Tests xUnit v3.
 
 - **Quem faz o quê:** o `DockFold` decide (C# puro, nos testes por `Compile Include` com link); o `NavDock.Folding.cs` desenha, tudo a partir de um número só, `_folded`, de 0 a 1; o `ScrollRoom` lê da rolagem nativa quanto há de página para cima e para baixo.
 - **Quando abre:** ao subir 12 px, ao tocar na cápsula, ao chegar à página ou voltar a ela, ao trocar de aba, e no começo e no fim da página, onde ela não cobre nada. Só recolhe se ainda faltarem uns 120 px até o fim, senão piscaria em páginas curtas.
-- **Quando não se recolhe:** com o seletor de temas aberto e com o leitor de tela ligado (`IsTouchExplorationEnabled`), porque ali rolar é percorrer a página item por item.
+- **Quando não se recolhe:** com o seletor de temas aberto e com o leitor de tela ligado (`Accessible.IsReaderOn`), porque ali rolar é percorrer a página item por item.
 - **Só escala e opacidade:** a linha da barra é `Auto`. Mudar o tamanho dela, ou usar `IsVisible`, refaria o layout da página no meio da rolagem.
 - **`Shadow` e animação não combinam no Android:** qualquer mudança dentro de quem tem `Shadow` (um filho que some ou desliza) refaz a sombra inteira, sem a GPU, e custou uns 30 ms por quadro, medido com o `atrace`. Ponha a sombra num fundo vazio, atrás do conteúdo, e anime os dois por fora (`NavDock.Floating`).
 - **Toque numa peça encolhida:** a escala encolhe também a área de toque. A barra recolhida fica do tamanho da cápsula, e o toque ao lado chega à página sem `InputTransparent`. A cápsula, quando a barra está aberta, espera fora da tela.
@@ -551,9 +552,51 @@ tests/ComponentVault.Tests xUnit v3.
 - **O Shell não aceita uma navegação no meio de outra.** No painel dá para clicar mais rápido que a troca de página: o `ShellNavigationService` guarda só o último pedido.
 - **O Shell entrega de novo o link da página quando uma modal fecha:** por isso a troca feita pelo painel não passa pelo `OnNavigatedTo`, que ignora o link repetido.
 - **Lista com `BindableLayout`** monta tudo de uma vez: a categoria fechada entrega uma lista vazia (`VisibleItems`), e não itens escondidos.
-- **Linha clicável no Windows:** um `Button` por baixo e o desenho por cima, com `InputTransparent` (`PanelRow`). Um `TapGestureRecognizer` não recebe o Tab nem o Enter.
+- **Linha clicável no Windows:** um `Button` por baixo e o desenho por cima, com `InputTransparent` (`PanelRow`). Um `TapGestureRecognizer` sozinho não recebe o Tab nem o Enter; hoje o `Accessible` dá os dois a ele.
 - **`TitleBar` do MAUI:** o que vai no `LeadingContent` recebe cliques sozinho, sem `PassthroughElements`.
 - **`#if WINDOWS` no que usa a janela nativa:** o App compila também para Android. O build do Windows não acusa o que falta lá.
+
+### Encontradas no leitor de tela (30/12/2026)
+
+- **Quem faz o quê:** o MAUI só sabe dizer nome, dica e título. O `Accessible` (`Lib/Theming`) diz o resto, no Android e no Windows: papel, estado, valor, ações e o que está por cima. As palavras saem do `AccessibleText`, em C# puro, nos testes por `Compile Include` com link.
+- **Tudo que tem um toque já é botão,** sem declarar nada. Só diga quando for outra coisa:
+
+  | No código | Quando |
+  |---|---|
+  | `Accessible.Role` | `Tab`, `Choice` (uma entre várias), `Check`, `Toggle`, `Slider`, `Image`, `Link` |
+  | `Accessible.IsOn`, `IsOpen`, `State` | ligado, escolhido ou marcado; aberto ou fechado; ou uma frase curta ("página atual") |
+  | `Accessible.SetRange` | o que se arrasta para ajustar: diz o valor e aceita passos |
+  | `Accessible.SetActions` | o que é gesto (deslizar, segurar, link no meio do texto): entra no menu de ações |
+  | `Accessible.SetActivate` | controle que trata o toque sem um `TapGestureRecognizer` |
+  | `Accessible.IsLayer` | diálogo, menu ou folha por cima do resto; o fundo que fecha leva `IsWayOut` |
+  | `Accessible.IsGroup` | no Windows, opções que o Tab visita uma vez só, com as setas por dentro |
+  | `Accessible.IsFirst` | cabeçalho que flutua sobre a rolagem, no Windows: declare-o antes dela, com `ZIndex="{OnPlatform WinUI=0, Default=1}"` |
+  | `Accessible.ReadAfter` | ordem de leitura entre elementos soltos, como o leque de um botão flutuante |
+  | `Accessible.NameField` | campo de texto: rótulo e erro lidos juntos |
+  | `Accessible.AnnounceWhenStill` | contar o que mudou quando a pessoa para de digitar |
+  | `Accessible.Hide` | enfeite |
+
+- **Trocar de página:** todas moram na mesma janela, e o TalkBack não percebia a troca. O `AppShell` chama `Accessible.Leave` ao sair e `Accessible.Arrive` ao chegar: o foco vai para o título (`HeadingLevel` 1) ou, na volta, para onde a pessoa estava. Página nova precisa de um título com `PageTitle` ou `Display`. Dentro da página, quem abre por cima sem ser um `IsLayer` usa `StepInto` e `StepOut` (veja o `SideMenu`).
+- **O nome diz só o quê.** O estado vai no `IsOn`, e não no nome ("Lanterna acesa" virando "apagada" soa como outro botão), e "toque para" não entra: com o leitor, ativar é toque duplo, e ele mesmo avisa. Os testes conferem o nome dos controles, o dos toques no XAML e essa regra.
+- **Toque que só serve de escudo** (segurar o toque para não passar ao fundo) precisa de `AutomationProperties.IsInAccessibleTree="False"`, senão vira um botão sem nome.
+- **O MAUI esconde e não devolve no Android:** `ExcludedWithChildren` de volta a falso deixava a tela muda para sempre. O `Accessible.Register` conserta.
+- **Sombra e `InputTransparent` põem uma segunda view por fora,** e era ela que recebia o foco, sem nome. O `TidyContainer` a esconde.
+- **`GraphicsView` surdo no Android:** ele fica com o aviso de "dedo por cima" e não o repassa, e o TalkBack só achava um controle desenhado deslizando, nunca pelo toque. O `HeardGraphicsView` conserta para todos.
+- **Fundo invisível também segura o dedo:** o escuro de um menu fechado, mesmo com `InputTransparent`, tapava o que estava embaixo. Com o leitor ligado, ele sai com `IsVisible`.
+- **Uma view pode ter mais de um `TapGestureRecognizer`:** a linha do Catálogo tem um só para a animação. Quem ativa pelo leitor ou pelo Enter precisa acionar todos (`Accessible.Tap`).
+- **Tab no Windows segue a ordem dos filhos,** e o `ZIndex` do MAUI troca essa ordem: o cabeçalho do Detalhe vinha depois do conteúdo. O `TabIndex` não resolve, porque não vale para painéis.
+- **Lista no Windows:** quem recebe o Tab é a moldura nativa da linha, e o Enter não fazia nada. Ela agora responde pela linha (`GiveToList`), desde que a linha seja a raiz do template, ou filha direta dela.
+- **O que some sozinho** (botões do vídeo, barra que se recolhe) espera quando `Accessible.IsReaderOn`.
+- **Botões da Syncfusion** dizem "ButtonDouble tap to activate", em inglês: o texto está dentro da biblioteca, e não há como trocar.
+- **Ler a árvore sem o TalkBack:** `adb shell uiautomator dump --compressed` mostra o que o leitor encontra. Só funciona com as três escalas de animação do sistema em 0, porque ele espera a tela parar. Com `wm size 1080x6400` cabe a página inteira. Ele não mostra a ordem de leitura: essa, só com o TalkBack.
+- **Ordem de leitura:** o TalkBack lê primeiro o que começa mais alto na tela e, no empate, o maior. Uma rolagem que passa por trás do cabeçalho leva 1 de margem em cima, senão o conteúdo é lido antes do título. O `ReadAfter` numa rolagem inteira não serve: ela entra no meio do cabeçalho.
+- **Nunca troque o delegate de acessibilidade de uma rolagem ou lista nativa:** ele diz que ela rola. Sem ele, o TalkBack lia a página inteira como um texto só. O `Accessible` só põe o dele em quem tem algo a dizer (`Speaks`).
+- **Barra ou cabeçalho por cima da rolagem:** para o TalkBack, o item atrás deles está à vista. Com o leitor ligado, a página termina onde a barra começa (`NavDock.StandClear`), e a `GestureAwareScrollView` desconta o cabeçalho.
+- **Testar o teclado no Windows sem tomar a frente:** `WM_SETFOCUS` e depois `WM_KEYDOWN`/`WM_KEYUP` por `PostMessage` na janela filha `InputSiteWindowClass`, e a captura por `PrintWindow`. O dono usa o computador durante os testes. Não aperte Apresentar assim: o app vai para tela cheia no monitor dele.
+- **Usar o TalkBack no emulador:**
+  - O que ele fala aparece na tela com "Display speech output", em TalkBack, Advanced settings, Developer settings (`am start -n com.google.android.marvin.talkback/com.android.talkback.TalkBackPreferencesActivity`, com ele desligado).
+  - O `input swipe` do `adb` passa por fora dele e chega direto ao app. Use o `uinput -`, que cria uma tela de toque de verdade: `register` com `ABS_MT_POSITION_X/Y`, `TRACKING_ID` e `BTN_TOUCH`, e o gesto em oito passos de 12 ms. Espere uns 2 s antes do primeiro toque, senão ele se perde.
+  - Se só as DLLs mudaram, o `-t:Install` não reinicia o app: `am force-stop` antes de conferir, ou se testa o código antigo.
 
 ### Gerais
 

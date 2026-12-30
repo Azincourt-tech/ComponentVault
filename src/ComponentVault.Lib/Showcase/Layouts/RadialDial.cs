@@ -41,6 +41,9 @@ public class RadialDial : ContentView
         Drag.SetAxis(this, DragAxis.Both);
         _stage = new Grid { WidthRequest = Largest, HeightRequest = Largest, HorizontalOptions = LayoutOptions.Center, Children = { track, _ring, _name, touch } };
         Content = _stage;
+        SemanticProperties.SetDescription(this, "Roda de ferramentas");
+        Accessible.SetRole(this, TouchRole.Slider);
+        Accessible.Hide(_stage);
         Loaded += (_, _) => { ThemeColors.PaletteChanged += OnPaletteChanged; Paint(); };
         Unloaded += (_, _) => { ThemeColors.PaletteChanged -= OnPaletteChanged; this.AbortAnimation(TurnAnimation); };
     }
@@ -112,7 +115,8 @@ public class RadialDial : ContentView
         _selected = index;
         if (index < 0) return;
         _name.Text = _items[index].Name;
-        SemanticProperties.SetDescription(this, $"Roda de ferramentas, {_name.Text}");
+        // A roda não tem ponta: o ajuste passa do último para o primeiro.
+        Accessible.SetRange(this, new AccessibleRange(-1, _items.Count, index, _name.Text, Step));
         Paint();
         if (first) return;
         Haptics.Tick(); // o dedo cobre o item: a vibração conta que trocou

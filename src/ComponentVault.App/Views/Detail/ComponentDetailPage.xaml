@@ -45,10 +45,10 @@
           abas ficam (CollapsingHeader no code-behind). O HeaderShield segura os toques nessa parte: sem ele, um
           toque entre as abas acertaria o que está escondido atrás.
         -->
-        <Grid x:Name="HeaderShield" ZIndex="1" VerticalOptions="Start" BackgroundColor="Transparent">
+        <Grid x:Name="HeaderShield" motion:Accessible.IsFirst="True" ZIndex="{OnPlatform WinUI=0, Default=1}" VerticalOptions="Start" BackgroundColor="Transparent" AutomationProperties.IsInAccessibleTree="False">
             <Grid.GestureRecognizers><TapGestureRecognizer /></Grid.GestureRecognizers>
         </Grid>
-        <VerticalStackLayout x:Name="HeaderStack" ZIndex="1" VerticalOptions="Start" BackgroundColor="Transparent"
+        <VerticalStackLayout x:Name="HeaderStack" motion:Accessible.IsFirst="True" ZIndex="{OnPlatform WinUI=0, Default=1}" VerticalOptions="Start" BackgroundColor="Transparent"
                              InputTransparent="True" CascadeInputTransparent="False" Padding="{adaptive:OnWidth Compact='20,8,20,0', Default='40,12,40,0'}" Spacing="18"
                              MaximumWidthRequest="{StaticResource ContentMaxWidth}"
                              IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}">
@@ -114,16 +114,79 @@
             </Grid>
 
             <!--
+              Abas e níveis: um embaixo do outro; lado a lado em tela baixa e larga (celular deitado, code-behind). As
+              abas vêm antes porque o nível só vale para duas delas: quando ele some, elas não saem do lugar. A ordem aqui é a do
+              Tab no Windows.
+            -->
+            <Grid x:Name="NavRows" RowDefinitions="Auto,Auto" RowSpacing="{adaptive:OnWidth Compact=12, Default=16}" ColumnSpacing="24">
+            <!--
+              Abas Preview · Lado a lado · Docs · Código. O sublinhado é um só e desliza até a aba
+              escolhida (SlidingIndicator no code-behind), como a pílula da barra flutuante.
+              O peso do texto não muda na seleção: mudar a largura da aba faria o sublinhado tremer.
+            -->
+            <Grid x:Name="TabsBar" motion:Motion.Entrance="True" motion:Motion.Delay="280">
+                <BoxView Style="{StaticResource Divider}" VerticalOptions="End" />
+                <!-- Com fonte grande do sistema, as quatro abas não cabem no celular: a faixa rola, com seta. -->
+                <controls:OverflowScroller x:Name="TabScroller">
+                <Grid RowDefinitions="Auto,Auto">
+                <HorizontalStackLayout x:Name="TabRow" motion:Accessible.IsGroup="True" Spacing="20">
+                    <Label x:Name="PreviewTab" motion:Accessible.Role="Tab" motion:Accessible.IsOn="{Binding IsPreviewTab}" Text="Preview" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextControl}"
+                           TextColor="{DynamicResource InkTertiary}" motion:Motion.Press="True">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectTabCommand}" CommandParameter="{x:Static models:DetailTab.Preview}" />
+                        </Label.GestureRecognizers>
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsPreviewTab}" Value="True">
+                                <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <Label x:Name="CompareTab" motion:Accessible.Role="Tab" motion:Accessible.IsOn="{Binding IsCompareTab}" Text="Lado a lado" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextControl}"
+                           TextColor="{DynamicResource InkTertiary}" IsVisible="{Binding CanCompare}" motion:Motion.Press="True">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectTabCommand}" CommandParameter="{x:Static models:DetailTab.Compare}" />
+                        </Label.GestureRecognizers>
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsCompareTab}" Value="True">
+                                <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <Label x:Name="DocsTab" motion:Accessible.Role="Tab" motion:Accessible.IsOn="{Binding IsDocsTab}" Text="Docs" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextControl}"
+                           TextColor="{DynamicResource InkTertiary}" motion:Motion.Press="True">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectTabCommand}" CommandParameter="{x:Static models:DetailTab.Docs}" />
+                        </Label.GestureRecognizers>
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsDocsTab}" Value="True">
+                                <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <Label x:Name="CodeTab" motion:Accessible.Role="Tab" motion:Accessible.IsOn="{Binding IsCodeTab}" Text="Código" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextControl}"
+                           TextColor="{DynamicResource InkTertiary}" motion:Motion.Press="True">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectTabCommand}" CommandParameter="{x:Static models:DetailTab.Code}" />
+                        </Label.GestureRecognizers>
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsCodeTab}" Value="True">
+                                <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </HorizontalStackLayout>
+                <BoxView x:Name="TabUnderline" Grid.Row="1" HeightRequest="2" CornerRadius="1"
+                         Color="{StaticResource Accent}" VerticalOptions="End" />
+                </Grid>
+                </controls:OverflowScroller>
+            </Grid>
+
+            <!--
               Seletor de nível: trilho segmentado com uma pílula só, que desliza até o nível escolhido
               (SlidingIndicator no code-behind). O peso do texto não muda na seleção, para a largura
               do item ficar estável e a pílula não tremer. O trilho fica parado e arredondado nas duas
               pontas; os níveis rolam dentro dele, com uma seta no lado que tem mais (OverflowScroller).
             -->
-            <!--
-              Abas e níveis: um embaixo do outro; lado a lado em tela baixa e larga (celular deitado, code-behind). As
-              abas vêm antes porque o nível só vale para duas delas: quando ele some, elas não saem do lugar.
-            -->
-            <Grid x:Name="NavRows" RowDefinitions="Auto,Auto" RowSpacing="{adaptive:OnWidth Compact=12, Default=16}" ColumnSpacing="24">
             <Border x:Name="TierTrack" Grid.Row="1" IsVisible="{Binding ShowsTiers}" BackgroundColor="{DynamicResource SurfaceAlt}" StrokeThickness="0"
                     StrokeShape="RoundRectangle 24" Padding="0" HorizontalOptions="Start"
                     motion:Motion.Entrance="True" motion:Motion.Delay="220">
@@ -133,13 +196,14 @@
                         <Border x:Name="TierPill" HeightRequest="40" WidthRequest="0" StrokeShape="RoundRectangle 20" VerticalOptions="Center"
                                 StrokeThickness="1" Stroke="{DynamicResource Hairline}"
                                 BackgroundColor="{DynamicResource SegmentPill}" />
-                        <HorizontalStackLayout x:Name="TierRow" Spacing="4" BindableLayout.ItemsSource="{Binding Variants}">
+                        <HorizontalStackLayout x:Name="TierRow" motion:Accessible.IsGroup="True" Spacing="4" BindableLayout.ItemsSource="{Binding Variants}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:VariantOption">
                                     <HorizontalStackLayout Padding="16,0" HeightRequest="44" Spacing="8"
                                                            BackgroundColor="Transparent"
                                                            motion:Motion.Press="True"
-                                                           SemanticProperties.Description="{Binding Title, StringFormat='Nível {0}'}">
+                                                           SemanticProperties.Description="{Binding Title, StringFormat='Nível {0}'}"
+                                                           motion:Accessible.Role="Choice" motion:Accessible.IsOn="{Binding IsSelected}">
                                         <HorizontalStackLayout.GestureRecognizers>
                                             <TapGestureRecognizer Command="{Binding SelectVariantCommand, Source={RelativeSource AncestorType={x:Type vm:ComponentDetailViewModel}}, x:DataType=vm:ComponentDetailViewModel}"
                                                                   CommandParameter="{Binding .}" />
@@ -161,68 +225,6 @@
                     </Grid>
                 </controls:OverflowScroller>
             </Border>
-
-            <!--
-              Abas Preview · Lado a lado · Docs · Código. O sublinhado é um só e desliza até a aba
-              escolhida (SlidingIndicator no code-behind), como a pílula da barra flutuante.
-              O peso do texto não muda na seleção: mudar a largura da aba faria o sublinhado tremer.
-            -->
-            <Grid x:Name="TabsBar" motion:Motion.Entrance="True" motion:Motion.Delay="280">
-                <BoxView Style="{StaticResource Divider}" VerticalOptions="End" />
-                <!-- Com fonte grande do sistema, as quatro abas não cabem no celular: a faixa rola, com seta. -->
-                <controls:OverflowScroller x:Name="TabScroller">
-                <Grid RowDefinitions="Auto,Auto">
-                <HorizontalStackLayout x:Name="TabRow" Spacing="20">
-                    <Label x:Name="PreviewTab" Text="Preview" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextControl}"
-                           TextColor="{DynamicResource InkTertiary}" motion:Motion.Press="True">
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding SelectTabCommand}" CommandParameter="{x:Static models:DetailTab.Preview}" />
-                        </Label.GestureRecognizers>
-                        <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding IsPreviewTab}" Value="True">
-                                <Setter Property="TextColor" Value="{DynamicResource Ink}" />
-                            </DataTrigger>
-                        </Label.Triggers>
-                    </Label>
-                    <Label x:Name="CompareTab" Text="Lado a lado" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextControl}"
-                           TextColor="{DynamicResource InkTertiary}" IsVisible="{Binding CanCompare}" motion:Motion.Press="True">
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding SelectTabCommand}" CommandParameter="{x:Static models:DetailTab.Compare}" />
-                        </Label.GestureRecognizers>
-                        <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding IsCompareTab}" Value="True">
-                                <Setter Property="TextColor" Value="{DynamicResource Ink}" />
-                            </DataTrigger>
-                        </Label.Triggers>
-                    </Label>
-                    <Label x:Name="DocsTab" Text="Docs" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextControl}"
-                           TextColor="{DynamicResource InkTertiary}" motion:Motion.Press="True">
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding SelectTabCommand}" CommandParameter="{x:Static models:DetailTab.Docs}" />
-                        </Label.GestureRecognizers>
-                        <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding IsDocsTab}" Value="True">
-                                <Setter Property="TextColor" Value="{DynamicResource Ink}" />
-                            </DataTrigger>
-                        </Label.Triggers>
-                    </Label>
-                    <Label x:Name="CodeTab" Text="Código" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextControl}"
-                           TextColor="{DynamicResource InkTertiary}" motion:Motion.Press="True">
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding SelectTabCommand}" CommandParameter="{x:Static models:DetailTab.Code}" />
-                        </Label.GestureRecognizers>
-                        <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding IsCodeTab}" Value="True">
-                                <Setter Property="TextColor" Value="{DynamicResource Ink}" />
-                            </DataTrigger>
-                        </Label.Triggers>
-                    </Label>
-                </HorizontalStackLayout>
-                <BoxView x:Name="TabUnderline" Grid.Row="1" HeightRequest="2" CornerRadius="1"
-                         Color="{StaticResource Accent}" VerticalOptions="End" />
-                </Grid>
-                </controls:OverflowScroller>
-            </Grid>
             </Grid>
         </VerticalStackLayout>
 
@@ -239,7 +241,7 @@
                       RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto'}"
                       IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}">
                     <VerticalStackLayout Spacing="8">
-                        <Label Style="{StaticResource FieldLabel}" Text="Sobre este nível" />
+                        <Label Style="{StaticResource FieldLabel}" Text="Sobre este nível" SemanticProperties.HeadingLevel="Level2" />
                         <!-- A nota que o preview traz diz mais que o resumo do nível, que só entra na falta dela (code-behind). -->
                         <Label x:Name="AboutTier" Style="{StaticResource Body}" />
                         <Border Style="{StaticResource Tag}" HorizontalOptions="Start" Margin="0,4,0,0"
@@ -250,7 +252,7 @@
                     </VerticalStackLayout>
                     <VerticalStackLayout Grid.Column="{adaptive:OnWidth Compact=0, Default=1}" Grid.Row="{adaptive:OnWidth Compact=1, Default=0}"
                                          Spacing="10" IsVisible="{Binding SelectedVariant.HasHighlights}">
-                        <Label Style="{StaticResource FieldLabel}" Text="Decisões de design e usabilidade" />
+                        <Label Style="{StaticResource FieldLabel}" Text="Decisões de design e usabilidade" SemanticProperties.HeadingLevel="Level2" />
                         <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding SelectedVariant.Highlights}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="x:String">
@@ -481,7 +483,8 @@
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:VariantOption">
                                     <!-- O ponto tem 8; o toque vale na altura toda da barra. -->
-                                    <Grid HeightRequest="44" Padding="4,0" SemanticProperties.Description="{Binding Title, StringFormat='Nível {0}'}">
+                                    <Grid HeightRequest="44" Padding="4,0" SemanticProperties.Description="{Binding Title, StringFormat='Nível {0}'}"
+                                          motion:Accessible.Role="Choice" motion:Accessible.IsOn="{Binding IsSelected}">
                                         <Grid.GestureRecognizers>
                                             <TapGestureRecognizer Command="{Binding SelectVariantCommand, Source={RelativeSource AncestorType={x:Type vm:ComponentDetailViewModel}}, x:DataType=vm:ComponentDetailViewModel}"
                                                                   CommandParameter="{Binding .}" />

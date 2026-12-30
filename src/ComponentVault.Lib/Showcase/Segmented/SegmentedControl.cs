@@ -49,6 +49,7 @@ public class SegmentedControl : ContentView
 
         _grid.SizeChanged += (_, _) => MoveIndicator(animated: false);
         Content = track;
+        Accessible.SetIsGroup(_grid, true);
     }
 
     public event EventHandler<int>? SelectionChanged;
@@ -115,6 +116,7 @@ public class SegmentedControl : ContentView
                     Children = { new HorizontalStackLayout { Spacing = 7, HorizontalOptions = LayoutOptions.Center, InputTransparent = true, Children = { icon, label } } },
                 };
             }
+            Accessible.SetRole(segment, TouchRole.Choice);
             segment.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => SelectedIndex = index) });
             _grid.Add(segment, i, 0);
         }
@@ -138,8 +140,7 @@ public class SegmentedControl : ContentView
             _labels[i].SetThemeColor(Label.TextColorProperty, selected ? "Ink" : "InkSecondary");
             _labels[i].FontFamily = selected ? "JakartaSemiBold" : "JakartaMedium";
             if (i < _icons.Count) _icons[i].SetThemeColor(MauiIcon.IconColorProperty, selected ? "Ink" : "InkSecondary");
-            SemanticProperties.SetDescription(_labels[i],
-                $"{_labels[i].Text}, {i + 1} de {_labels.Count}{(selected ? ", selecionado" : string.Empty)}");
+            Accessible.SetIsOn((BindableObject)_grid[_grid.Count - _labels.Count + i], selected);
         }
     }
 

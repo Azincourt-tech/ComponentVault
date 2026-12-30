@@ -52,7 +52,14 @@ public class WheelPicker : ContentView
         var tap = new TapGestureRecognizer();
         tap.Tapped += OnTapped;
         _wheel.GestureRecognizers.Add(tap);
+
+        // O leitor de tela vê um valor só, que se ajusta; os números que giram são desenho.
+        Accessible.Hide(_wheel);
+        Accessible.SetRole(this, TouchRole.Slider);
     }
+
+    private void Describe() => Accessible.SetRange(this, new AccessibleRange(
+        0, Math.Max(0, _items.Count - 1), SelectedIndex, SelectedItem ?? "nada escolhido", by => SnapTo(SelectedIndex + by)));
 
     private void OnTapped(object? sender, TappedEventArgs e)
     {
@@ -89,6 +96,7 @@ public class WheelPicker : ContentView
             }
             _position = Math.Clamp(SelectedIndex, 0, Math.Max(0, _items.Count - 1));
             Layout();
+            Describe();
         }
     }
 
@@ -154,7 +162,7 @@ public class WheelPicker : ContentView
             _position = index;
             Layout();
         }
-        SemanticProperties.SetDescription(this, SelectedItem);
+        Describe();
         SelectionChanged?.Invoke(this, EventArgs.Empty);
     }
 }

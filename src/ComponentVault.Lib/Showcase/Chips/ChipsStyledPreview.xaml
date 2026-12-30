@@ -39,7 +39,7 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="local:ChipItem">
                         <Grid Padding="0,0,8,8">
-                        <Border Style="{StaticResource Chip}" SemanticProperties.Description="{Binding Text}">
+                        <Border Style="{StaticResource Chip}" fit:Accessible.Role="Choice" fit:Accessible.IsOn="{Binding IsSelected}">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnChoiceTapped" />
                             </Border.GestureRecognizers>
@@ -70,7 +70,7 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="local:ChipItem">
                         <Grid Padding="0,0,8,8">
-                        <Border Style="{StaticResource Chip}" SemanticProperties.Description="{Binding Text}">
+                        <Border Style="{StaticResource Chip}" fit:Accessible.Role="Check" fit:Accessible.IsOn="{Binding IsSelected}">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnFilterTapped" />
                             </Border.GestureRecognizers>
@@ -107,11 +107,11 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="local:ChipItem">
                         <Grid Padding="0,0,8,8">
-                        <Border Style="{StaticResource Chip}" Padding="12,0,4,0"
+                        <Border Style="{StaticResource Chip}" Padding="12,0,0,0"
                                 BackgroundColor="{DynamicResource SurfaceAlt}" StrokeThickness="0">
                             <HorizontalStackLayout Spacing="2">
                                 <Label Style="{StaticResource ChipText}" Text="{Binding Text}" />
-                                <Grid WidthRequest="28" HeightRequest="28" VerticalOptions="Center"
+                                <Grid WidthRequest="36" HeightRequest="36" VerticalOptions="Center"
                                       SemanticProperties.Description="{Binding Text, StringFormat='Remover {0}'}">
                                     <Grid.GestureRecognizers>
                                         <TapGestureRecognizer Tapped="OnRemoveTapped" />

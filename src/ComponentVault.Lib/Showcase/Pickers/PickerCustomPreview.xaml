@@ -18,11 +18,11 @@
             <!-- Duas rodas lado a lado (hora e minuto). Arraste para girar ou toque numa vizinha. -->
             <Border Style="{StaticResource Card}" Padding="16,8" fit:Fit.MaxWidth="360">
                 <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="4">
-                    <local:WheelPicker x:Name="HourWheel" SelectedIndex="8" SelectionChanged="OnTimeChanged"
+                    <local:WheelPicker x:Name="HourWheel" SemanticProperties.Description="Hora" SelectedIndex="8" SelectionChanged="OnTimeChanged"
                                        SemanticProperties.Hint="Hora" />
                     <Label Grid.Column="1" Text=":" FontFamily="JakartaSemiBold" FontSize="20"
                            TextColor="{DynamicResource Ink}" VerticalOptions="Center" />
-                    <local:WheelPicker x:Name="MinuteWheel" Grid.Column="2" SelectedIndex="6" SelectionChanged="OnTimeChanged"
+                    <local:WheelPicker x:Name="MinuteWheel" SemanticProperties.Description="Minuto" Grid.Column="2" SelectedIndex="6" SelectionChanged="OnTimeChanged"
                                        SemanticProperties.Hint="Minuto" />
                 </Grid>
             </Border>

@@ -129,7 +129,7 @@ public class DataTable<T> : Grid
         var scrollMore = new Command(() => _ = _scroll.ScrollToAsync(_scroll.ScrollX + _scroll.Width * 0.7, 0, true));
         _more.GestureRecognizers.Add(new TapGestureRecognizer { Command = scrollMore });
         circle.GestureRecognizers.Add(new TapGestureRecognizer { Command = scrollMore });
-        SemanticProperties.SetDescription(circle, "Mostrar mais colunas");
+        Accessible.Hide(_more); // para quem ouve, a linha inteira já é lida na primeira coluna
         Motion.SetPress(circle, true);
     }
 
@@ -166,7 +166,8 @@ public class DataTable<T> : Grid
         cell.SetThemeColor(BackgroundColorProperty, "SurfaceOpaque");
         cell.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => Sort(index)) });
         var direction = _ascending ? "crescente" : "decrescente";
-        SemanticProperties.SetDescription(cell, index == _sortColumn ? $"{column.Title}, ordenado em ordem {direction}" : $"Ordenar por {column.Title}");
+        SemanticProperties.SetDescription(cell, $"Ordenar por {column.Title}");
+        if (index == _sortColumn) Accessible.SetState(cell, $"ordem {direction}");
         return cell;
     }
 
@@ -198,6 +199,14 @@ public class DataTable<T> : Grid
             solid.SetThemeColor(BackgroundColorProperty, "SurfaceOpaque");
             view = solid;
         }
+
+        // Lida célula por célula, a tabela diria "5" sem dizer de quê nem de quem.
+        if (index == 0)
+        {
+            SemanticProperties.SetDescription(view, string.Join(", ", _columns.Select((c, i) => i == 0 ? c.Text(rows[row]) : $"{c.Title}: {c.Text(rows[row])}")));
+            if (row == _selected) Accessible.SetIsOn(view, true);
+        }
+        else Accessible.Hide(view);
 
         var item = rows[row];
         view.GestureRecognizers.Add(new TapGestureRecognizer

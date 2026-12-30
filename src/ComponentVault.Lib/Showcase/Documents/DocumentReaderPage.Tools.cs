@@ -227,9 +227,13 @@ public partial class DocumentReaderPage
         panel.SetThemeColor(BackgroundColorProperty, "SurfaceOpaque");
         panel.SetThemeBrush(Border.StrokeProperty, "HairlineStrong");
         panel.GestureRecognizers.Add(new TapGestureRecognizer()); // tocar no painel não fecha
+        AutomationProperties.SetIsInAccessibleTree(panel, false);
 
         _overlay = new Grid { SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.None), BackgroundColor = Color.FromArgb("#4003071E"), Children = { panel } };
         _overlay.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => CloseOverlay()) });
+        SemanticProperties.SetDescription(_overlay, "Fechar o painel");
+        Accessible.SetIsLayer(_overlay, true);
+        Accessible.SetClose(_overlay, () => CloseOverlay());
         Grid.SetRowSpan(_overlay, 2);
         _root.Add(_overlay);
         if (ReducedMotion.IsOn) return;
@@ -274,7 +278,8 @@ public partial class DocumentReaderPage
             var on = index == current;
             var label = Text(DocText.Plain(heading.Runs), on ? "AccentText" : heading.Level - least > 1 ? "InkSecondary" : "Ink", 15, on || heading.Level == least ? "JakartaSemiBold" : "JakartaRegular");
             var row = new Grid { HeightRequest = 44, Padding = new Thickness(20 + (heading.Level - least) * 16, 0, 20, 0), BackgroundColor = Colors.Transparent, Children = { label } };
-            SemanticProperties.SetDescription(row, label.Text + (on ? ", parte atual" : ""));
+            SemanticProperties.SetDescription(row, label.Text);
+            if (on) Accessible.SetState(row, "parte atual");
             OnTap(row, () => { CloseOverlay(); _ = document.GoToBlockAsync(block); });
             return row;
         }
@@ -327,6 +332,7 @@ public partial class DocumentReaderPage
     {
         var size = Text($"{_look.Size:0}", "Ink", 16, "JakartaSemiBold");
         size.HorizontalTextAlignment = TextAlignment.Center;
+        SemanticProperties.SetDescription(size, $"Tamanho da letra: {size.Text}");
         var sizes = new Grid { ColumnDefinitions = [new(GridLength.Auto), new(GridLength.Star), new(GridLength.Auto)] };
         sizes.Add(OnTap(Letter("A", 15, "Letra menor"), () => Resize(-1)));
         sizes.Add(size, 1);
@@ -348,6 +354,8 @@ public partial class DocumentReaderPage
             var name = Text(paper switch { DocPaper.White => "Branco", DocPaper.Sepia => "Sépia", DocPaper.Night => "Noturno", _ => "Do app" }, "InkSecondary", 13);
             name.HorizontalTextAlignment = TextAlignment.Center;
             SemanticProperties.SetDescription(swatch, $"Papel {name.Text}");
+            Accessible.SetRole(swatch, TouchRole.Choice);
+            Accessible.Hide(name);
             swatches.Add(swatch);
             papers.Add(new VerticalStackLayout { Spacing = 6, Children = { OnTap(swatch, () => { Change(_look with { Paper = paper }); Mark(); }), name } }, (int)paper);
         }
@@ -361,6 +369,7 @@ public partial class DocumentReaderPage
         {
             for (var i = 0; i < swatches.Count; i++)
             {
+                Accessible.SetIsOn(swatches[i], i == (int)_look.Paper);
                 swatches[i].StrokeThickness = i == (int)_look.Paper ? 2.5 : 1;
                 swatches[i].SetThemeBrush(Border.StrokeProperty, i == (int)_look.Paper ? "Accent" : "HairlineStrong");
             }
@@ -371,6 +380,8 @@ public partial class DocumentReaderPage
             var next = Math.Clamp(_look.Size + step, DocLook.MinSize, DocLook.MaxSize);
             if (next == _look.Size) return;
             size.Text = $"{next:0}";
+            SemanticProperties.SetDescription(size, $"Tamanho da letra: {size.Text}");
+            SemanticScreenReader.Announce(size.Text);
             Haptics.Tick();
             Change(_look with { Size = next });
         }

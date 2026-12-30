@@ -32,7 +32,7 @@
         <!-- /snippet:signature.toolkit -->
 
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-            <HorizontalStackLayout x:Name="Swatches" Spacing="10" VerticalOptions="Center" />
+            <HorizontalStackLayout x:Name="Swatches" VerticalOptions="Center" />
             <Button Grid.Column="1" Text="Limpar" Style="{StaticResource TertiaryButton}" Clicked="OnClearClicked" />
         </Grid>
 
@@ -45,7 +45,7 @@
         <Border x:Name="ExportFrame" IsVisible="False" StrokeShape="RoundRectangle 12" StrokeThickness="1"
                 Stroke="{DynamicResource Hairline}" BackgroundColor="{DynamicResource SurfaceAlt}" Padding="8"
                 HorizontalOptions="Start">
-            <Image x:Name="ExportImage" HeightRequest="90" Aspect="AspectFit" />
+            <Image x:Name="ExportImage" SemanticProperties.Description="A assinatura exportada" HeightRequest="90" Aspect="AspectFit" />
         </Border>
 
         <Label Style="{StaticResource PreviewNote}"

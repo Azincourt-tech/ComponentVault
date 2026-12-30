@@ -103,7 +103,6 @@ public class OriginBadge : Border
         _label.FontSize = 13;
         _dot.WidthRequest = _dot.HeightRequest = 7;
         Padding = IsCompact ? new Thickness(7, 2) : new Thickness(9, 4);
-        SemanticProperties.SetDescription(this, $"Origem: {text}");
     }
 }
 // /snippet:control.badge

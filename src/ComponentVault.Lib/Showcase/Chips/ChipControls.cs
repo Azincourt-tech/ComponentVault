@@ -46,6 +46,7 @@ public class ChoiceChipGroup : ContentView
         };
         track.SetThemeColor(BackgroundColorProperty, "SurfaceAlt");
         Content = track;
+        Accessible.SetIsGroup(_row, true);
 
         _slider = new SlidingIndicator(pill, _row);
         _slider.Measured += (_, _) => { if (_slider.Target is null) _slider.JumpTo(SelectedView()); };
@@ -78,7 +79,7 @@ public class ChoiceChipGroup : ContentView
                     HeightRequest = ChipHeight,
                     VerticalTextAlignment = TextAlignment.Center,
                 };
-                SemanticProperties.SetDescription(label, value[i]);
+                Accessible.SetRole(label, TouchRole.Choice);
                 Motion.SetPress(label, true);
                 label.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => SelectedIndex = index) });
                 _labels.Add(label);
@@ -101,6 +102,7 @@ public class ChoiceChipGroup : ContentView
         for (var i = 0; i < _labels.Count; i++)
         {
             _labels[i].SetThemeColor(Label.TextColorProperty, i == SelectedIndex ? "AccentText" : "InkSecondary");
+            Accessible.SetIsOn(_labels[i], i == SelectedIndex);
         }
     }
 }
@@ -171,7 +173,8 @@ public class FilterChip : ContentView
         _frame.SetThemeColor(BackgroundColorProperty, on ? "AccentTint" : "Surface");
         _frame.SetThemeColor(Border.StrokeProperty, on ? "AccentText" : "HairlineStrong");
         _label.SetThemeColor(Label.TextColorProperty, on ? "AccentText" : "Ink");
-        SemanticProperties.SetDescription(this, $"{Text}, {(on ? "ligado" : "desligado")}");
+        Accessible.SetRole(_frame, TouchRole.Check);
+        Accessible.SetIsOn(_frame, on);
 
         var width = on ? CheckSize + CheckGap : 0;
         if (!animated)

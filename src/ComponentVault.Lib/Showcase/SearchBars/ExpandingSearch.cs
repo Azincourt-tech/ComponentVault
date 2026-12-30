@@ -112,6 +112,7 @@ public class ExpandingSearch : ContentView
     {
         if (_open) return;
         _open = true;
+        AutomationProperties.SetIsInAccessibleTree(_pill, false); // aberta, ela é só a moldura do campo
         _input.IsVisible = _close.IsVisible = true;
         Resize(_header.Width);
         _ = _title.FadeToAsync(0, 160);
@@ -126,6 +127,7 @@ public class ExpandingSearch : ContentView
     {
         if (!_open) return;
         _open = false;
+        AutomationProperties.SetIsInAccessibleTree(_pill, true);
         _input.Unfocus();
         _input.Text = string.Empty;
         _results.IsVisible = false;
@@ -167,6 +169,8 @@ public class ExpandingSearch : ContentView
         _results.Add(Caption(term.Length == 0 ? "Sugestões" : matches.Count == 0 ? $"Nada para “{term}”" : "Resultados"));
         foreach (var (item, index) in matches) _results.Add(Row(item, index, term.Length));
         _results.IsVisible = true;
+        // Quem não vê a lista encolher ouve quantos sobraram.
+        Accessible.AnnounceWhenStill(this, () => !_open || term.Length == 0 ? null : matches.Count switch { 0 => "Nada encontrado", 1 => "1 resultado", _ => $"{matches.Count} resultados" });
 
         if (!animated) return;
         // Cascata: cada linha desce 8px e aparece um pouco depois da anterior.

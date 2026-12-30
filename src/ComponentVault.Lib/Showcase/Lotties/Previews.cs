@@ -167,6 +167,13 @@ public partial class LottieCustomPreview : ContentView
     {
         var minutes = (int)Math.Round(Scene.Progress * 24 * 60) % (24 * 60);
         Clock.Text = $"{minutes / 60:00}:{minutes % 60:00}";
+        // Sem arrastar: cada passo anda uma hora. Quieto, porque a hora também anda sozinha.
+        Accessible.SetRange(SceneArea, new AccessibleRange(0, 1, Scene.Progress, Clock.Text, by =>
+        {
+            Scene.Pause();
+            Scene.Progress = Math.Clamp(Scene.Progress + by / 24.0, 0, 1);
+            SemanticScreenReader.Announce(Clock.Text);
+        }) { IsQuiet = true });
     }
 
     private void OnScenePan(object? sender, PanUpdatedEventArgs e)
@@ -222,7 +229,7 @@ public partial class LottieCustomPreview : ContentView
     {
         _liked = !_liked;
         LikeLabel.Text = _liked ? "Você curtiu" : "Toque para curtir";
-        SemanticProperties.SetDescription(LikeButton, _liked ? "Curtido. Toque para desfazer" : "Curtir");
+        Accessible.SetIsOn(LikeButton, _liked);
         await Like.PlayAsync(_liked ? "ligar" : "desligar"); // um toque novo interrompe o trecho anterior
     }
     // /snippet:lottie.like.code

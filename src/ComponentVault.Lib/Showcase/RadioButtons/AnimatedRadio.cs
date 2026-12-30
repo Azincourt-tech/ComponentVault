@@ -22,7 +22,8 @@ public class AnimatedRadio : GraphicsView, IDrawable
         Drawable = this;
         WidthRequest = HeightRequest = 26;
         BackgroundColor = Colors.Transparent;
-        InputTransparent = true; // o toque é da linha inteira, não só do círculo
+        InputTransparent = true; // o toque é da linha inteira, não só do círculo, e o estado também
+        AutomationProperties.SetIsInAccessibleTree(this, false);
         Loaded += (_, _) => ThemeColors.PaletteChanged += OnPaletteChanged;
         Unloaded += (_, _) => { ThemeColors.PaletteChanged -= OnPaletteChanged; this.AbortAnimation(AnimationName); };
     }

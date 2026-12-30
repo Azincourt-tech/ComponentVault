@@ -20,7 +20,6 @@ O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou
 
 Uma passada pelo app inteiro para cada uma, com um commit por revisão. As regras do `AGENTS.md` valem mais que as das skills.
 
-- [ ] **Leitor de tela, com a `maui-accessibility`:** `SemanticProperties` nos controles Custom, títulos, avisos do que muda na tela e ordem de foco. Conferir com o TalkBack no emulador.
 - [ ] **Textos em português, com a `better-portuguese`:** revisar o app inteiro, para ficarem naturais. Vem antes da tradução, senão o inglês herda os problemas. Nomes de API e trechos de código não mudam. Sobrou o nome antigo em dois exemplos: "Componentes no vault" (Glass) e "vault" no cartão (Card).
 
 ### Pontos já conhecidos

@@ -17,6 +17,7 @@ public partial class BottomSheetStyledPreview : ContentView
     public BottomSheetStyledPreview()
     {
         InitializeComponent();
+        Accessible.SetClose(Sheet, Close);
         // Abre sozinha ao carregar, para o preview já mostrar a folha.
         Loaded += (_, _) => Open();
     }

@@ -15,7 +15,7 @@
                     </CollectionView.ItemsLayout>
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="x:String">
-                            <Image Source="{Binding .}" Aspect="AspectFill" HeightRequest="110" />
+                            <Image SemanticProperties.Description="Foto" Source="{Binding .}" Aspect="AspectFill" HeightRequest="110" />
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>

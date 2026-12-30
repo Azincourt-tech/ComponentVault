@@ -42,7 +42,7 @@
                                     <Grid.GestureRecognizers>
                                         <TapGestureRecognizer Tapped="OnPauseTapped" />
                                     </Grid.GestureRecognizers>
-                                    <Image Source="{Binding Image}" Aspect="AspectFill" />
+                                    <Image AutomationProperties.IsInAccessibleTree="False" Source="{Binding Image}" Aspect="AspectFill" />
                                     <Grid VerticalOptions="End" Padding="18,56,18,16">
                                         <Grid.Background>
                                             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">

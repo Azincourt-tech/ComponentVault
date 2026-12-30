@@ -36,7 +36,7 @@ public sealed partial class NavDock
     public void FoldWith(Page page, View scrim, params View[] scrolls)
     {
         _scrim = scrim;
-        page.Appearing += (_, _) => Unfold();
+        page.Appearing += (_, _) => { Unfold(); StandClear(scrolls); };
         // Com a página já parada: montada no meio da primeira rolagem, a cápsula custava um quadro.
         page.Loaded += (_, _) => Dispatcher.DispatchDelayed(TimeSpan.FromSeconds(1.2), () => { if (IsCompact) BuildMini(); });
         foreach (var scroll in scrolls)
@@ -77,6 +77,22 @@ public sealed partial class NavDock
             };
         }
     }
+
+    // O conteúdo passa por trás da barra, e o leitor de tela considera à vista o item que parou atrás dela. Com ele ligado,
+    // a página termina onde a barra começa.
+    private void StandClear(View[] scrolls)
+    {
+        if (IsScreenReaderOn == _standsClear) return;
+        _standsClear = !_standsClear;
+        foreach (var scroll in scrolls)
+        {
+            Element? part = scroll;
+            while (part is not null && part.Parent != Parent) part = part.Parent;
+            if (part is View view) Grid.SetRowSpan(view, _standsClear || !IsCompact ? 1 : 2);
+        }
+    }
+
+    private bool _standsClear;
 
     private void OnScrolled(View scroll, double delta)
     {
@@ -170,15 +186,7 @@ public sealed partial class NavDock
     };
 
     // Com o leitor de tela, rolar é percorrer a página item por item: a navegação precisa continuar no lugar.
-    private static bool IsScreenReaderOn =>
-#if ANDROID
-        (s_accessibility ??= Android.App.Application.Context.GetSystemService(Android.Content.Context.AccessibilityService)
-            as Android.Views.Accessibility.AccessibilityManager)?.IsTouchExplorationEnabled == true;
-
-    private static Android.Views.Accessibility.AccessibilityManager? s_accessibility;
-#else
-        false;
-#endif
+    private static bool IsScreenReaderOn => Accessible.IsReaderOn;
 }
 
 /// <summary>Quanto há de página para cima e para baixo do que está à vista, lido da rolagem nativa.</summary>

@@ -113,6 +113,7 @@ public partial class PdfStyledPreview : ContentView
         _index = index;
         var request = ++_request;
         PositionLabel.Text = $"Página {index + 1} de {_pages.Count}";
+        SemanticProperties.SetDescription(PageImage, PositionLabel.Text);
         PreviousButton.Opacity = index > 0 ? 1 : 0.4;
         NextButton.Opacity = index < _pages.Count - 1 ? 1 : 0.4;
 
