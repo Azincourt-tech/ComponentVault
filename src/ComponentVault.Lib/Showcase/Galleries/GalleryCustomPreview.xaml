@@ -11,7 +11,7 @@
         <!-- /snippet:gallery.custom -->
 
         <Label Style="{StaticResource Caption}"
-               Text="{OnPlatform WinUI='Clique numa foto: as setas nas laterais passam de uma para outra, e o X fecha.', Default='Toque numa foto: deslize entre elas e arraste para baixo para fechar.'}" />
+               Text="{OnPlatform WinUI='Clique numa foto: as setas nas laterais passam de uma para outra, e o X ou o Esc fecha.', Default='Toque numa foto: deslize entre elas e arraste para baixo para fechar.'}" />
 
         <Label Style="{StaticResource PreviewNote}"
                Text="LightboxPage: a foto abre numa página modal, sobre o app inteiro, com o contador e o X. Deslizar passa para as outras; arrastar para baixo leva a foto junto e clareia o fundo, e soltar depois do limite fecha. O voltar do sistema também fecha." />

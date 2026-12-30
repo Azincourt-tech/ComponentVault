@@ -9,7 +9,7 @@ namespace ComponentVault.App.Controls;
 
 /// <summary>
 /// O que a janela do Windows tem de navegação fora das páginas: o ícone do app e o voltar na barra de título, os atalhos
-/// (Ctrl F, Alt ←) e o botão de voltar do mouse. O painel lateral é do <see cref="AppShell"/>.
+/// (Ctrl F, Alt ←), o botão de voltar do mouse e o Esc nas telas cheias. O painel lateral é do <see cref="AppShell"/>.
 /// </summary>
 public sealed class WindowNavigation
 {
@@ -84,6 +84,17 @@ public sealed class WindowNavigation
         if (!IsCovered && _shell.CanGoBack) _ = _navigation.GoBackAsync();
     }
 
+    /// <summary>
+    /// O Esc numa página por cima de tudo é o voltar do Android: cada uma já sabe fechar primeiro o que tem aberto (o menu, a
+    /// busca, a foto em revisão) e só depois ela mesma.
+    /// </summary>
+    private static void Leave(Page page)
+    {
+        // O FlyoutPage fecharia a página com o menu dele ainda aberto. Lado a lado, o menu não se fecha.
+        if (page is FlyoutPage { IsPresented: true } menu && !((IFlyoutPageController)menu).ShouldShowSplitMode) menu.IsPresented = false;
+        else page.SendBackButtonPressed();
+    }
+
     private void OnLoaded(object? sender, EventArgs e)
     {
         _shell.Loaded -= OnLoaded;
@@ -99,6 +110,15 @@ public sealed class WindowNavigation
         {
             if (args.GetCurrentPoint(root).Properties.IsXButton1Pressed) GoBack();
         }), handledEventsToo: true);
+
+        // No KeyDown, e não como atalho: quem já usa o Esc (um menu, um diálogo) trata a tecla antes. Segurar vale uma vez só,
+        // senão o mesmo toque fecharia o menu e a tela.
+        root.KeyDown += (_, args) =>
+        {
+            if (args.Key != Windows.System.VirtualKey.Escape || args.KeyStatus.WasKeyDown || _window.Navigation.ModalStack.LastOrDefault() is not { } page) return;
+            args.Handled = true;
+            Leave(page);
+        };
 
         void Shortcut(Windows.System.VirtualKey key, Windows.System.VirtualKeyModifiers with, Action action)
         {

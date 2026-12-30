@@ -194,10 +194,10 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
     }
 
     // Setas trocam o nível e Esc sai, só durante a apresentação. Teclas que um controle do
-    // preview já tratou (setas numa caixa de texto ou num slider) não chegam aqui.
+    // preview já tratou (setas numa caixa de texto ou num slider) não chegam aqui. Com uma tela cheia por cima, são dela.
     private bool HandleKey(string key)
     {
-        if (!_viewModel.IsPresentationMode) return false;
+        if (!_viewModel.IsPresentationMode || Lib.Theming.Modal.IsOpen) return false;
 
         switch (key)
         {

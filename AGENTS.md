@@ -136,6 +136,7 @@ tests/ComponentVault.Tests xUnit v3.
   - Só com ícones, a categoria abre um menu do Windows com os componentes dela, e a busca é a do Catálogo.
   - **De um componente para outro, a página é a mesma:** o `ShellNavigationService` chama `SwitchTo`, que mantém a aba, e a `ComponentDetailViewModel` guarda por onde a pessoa passou. Volte sempre por `INavigationService.GoBackAsync()`, e não por `GoToAsync("..")`, que pularia esses passos.
   - **Barra de título:** o ícone do app no lugar do nome (`BrandMark`) e o voltar, que só aparece quando há para onde ir. Atalhos: Ctrl F, Alt ← e o botão de voltar do mouse (`WindowNavigation`). Com uma página modal por cima, ou no Apresentar, nada disso vale.
+  - **Esc nas telas cheias:** a `WindowNavigation` chama o `OnBackButtonPressed` da página modal, o mesmo do voltar do Android. Página nova que abre por cima o implementa fechando primeiro o que tem aberto (menu, busca), e o Esc funciona sem mais nada. O `Modal.PushAsync` devolve o foco a quem a abriu pelo teclado.
   - Página nova na navegação entra no `AppShell.MarkPlace`; categoria nova pede um ícone em `PanelGroup` (o teste falha sem ele).
 - **ViewModels** usam CommunityToolkit.Mvvm com campos `[ObservableProperty]`. A navegação passa por `INavigationService`, o tema por `IThemeService`/`IThemeApplier`: nada de `Microsoft.Maui.*` no Core.
 
