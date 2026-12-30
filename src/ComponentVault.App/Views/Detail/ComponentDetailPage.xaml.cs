@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using ComponentVault.App.Controls;
+using ComponentVault.Core.Abstractions;
 using ComponentVault.Core.Models;
 using ComponentVault.Core.ViewModels;
 using ComponentVault.Lib.Controls;
@@ -10,14 +11,16 @@ namespace ComponentVault.App.Views.Detail;
 public partial class ComponentDetailPage : ContentPage, IQueryAttributable
 {
     private readonly ComponentDetailViewModel _viewModel;
+    private readonly INavigationService _navigation;
     private readonly SlidingIndicator _tabIndicator;
     private readonly SlidingIndicator _tierIndicator;
     private readonly CollapsingHeader _header;
 
-    public ComponentDetailPage(ComponentDetailViewModel viewModel)
+    public ComponentDetailPage(ComponentDetailViewModel viewModel, INavigationService navigation)
     {
         InitializeComponent();
         BindingContext = _viewModel = viewModel;
+        _navigation = navigation;
 
         // Só animação: o sublinhado e a pílula acompanham o que a ViewModel escolheu.
         _tabIndicator = new SlidingIndicator(TabUnderline, TabRow);
@@ -147,7 +150,32 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
     private Android.Views.DescendantFocusability? _focusability;
 #endif
 
-    private void OnBackTapped(object? sender, TappedEventArgs e) => _ = Shell.Current?.GoToAsync("..");
+    private void OnBackTapped(object? sender, TappedEventArgs e) => _ = _navigation.GoBackAsync();
+
+    /// <summary>Componente à vista, para o painel lateral marcar.</summary>
+    public string? ComponentId => _viewModel.Component?.Id;
+
+    /// <summary>Há um componente anterior nesta mesma página.</summary>
+    public bool CanGoBack => _viewModel.CanGoBack;
+
+    public void SwitchTo(IReadOnlyDictionary<string, object> parameters)
+    {
+        _viewModel.SwitchTo(parameters);
+        ShowFromTop();
+    }
+
+    public bool TryGoBack()
+    {
+        if (!_viewModel.TryGoBack()) return false;
+        ShowFromTop();
+        return true;
+    }
+
+    // Outro componente na mesma página: começa do alto, e não de onde a pessoa estava no anterior.
+    private void ShowFromTop()
+    {
+        foreach (var scroll in new ScrollView[] { PreviewScroll, CompareScroll, DocsScroll, CodeScroll }) _ = scroll.ScrollToAsync(0, 0, false);
+    }
 
     // Voltar do sistema (Android) durante a apresentação sai dela, e não da página.
     protected override bool OnBackButtonPressed()
@@ -211,8 +239,9 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
     private void SetFullScreen(bool fullScreen)
     {
         if (Window?.Handler?.PlatformView is not Microsoft.UI.Xaml.Window native) return;
-        // Em tela cheia a barra de título some: a página deixa de reservar o espaço dela.
+        // Em tela cheia a barra de título e o painel lateral somem: a página deixa de reservar o espaço deles.
         Controls.TitleBarOverlay.SetVisible(!fullScreen);
+        if (Shell.Current is AppShell shell) shell.IsPresenting = fullScreen;
         native.AppWindow.SetPresenter(fullScreen
             ? Microsoft.UI.Windowing.AppWindowPresenterKind.FullScreen
             : Microsoft.UI.Windowing.AppWindowPresenterKind.Overlapped);

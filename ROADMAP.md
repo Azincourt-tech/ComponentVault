@@ -44,6 +44,7 @@ Uma passada pelo app inteiro para cada uma, com um commit por revisão. As regra
 As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja "Esperando terceiros"). Falta clicar e conferir. Boa parte dá para tentar sem o dono, com o computador livre; voz, webcam e tecla de mídia precisam dele.
 
 - [ ] a aba Lado a lado, o copiar código, a busca e os filtros
+- [ ] menu lateral do app: o botão de voltar do mouse e as dicas ao parar em cima de cada ícone (teclado, clique, busca e larguras já foram conferidos)
 - [ ] a barra que se recolhe com a roda do mouse (janela estreita) e a luz do fundo seguindo o mouse
 - [ ] arrastar a janela pela barra de título
 - [ ] arrasto com o mouse nos controles Custom (`PanGestureRecognizer`) e nas folhas inferiores
@@ -65,7 +66,6 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 
 ## 3. Melhorias
 
-- [ ] **Painel lateral na janela** (o dono gostou do desenho em 30/12/2026): voltar, busca (Ctrl F), Início, Favoritos, os componentes por categoria, Tema e Sobre. Na janela estreita, só os ícones; no celular, a barra de baixo continua. Os itens precisam ser botões de verdade: os da cápsula de hoje são áreas de toque, e o Tab não chega neles. Alt e seta para a esquerda, e o botão lateral do mouse, voltam.
 - [ ] **Ver os componentes no Windows, no site:** uma chave "Celular" e "Windows" junto do aparelho da vitrine. Fazer depois do painel lateral e da escolha das cores, porque são 112 capturas da janela.
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD. Depois de traduzir, passar a `humanizer` nos textos em inglês.
 

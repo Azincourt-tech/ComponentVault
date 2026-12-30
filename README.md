@@ -45,6 +45,8 @@ Cada componente tem quatro abas:
 | **Docs** | Quando usar, limitações e as propriedades principais. |
 | **Código** | O XAML e o C# com realce de sintaxe, para copiar ou mandar como arquivo. |
 
+No Windows, um menu lateral fica sempre à mão: só com os ícones ou expandido, com a lista de todos os componentes. **Ctrl F** busca, e **Alt ←** ou o botão de voltar do mouse voltam.
+
 E um modo **Apresentar**, em tela cheia, que troca de nível com as setas do teclado ou deslizando o dedo.
 
 A estrela guarda os **favoritos**, que têm filtro próprio no Catálogo, e a tela Início mostra os **vistos por último**, cada um no nível em que você parou. Tudo fica só no aparelho.

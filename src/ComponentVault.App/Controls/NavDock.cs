@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using ComponentVault.App.Views.About;
 using ComponentVault.App.Views.Catalog;
+using ComponentVault.Core.Abstractions;
 using ComponentVault.Core.Navigation;
 using ComponentVault.Core.ViewModels;
 using ComponentVault.Lib.Controls;
@@ -223,7 +224,8 @@ public sealed partial class NavDock : ContentView
         VerticalOptions = compact ? LayoutOptions.End : LayoutOptions.Start;
         HorizontalOptions = compact ? LayoutOptions.Fill : LayoutOptions.Center;
 
-        View target = compact ? MobileBar() : Capsule();
+        // Na janela larga do Windows, quem navega é o painel lateral: a barra fica vazia, e a linha dela, fechada.
+        View? target = compact ? MobileBar() : OperatingSystem.IsWindows() ? null : Capsule();
         if (!ReferenceEquals(Content, target))
         {
             if (!compact)
@@ -244,7 +246,7 @@ public sealed partial class NavDock : ContentView
         var hidden = IsCompact ? SoftKeyboard.IsVisible : SoftKeyboard.CrowdsScreen(this);
         if (_mobile is not null) _mobile.IsVisible = !hidden;
         if (_capsule is not null) _capsule.IsVisible = !hidden;
-        Margin = hidden ? Thickness.Zero : IsCompact ? new Thickness(12, 6, 12, 12) : new Thickness(16, 14, 16, 6);
+        Margin = hidden || Content is null ? Thickness.Zero : IsCompact ? new Thickness(12, 6, 12, 12) : new Thickness(16, 14, 16, 6);
     }
 
     private void OnKeyboardChanged(object? sender, EventArgs e) => Dispatcher.Dispatch(ApplyKeyboard);
@@ -644,8 +646,5 @@ public sealed partial class NavDock : ContentView
         });
     }
 
-    private static void OnBackTapped()
-    {
-        if (Shell.Current is { } shell) _ = shell.GoToAsync("..");
-    }
+    private static void OnBackTapped() => _ = IPlatformApplication.Current?.Services.GetService<INavigationService>()?.GoBackAsync();
 }

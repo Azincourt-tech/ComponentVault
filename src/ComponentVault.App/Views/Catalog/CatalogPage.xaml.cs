@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using ComponentVault.App.Controls;
+using ComponentVault.Core.Navigation;
 using ComponentVault.Core.ViewModels;
 using ComponentVault.Lib.Theming;
 
@@ -37,8 +38,19 @@ public partial class CatalogPage : ContentPage, IQueryAttributable
     }
 
     // Só repassa: IQueryAttributable é do MAUI e a ViewModel não pode conhecê-lo (RNF 7.1).
-    public void ApplyQueryAttributes(IDictionary<string, object> query) =>
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
         _viewModel.OnNavigatedTo(new ReadOnlyDictionary<string, object>(query));
+        if (!query.ContainsKey(Routes.Params.Search)) return;
+        if (SearchField.IsLoaded) SearchField.FocusInput();
+        else SearchField.Loaded += OnSearchLoaded;
+    }
+
+    private void OnSearchLoaded(object? sender, EventArgs e)
+    {
+        SearchField.Loaded -= OnSearchLoaded;
+        Dispatcher.Dispatch(SearchField.FocusInput);
+    }
 
     protected override void OnDisappearing()
     {

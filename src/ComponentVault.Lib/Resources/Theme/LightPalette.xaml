@@ -40,6 +40,8 @@
         <GradientStop Color="#BEC5D6" Offset="0.5" />
         <GradientStop Color="#8E97AE" Offset="1" />
     </LinearGradientBrush>
+    <!-- Painel lateral da janela: opaco, porque a luz do fundo não passa por trás dele -->
+    <Color x:Key="PanelFill">#F8F9FC</Color>
 
     <!-- Barra flutuante: quase opaca, para o conteúdo que passa por baixo não brigar com ela -->
     <Color x:Key="Chrome">#F2FFFFFF</Color>

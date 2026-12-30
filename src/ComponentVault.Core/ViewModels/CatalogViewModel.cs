@@ -108,11 +108,16 @@ public sealed partial class CatalogViewModel : BaseViewModel, INavigationAware
 
     public void OnNavigatedTo(IReadOnlyDictionary<string, object> parameters)
     {
-        if (parameters.TryGetValue(Routes.Params.Filter, out var filter) && filter?.ToString() == Routes.Params.Favorites)
+        if (!parameters.TryGetValue(Routes.Params.Filter, out var value) || value?.ToString() is not { } name) return;
+        var filter = name switch
         {
-            SearchText = string.Empty;
-            SelectFilter(Filters.First(f => f.IsFavorites));
-        }
+            Routes.Params.All => Filters[0],
+            Routes.Params.Favorites => Filters.First(f => f.IsFavorites),
+            _ => Filters.FirstOrDefault(f => f.Category?.ToString() == name),
+        };
+        if (filter is null) return;
+        SearchText = string.Empty;
+        SelectFilter(filter);
     }
 
     private void OnShelfChanged(string? id)

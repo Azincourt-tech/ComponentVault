@@ -41,6 +41,8 @@
         <GradientStop Color="#565B67" Offset="0.4" />
         <GradientStop Color="#30333A" Offset="1" />
     </LinearGradientBrush>
+    <!-- Painel lateral da janela: opaco, porque a luz do fundo não passa por trás dele -->
+    <Color x:Key="PanelFill">#17191D</Color>
 
     <Color x:Key="Chrome">#F225282E</Color>
     <Color x:Key="ChromeStroke">#50555F</Color>

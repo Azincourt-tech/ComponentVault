@@ -40,6 +40,7 @@ public sealed class Adaptive : INotifyPropertyChanged
     /// <summary>A faixa mudou (não dispara a cada pixel de redimensionamento).</summary>
     public event EventHandler? ClassChanged;
 
+    /// <summary>Largura que sobra para a página.</summary>
     public double Width { get; private set; }
 
     public WidthClass Class { get; private set; }
@@ -49,12 +50,17 @@ public sealed class Adaptive : INotifyPropertyChanged
     public static WidthClass Classify(double width) =>
         width < CompactMax ? WidthClass.Compact : width < MediumMax ? WidthClass.Medium : WidthClass.Expanded;
 
-    public void Update(double width)
+    /// <summary>
+    /// A janela tem <paramref name="window"/> de largura, e um painel ao lado das páginas ocupa <paramref name="taken"/>.
+    /// Quem decide se o app se comporta como num celular é a janela; o resto é decidido pelo que sobra para a página.
+    /// </summary>
+    public void Update(double window, double taken = 0)
     {
-        if (width <= 0) return;
-        Width = width;
+        if (window <= 0) return;
+        Width = window - taken;
 
-        var next = Classify(width);
+        var next = Classify(window);
+        if (next != WidthClass.Compact && Width < MediumMax) next = WidthClass.Medium;
         if (next == Class) return;
 
         Class = next;

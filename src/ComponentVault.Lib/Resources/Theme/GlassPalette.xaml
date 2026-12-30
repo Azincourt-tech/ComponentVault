@@ -43,6 +43,9 @@
     </LinearGradientBrush>
     <!-- Vidro fumê liso (o "metal" fica para o Claro e o Escuro) -->
     <SolidColorBrush x:Key="CardFill" Color="#472A3264" />
+    <!-- Painel lateral da janela: opaco, porque a luz do fundo não passa por trás dele -->
+    <Color x:Key="PanelFill">#0A0E28</Color>
+
     <!-- Barra flutuante: vidro fumê, mais denso que os cards para continuar legível sobre o conteúdo -->
     <Color x:Key="Chrome">#E60B0F27</Color>
     <Color x:Key="ChromeStroke">#40FFFFFF</Color>

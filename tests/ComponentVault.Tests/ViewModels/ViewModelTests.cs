@@ -133,6 +133,47 @@ public class ComponentDetailViewModelTests
         _vm.OnNavigatedTo(parameters);
     }
 
+    private static Dictionary<string, object> To(string id) => new() { [Routes.Params.ComponentId] = id };
+
+    [Fact]
+    public void Trocar_de_componente_na_mesma_pagina_mantem_a_aba_e_o_voltar_desfaz()
+    {
+        Open("button");
+        _vm.SelectVariantCommand.Execute(_vm.Variants[2]);
+        var tier = _vm.SelectedVariant!.Id;
+        _vm.SelectTabCommand.Execute(DetailTab.Code);
+
+        _vm.SwitchTo(To("switch"));
+        Assert.Equal("switch", _vm.Component!.Id);
+        Assert.Equal(DetailTab.Code, _vm.SelectedTab);
+        Assert.True(_vm.CanGoBack);
+        _vm.SelectTabCommand.Execute(DetailTab.Docs);
+
+        Assert.True(_vm.TryGoBack());
+        Assert.Equal(("button", tier, DetailTab.Code), (_vm.Component!.Id, _vm.SelectedVariant!.Id, _vm.SelectedTab));
+        Assert.False(_vm.CanGoBack);
+        Assert.False(_vm.TryGoBack());
+    }
+
+    [Fact]
+    public void Trocar_para_o_mesmo_componente_nao_conta_como_passo()
+    {
+        Open("button");
+        _vm.SelectVariantCommand.Execute(_vm.Variants[1]);
+        _vm.SwitchTo(To("button"));
+        Assert.False(_vm.CanGoBack);
+        Assert.Equal(_vm.Variants[1], _vm.SelectedVariant);
+    }
+
+    [Fact]
+    public void O_link_repetido_pelo_Shell_nao_desfaz_a_troca_feita_no_painel()
+    {
+        Open("button");
+        _vm.SwitchTo(To("switch"));
+        Open("button"); // uma página modal fechou, e o Shell entrega de novo o link com que a página abriu
+        Assert.Equal("switch", _vm.Component!.Id);
+    }
+
     [Fact]
     public void Receber_o_mesmo_link_de_novo_mantem_o_nivel_e_a_aba()
     {

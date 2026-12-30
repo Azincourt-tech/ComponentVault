@@ -1,6 +1,8 @@
 using System.Reflection;
+using ComponentVault.App.Views.Detail;
 using ComponentVault.Core.Abstractions;
 using ComponentVault.Core.Models;
+using ComponentVault.Core.Navigation;
 using ComponentVault.Lib.Showcase;
 using ComponentVault.Lib.Theming;
 
@@ -147,12 +149,54 @@ public sealed class MauiThemeApplier : IThemeApplier
 
 public sealed class ShellNavigationService : INavigationService
 {
-    public Task GoToAsync(string route, IReadOnlyDictionary<string, object>? parameters = null) =>
-        parameters is null
+    private Func<Task>? _next;
+    private bool _moving;
+
+    public Task GoToAsync(string route, IReadOnlyDictionary<string, object>? parameters = null) => RunAsync(() =>
+    {
+        // De um componente para outro, pelo painel lateral, a página é a mesma.
+        if (route == Routes.ComponentDetail && parameters is not null && Shell.Current is AppShell { CurrentPage: ComponentDetailPage page } shell)
+        {
+            page.SwitchTo(parameters);
+            shell.MarkPlace();
+            return Task.CompletedTask;
+        }
+        return parameters is null
             ? Shell.Current.GoToAsync(route)
             : Shell.Current.GoToAsync(route, new ShellNavigationQueryParameters(parameters));
+    });
 
-    public Task GoBackAsync() => Shell.Current.GoToAsync("..");
+    public Task GoBackAsync() => RunAsync(() =>
+    {
+        if (Shell.Current is not AppShell { CurrentPage: ComponentDetailPage page } shell || !page.TryGoBack()) return Shell.Current.GoToAsync("..");
+        shell.MarkPlace();
+        return Task.CompletedTask;
+    });
+
+    // O Shell não aceita uma navegação no meio de outra, e no painel dá para clicar mais rápido que a troca de página:
+    // enquanto ela acontece, guarda só o último pedido.
+    private async Task RunAsync(Func<Task> move)
+    {
+        if (_moving)
+        {
+            _next = move;
+            return;
+        }
+        _moving = true;
+        try
+        {
+            await move();
+            while (_next is { } next)
+            {
+                _next = null;
+                await next();
+            }
+        }
+        finally
+        {
+            (_moving, _next) = (false, null);
+        }
+    }
 }
 
 /// <summary>

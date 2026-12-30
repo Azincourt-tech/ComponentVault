@@ -56,7 +56,10 @@ public class ThemeContrastTests
 
         var pairs = s_places.Select(place => (Place: place, Text: place is ["CardFill", "SurfaceAlt"] ? [.. s_text, .. s_syntax] : s_text))
             .Concat(from state in s_states from under in new[] { "CardFill", "Surface" } select (Place: new[] { under, state.Tint }, Text: new[] { "Ink", "InkSecondary", state.Text }))
-            .Append((Place: ["SurfaceAlt", "SegmentPill"], Text: ["Ink"])); // a opção escolhida num trilho é sempre na tinta principal
+            .Append((Place: ["SurfaceAlt", "SegmentPill"], Text: ["Ink"])) // a opção escolhida num trilho é sempre na tinta principal
+            .Append((Place: ["PanelFill"], Text: s_text)) // painel lateral da janela
+            .Append((Place: ["PanelFill", "SurfaceHover"], Text: ["Ink", "InkSecondary"]))
+            .Append((Place: ["PanelFill", "AccentTint"], Text: ["Ink"]));
         var failures =
             from pair in pairs
             let place = pair.Place

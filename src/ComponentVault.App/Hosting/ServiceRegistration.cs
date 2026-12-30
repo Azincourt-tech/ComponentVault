@@ -58,6 +58,7 @@ internal static class ServiceRegistration
     public static IServiceCollection AddScreens(this IServiceCollection services) => services
         .AddSingleton<AppearanceViewModel>()
         .AddSingleton<CatalogViewModel>()
+        .AddSingleton<SidePanelViewModel>()
         .AddSingleton<UpdateViewModel>()
         .AddTransient<HomeViewModel>()
         .AddTransient<ComponentDetailViewModel>()

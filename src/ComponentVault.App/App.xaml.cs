@@ -1,4 +1,5 @@
 using ComponentVault.App.Controls;
+using ComponentVault.Core.Abstractions;
 using ComponentVault.Core.Models;
 using ComponentVault.Core.Services.Shelf;
 using ComponentVault.Core.Services.Theming;
@@ -47,18 +48,14 @@ public partial class App : Application
         };
 
 #if WINDOWS
-        // Barra de título transparente por cima da página: o fundo animado continua até o topo da
-        // janela, em vez de ser cortado por uma faixa lisa. O título acompanha a paleta.
-        var titleBar = new TitleBar { Title = "Component Gallery", HeightRequest = TitleBarOverlay.Height, BackgroundColor = Colors.Transparent };
-        titleBar.SetThemeColor(TitleBar.ForegroundColorProperty, "InkSecondary");
-        window.TitleBar = titleBar;
-        TitleBarOverlay.Attach(window);
+        // Barra de título, painel lateral, atalhos e as faixas de largura das páginas (Adaptive).
+        _ = new WindowNavigation(window, shell, _services.GetRequiredService<INavigationService>(), _services.GetRequiredService<SidePanelViewModel>());
+#else
+        // Layout responsivo: as faixas de largura (Adaptive) acompanham o tamanho da janela.
+        window.SizeChanged += (_, _) => Adaptive.Current.Update(window.Width);
 #endif
         TitleBarOverlay.SetVisible(OperatingSystem.IsWindows());
         AmbientPointer.Attach(window); // a luz do fundo segue o mouse; no Android, quem avisa é a MainActivity
-
-        // Layout responsivo: as faixas de largura (Adaptive) acompanham o tamanho da janela.
-        window.SizeChanged += (_, _) => Adaptive.Current.Update(window.Width);
 
         // Desenvolvimento e capturas: abre a janela num tamanho de teste, ex.: "390x844" (celular).
         var size = Environment.GetEnvironmentVariable("COMPONENTVAULT_SIZE")?.Split('x');

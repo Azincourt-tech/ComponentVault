@@ -164,6 +164,7 @@ public partial class VaultTextField : ContentView, IFormField
 
     public void FocusInput()
     {
+        _loadedAt = DateTime.MinValue; // foco pedido pelo app: não é o que a plataforma dá sozinha ao abrir a página
         // Quem chega pela tecla Próximo continua do fim do texto.
         if (!Input.IsFocused) Input.CursorPosition = Input.Text?.Length ?? 0;
         Input.Focus();

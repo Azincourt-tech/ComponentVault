@@ -125,7 +125,39 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
         var link = string.Join("&", parameters.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => $"{p.Key}={p.Value}"));
         if (link == _link) return;
         _link = link;
+        Show(parameters);
+    }
 
+    // Componentes por onde a pessoa passou nesta mesma página, pelo painel lateral.
+    private readonly Stack<(string Id, string? Variant, DetailTab Tab)> _trail = [];
+
+    /// <summary>Há um componente anterior nesta mesma página.</summary>
+    public bool CanGoBack => _trail.Count > 0;
+
+    /// <summary>
+    /// Troca de componente sem sair da página: no painel lateral, quem vai de um para o outro não empilha uma página por
+    /// clique. A aba continua a mesma, para comparar o código de dois, por exemplo.
+    /// </summary>
+    public void SwitchTo(IReadOnlyDictionary<string, object> parameters)
+    {
+        var id = parameters.TryGetValue(Routes.Params.ComponentId, out var value) ? value?.ToString() : null;
+        if (id is null || id == Component?.Id) return;
+        if (Component is not null) _trail.Push((Component.Id, SelectedVariant?.Id, SelectedTab));
+        Show(parameters);
+    }
+
+    /// <summary>Volta ao componente anterior, no nível e na aba em que ele estava.</summary>
+    public bool TryGoBack()
+    {
+        if (!_trail.TryPop(out var last)) return false;
+        var parameters = new Dictionary<string, object> { [Routes.Params.ComponentId] = last.Id, [Routes.Params.Tab] = last.Tab.ToString() };
+        if (last.Variant is not null) parameters[Routes.Params.VariantId] = last.Variant;
+        Show(parameters);
+        return true;
+    }
+
+    private void Show(IReadOnlyDictionary<string, object> parameters)
+    {
         var id = parameters.TryGetValue(Routes.Params.ComponentId, out var value) ? value?.ToString() : null;
         var component = id is null ? null : _metadata.GetById(id);
         if (component is null)
@@ -139,6 +171,7 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
         IsFavorite = _shelf.IsFavorite(component.Id);
         Title = component.Name;
         Variants = component.Variants.Select(v => new VariantOption(v)).ToArray();
+        if (SelectedTab == DetailTab.Compare && !CanCompare) SelectedTab = DetailTab.Preview;
 
         var requested = parameters.TryGetValue(Routes.Params.VariantId, out var variantId) ? variantId?.ToString() : null;
         SelectVariant(Variants.FirstOrDefault(v => v.Variant.Id == requested) ?? Variants[0]);

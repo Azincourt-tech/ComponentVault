@@ -4,7 +4,8 @@
        xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
        xmlns:home="clr-namespace:ComponentVault.App.Views.Home"
        x:Class="ComponentVault.App.AppShell"
-       Shell.FlyoutBehavior="Disabled"
+       FlyoutBehavior="Disabled"
+       FlyoutBackgroundColor="{DynamicResource PanelFill}"
        Shell.NavBarIsVisible="False"
        Shell.TabBarIsVisible="False"
        Shell.BackgroundColor="{DynamicResource Ground}"
@@ -16,9 +17,9 @@
        Shell.TabBarUnselectedColor="{DynamicResource InkTertiary}">
 
     <!--
-      Uma raiz só (Home); Catálogo e Detalhe são empilhados (AppShell.xaml.cs). A navegação visível
-      é a NavDock, a barra flutuante de cada página: as abas do Shell, quando escondidas, não
-      trocam de conteúdo no Windows.
+      Uma raiz só (Home); Catálogo e Detalhe são empilhados (AppShell.xaml.cs). A navegação visível é a NavDock de
+      cada página e, na janela do Windows, o painel lateral (SidePanel), que fica no lugar do menu do Shell. As abas do
+      Shell, quando escondidas, não trocam de conteúdo no Windows.
     -->
     <ShellContent Title="Início"
                   Route="home"

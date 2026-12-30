@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Painel lateral da janela (só no Windows). É um só para o app inteiro, dentro do Shell: as páginas trocam ao lado, e as
+  categorias abertas, a busca e a rolagem ficam como estavam. Nasce só com os ícones; expandido, ganha a busca, os nomes
+  e a lista de componentes.
+-->
+<Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+      xmlns:vm="clr-namespace:ComponentVault.Core.ViewModels;assembly=ComponentVault.Core"
+      xmlns:controls="clr-namespace:ComponentVault.App.Controls"
+      xmlns:lib="clr-namespace:ComponentVault.Lib.Controls;assembly=ComponentVault.Lib"
+      x:Class="ComponentVault.App.Controls.SidePanel"
+      x:DataType="vm:SidePanelViewModel"
+      x:Name="Self"
+      BackgroundColor="{DynamicResource PanelFill}"
+      RowDefinitions="Auto,*,Auto">
+
+    <VerticalStackLayout Padding="10,4,10,8" Spacing="4">
+        <controls:PanelRow x:Name="WidthToggle" Icon="Navigation20" IsNarrow="True" WidthRequest="44" HorizontalOptions="Start" Command="{Binding ToggleWidthCommand}" />
+        <Grid x:Name="SearchWide">
+            <lib:VaultTextField x:Name="Search" Placeholder="Buscar" RefusesInitialFocus="True" ReturnType="Go"
+                                IconData="M7 1.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11M11 11L14.5 14.5"
+                                Text="{Binding SearchText, Mode=TwoWay}" />
+            <Border InputTransparent="True" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,10,0" Padding="7,4"
+                    StrokeThickness="1" StrokeShape="RoundRectangle 6" Stroke="{DynamicResource HairlineStrong}" BackgroundColor="Transparent"
+                    IsVisible="{Binding IsBrowsing}" AutomationProperties.IsInAccessibleTree="False">
+                <Label Style="{StaticResource Caption}" FontSize="12" Text="Ctrl F" />
+            </Border>
+        </Grid>
+        <controls:PanelRow x:Name="SearchNarrow" IsVisible="False" IsNarrow="True" Icon="Search20" Text="Buscar no catálogo" Command="{Binding SearchCatalogCommand}" />
+    </VerticalStackLayout>
+
+    <ScrollView x:Name="List" Grid.Row="1" VerticalScrollBarVisibility="Default">
+        <VerticalStackLayout Padding="10,2,10,16">
+
+            <VerticalStackLayout IsVisible="{Binding IsBrowsing}">
+                <controls:PanelRow Icon="Home20" Text="Início" IsSelected="{Binding IsHome}" Command="{Binding OpenHomeCommand}"
+                                   IsNarrow="{Binding IsNarrow, Source={x:Reference Self}, x:DataType=controls:SidePanel}" />
+                <controls:PanelRow Icon="Grid20" Text="Catálogo" Detail="{Binding TotalCount}" IsSelected="{Binding IsCatalog}" Command="{Binding OpenCatalogCommand}"
+                                   IsNarrow="{Binding IsNarrow, Source={x:Reference Self}, x:DataType=controls:SidePanel}" />
+                <controls:PanelRow Icon="Star20" Text="Favoritos" Detail="{Binding FavoriteCount}" IsSelected="{Binding IsFavorites}" Command="{Binding OpenFavoritesCommand}"
+                                   IsNarrow="{Binding IsNarrow, Source={x:Reference Self}, x:DataType=controls:SidePanel}" />
+                <BoxView Style="{StaticResource Divider}" Margin="10,8" />
+                <VerticalStackLayout x:Name="Groups" BindableLayout.ItemsSource="{Binding Groups}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:PanelGroup">
+                            <VerticalStackLayout>
+                                <controls:PanelRow x:Name="GroupRow" Icon="{Binding Icon}" Text="{Binding Title}" Detail="{Binding Count}" IsStrong="True" IsExpanded="{Binding IsExpanded}"
+                                                   IsVisible="{Binding IsNarrow, Source={x:Reference Self}, x:DataType=controls:SidePanel, Converter={toolkit:InvertedBoolConverter}}"
+                                                   Command="{Binding ToggleGroupCommand, Source={RelativeSource AncestorType={x:Type vm:SidePanelViewModel}}, x:DataType=vm:SidePanelViewModel}"
+                                                   CommandParameter="{Binding .}" />
+                                <controls:PanelRow Icon="{Binding Icon}" Text="{Binding Title}" IsNarrow="True" IsSelected="{Binding HoldsSelected}"
+                                                   IsVisible="{Binding IsNarrow, Source={x:Reference Self}, x:DataType=controls:SidePanel}"
+                                                   Command="{Binding ShowGroupCommand, Source={x:Reference Self}, x:DataType=controls:SidePanel}"
+                                                   CommandParameter="{Binding .}" />
+                                <VerticalStackLayout IsVisible="{Binding IsNarrow, Source={x:Reference Self}, x:DataType=controls:SidePanel, Converter={toolkit:InvertedBoolConverter}}"
+                                                     BindableLayout.ItemsSource="{Binding VisibleItems}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:PanelItem">
+                                            <controls:PanelRow Text="{Binding Name}" IsSelected="{Binding IsSelected}"
+                                                               Command="{Binding OpenComponentCommand, Source={RelativeSource AncestorType={x:Type vm:SidePanelViewModel}}, x:DataType=vm:SidePanelViewModel}"
+                                                               CommandParameter="{Binding .}" />
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- Achados da busca: uma lista só, sem categoria. Enter abre o primeiro. -->
+            <VerticalStackLayout IsVisible="{Binding IsSearching}" BindableLayout.ItemsSource="{Binding Results}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PanelItem">
+                        <controls:PanelRow Text="{Binding Name}" IsSelected="{Binding IsSelected}"
+                                           Command="{Binding OpenComponentCommand, Source={RelativeSource AncestorType={x:Type vm:SidePanelViewModel}}, x:DataType=vm:SidePanelViewModel}"
+                                           CommandParameter="{Binding .}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Label Style="{StaticResource BodySmall}" Margin="13,8" Text="Nenhum componente com esse nome, tag ou propriedade." IsVisible="{Binding HasNoResults}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+    <VerticalStackLayout Grid.Row="2" Padding="10,0,10,10">
+        <BoxView Style="{StaticResource Divider}" Margin="0,0,0,8" />
+        <VerticalStackLayout x:Name="Themes" IsVisible="False" />
+        <controls:PanelRow x:Name="ThemeRow" Text="Tema" IsNarrow="{Binding IsNarrow, Source={x:Reference Self}, x:DataType=controls:SidePanel}" />
+        <controls:PanelRow Icon="Info20" Text="Sobre" IsSelected="{Binding IsAbout}" Command="{Binding OpenAboutCommand}"
+                           IsNarrow="{Binding IsNarrow, Source={x:Reference Self}, x:DataType=controls:SidePanel}" />
+    </VerticalStackLayout>
+
+    <!-- A beira do painel sobe até o alto da janela, por trás da barra de título. -->
+    <BoxView Grid.RowSpan="3" WidthRequest="1" HorizontalOptions="End" Margin="{DynamicResource TitleBarBleed}" Color="{DynamicResource Hairline}" InputTransparent="True" />
+</Grid>

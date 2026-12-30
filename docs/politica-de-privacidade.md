@@ -14,7 +14,7 @@ O Component Gallery é uma vitrine de componentes de interface, feita por Willia
 
 ## O que fica guardado no seu aparelho
 
-- **Preferências:** o tema escolhido, e o tamanho e o tipo de letra do leitor de documentos.
+- **Preferências:** o tema escolhido, se o menu lateral do Windows está expandido, e o tamanho e o tipo de letra do leitor de documentos.
 - **Favoritos e vistos por último:** quais componentes você marcou ou abriu, e quando.
 - **Leitura:** o nome dos arquivos abertos nos leitores, a página ou o ponto em que você parou e as páginas marcadas.
 - **Versão nova:** a resposta da última consulta ao GitHub, a hora dela e, no Android, o instalador que você mandou baixar, até a atualização terminar.

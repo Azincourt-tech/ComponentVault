@@ -28,9 +28,13 @@ public static class Routes
         /// <summary>Aba inicial do detalhe: preview, compare, docs ou code.</summary>
         public const string Tab = "tab";
 
-        /// <summary>Filtro inicial do catálogo; por enquanto, só <see cref="Favorites"/>.</summary>
+        /// <summary>Filtro inicial do catálogo: <see cref="All"/>, <see cref="Favorites"/> ou o nome de uma categoria.</summary>
         public const string Filter = "filter";
 
+        public const string All = "all";
         public const string Favorites = "favorites";
+
+        /// <summary>"true" abre o catálogo com o cursor na busca.</summary>
+        public const string Search = "search";
     }
 }

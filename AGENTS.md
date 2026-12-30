@@ -112,7 +112,7 @@ tests/ComponentVault.Tests xUnit v3.
   3. Adicione a entrada no `ComponentCatalog.<Categoria>.cs`.
   4. Rode os testes.
 - **Navegação:** a Home é a única raiz do Shell. O Catálogo (`catalog`), o Detalhe (`component`), o Sobre (`about`) e a Licença (`license`) são empilhados. As barras nativas do Shell ficam escondidas, e a navegação visível é a `NavDock` (`App/Controls/NavDock.cs`). Ela tem duas formas, conforme a largura:
-  - **Média e expandida:** cápsula no topo, com voltar, seções com nome e os 3 temas.
+  - **Média e expandida, só no Android** (celular deitado, tablet): cápsula no topo, com voltar, seções com nome e os 3 temas. No Windows ela fica vazia, porque quem navega é o painel lateral (veja "Painel lateral da janela").
   - **Compacta:** barra inferior em largura total, com Início, Catálogo, Sobre e Tema. Seção nova entra no `NavSection`, nas duas formas da barra, na cápsula recolhida (`MiniContent`) e no `UpdateSectionFromStack`. Tocar em Tema troca a barra pelo seletor de temas. No Detalhe, o voltar fica no topo da página. Ao rolar para baixo, a barra se recolhe numa cápsula com a seção atual.
 
   Página nova entra com `<controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" Section="..." />` num Grid `Auto,*,Auto`. No celular o conteúdo rola por baixo da barra: a barra leva `ZIndex="1"`, o conteúdo ocupa `Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"` com folga no fim (uns 100 px de `Padding`), e um `<controls:DockScrim Grid.Row="2" ZIndex="1" .../>` esmaece o que passa por trás (veja a Home). Dê `x:Name` aos dois e ligue a rolagem no construtor: `Dock.FoldWith(this, DockFade, ARolagem)`, com uma `ScrollView` ou `CollectionView` por aba.
@@ -124,10 +124,16 @@ tests/ComponentVault.Tests xUnit v3.
   - O `OnNavigatedTo` ignora parâmetros repetidos: o Shell os entrega de novo quando uma modal fecha por cima da página.
   - Não mova nem redimensione a própria rolagem enquanto ela rola: o toque treme.
 - **Responsivo pela largura, não pelo aparelho:**
-  - `Lib/Theming/Adaptive.cs` define as faixas: compacta (até 600 px), média (até 1000 px) e expandida. O App atualiza a faixa quando a janela muda de tamanho.
+  - `Lib/Theming/Adaptive.cs` define as faixas: compacta (até 600 px), média (até 1000 px) e expandida. O App atualiza a faixa quando a janela muda de tamanho. Quem decide a compacta é a janela inteira; as outras duas saem do que sobra para a página ao lado do painel.
   - No XAML, use `{adaptive:OnWidth Compact=..., Default=...}`, que muda ao vivo. Não use `OnIdiom`.
   - No código, use `Adaptive.Current.IsCompact` e o evento `ClassChanged`. Use `DeviceInfo.Idiom` só para o que depende de toque, como o alvo de 44 px.
   - Para testar, abra a janela num tamanho com `COMPONENTVAULT_SIZE=390x844` (ou `768x1024`, `1280x800`).
+- **Painel lateral da janela** (Windows, a partir de 600 px; pedido do dono em 30/12/2026): `SidePanel` e `PanelRow` (App/Controls), `SidePanelViewModel` (Core, com testes), dentro do menu do Shell (`FlyoutContent`, travado). É um só para o app inteiro, e por isso a busca e as categorias abertas ficam como estavam.
+  - **Nasce só com os ícones** (64 px), e a pessoa expande no botão do alto (264 px). A escolha fica guardada. Só expande se a página ainda ficar com 600 px.
+  - Só com ícones, a categoria abre um menu do Windows com os componentes dela, e a busca é a do Catálogo.
+  - **De um componente para outro, a página é a mesma:** o `ShellNavigationService` chama `SwitchTo`, que mantém a aba, e a `ComponentDetailViewModel` guarda por onde a pessoa passou. Volte sempre por `INavigationService.GoBackAsync()`, e não por `GoToAsync("..")`, que pularia esses passos.
+  - **Barra de título:** o ícone do app no lugar do nome (`BrandMark`) e o voltar, que só aparece quando há para onde ir. Atalhos: Ctrl F, Alt ← e o botão de voltar do mouse (`WindowNavigation`). Com uma página modal por cima, ou no Apresentar, nada disso vale.
+  - Página nova na navegação entra no `AppShell.MarkPlace`; categoria nova pede um ícone em `PanelGroup` (o teste falha sem ele).
 - **ViewModels** usam CommunityToolkit.Mvvm com campos `[ObservableProperty]`. A navegação passa por `INavigationService`, o tema por `IThemeService`/`IThemeApplier`: nada de `Microsoft.Maui.*` no Core.
 
 ## Design system
@@ -535,6 +541,17 @@ tests/ComponentVault.Tests xUnit v3.
 - **Botões da janela no Windows** ficavam azuis sem foco: o `TitleBarOverlay` os pinta com a tinta da paleta.
 - **Emulador com a tela congelada:** se o relógio da barra parar, as capturas repetem o último quadro. Reinicie. Um "isn't responding" antigo também fica por cima de tudo: `adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS`.
 
+### Encontradas no painel lateral (30/12/2026)
+
+- **Foco que ninguém pediu:** quando a página troca e o que tinha o foco some, o Windows o entrega ao primeiro controle da janela, que é do painel, e a busca acendia sozinha. O `SidePanel` recusa no `GettingFocus` o foco sem direção (`Direction == None`) que não veio do mouse, do Ctrl F nem do menu de uma categoria. O `InputDevice` não serve para distinguir: repete o último aparelho usado.
+- **`RefusesInitialFocus` do `VaultTextField`** recusa qualquer foco no primeiro segundo. Quem pede pelo código usa `FocusInput()`, que tem passagem.
+- **O Shell não aceita uma navegação no meio de outra.** No painel dá para clicar mais rápido que a troca de página: o `ShellNavigationService` guarda só o último pedido.
+- **O Shell entrega de novo o link da página quando uma modal fecha:** por isso a troca feita pelo painel não passa pelo `OnNavigatedTo`, que ignora o link repetido.
+- **Lista com `BindableLayout`** monta tudo de uma vez: a categoria fechada entrega uma lista vazia (`VisibleItems`), e não itens escondidos.
+- **Linha clicável no Windows:** um `Button` por baixo e o desenho por cima, com `InputTransparent` (`PanelRow`). Um `TapGestureRecognizer` não recebe o Tab nem o Enter.
+- **`TitleBar` do MAUI:** o que vai no `LeadingContent` recebe cliques sozinho, sem `PassthroughElements`.
+- **`#if WINDOWS` no que usa a janela nativa:** o App compila também para Android. O build do Windows não acusa o que falta lá.
+
 ### Gerais
 
 
@@ -626,6 +643,8 @@ Para capturar uma tela sem interagir, abra o exe com estas variáveis:
 
 - `COMPONENTVAULT_START`: uma rota do Shell (`catalog`, `component?id=switch`, `catalog/component?id=switch`; `&variant=switch.styled` escolhe o nível e `&present=true` abre no modo Apresentar);
 - `COMPONENTVAULT_THEME`: `Light`, `Dark` ou `Glass`.
+
+Para muitas telas, abra o app uma vez só, no Debug, com `COMPONENTVAULT_LINK` apontando para um arquivo de texto. Cada `tema|rota` gravado nele troca a tela sem trazer a janela para a frente, e a mesma linha aparece em `<arquivo>.pronto` quando ela terminou de abrir (`Platforms/Windows/App.DevLink.cs`).
 
 Depois capture a janela (ex.: `PrintWindow`). As exceções não tratadas vão para `%LOCALAPPDATA%\Component Gallery\crash.log`. `&tab=compare|docs|code` abre o Detalhe direto numa aba.
 
