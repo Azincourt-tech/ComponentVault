@@ -102,6 +102,7 @@ src/ComponentVault.App    Shell, DI, páginas, serviços que dependem de MAUI.
 tests/ComponentVault.Tests xUnit v3.
 ```
 
+- **Injeção:** serviço, ViewModel ou página nova entra no `App/Hosting/ServiceRegistration.cs`, num dos três métodos (Core, plataforma, telas). O `MauiProgram` só os chama. As bibliotecas ficam no `MauiProgram`: o CommunityToolkit só compila com as chamadas dele na mesma cadeia do `UseMauiApp`.
 - **Catálogo:** `Core/Services/ComponentCatalog*.cs` (um arquivo parcial por categoria). Cada variante aponta para um preview (`[ShowcasePreview("id")]` em `Lib/Showcase/<Pasta>/Previews.cs`) e para snippets.
 - **Snippets:** são extraídos do próprio código. A Lib embute os `.xaml`/`.cs` como recurso, e as regiões ficam entre `<!-- snippet:id -->` / `<!-- /snippet:id -->` ou `// snippet:id` / `// /snippet:id`. O `CatalogConsistencyTests` falha se um snippet ou preview citado não existir.
 - **Adicionar um componente:**
