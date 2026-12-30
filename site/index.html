@@ -84,7 +84,7 @@
           <div class="legenda"><h2>Estilizado</h2><p>O mesmo controle recebe as cores, as medidas e os estados do design system.</p></div>
         </li>
         <li class="custom">
-          <div class="plano"><div class="placa"><img src="img/niveis/data-custom.jpg" alt="Três semanas de calendário com um período escolhido, de sexta a segunda" width="712" height="552"></div></div>
+          <div class="plano"><div class="placa"><img src="img/niveis/data-custom.jpg" alt="Três semanas de calendário com um período escolhido, de sábado a terça" width="712" height="552"></div></div>
           <div class="legenda"><h2>Custom</h2><p>Desenhado do zero quando o controle não dá conta, como esta faixa de três semanas.</p></div>
         </li>
         <li class="biblioteca">
@@ -134,7 +134,10 @@
     </div>
     <figure class="trecho">
       <div class="prova">
-        <button type="button" class="segurar" aria-describedby="dica-segurar"><span>Segure para excluir</span></button>
+        <button type="button" class="segurar" aria-describedby="dica-segurar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g class="lixeira"><path class="tampa" d="M4 7h16M9 7V5.2C9 4.5 9.5 4 10.2 4h3.6c.7 0 1.2.5 1.2 1.2V7"/><path d="M6 7l.9 11.4c.1 1 .9 1.6 1.8 1.6h6.6c.9 0 1.7-.6 1.8-1.6L18 7M10 11v5M14 11v5"/></g><path class="certo" pathLength="1" d="M5 12.8l4.6 4.6L19 8"/></svg>
+          <span>Segure para excluir</span>
+        </button>
         <button type="button" class="desfazer" hidden>Desfazer</button>
         <p id="dica-segurar">Esta é uma versão para a web do mesmo controle. Segure até o fim, com o dedo, o mouse ou a barra de espaço.</p>
         <p class="so-leitor" role="status"></p>
@@ -150,11 +153,11 @@
   <section class="catalogo" id="catalogo" aria-labelledby="t-catalogo">
     <div class="cabeca">
       <h2 id="t-catalogo">Do botão ao leitor de código de barras</h2>
-      <p>São 56 componentes e 210 variações. Passe pelos nomes ou arraste a tela do celular. Os que têm um ponto verde funcionam aqui mesmo, e no app todos funcionam, até a câmera.</p>
+      <p>São 56 componentes e 210 variações. <span class="com-mouse">Passe o mouse para ver cada um e clique para fixar; outro clique solta.</span><span class="com-dedo">Escolha um nome ou arraste a tela do celular.</span> Os que têm um ponto verde funcionam aqui mesmo, e no app todos funcionam, até a câmera.</p>
     </div>
     <div class="vitrine">
       <div class="indice" role="group" aria-label="Componentes" aria-describedby="dica-lista">
-        <p class="so-leitor" id="dica-lista">Use as setas do teclado para passar de um nome a outro.</p>
+        <p class="so-leitor" id="dica-lista">Use as setas do teclado para passar de um nome a outro. Enter fixa o componente à vista, e Enter de novo solta.</p>
         <section><h3>Exibição</h3><ul>
           <li><button type="button" data-id="lottie" data-resumo="Animação vetorial de um arquivo, que toca por trechos, segue o dedo e usa as cores do tema.">Animação Lottie</button></li>
           <li><button type="button" data-id="avatar" data-resumo="Representa uma pessoa com foto ou iniciais.">Avatar</button></li>

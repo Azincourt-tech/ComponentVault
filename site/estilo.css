@@ -10,6 +10,7 @@
   --destaque: #E85D04; --destaque-forte: #DC2F02;
   --mola: cubic-bezier(.16, 1, .3, 1);
   --margem: clamp(20px, 5vw, 72px);
+  --alfinete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.6 3.2l5.2 5.2c.7.7.5 1.9-.4 2.3l-4.2 1.9-1.6 4.7c-.2.7-1.1.9-1.6.4l-3.3-3.3-5 5-1 .3.3-1 5-5-3.300-3.300c-.5-.5-.3-1.400.4-1.600l4.700-1.600 1.900-4.200c.4-.9 1.600-1.100 2.300-.4z'/%3E%3C/svg%3E");
 }
 /* ".em-claro" é para o que fica sempre no papel branco, em qualquer tema. */
 .em-claro, :root[data-tema=claro] {
@@ -153,9 +154,17 @@ main > section:not(.palco) { scroll-margin-top: -96px; max-width: 1280px; margin
 .trecho pre i { font-style: normal; color: var(--s-atributo); } .trecho pre q { quotes: none; color: var(--s-texto); }
 .codigo .cabeca { order: 2; }
 .prova { display: grid; gap: 14px; justify-items: start; padding: 30px 24px 26px; }
-.segurar { position: relative; overflow: hidden; width: min(360px, 100%); min-height: 58px; border: 1.5px solid var(--perigo); border-radius: 29px; background: var(--perigo-fraco); color: var(--perigo-texto); font: 700 1.0625rem/1 Jakarta, sans-serif; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.segurar { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; overflow: hidden; width: min(360px, 100%); min-height: 58px; border: 1.5px solid var(--perigo); border-radius: 29px; background: var(--perigo-fraco); color: var(--perigo-texto); font: 700 1.0625rem/1 Jakarta, sans-serif; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .segurar::before { content: ""; position: absolute; inset: 0; background: var(--perigo); opacity: .42; transform: scaleX(var(--quanto, 0)); transform-origin: 0 50%; }
 .segurar span { position: relative; }
+/* A lixeira acompanha o tempo segurado: a tampa se abre e ela treme cada vez mais. No fim, vira o "certo". */
+.segurar svg { position: relative; width: 23px; height: 23px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transform: rotate(calc(sin(var(--quanto, 0) * 70rad) * var(--quanto, 0) * 6deg)); }
+.lixeira { transform-origin: 12px 13px; transition: transform .22s var(--mola), opacity .16s; }
+.tampa { transform-origin: 19px 7px; transform: rotate(calc(var(--quanto, 0) * 30deg)); }
+.certo { stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.segurar[data-feito] .lixeira { opacity: 0; transform: scale(.3); }
+.segurar[data-feito] .certo { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .34s .1s cubic-bezier(.4, 0, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .segurar svg { transform: none; } .lixeira, .segurar[data-feito] .certo { transition: none; } }
 .segurar[data-feito] { border-color: var(--certo); background: var(--certo-fraco); color: var(--certo-texto); cursor: default; }
 .segurar[data-feito]::before { display: none; }
 .desfazer { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--texto-destaque); font: 600 1rem/1 Jakarta, sans-serif; cursor: pointer; }
@@ -171,7 +180,14 @@ main > section:not(.palco) { scroll-margin-top: -96px; max-width: 1280px; margin
 .indice h3 { font-size: 1rem; font-weight: 600; color: var(--texto-destaque); padding-bottom: 6px; }
 .indice button { position: relative; display: block; width: 100%; padding: 7px 12px; margin-left: -12px; border: 0; border-radius: 10px; background: none; color: var(--tinta); font: 500 1.1875rem/1.35 Jakarta, sans-serif; text-align: left; cursor: pointer; }
 .indice button[data-vivo]::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 9px; border-radius: 4px; background: var(--custom); vertical-align: middle; }
+/* À vista: só um fundo. Fixado com o clique: cheio, com o alfinete. O alfinete é absoluto, para a lista não se mexer. */
+.indice button[data-vista] { background: var(--alt); }
 .indice button[aria-pressed=true] { background: var(--tinta); color: var(--fundo); }
+.indice button[aria-pressed=true]::before { content: ""; position: absolute; right: 10px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: currentColor; -webkit-mask: var(--alfinete) center / contain no-repeat; mask: var(--alfinete) center / contain no-repeat; }
+.com-dedo { display: none; }
+@media (hover: none) {
+  .com-mouse { display: none; } .com-dedo { display: inline; }
+}
 .mostra { position: sticky; top: 100px; }
 .mostra .celular { width: 100%; }
 .mostra .celular { touch-action: pan-y; cursor: grab; }
@@ -341,7 +357,11 @@ footer p + p { margin-top: 6px; }
   .indice ul { display: flex; gap: 8px; margin: 0 calc(var(--margem) * -1); padding: 6px var(--margem); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   .indice ul::-webkit-scrollbar { display: none; }
   .indice li { flex: none; }
-  .indice button { width: auto; min-height: 44px; margin: 0; padding: 0 16px; border: 1px solid var(--aresta); border-radius: 22px; background: var(--card); font-size: 1rem; }
+  .indice button[aria-pressed=true]::before { right: -5px; top: 1px; width: 22px; height: 22px; border-radius: 11px; background: var(--alfinete) center / 13px no-repeat var(--destaque); -webkit-mask: none; mask: none; }
+  .indice button[aria-pressed=true] { box-shadow: 0 0 0 1px var(--tinta); }
+  .indice button { width: auto; min-height: 44px; margin: 0; padding: 0 16px; border: 1px solid var(--aresta); border-radius: 22px; font-size: 1rem; }
+  .indice button:not([data-vista], [aria-pressed=true]) { background: var(--card); }
+  .indice button[data-vista] { border-color: var(--tinta3); }
   .arquivos > li { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) { .marca span { font-size: 1rem; } .botao { padding: 0 20px; } }

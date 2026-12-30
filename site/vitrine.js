@@ -51,6 +51,7 @@ const vitrine = (() => {
   const nomes = [...document.querySelectorAll('.indice button')];
   let [frente, lado] = celular.querySelectorAll('.tela');
   let atual = nomes.find(b => b.dataset.id === 'signature'), vizinho = null, ligada = false, indo = 0;
+  let fixo = null; // o nome clicado: enquanto houver um, passar o mouse nos outros não troca nada
   const prontas = {}; // as que funcionam, guardadas para não perder o que a pessoa fez nelas
 
   nomes.filter(b => aoVivo[b.dataset.id]).forEach(b => {
@@ -83,7 +84,11 @@ const vitrine = (() => {
 
   function dizer(nome) {
     // Uma parada só no Tab: a lista se percorre com as setas, e o Tab segue dela para o componente.
-    nomes.forEach(b => { b.setAttribute('aria-pressed', b === nome); b.tabIndex = b === nome ? 0 : -1; });
+    nomes.forEach(b => {
+      b.toggleAttribute('data-vista', b === nome);
+      b.setAttribute('aria-pressed', b === fixo);
+      b.tabIndex = b === nome ? 0 : -1;
+    });
     mostra.querySelector('figcaption strong').textContent = rotulo(nome); // só o da legenda: o seletor de cor tem outro
     mostra.querySelector('figcaption span').textContent = nome.dataset.resumo;
     mostra.toggleAttribute('data-vivo', !!aoVivo[nome.dataset.id]);
@@ -129,6 +134,7 @@ const vitrine = (() => {
   function passar(d, { velocidade = 0, amortecimento = 1 } = {}) {
     if (mola.andando) velocidade ||= pegar(indo); // tocar de novo antes de assentar conta: segue dali para a próxima
     indo = d;
+    if (fixo) fixo = seguinte(d); // avançar é escolher: quem estava com um fixado segue com o novo
     dizer(seguinte(d));
     mola.ir(-d * celular.clientWidth, { velocidade, amortecimento, resposta: 0.36, aoFim: () => assentar(d) });
   }
@@ -153,19 +159,22 @@ const vitrine = (() => {
   addEventListener('pointermove', e => { andouX = andouX * 0.7 + e.movementX; andouY = andouY * 0.7 + e.movementY; }, { passive: true });
   nomes.forEach(b => {
     b.addEventListener('click', () => {
+      fixo = fixo === b ? null : b; // o clique fixa, e outro no mesmo nome solta
       mostrar(b);
+      dizer(b);
       const { top, bottom } = celular.getBoundingClientRect();
       if (!matchMedia('(max-width: 860px)').matches || (top >= 0 && bottom <= innerHeight)) return;
       // No celular a lista fica embaixo: a página sobe até o componente e guarda o lugar para a volta.
       [lugar, voltar.hidden] = [scrollY, false];
       mostra.scrollIntoView({ behavior: jeito(), block: 'start' });
     });
-    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) mostrar(b); });
+    b.addEventListener('focus', () => { if (!fixo && b.matches(':focus-visible')) mostrar(b); });
     b.addEventListener('pointerenter', e => {
       if (e.pointerType !== 'mouse') return;
       clearTimeout(espera);
+      if (fixo) return;
       // Quem vai em direção ao celular cruza outros nomes no caminho: esses não contam.
-      espera = setTimeout(() => mostrar(b), andouX > Math.abs(andouY) * 0.8 ? 420 : 80);
+      espera = setTimeout(() => { if (!fixo) mostrar(b); }, andouX > Math.abs(andouY) * 0.8 ? 420 : 80);
     });
     b.addEventListener('pointerleave', () => clearTimeout(espera));
   });
