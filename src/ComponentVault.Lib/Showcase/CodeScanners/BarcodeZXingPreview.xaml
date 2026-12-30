@@ -76,7 +76,7 @@
         </VerticalStackLayout>
         <!-- /snippet:barcode.zxing -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O ZXing.Net.Maui traz a câmera e o leitor num controle só: é o caminho mais curto. Permissão, guia, conferência do conteúdo e aparência ficam por conta do app, como no Custom." />
 
     </VerticalStackLayout>

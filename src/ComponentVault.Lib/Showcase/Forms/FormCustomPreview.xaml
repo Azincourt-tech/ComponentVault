@@ -21,7 +21,8 @@
         <VerticalStackLayout x:Name="Payment" x:DataType="forms:CardForm" Spacing="16" fit:Reveal.OnFocus="True">
             <Label Style="{StaticResource FieldLabel}" Text="Pagamento com o cartão ao vivo" />
             <Grid ColumnDefinitions="{fit:OnWidth Compact='*', Default='*,*'}" RowDefinitions="Auto,Auto" ColumnSpacing="28" RowSpacing="20">
-                <forms:LiveCard x:Name="Card" fit:Fit.MaxWidth="360" VerticalOptions="Start" />
+                <!-- O Fit mede quem o contém: dentro deste Grid, é a coluna, e não a linha toda. -->
+                <Grid VerticalOptions="Start"><forms:LiveCard x:Name="Card" fit:Fit.MaxWidth="360" /></Grid>
                 <VerticalStackLayout Grid.Column="{fit:OnWidth Compact=0, Default=1}" Grid.Row="{fit:OnWidth Compact=1, Default=0}" Spacing="12">
                     <entries:FloatingField x:Name="NumberField" Label="Número do cartão" Text="{Binding Number}" forms:ErrorFor.Property="Number"
                                            Mask="Card" Keyboard="Numeric" AutofillHint="creditCardNumber" Next="{x:Reference HolderField}" />
@@ -91,7 +92,7 @@
         </VerticalStackLayout>
         <!-- /snippet:form.custom.money -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Tudo desenhado à mão: o cartão, o botão que se transforma, a trilha de etapas e o campo de valor. As regras são as mesmas do nível Estilizado, porque não dependem de nenhuma tela." />
 
     </VerticalStackLayout>

@@ -17,7 +17,7 @@
             <!-- /snippet:glass.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Só transparência não faz vidro. Sem algo vivo atrás e sem a aresta de luz, o painel vira um cinza lavado, e no tema Claro quase some. O MAUI também não tem desfoque de fundo multiplataforma." />
 
     </VerticalStackLayout>

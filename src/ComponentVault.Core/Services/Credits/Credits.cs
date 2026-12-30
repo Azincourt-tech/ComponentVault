@@ -110,7 +110,7 @@ public static class CreditList
         // Letras e ícones
         new("jakarta", "Plus Jakarta Sans", "A letra do app", "SIL OFL 1.1",
             "Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)", "https://github.com/tokotype/PlusJakartaSans", CreditGroup.Look)
-            { TextName = "ofl-1.1" },
+            { TextName = "ofl-1.1", Note = "Com o espaço entre as palavras alargado para este app." },
         new("jetbrains-mono", "JetBrains Mono", "A letra dos códigos e dos números", "SIL OFL 1.1",
             "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)", "https://github.com/JetBrains/JetBrainsMono", CreditGroup.Look)
             { TextName = "ofl-1.1" },

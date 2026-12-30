@@ -32,7 +32,7 @@
                    Text="{OnPlatform WinUI='Toque duplo amplia no ponto', Default='Pinça ou toque duplo'}" />
         </Grid>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="ZoomImage: pinça com o ponto entre os dedos parado, arrasto quando ampliada e toque duplo que amplia 2,5× onde se tocou (ou volta). A imagem nunca descola das bordas da moldura, e o selo diz quanto está ampliado." />
 
     </VerticalStackLayout>

@@ -28,7 +28,7 @@
             <!-- /snippet:mediacarousel.base -->
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="A foto e o texto entram no template, mas o CarouselView não passa sozinho nem mostra o tempo de cada slide. Sem um fundo atrás do texto, a leitura depende da foto." />
 
     </VerticalStackLayout>

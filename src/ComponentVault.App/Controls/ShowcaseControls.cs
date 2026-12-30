@@ -22,6 +22,14 @@ public sealed class PreviewHost : ContentView
         set => SetValue(VariantIdProperty, value);
     }
 
+    /// <summary>
+    /// A explicação que o preview traz no fim (estilo <c>PreviewNote</c>). Ela sai do preview, e quem o mostra decide
+    /// onde pôr: o Detalhe a escreve embaixo da moldura; no Apresentar e no Lado a lado ela não aparece.
+    /// </summary>
+    public string? Note { get; private set; }
+
+    public event EventHandler? NoteChanged;
+
     private int _loadVersion;
 
     public PreviewHost()
@@ -58,6 +66,8 @@ public sealed class PreviewHost : ContentView
         }
 
         var next = Build(variantId);
+        Note = next is null ? null : TakeNote(next);
+        NoteChanged?.Invoke(this, EventArgs.Empty);
         if (next is null)
         {
             Content = null;
@@ -78,7 +88,8 @@ public sealed class PreviewHost : ContentView
 
         try
         {
-            return PreviewRegistry.Create(variantId) ?? Message($"Nenhuma View registrada para '{variantId}'.");
+            var preview = PreviewRegistry.Create(variantId) ?? Message($"Nenhuma View registrada para '{variantId}'.");
+            return variantId.EndsWith(".base", StringComparison.Ordinal) ? new NativeLook { Content = preview } : preview;
         }
         catch (Exception ex)
         {
@@ -87,6 +98,14 @@ public sealed class PreviewHost : ContentView
             System.Diagnostics.Debug.WriteLine($"[ComponentVault] Preview '{variantId}' falhou: {error}");
             return Message($"Falha ao montar o preview '{variantId}': {error.Message}");
         }
+    }
+
+    private static string? TakeNote(View preview)
+    {
+        var style = (Style)Application.Current!.Resources["PreviewNote"];
+        var note = preview.GetVisualTreeDescendants().OfType<Label>().FirstOrDefault(l => ReferenceEquals(l.Style, style));
+        (note?.Parent as Layout)?.Remove(note);
+        return note?.Text;
     }
 
     private static Label Message(string text) => new()
@@ -230,54 +249,20 @@ public sealed class FluentIconConverter : IValueConverter
         throw new NotSupportedException();
 }
 
-/// <summary>Cor do ponto de origem (token Origin{Origem}) como pincel.</summary>
-public sealed class OriginToBrushConverter : IValueConverter
-{
-    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        var key = value is ComponentOrigin origin ? $"Origin{origin}" : "OriginNative";
-        return new SolidColorBrush(ThemeColors.Resolve(key, Colors.Gray));
-    }
-
-    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-        throw new NotSupportedException();
-}
-
 /// <summary>Cor do nível (Base, Estilizado, Custom, Biblioteca): a mesma em todo o app.</summary>
 public sealed class TierToBrushConverter : IValueConverter
 {
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        var key = OriginBadge.ColorKey(TierToBadgeKindConverter.KindFor(value));
-        return new SolidColorBrush(ThemeColors.Resolve(key, Colors.Gray));
+        var kind = value switch
+        {
+            VariantTier.Styled => BadgeKind.Styled,
+            VariantTier.Custom => BadgeKind.Custom,
+            VariantTier.Library => BadgeKind.Library,
+            _ => BadgeKind.Base,
+        };
+        return new SolidColorBrush(ThemeColors.Resolve(OriginBadge.ColorKey(kind), Colors.Gray));
     }
-
-    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-        throw new NotSupportedException();
-}
-
-/// <summary>Nível do Core para o badge da Lib (o ponto ganha a cor do nível).</summary>
-public sealed class TierToBadgeKindConverter : IValueConverter
-{
-    public static BadgeKind KindFor(object? value) => value switch
-    {
-        VariantTier.Styled => BadgeKind.Styled,
-        VariantTier.Custom => BadgeKind.Custom,
-        VariantTier.Library => BadgeKind.Library,
-        _ => BadgeKind.Base,
-    };
-
-    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => KindFor(value);
-
-    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-        throw new NotSupportedException();
-}
-
-/// <summary>Converte a origem do Core para o tipo de badge da Lib (mesmos nomes; a Lib não conhece o Core).</summary>
-public sealed class OriginToBadgeKindConverter : IValueConverter
-{
-    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-        value is ComponentOrigin origin && Enum.TryParse<BadgeKind>(origin.ToString(), out var kind) ? kind : BadgeKind.Native;
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();

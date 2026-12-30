@@ -72,7 +72,7 @@
         </VerticalStackLayout>
         <!-- /snippet:expander.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Collapsible: o conteúdo é medido e o recorte cresce até ele em 260ms, então a tela desliza em vez de pular. O + desenhado vira − e a seção aberta ganha a borda de destaque. O AccordionStack fecha a anterior ao abrir outra." />
 
     </VerticalStackLayout>

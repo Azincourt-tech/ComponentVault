@@ -7,8 +7,9 @@ namespace ComponentVault.App.Controls;
 
 /// <summary>
 /// Faixa horizontal que avisa quando há mais itens do que cabem: uma seta aparece na ponta com
-/// conteúdo escondido e, ao toque, rola quase uma tela para aquele lado. No Android o conteúdo
-/// também esmaece na borda. Quando tudo cabe, não mostra nada.
+/// conteúdo escondido e, ao toque, rola quase uma tela para aquele lado. O conteúdo some antes de
+/// chegar à seta (<see cref="EdgeFade"/>): embaixo dela, um nome cortado ao meio não se lia. Quando tudo
+/// cabe, não mostra nada.
 /// Usada nos níveis do Detalhe e nos filtros do Catálogo.
 /// </summary>
 [ContentProperty(nameof(Items))]
@@ -18,8 +19,8 @@ public sealed class OverflowScroller : Grid
         nameof(Items), typeof(View), typeof(OverflowScroller), null,
         propertyChanged: (b, _, n) => ((OverflowScroller)b).SetItems((View?)n));
 
-    // Folga para o item escolhido não parar embaixo da seta.
-    private const double ArrowRoom = 48;
+    // Folga para o item escolhido não parar embaixo da seta nem na parte que esmaece.
+    private const double ArrowRoom = EdgeFade.Hidden + EdgeFade.Soft;
 
     private readonly ScrollView _scroll = new()
     {
@@ -27,6 +28,7 @@ public sealed class OverflowScroller : Grid
         HorizontalScrollBarVisibility = ScrollBarVisibility.Never,
     };
 
+    private readonly EdgeFade _edges = new();
     private readonly Grid _back;
     private readonly Grid _forward;
     private VisualElement? _pending;
@@ -35,20 +37,13 @@ public sealed class OverflowScroller : Grid
     {
         _back = Arrow(FluentIcons.ChevronLeft20, LayoutOptions.Start, "Mostrar opções anteriores", -1);
         _forward = Arrow(FluentIcons.ChevronRight20, LayoutOptions.End, "Mostrar mais opções", 1);
-        Add(_scroll);
+        _edges.Content = _scroll;
+        Add(_edges);
         Add(_back);
         Add(_forward);
 
         _scroll.Scrolled += (_, _) => UpdateArrows();
         _scroll.SizeChanged += (_, _) => Dispatcher.Dispatch(OnLayoutChanged);
-#if ANDROID
-        _scroll.HandlerChanged += (_, _) =>
-        {
-            // Com orientação horizontal, quem rola no Android é um HorizontalScrollView interno.
-            if (_scroll.Handler?.PlatformView is not Android.Views.ViewGroup native) return;
-            native.Post(() => FadeEdges(native));
-        };
-#endif
     }
 
     public View? Items
@@ -100,15 +95,20 @@ public sealed class OverflowScroller : Grid
     private void UpdateArrows()
     {
         if (_scroll.Width <= 0) return;
-        Show(_back, _scroll.ScrollX > 4);
-        Show(_forward, _scroll.ScrollX < MaxScroll - 4);
+        Show(_back, _scroll.ScrollX > 4, shown => _edges.Left = shown);
+        Show(_forward, _scroll.ScrollX < MaxScroll - 4, shown => _edges.Right = shown);
     }
 
-    private static void Show(Grid arrow, bool visible)
+    // A seta e o esmaecido do lado dela andam juntos.
+    private static void Show(Grid arrow, bool visible, Action<double> fade)
     {
         if (arrow.InputTransparent != visible) return;
         arrow.InputTransparent = !visible;
-        _ = arrow.FadeToAsync(visible ? 1 : 0, 160, Easing.CubicOut);
+        arrow.Animate("Seta", shown =>
+        {
+            arrow.Opacity = shown;
+            fade(shown);
+        }, arrow.Opacity, visible ? 1 : 0, 16, 160, Easing.CubicOut);
     }
 
     // Círculo de 32px com área de toque de 44.
@@ -148,22 +148,4 @@ public sealed class OverflowScroller : Grid
         arrow.GestureRecognizers.Add(tap);
         return arrow;
     }
-
-#if ANDROID
-    private static void FadeEdges(Android.Views.ViewGroup view)
-    {
-        if (FindHorizontal(view) is not { } horizontal) return;
-        horizontal.HorizontalFadingEdgeEnabled = true;
-        horizontal.SetFadingEdgeLength((int)(56 * (view.Resources?.DisplayMetrics?.Density ?? 1)));
-    }
-
-    private static Android.Widget.HorizontalScrollView? FindHorizontal(Android.Views.ViewGroup view)
-    {
-        for (var i = 0; i < view.ChildCount; i++)
-        {
-            if (view.GetChildAt(i) is Android.Widget.HorizontalScrollView found) return found;
-        }
-        return null;
-    }
-#endif
 }

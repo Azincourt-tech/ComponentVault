@@ -106,15 +106,12 @@ public class AmbientBackground : AbsoluteLayout
 
     private Grid Spot()
     {
-        // Grid aceita pincel no Background; BoxView pinta só a Color e ignora o degradê.
         var blob = new Grid { InputTransparent = true };
         Add(blob);
         return blob;
     }
 
-    // A mancha é um quadrado esticado na vertical por ScaleY, e não um retângulo: no Android o raio
-    // do degradê radial é medido pelo lado MAIOR, então num retângulo ele passava do lado menor e a
-    // luz terminava numa borda reta. No quadrado, o degradê some antes da borda nas duas plataformas.
+    // A mancha é um quadrado esticado na vertical por ScaleY: girada depois, ela continua sendo uma elipse inteira.
     private void PlaceBlobs()
     {
         if (Width <= 0 || Height <= 0) return;
@@ -131,8 +128,6 @@ public class AmbientBackground : AbsoluteLayout
 
     private void OnPaletteChanged(object? sender, AppThemeChangedEventArgs e) => Paint();
 
-    // Um Brush só pode ter um "pai" no MAUI: cada mancha recebe a SUA cópia do pincel da paleta,
-    // senão a segunda tela (ou a segunda mancha) que usar o mesmo pincel fica sem nada.
     private void Paint()
     {
         var palette = VaultThemeManager.Current;
@@ -148,23 +143,7 @@ public class AmbientBackground : AbsoluteLayout
         _stars.IsVisible = _field.Brightness > 0;
         _stars.Invalidate();
 
-        for (var i = 0; i < _blobs.Length; i++)
-        {
-            _blobs[i].View.Background = Application.Current?.Resources.TryGetValue(AmbientTones.BrushKey(Tone, i), out var value) == true && value is GradientBrush source
-                ? Clone(source)
-                : null;
-        }
-    }
-
-    private static RadialGradientBrush Clone(GradientBrush source)
-    {
-        var copy = new RadialGradientBrush
-        {
-            Center = (source as RadialGradientBrush)?.Center ?? new Point(0.5, 0.5),
-            Radius = (source as RadialGradientBrush)?.Radius ?? 0.5,
-        };
-        foreach (var stop in source.GradientStops) copy.GradientStops.Add(new GradientStop(stop.Color, stop.Offset));
-        return copy;
+        for (var i = 0; i < _blobs.Length; i++) AmbientLight.Paint(_blobs[i].View, AmbientTones.BrushKey(Tone, i));
     }
 
     // O fundo só se move quando alguém o vê: a página coberta por outra e o app em segundo plano

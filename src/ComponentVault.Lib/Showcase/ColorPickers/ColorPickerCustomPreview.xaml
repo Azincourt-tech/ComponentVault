@@ -30,7 +30,7 @@
             <!-- /snippet:colorpicker.custom -->
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="HsvColorPicker: o quadrado e a faixa são desenhados com degradês do Microsoft.Maui.Graphics, num GraphicsView só. O toque decide o que arrastar pelo ponto onde começou. O contraste segue a conta do WCAG: 4,5:1 é o mínimo para texto comum." />
 
     </VerticalStackLayout>

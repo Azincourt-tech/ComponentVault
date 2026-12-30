@@ -41,7 +41,7 @@
             <!-- /snippet:pagination.custom -->
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="WormIndicator: desenhado num GraphicsView, recebe a posição com frações. No meio do arrasto o ponto ativo estica até o próximo e depois recolhe a cauda; tocar num ponto leva àquela página." />
 
     </VerticalStackLayout>

@@ -32,6 +32,7 @@ public partial class PaginationStyledPreview : ContentView
 {
     private const int Total = 118;
     private const int PerPage = 10;
+    private const double EllipsisWidth = 20;
     private static readonly int Pages = (Total + PerPage - 1) / PerPage;
     private int _page = 3;
 
@@ -40,10 +41,21 @@ public partial class PaginationStyledPreview : ContentView
         InitializeComponent();
         Adaptive.Current.ClassChanged += OnWidthClassChanged;
         Unloaded += (_, _) => Adaptive.Current.ClassChanged -= OnWidthClassChanged;
+        SizeChanged += (_, _) => FitCells();
         Build();
     }
 
     private void OnWidthClassChanged(object? sender, EventArgs e) => Build();
+
+    // No celular, as peças de 40 não cabem todas no card: elas cedem um pouco na largura, e a altura fica.
+    private void FitCells()
+    {
+        const double card = 42; // respiro e contorno, dos dois lados
+        var cells = Pager.Children.OfType<Border>().ToList();
+        if (Width <= card || cells.Count == 0) return;
+        var room = Width - card - (Pager.Count - 1) * Pager.Spacing - (Pager.Count - cells.Count) * EllipsisWidth;
+        foreach (var cell in cells) cell.WidthRequest = Math.Clamp(Math.Floor(room / cells.Count), 28, 40);
+    }
 
     // snippet:pagination.styled.pages
     // Quais números mostrar: sempre a primeira e a última, a atual com os vizinhos e reticências (0) no
@@ -79,6 +91,7 @@ public partial class PaginationStyledPreview : ContentView
 
         var first = (_page - 1) * PerPage + 1;
         RangeLabel.Text = $"Mostrando {first}–{Math.Min(Total, _page * PerPage)} de {Total} componentes";
+        FitCells();
     }
 
     private void Go(int page)
@@ -134,16 +147,15 @@ public partial class PaginationStyledPreview : ContentView
 
     private static View Ellipsis()
     {
-        var label = new Label { Text = "…", FontSize = 15, WidthRequest = 20, HorizontalTextAlignment = TextAlignment.Center, VerticalOptions = LayoutOptions.Center };
+        var label = new Label { Text = "…", FontSize = 15, WidthRequest = EllipsisWidth, HorizontalTextAlignment = TextAlignment.Center, VerticalOptions = LayoutOptions.Center };
         label.SetThemeColor(Label.TextColorProperty, "InkTertiary");
         return label;
     }
 
     private static Border Cell(View content) => new()
     {
-        MinimumWidthRequest = 40,
+        WidthRequest = 40,
         HeightRequest = 40,
-        Padding = new Thickness(10, 0),
         StrokeThickness = 0,
         StrokeShape = new RoundRectangle { CornerRadius = 12 },
         BackgroundColor = Colors.Transparent,

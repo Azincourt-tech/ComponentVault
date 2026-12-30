@@ -35,6 +35,7 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
 
         _header = new CollapsingHeader(HeaderStack, Header, NavRows, CompactTitle, HeaderShield, PreviewScroll, CompareScroll, DocsScroll, CodeScroll);
         Dock.FoldWith(this, DockFade, PreviewScroll, CompareScroll, DocsScroll, CodeScroll);
+        Preview.NoteChanged += (_, _) => ShowAboutTier();
         viewModel.PropertyChanged += OnViewModelChanged;
 
         // Ícone e título saem da linha tocada no catálogo (ou nos recentes da Home).
@@ -66,17 +67,22 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
     {
         if (Height <= 0) return;
         var isShort = Height < ShortHeight;
-        var sideBySide = isShort && !Lib.Theming.Adaptive.Current.IsCompact;
+        var isCompact = Width < Lib.Theming.Adaptive.CompactMax;
+        var sideBySide = isShort && !isCompact;
 
-        HeaderDetails.IsVisible = !isShort;
-        HeaderStack.Spacing = isShort ? 10 : 18;
+        HeaderDetails.IsVisible = !isShort && !isCompact;
+        HeaderStack.Spacing = isShort ? 8 : isCompact ? 12 : 18;
+        HeaderThumb.WidthRequest = HeaderThumb.HeightRequest = isShort ? 36 : isCompact ? 44 : 56;
+        HeaderThumb.IconSize = isShort ? 18 : isCompact ? 22 : 26;
+        HeaderThumb.VerticalOptions = HeaderDetails.IsVisible ? LayoutOptions.Start : LayoutOptions.Center;
+        HeaderTitle.FontSize = isShort ? 19 : 26;
         PresentHint.IsVisible = !isShort;
         PresentStage.Margin = isShort ? new Thickness(0, 8) : new Thickness(0, 24);
         PresentPosition.IsVisible = !isShort; // os pontos do controle, embaixo, já dizem a posição
 
         // O respiro da moldura é por dentro do palco: com 48 em cima e embaixo, o celular deitado mostrava
         // uns 140px do componente. Adiado: posto no meio do layout, o Android só o aplicaria no próximo.
-        var padding = isShort ? new Thickness(24, 16) : new Thickness(Width < Lib.Theming.Adaptive.CompactMax ? 24 : 48);
+        var padding = isShort ? new Thickness(24, 16) : new Thickness(isCompact ? 24 : 48);
         if (PresentFrame.Padding != padding)
         {
             Dispatcher.Dispatch(() =>
@@ -87,10 +93,11 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         }
 
         if (sideBySide == NavRows.ColumnDefinitions.Count > 1) return;
-        NavRows.ColumnDefinitions = sideBySide ? [new(GridLength.Star), new(GridLength.Auto)] : [];
+        NavRows.ColumnDefinitions = sideBySide ? [new(GridLength.Auto), new(GridLength.Star)] : [];
         NavRows.RowDefinitions = sideBySide ? [new(GridLength.Auto)] : [new(GridLength.Auto), new(GridLength.Auto)];
-        Grid.SetRow(TabsBar, sideBySide ? 0 : 1);
-        Grid.SetColumn(TabsBar, sideBySide ? 1 : 0);
+        Grid.SetRow(TierTrack, sideBySide ? 0 : 1);
+        Grid.SetColumn(TierTrack, sideBySide ? 1 : 0);
+        TierTrack.HorizontalOptions = sideBySide ? LayoutOptions.End : LayoutOptions.Start;
         TabsBar.VerticalOptions = sideBySide ? LayoutOptions.Center : LayoutOptions.Fill;
     }
 
@@ -255,6 +262,7 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         {
             _tierIndicator.SlideTo(SelectedTierView());
             TierScroller.Reveal(SelectedTierView());
+            ShowAboutTier();
             _header.Restart();
         }
         else if (e.PropertyName == nameof(ComponentDetailViewModel.IsPresentationMode))
@@ -263,31 +271,35 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         }
     }
 
-    // Lado a lado: quantos cards por linha cabe no espaço real (um card precisa de ~380px), não no
-    // tipo de aparelho. Cada item inclui os 20px de espaço à direita, e a margem -20 do FlexLayout
-    // já deu a ele essa largura extra.
-    private const double MinCompareCard = 380;
+    private void ShowAboutTier() => AboutTier.Text = Preview.Note ?? _viewModel.SelectedVariant?.Summary;
 
-    private void OnCompareSizeChanged(object? sender, EventArgs e) => SizeCompareItems();
+    // Apresentar numa tela grande: com a moldura no tamanho normal, o componente ocupava um canto da tela, e quem
+    // assiste de longe não o lia. Ela é ampliada até encher o palco, sem passar de MaxPresentScale.
+    private const double MaxPresentScale = 1.8;
+    private const int PresentSettle = 1200; // ms em que o preview ainda está se montando
+    private (string? Variant, double Width, double Height) _presentKey;
+    private long _presentSince;
 
-    private void OnCompareChildAdded(object? sender, ElementEventArgs e) => Dispatcher.Dispatch(SizeCompareItems);
-
-    private void SizeCompareItems()
+    // Só ao trocar de nível ou de tela. Um componente que cresce quando se mexe nele (um item que abre) não pode
+    // mudar de escala debaixo do dedo: aí a moldura rola por dentro.
+    private void ScalePresentation()
     {
-        if (CompareFlex.Width <= 0) return;
-        var columns = Math.Clamp((int)(CompareFlex.Width / (MinCompareCard + 20)), 1, 3);
-        var width = Math.Floor(CompareFlex.Width / columns);
-        foreach (var item in CompareFlex.Children.OfType<View>())
-        {
-            if (Math.Abs(item.WidthRequest - width) > 0.5) item.WidthRequest = width;
-        }
+        var key = (_viewModel.PresentVariantId, PresentStage.Width, PresentStage.Height);
+        if (key != _presentKey) (_presentKey, _presentSince) = (key, Environment.TickCount64);
+        else if (Environment.TickCount64 - _presentSince > PresentSettle) return;
+
+        var frame = new Size(PresentFrame.Width, PresentHost.Height + PresentFrame.Padding.VerticalThickness + 2);
+        if (frame.Width <= 0) return;
+        var scale = Math.Clamp(Math.Min(PresentStage.Height / frame.Height, PresentStage.Width * 0.9 / frame.Width), 1, MaxPresentScale);
+        if (Math.Abs(PresentFrame.Scale - scale) > 0.01) PresentFrame.Scale = scale;
     }
 
     // Apresentar: a moldura tem a altura do componente, até o limite do palco.
     private void OnPresentSizeChanged(object? sender, EventArgs e)
     {
         if (PresentStage.Height <= 0 || PresentHost.Height <= 0) return;
-        var available = PresentStage.Height - PresentFrame.Padding.VerticalThickness - 2;
+        ScalePresentation();
+        var available = PresentStage.Height / PresentFrame.Scale - PresentFrame.Padding.VerticalThickness - 2;
         var height = Math.Max(0, Math.Min(PresentHost.Height, available));
         if (Math.Abs(PresentScroll.HeightRequest - height) > 1) PresentScroll.HeightRequest = height;
     }

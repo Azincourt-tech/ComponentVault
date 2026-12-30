@@ -80,8 +80,10 @@
         </VerticalStackLayout>
         <!-- /snippet:pdf.styled -->
 
-        <Label Style="{StaticResource BodySmall}"
-               Text="As páginas são desenhadas pelo leitor que o Android e o Windows já trazem, sem biblioteca nem internet. Deslize para virar a página; toque duplo amplia, e de novo volta." />
+        <Label Style="{StaticResource Caption}" Text="Deslize para virar a página; toque duplo amplia, e de novo volta." />
+
+        <Label Style="{StaticResource PreviewNote}"
+               Text="As páginas são desenhadas pelo leitor que o Android e o Windows já trazem, sem biblioteca nem internet." />
 
     </VerticalStackLayout>
 

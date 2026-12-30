@@ -21,7 +21,7 @@
             <!-- /snippet:picker.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O Picker abre a lista nativa (diálogo no Android, ComboBox no Windows). Sem rótulo externo, o Title some depois da escolha e não há indicação visual de que é um menu." />
 
     </VerticalStackLayout>

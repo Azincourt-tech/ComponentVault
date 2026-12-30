@@ -73,7 +73,7 @@
         </VerticalStackLayout>
         <!-- /snippet:segmented.styled -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="RadioButton com ControlTemplate: o grupo cuida da escolha única, do teclado e do leitor de tela, e o modelo desenha o segmento marcado como uma pílula clara sobre o trilho. Sem animação de deslize, que fica para o Custom." />
 
     </VerticalStackLayout>

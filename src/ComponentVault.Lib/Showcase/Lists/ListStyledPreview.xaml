@@ -165,7 +165,7 @@
             <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="4,0" fit:LargeText.Stack="True">
                 <Label x:Name="PickCount" Style="{StaticResource FieldLabel}" Text="Escolher mensagens" VerticalOptions="Center" />
                 <Button x:Name="PickAllButton" Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Todas" Clicked="OnPickAllClicked" />
-                <Button x:Name="ArchiveButton" Grid.Column="2" Style="{StaticResource SecondaryButtonSmall}" Text="Arquivar" IsEnabled="False" Clicked="OnArchiveClicked" />
+                <Button x:Name="ArchiveButton" Grid.Column="2" Style="{StaticResource SecondaryButtonSmall}" Text="Arquivar" ImageSource="{mi:Fluent Icon=Archive20, IconSize=18, IconColor={DynamicResource Ink}}" IsEnabled="False" Clicked="OnArchiveClicked" />
             </Grid>
             <Border Style="{StaticResource Card}">
                 <Grid>

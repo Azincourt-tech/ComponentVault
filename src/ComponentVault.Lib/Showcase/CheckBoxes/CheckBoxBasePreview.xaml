@@ -25,7 +25,7 @@
             <!-- /snippet:checkbox.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O CheckBox não tem texto próprio: o rótulo é um Label ao lado que não responde ao toque. Também não existe o estado indeterminado." />
 
     </VerticalStackLayout>

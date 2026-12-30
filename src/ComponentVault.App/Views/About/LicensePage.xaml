@@ -23,7 +23,7 @@
         <controls:NavDock x:Name="Dock" Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" ZIndex="1" Section="About" ShowBack="True" />
 
         <ScrollView x:Name="PageScroll" Grid.Row="1" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}">
-            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,16,20,102', Default='40,16,40,40'}" Spacing="24" MaximumWidthRequest="880">
+            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,16,20,102', Default='40,16,40,40'}" Spacing="24" MaximumWidthRequest="{StaticResource ContentMaxWidth}">
 
                 <!-- No celular, o voltar fica no topo da página, como no Detalhe. -->
                 <Border WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22" StrokeThickness="1" HorizontalOptions="Start"
@@ -58,7 +58,7 @@
 
                 <!-- O texto fica no idioma original: é ele que vale. -->
                 <VerticalStackLayout Spacing="12" IsVisible="{Binding HasText}">
-                    <Label Style="{StaticResource FieldLabel}" Text="Texto da licença, no original" Margin="4,0" />
+                    <Label Style="{StaticResource FieldLabel}" Text="Texto da licença, no original" />
                     <Border Style="{StaticResource Card}" Padding="16">
                         <Label Style="{StaticResource BodySmall}" Text="{Binding Text}" />
                     </Border>

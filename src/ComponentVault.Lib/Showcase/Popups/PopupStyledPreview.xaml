@@ -19,7 +19,7 @@
                 <VerticalStackLayout Padding="20" Spacing="14">
                     <Label Style="{StaticResource CardTitle}" Text="Projeto Atlas" />
                     <Label Style="{StaticResource BodyMuted}" Text="12 telas, 48 componentes e 3 pessoas com acesso." />
-                    <Button Text="Excluir projeto" Style="{StaticResource DangerButton}" HorizontalOptions="Start" Clicked="OnOpenClicked" />
+                    <Button Text="Excluir projeto" ImageSource="{mi:Fluent Icon=Delete20, IconSize=18, IconColor=White}" Style="{StaticResource DangerButton}" HorizontalOptions="Start" Clicked="OnOpenClicked" />
                     <Label x:Name="ResultLabel" Style="{StaticResource Caption}" />
                 </VerticalStackLayout>
 
@@ -50,7 +50,7 @@
         </Border>
         <!-- /snippet:popup.styled -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Sem lib: o diálogo é uma camada na mesma célula do Grid, com tokens do design system. Diz o que vai acontecer e o que dá para desfazer, e o botão destrutivo fica à direita, na cor de perigo." />
 
     </VerticalStackLayout>

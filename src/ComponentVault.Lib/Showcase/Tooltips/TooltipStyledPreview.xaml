@@ -38,8 +38,8 @@
           posicionados junto do botão que os abriu (Anchor.BoundsIn). Tocar fora fecha; o balão
           também some sozinho depois de 4 segundos.
         -->
-        <Grid x:Name="Stage">
-            <!-- O texto embaixo do cartão fica dentro do palco: o menu cabe nele sem o palco crescer ao abrir. -->
+        <!-- A altura mínima é a do menu aberto: sem ela, o palco cresceria ao abrir e empurraria o que vem depois. -->
+        <Grid x:Name="Stage" MinimumHeightRequest="280">
             <VerticalStackLayout Spacing="24">
             <Border Style="{StaticResource Card}" Padding="20">
                 <VerticalStackLayout Spacing="16">
@@ -71,9 +71,6 @@
             </Border>
 
             <Label x:Name="ResultLabel" Style="{StaticResource Caption}" Text="Toque no ⓘ ou no ⋯." />
-
-            <Label Style="{StaticResource BodySmall}"
-                   Text="Balão e menu montados com Border e os tokens, abrindo junto do botão que os chamou. A dica fica num ⓘ visível, porque no celular não há mouse para passar por cima; o menu separa a ação destrutiva no fim, em vermelho." />
             </VerticalStackLayout>
 
             <!-- Camada: pega o toque fora para fechar, e por cima dela o balão ou o menu. -->
@@ -118,6 +115,9 @@
             </Border>
         </Grid>
         <!-- /snippet:tooltip.styled -->
+
+        <Label Style="{StaticResource PreviewNote}"
+               Text="Balão e menu montados com Border e os tokens, abrindo junto do botão que os chamou. A dica fica num ⓘ visível, porque no celular não há mouse para passar por cima; o menu separa a ação destrutiva no fim, em vermelho." />
 
     </VerticalStackLayout>
 

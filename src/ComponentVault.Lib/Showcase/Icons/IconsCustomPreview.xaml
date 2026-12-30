@@ -55,7 +55,7 @@
         </Grid>
         <!-- /snippet:icons.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="AnimatedIcon: desenhado com Microsoft.Maui.Graphics, interpola os próprios pontos entre os dois estados (320ms). A forma muda no lugar, então o olho acompanha a ação sem perder a posição do botão." />
 
     </VerticalStackLayout>

@@ -67,7 +67,7 @@
         </VerticalStackLayout>
         <!-- /snippet:tabs.styled -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI só tem abas dentro do Shell. Fora dele, RadioButton com ControlTemplate dá a escolha única, o teclado e o leitor de tela; o modelo desenha o texto e o sublinhado na cor de destaque. O sublinhado troca sem deslizar, o que fica para o Custom." />
 
     </VerticalStackLayout>

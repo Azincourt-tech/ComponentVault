@@ -138,7 +138,7 @@
         </VerticalStackLayout>
         <!-- /snippet:pdf.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O leitor em tela cheia tem rolagem contínua, pinça e toque duplo para ampliar, miniaturas, marcadores, links que funcionam, papel sépia e noturno, leitura em voz alta, impressão e página inteira. Ele guarda a página em que você parou." />
 
     </VerticalStackLayout>

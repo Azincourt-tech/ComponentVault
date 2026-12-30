@@ -114,7 +114,7 @@
         </VerticalStackLayout>
         <!-- /snippet:form.mvvm.lab -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O CommunityToolkit.Mvvm não desenha nada: ele guarda as regras e os erros na ViewModel, e os geradores de código escrevem o resto. Por isso as mesmas classes rodam nos testes, sem abrir o app." />
 
     </VerticalStackLayout>

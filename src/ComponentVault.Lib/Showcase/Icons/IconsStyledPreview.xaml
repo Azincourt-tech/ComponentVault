@@ -79,7 +79,7 @@
         </VerticalStackLayout>
         <!-- /snippet:icons.styled -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Os mesmos glifos Unicode do Base, agora com escala fixa, cor da paleta e contêineres por estado. Melhora muito, mas o conjunto continua pequeno e o desenho varia por plataforma: é por isso que existe a aba MauiIcons." />
 
     </VerticalStackLayout>

@@ -21,7 +21,7 @@
             <!-- /snippet:datepicker.uranium -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Campos Material com título flutuante e limpar: a data vazia mostra o título no lugar do valor, e o horário preenchido o leva para a borda. Úteis quando a data é opcional, porque vazio é um estado válido, diferente do DatePicker nativo, que sempre tem um valor." />
 
     </VerticalStackLayout>

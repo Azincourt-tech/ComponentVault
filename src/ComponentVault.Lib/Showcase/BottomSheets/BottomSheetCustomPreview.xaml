@@ -35,7 +35,7 @@
                                 <Label Style="{StaticResource SectionHeader}" Text="18 min" />
                                 <Label Style="{StaticResource BodySmall}" Text="6,2 km · chegada às 09:42" />
                             </VerticalStackLayout>
-                            <Button Grid.Column="1" Text="Iniciar" Style="{StaticResource PrimaryButtonSmall}" VerticalOptions="Center" />
+                            <Button Grid.Column="1" Text="Iniciar" ImageSource="{mi:Fluent Icon=Navigation20, IconSize=18, IconColor={StaticResource OnAccent}}" Style="{StaticResource PrimaryButtonSmall}" VerticalOptions="Center" />
                         </Grid>
                     </local:SnapSheet.Header>
 
@@ -80,7 +80,7 @@
 
         <Label x:Name="StopLabel" Style="{StaticResource Caption}" />
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="SnapSheet: três paradas (recolhido, metade e cheio) como nos apps de mapa. O painel acompanha o dedo e, ao soltar, vai para a parada seguinte na direção do arrasto. O fundo só escurece entre a metade e a cheia." />
 
     </VerticalStackLayout>

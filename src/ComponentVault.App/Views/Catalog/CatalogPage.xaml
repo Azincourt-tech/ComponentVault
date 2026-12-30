@@ -28,9 +28,9 @@
         <!-- No celular a lista rola por baixo da barra inferior; a folga no fim é o Footer. -->
         <Grid Grid.Row="1" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}" RowDefinitions="Auto,*" SizeChanged="OnPageSizeChanged">
 
-        <!-- Busca (RF04) e filtro de origem -->
+        <!-- Busca (RF04) e filtro de categoria -->
         <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,16,20,8', Default='40,16,40,8'}" Spacing="14"
-                             MaximumWidthRequest="880">
+                             MaximumWidthRequest="{StaticResource ContentMaxWidth}">
             <Grid ColumnDefinitions="*,Auto">
                 <Label Style="{StaticResource PageTitle}" Text="Catálogo" />
                 <Label Grid.Column="1" Style="{StaticResource Caption}" Text="{Binding ResultSummary}" VerticalOptions="End" />
@@ -43,33 +43,32 @@
             <controls:OverflowScroller>
                 <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Filters}">
                     <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="vm:OriginFilterOption">
-                            <Border Padding="14,0" HeightRequest="36" MinimumWidthRequest="44"
-                                    StrokeShape="RoundRectangle 18"
-                                    motion:Motion.Press="True"
-                                    StrokeThickness="1"
-                                    Stroke="{DynamicResource HairlineStrong}"
-                                    BackgroundColor="Transparent"
-                                    SemanticProperties.Description="{Binding Label, StringFormat='Filtro {0}'}">
-                                <Border.GestureRecognizers>
+                        <DataTemplate x:DataType="vm:CatalogFilterOption">
+                            <!-- O toque vale nos 44 de altura; a pílula desenhada tem 36. -->
+                            <Grid HeightRequest="44" motion:Motion.Press="True" SemanticProperties.Description="{Binding Label, StringFormat='Filtro {0}'}">
+                                <Grid.GestureRecognizers>
                                     <TapGestureRecognizer Command="{Binding SelectFilterCommand, Source={RelativeSource AncestorType={x:Type vm:CatalogViewModel}}, x:DataType=vm:CatalogViewModel}"
                                                           CommandParameter="{Binding .}" />
-                                </Border.GestureRecognizers>
-                                <Border.Triggers>
-                                    <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
-                                        <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
-                                        <Setter Property="Stroke" Value="{StaticResource Accent}" />
-                                    </DataTrigger>
-                                </Border.Triggers>
-                                <Label Text="{Binding Label}" FontFamily="{StaticResource FontMedium}" FontSize="14"
-                                       VerticalOptions="Center" TextColor="{DynamicResource InkSecondary}">
-                                    <Label.Triggers>
-                                        <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
-                                            <Setter Property="TextColor" Value="{StaticResource OnAccent}" />
+                                </Grid.GestureRecognizers>
+                                <Border Padding="12,0" HeightRequest="36" MinimumWidthRequest="44" VerticalOptions="Center" InputTransparent="True"
+                                        StrokeShape="RoundRectangle 18" StrokeThickness="1"
+                                        Stroke="{DynamicResource HairlineStrong}" BackgroundColor="Transparent">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
+                                            <Setter Property="Stroke" Value="{StaticResource Accent}" />
                                         </DataTrigger>
-                                    </Label.Triggers>
-                                </Label>
-                            </Border>
+                                    </Border.Triggers>
+                                    <Label Text="{Binding Label}" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextSmall}"
+                                           VerticalOptions="Center" TextColor="{DynamicResource InkSecondary}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="TextColor" Value="{StaticResource OnAccent}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Border>
+                            </Grid>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </HorizontalStackLayout>
@@ -86,9 +85,9 @@
                       título fica alinhado aos ícones das linhas (medido na captura).
                     -->
                     <HorizontalStackLayout Spacing="8" Padding="{OnPlatform WinUI='0,28,8,8', Default='8,28,8,8'}"
-                                           Margin="{OnPlatform WinUI='-8,0,0,0', Default='0'}" controls:Cascade.Item="True">
-                        <Label Style="{StaticResource FieldLabel}" Text="{Binding Title}" />
-                        <Label Style="{StaticResource Caption}" Text="{Binding Count}" />
+                                           Margin="{OnPlatform WinUI='-8,0,0,0', Default='0'}" TranslationX="{OnPlatform WinUI=-4, Default=0}" controls:Cascade.Item="True">
+                        <Label Style="{StaticResource SectionHeader}" Text="{Binding Title}" />
+                        <Label Style="{StaticResource Caption}" Text="{Binding Count}" VerticalOptions="End" Margin="0,0,0,2" />
                     </HorizontalStackLayout>
                 </DataTemplate>
             </CollectionView.GroupHeaderTemplate>
@@ -112,13 +111,17 @@
                                            IsVisible="{Binding IsNew}" VerticalOptions="Center" />
                                 </HorizontalStackLayout>
                                 <Label Style="{StaticResource BodySmall}" Text="{Binding Summary}" MaxLines="2" LineBreakMode="TailTruncation" />
-                                <Label Style="{StaticResource Caption}" Text="{Binding TiersText}" />
                                 <Label Style="{StaticResource Caption}" Text="{Binding MatchedProperty, StringFormat='Propriedade: {0}'}"
                                        TextColor="{DynamicResource AccentText}" IsVisible="{Binding HasMatchedProperty}" />
                             </VerticalStackLayout>
-                            <controls:FavoriteButton Grid.Column="2" VerticalOptions="Center" IsFavorite="{Binding IsFavorite}" ItemName="{Binding Name}"
-                                                     Command="{Binding ToggleFavoriteCommand, Source={RelativeSource AncestorType={x:Type vm:CatalogViewModel}}, x:DataType=vm:CatalogViewModel}"
-                                                     CommandParameter="{Binding .}" />
+                            <!-- Os níveis só na janela larga, à direita. São quase iguais em todas as linhas: no celular, custavam uma linha de texto em cada item. -->
+                            <HorizontalStackLayout Grid.Column="2" Spacing="14" VerticalOptions="Center">
+                                <Label Style="{StaticResource Caption}" Text="{Binding TiersText}" VerticalOptions="Center"
+                                       IsVisible="{adaptive:OnWidth Compact=False, Default=True}" />
+                                <controls:FavoriteButton VerticalOptions="Center" IsFavorite="{Binding IsFavorite}" ItemName="{Binding Name}"
+                                                         Command="{Binding ToggleFavoriteCommand, Source={RelativeSource AncestorType={x:Type vm:CatalogViewModel}}, x:DataType=vm:CatalogViewModel}"
+                                                         CommandParameter="{Binding .}" />
+                            </HorizontalStackLayout>
                         </Grid>
                         <BoxView Style="{StaticResource Divider}" Margin="66,0,8,0" />
                     </VerticalStackLayout>

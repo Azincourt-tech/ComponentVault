@@ -62,7 +62,7 @@
             <!-- /snippet:glass.styled -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="A mesma marcação muda com o tema: nos temas Claro e Escuro são cards sólidos; no tema Vidro, Surface vira vidro fumê, um azul-noite translúcido, e CardStroke vira a aresta de luz, sobre o fundo ambiente do app. Troque o tema na barra para ver." />
 
     </VerticalStackLayout>

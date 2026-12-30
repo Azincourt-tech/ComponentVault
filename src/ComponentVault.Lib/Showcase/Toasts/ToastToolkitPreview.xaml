@@ -14,7 +14,7 @@
             <Label x:Name="ResultLabel" Style="{StaticResource BodySmall}" IsVisible="False" />
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Usa o aviso nativo de cada plataforma: no Android é o Toast do sistema, embaixo da tela; no Windows vira uma notificação na central de notificações, fora do app. Para feedback dentro da tela, prefira a variante Custom." />
 
     </VerticalStackLayout>

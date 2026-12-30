@@ -31,7 +31,7 @@
         </VerticalStackLayout>
         <!-- /snippet:chart.styled -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Só Border e Label: a barra tocada ganha a cor de destaque e o valor aparece no título; as outras ficam no tom suave. Serve para poucos pontos. Com eixos, zoom ou muitas séries, use uma das bibliotecas." />
 
     </VerticalStackLayout>

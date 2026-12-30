@@ -46,7 +46,7 @@
 
         <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="5 fotos · toque numa delas" />
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Grid com Borders de cantos de 14 e as fotos cortadas para encher (AspectFill). A primeira manda no olhar; a última avisa quantas faltam em vez de cortar a lista; a altura do mosaico vem da largura." />
 
     </VerticalStackLayout>

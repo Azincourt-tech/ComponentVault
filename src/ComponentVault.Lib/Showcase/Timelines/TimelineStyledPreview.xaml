@@ -103,7 +103,7 @@
             </VerticalStackLayout>
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Só Grid, Border e BoxView com os tokens: o passado na cor de destaque, a etapa atual com anel, texto forte e &quot;Agora&quot;, e o futuro apagado. A linha é feita de trechos, um por etapa, então a cor muda no ponto certo." />
 
     </VerticalStackLayout>

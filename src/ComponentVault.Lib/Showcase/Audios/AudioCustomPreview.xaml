@@ -69,7 +69,7 @@
         </Border>
         <!-- /snippet:audio.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="WaveformView: as barras são os picos da própria faixa, lidos do arquivo. A parte tocada fica na cor de destaque; tocar ou arrastar na onda pula até ali; a velocidade alterna entre 1×, 1,5×, 2× e 0,75×, como nos apps de mensagem." />
         </VerticalStackLayout>
 

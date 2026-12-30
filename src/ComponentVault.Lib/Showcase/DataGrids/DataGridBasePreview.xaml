@@ -30,7 +30,7 @@
             </VerticalStackLayout>
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI não tem tabela: um Grid com Labels mostra os dados, mas cada célula é escrita à mão, não dá para ordenar, nada separa as linhas e, num celular, colunas a mais simplesmente não cabem." />
 
     </VerticalStackLayout>

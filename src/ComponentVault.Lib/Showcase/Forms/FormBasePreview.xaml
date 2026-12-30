@@ -138,7 +138,7 @@
         </VerticalStackLayout>
         <!-- /snippet:form.base.native -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI não tem um controle de formulário nem validação: são campos soltos, e o código confere um por um. Já vêm prontos o teclado de cada campo, a tecla Próximo, o tamanho máximo e os gatilhos. No Android, o aviso do sistema é um balão com ícone; no Windows, uma frase embaixo da caixa." />
 
     </VerticalStackLayout>

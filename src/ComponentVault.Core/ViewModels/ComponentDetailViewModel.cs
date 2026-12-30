@@ -42,7 +42,7 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
     private IReadOnlyList<CodeSnippetModel>? _snippetModels;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsPreviewTab), nameof(IsCompareTab), nameof(IsDocsTab), nameof(IsCodeTab), nameof(CompareVariants), nameof(VisibleSnippets))]
+    [NotifyPropertyChangedFor(nameof(IsPreviewTab), nameof(IsCompareTab), nameof(IsDocsTab), nameof(IsCodeTab), nameof(ShowsTiers), nameof(CompareVariants), nameof(VisibleSnippets))]
     private DetailTab _selectedTab = DetailTab.Preview;
 
     [ObservableProperty]
@@ -78,7 +78,7 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
 
     public string Subtitle => Component is null
         ? string.Empty
-        : $"{Labels.Category(Component.Category)} · {Labels.Count(Component.Variants.Count, "nível", "níveis")}";
+        : $"{Labels.Category(Component.Category)} · {Labels.Count(Component.Variants.Count, "versão", "versões")}";
 
     public ComponentDocs? Docs => Component?.Docs;
 
@@ -95,6 +95,9 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
     public bool IsDocsTab => SelectedTab == DetailTab.Docs;
 
     public bool IsCodeTab => SelectedTab == DetailTab.Code;
+
+    /// <summary>O seletor de nível só aparece onde escolhe algo: o Lado a lado mostra todos, e os Docs são do componente.</summary>
+    public bool ShowsTiers => IsPreviewTab || IsCodeTab;
 
     /// <summary>Código do nível escolhido.</summary>
     public IReadOnlyList<CodeSnippetModel> SnippetModels =>
@@ -286,8 +289,6 @@ public sealed partial class VariantOption(ComponentVariant variant) : Observable
     public string Title => Variant.Title;
 
     public string Summary => Variant.Summary;
-
-    public ComponentOrigin Origin => Variant.Origin;
 
     public VariantTier Tier => Variant.Tier;
 

@@ -18,7 +18,7 @@
             </VerticalStackLayout>
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI não tem paginação. Anterior e Próximo resolvem, mas para ir da página 3 à 10 são sete toques, e nada diz quantos itens há nem o que a página mostra." />
 
     </VerticalStackLayout>

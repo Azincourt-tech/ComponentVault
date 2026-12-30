@@ -37,7 +37,7 @@
             <!-- /snippet:chips.base.filter -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI não tem chips. O mais perto é RadioButton para escolher um e CheckBox para filtrar vários: funcionam e são acessíveis, mas ocupam mais espaço e nada lembra um chip. O CheckBox não tem texto, e no Windows ele reserva cerca de 120px de largura: o rótulo montado ao lado fica longe da caixa." />
 
     </VerticalStackLayout>

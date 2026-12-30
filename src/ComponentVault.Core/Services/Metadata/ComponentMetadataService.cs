@@ -11,11 +11,8 @@ public interface IComponentMetadataService
 
     ComponentItem? GetById(string id);
 
-    /// <summary>
-    /// Filtra por texto (nome, tags, resumo, título e pacote das variantes, propriedades dos Docs) e, opcionalmente,
-    /// pelas origens: o componente entra se tiver pelo menos uma variante com a origem pedida.
-    /// </summary>
-    IReadOnlyList<ComponentItem> Search(string? query, ComponentOrigin? origin = null);
+    /// <summary>Filtra por texto: nome, tags, resumo, título e pacote das variantes, propriedades dos Docs.</summary>
+    IReadOnlyList<ComponentItem> Search(string? query);
 
     /// <summary>A propriedade que fez o componente aparecer na busca. Nulo quando o nome, o resumo ou uma tag já explicam.</summary>
     DocProperty? MatchedProperty(ComponentItem item, string? query);
@@ -57,12 +54,11 @@ public sealed class ComponentMetadataService : IComponentMetadataService
 
     public ComponentItem? GetById(string id) => _byId.GetValueOrDefault(id);
 
-    public IReadOnlyList<ComponentItem> Search(string? query, ComponentOrigin? origin = null)
+    public IReadOnlyList<ComponentItem> Search(string? query)
     {
         var terms = Terms(query);
 
         return _items
-            .Where(i => origin is null || i.Variants.Any(v => v.Origin == origin))
             .Where(i => Matches(i, terms) || Property(i, terms) is not null)
             .ToArray();
     }

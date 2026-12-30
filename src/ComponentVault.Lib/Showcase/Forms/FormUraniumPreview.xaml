@@ -101,7 +101,7 @@
         </VerticalStackLayout>
         <!-- /snippet:form.uranium.auto -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Aqui existe um controle de formulário de verdade: ele acha os campos, mostra os erros, espera o servidor e limpa tudo. Em troca, a regra fica na tela, e não na ViewModel." />
 
     </VerticalStackLayout>

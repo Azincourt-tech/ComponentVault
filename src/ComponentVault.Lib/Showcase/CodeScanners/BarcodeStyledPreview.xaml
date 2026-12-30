@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
              xmlns:controls="clr-namespace:ComponentVault.Lib.Controls"
              xmlns:codes="clr-namespace:ComponentVault.Lib.Showcase.CodeScanners"
              x:Class="ComponentVault.Lib.Showcase.CodeScanners.BarcodeStyledPreview">
@@ -23,8 +24,8 @@
                 </Grid>
             </Border>
             <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                <Button Text="Tirar foto" Style="{StaticResource PrimaryButton}" Clicked="OnPhotoClicked" />
-                <Button Grid.Column="1" Text="Escolher" Style="{StaticResource SecondaryButton}" Clicked="OnPickClicked" />
+                <Button Text="Tirar foto" ImageSource="{mi:Fluent Icon=Camera20, IconSize=18, IconColor={StaticResource OnAccent}}" Style="{StaticResource PrimaryButton}" Clicked="OnPhotoClicked" />
+                <Button Grid.Column="1" Text="Escolher" ImageSource="{mi:Fluent Icon=Image20, IconSize=18, IconColor={DynamicResource Ink}}" Style="{StaticResource SecondaryButton}" Clicked="OnPickClicked" />
             </Grid>
             <Label x:Name="StatusLabel" Style="{StaticResource Caption}" />
             <codes:CodeResultView x:Name="Result" />
@@ -38,7 +39,7 @@
         </VerticalStackLayout>
         <!-- /snippet:barcode.styled -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MediaPicker traz a foto, e o ZXing.Net procura o código nela, dentro do aparelho. O cartão mostra o que há no código antes de qualquer ação: um link diz o site, um boleto diz o valor e o vencimento." />
 
     </VerticalStackLayout>

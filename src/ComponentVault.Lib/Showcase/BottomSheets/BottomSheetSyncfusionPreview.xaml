@@ -42,7 +42,7 @@
                                 <Label Style="{StaticResource SectionHeader}" Text="18 min" />
                                 <Label Style="{StaticResource BodySmall}" Text="6,2 km · chegada às 09:42" />
                             </VerticalStackLayout>
-                            <Button Grid.Column="1" Text="Iniciar" Style="{StaticResource PrimaryButtonSmall}" VerticalOptions="Center" />
+                            <Button Grid.Column="1" Text="Iniciar" ImageSource="{mi:Fluent Icon=Navigation20, IconSize=18, IconColor={StaticResource OnAccent}}" Style="{StaticResource PrimaryButtonSmall}" VerticalOptions="Center" />
                         </Grid>
                         <BoxView Style="{StaticResource Divider}" />
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
@@ -65,7 +65,7 @@
 
         <Label x:Name="StateLabel" Style="{StaticResource Caption}" />
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="SfBottomSheet (Syncfusion Toolkit, MIT): estados recolhido, meia altura e cheio, alça, fundo que escurece e fecha ao tocar, e o evento StateChanged. Background e a cor da alça são pincéis, então as cores do tema entram pelo código." />
 
     </VerticalStackLayout>

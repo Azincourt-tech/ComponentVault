@@ -51,7 +51,7 @@
         </VerticalStackLayout>
         <!-- /snippet:rating.toolkit -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="RatingView do CommunityToolkit.Maui: estrela, coração, círculo, like ou um Path próprio, nota fracionada só para leitura e o evento RatingChanged. As cores vêm dos tokens. Tocar sempre dá nota inteira: não há meia estrela." />
 
     </VerticalStackLayout>

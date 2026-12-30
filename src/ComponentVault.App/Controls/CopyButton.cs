@@ -56,7 +56,7 @@ public sealed class CopyButton : Grid
         _done = new Border
         {
             StrokeThickness = 0,
-            StrokeShape = new RoundRectangle { CornerRadius = 18 },
+            StrokeShape = new RoundRectangle { CornerRadius = 22 },
             Opacity = 0,
             InputTransparent = true,
             Content = new HorizontalStackLayout { Spacing = 6, HorizontalOptions = LayoutOptions.Center, Children = { _check, _doneText } },

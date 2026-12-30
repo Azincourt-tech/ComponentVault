@@ -27,7 +27,7 @@
         </VerticalStackLayout>
         <!-- /snippet:datepicker.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="DateRangeStrip: três semanas em vez do mês inteiro, porque a maioria das reservas começa logo. A faixa é desenhada com Microsoft.Maui.Graphics e estica até o dia sob o dedo; os dias passados ficam bloqueados." />
 
     </VerticalStackLayout>

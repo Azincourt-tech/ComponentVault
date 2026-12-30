@@ -35,7 +35,7 @@
         </VerticalStackLayout>
         <!-- /snippet:skeleton.syncfusion -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O SfShimmer traz sete modelos prontos e o CustomView para desenhar o esqueleto do item real. A onda passa por cima de todas as formas ao mesmo tempo, em sincronia." />
 
     </VerticalStackLayout>

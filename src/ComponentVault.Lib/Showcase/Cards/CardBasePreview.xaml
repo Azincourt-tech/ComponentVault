@@ -24,7 +24,7 @@
             <!-- /snippet:card.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O Frame está obsoleto desde o .NET 9. O Border substitui com StrokeShape, Stroke e Shadow, mas não vem com nenhum visual pronto." />
 
     </VerticalStackLayout>

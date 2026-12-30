@@ -18,6 +18,13 @@ public partial class MainActivity : MauiAppCompatActivity
 {
     private SystemBars? _systemBars;
 
+    // O MAUI troca o tema ao abrir (sai o da splash): a cor da marca entra de novo a cada troca.
+    protected override void OnApplyThemeResource(Android.Content.Res.Resources.Theme? theme, int resid, bool first)
+    {
+        base.OnApplyThemeResource(theme, resid, first);
+        theme?.ApplyStyle(Resource.Style.BrandColors, true);
+    }
+
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);

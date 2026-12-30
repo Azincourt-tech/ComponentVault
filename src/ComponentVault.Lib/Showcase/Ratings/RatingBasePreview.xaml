@@ -19,7 +19,7 @@
             <Label x:Name="ValueLabel" Text="Nota: 0 de 5" />
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Funciona com toque e teclado, mas cada estrela é um botão inteiro com fundo nativo, o glifo muda de desenho conforme a fonte da plataforma, não há meia estrela e uma média como 4,3 não tem como aparecer." />
 
     </VerticalStackLayout>

@@ -33,7 +33,7 @@
             </Border>
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Funciona com gesto de arrastar, mas no Windows sem tela de toque não há como avançar sem botões. Os indicadores são pontos genéricos sem contexto de posição." />
 
     </VerticalStackLayout>

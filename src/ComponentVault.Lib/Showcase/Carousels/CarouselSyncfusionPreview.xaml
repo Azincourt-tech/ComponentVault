@@ -42,7 +42,7 @@
         </VerticalStackLayout>
         <!-- /snippet:carousel.syncfusion -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O SfCarousel (Syncfusion Toolkit, MIT) tem o modo cover flow, com giro e escala dos vizinhos, e o modo linear. Ângulo, recuo e espaçamento são propriedades; o CarouselView do MAUI só tem o linear." />
 
     </VerticalStackLayout>

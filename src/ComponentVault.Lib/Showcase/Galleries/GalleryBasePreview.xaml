@@ -23,7 +23,7 @@
             </VerticalStackLayout>
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="A CollectionView monta a grade e virtualiza as fotos, mas tocar numa delas só a marca como selecionada: abrir em tela cheia, passar para a próxima e fechar ficam por conta de quem usa." />
 
     </VerticalStackLayout>

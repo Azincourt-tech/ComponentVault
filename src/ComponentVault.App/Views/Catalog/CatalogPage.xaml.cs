@@ -8,9 +8,9 @@ namespace ComponentVault.App.Views.Catalog;
 
 public partial class CatalogPage : ContentPage, IQueryAttributable
 {
-    // 800px de conteúdo do cabeçalho (880 menos 40 de cada lado) + 8px de cada lado, que é o
+    // 960px de conteúdo do cabeçalho (ContentMaxWidth menos 40 de cada lado) + 8px de cada lado, que é o
     // recuo interno das linhas: assim os ícones da lista alinham com a busca e os filtros.
-    private const double ContentWidth = 816;
+    private const double ContentWidth = 976;
 
     private readonly CatalogViewModel _viewModel;
     private bool _appeared;
@@ -49,7 +49,7 @@ public partial class CatalogPage : ContentPage, IQueryAttributable
 
     private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(CatalogViewModel.SelectedOrigin)) Cascade.Begin();
+        if (e.PropertyName == nameof(CatalogViewModel.SelectedCategory)) Cascade.Begin();
     }
 
     // Só layout: no Windows a CollectionView recorta itens quando tem MaximumWidthRequest,

@@ -70,10 +70,10 @@ public sealed partial class HomeViewModel : BaseViewModel
     /// <summary>Os níveis da vitrine, explicados na Home para quem chega pela primeira vez.</summary>
     public IReadOnlyList<TierModel> Tiers { get; } =
     [
-        new(VariantTier.Base, ComponentOrigin.Native, Labels.Tier(VariantTier.Base), "O controle como o MAUI entrega, sem estilo."),
-        new(VariantTier.Styled, ComponentOrigin.Native, Labels.Tier(VariantTier.Styled), "O mesmo controle com os tokens do design system."),
-        new(VariantTier.Custom, ComponentOrigin.Custom, Labels.Tier(VariantTier.Custom), "Desenhado do zero com Graphics ou SkiaSharp."),
-        new(VariantTier.Library, ComponentOrigin.FreeLibrary, Labels.Tier(VariantTier.Library), "Construído com UraniumUI, Toolkit, LiveCharts e outras."),
+        new(VariantTier.Base, Labels.Tier(VariantTier.Base), "Como o MAUI entrega, sem estilo."),
+        new(VariantTier.Styled, Labels.Tier(VariantTier.Styled), "O mesmo, com o design system."),
+        new(VariantTier.Custom, Labels.Tier(VariantTier.Custom), "Desenhado do zero, em código."),
+        new(VariantTier.Library, Labels.Tier(VariantTier.Library), "Com um pacote gratuito, quando existe um bom."),
     ];
 
     /// <summary>
@@ -148,4 +148,4 @@ public sealed record ShelfTileModel(string Id, string Name, string? Icon, string
 
 public sealed record StatModel(int Value, string Label);
 
-public sealed record TierModel(VariantTier Tier, ComponentOrigin Origin, string Title, string Description);
+public sealed record TierModel(VariantTier Tier, string Title, string Description);

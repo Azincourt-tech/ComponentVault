@@ -521,7 +521,7 @@ public sealed partial class NavDock : ContentView
     {
         Text = text,
         FontFamily = "JakartaMedium",
-        FontSize = 12,
+        FontSize = 13,
         FontAutoScalingEnabled = false,
         HorizontalTextAlignment = TextAlignment.Center,
         LineBreakMode = LineBreakMode.NoWrap,

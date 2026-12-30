@@ -23,7 +23,7 @@
             </VerticalStackLayout>
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI não tem seletor de cor. Três Sliders de 0 a 255 chegam a qualquer cor, mas ninguém pensa em cor como vermelho, verde e azul: achar um tom mais claro do mesmo laranja pede mexer nos três." />
 
     </VerticalStackLayout>

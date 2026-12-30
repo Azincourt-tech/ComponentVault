@@ -40,7 +40,15 @@ public partial class OtpCustomPreview : ContentView
 [ShowcasePreview("otp.syncfusion")]
 public partial class OtpSyncfusionPreview : ContentView
 {
-    public OtpSyncfusionPreview() => InitializeComponent();
+    public OtpSyncfusionPreview()
+    {
+        InitializeComponent();
+        // A largura da caixa é fixa na lib: num celular, a sexta saía cortada. Cada uma leva uns 10 de vão.
+        SizeChanged += (_, _) =>
+        {
+            if (Width > 0) SmsCode.BoxWidth = Math.Clamp(Math.Floor((Width - 16) / SmsCode.Length - 10), 30, 48);
+        };
+    }
 
     // Com as 6 caixas preenchidas, a dica vira confirmação (num app real, aqui o código é enviado).
     private void OnValueChanged(object? sender, Syncfusion.Maui.Toolkit.OtpInput.OtpInputValueChangedEventArgs e)

@@ -13,7 +13,7 @@
 
         <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="Role a tabela para os lados; a primeira coluna fica." />
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="DataTable: duas grades lado a lado, a da primeira coluna parada e a das outras dentro de uma rolagem horizontal, com a mesma altura de linha para alinharem. Quando há colunas escondidas à esquerda, a coluna fixa ganha uma sombra." />
 
     </VerticalStackLayout>

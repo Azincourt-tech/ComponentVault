@@ -17,7 +17,7 @@
             </VerticalStackLayout>
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI não tem controle de PDF. O Launcher entrega o arquivo ao leitor instalado no aparelho: funciona sem código de desenho, mas a pessoa sai do app, e quem não tem leitor não abre nada." />
 
     </VerticalStackLayout>

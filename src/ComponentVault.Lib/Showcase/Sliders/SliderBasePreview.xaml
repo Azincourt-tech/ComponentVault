@@ -17,7 +17,7 @@
             <!-- /snippet:slider.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O valor é contínuo (40,37...) e não há rótulo, mínimo, máximo nem passo: tudo isso fica por conta de quem usa." />
 
     </VerticalStackLayout>

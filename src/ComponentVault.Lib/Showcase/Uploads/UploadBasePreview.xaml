@@ -17,7 +17,7 @@
             </VerticalStackLayout>
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O FilePicker abre o seletor de arquivos do sistema e devolve o arquivo escolhido. Não há área para soltar arquivos, lista do que já foi escolhido, progresso de envio nem como desfazer a escolha." />
 
     </VerticalStackLayout>

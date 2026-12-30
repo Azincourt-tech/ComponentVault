@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A marca, no app inteiro: cursor do texto, alças da seleção, brilho no fim da rolagem e janelas do sistema. -->
+    <style name="BrandColors">
+        <item name="colorPrimary">#E85D04</item>
+        <item name="colorPrimaryDark">#DC2F02</item>
+        <item name="colorAccent">#E85D04</item>
+        <item name="colorControlActivated">#E85D04</item>
+        <item name="android:colorAccent">#E85D04</item>
+        <item name="android:colorControlActivated">#E85D04</item>
+    </style>
+
+    <!-- O nível Base, de volta à cor de fábrica. Vale só dentro do NativeLook. -->
+    <style name="NativeColors">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorControlActivated">@color/colorAccent</item>
+        <item name="android:colorAccent">@color/colorAccent</item>
+        <item name="android:colorControlActivated">@color/colorAccent</item>
+    </style>
+</resources>

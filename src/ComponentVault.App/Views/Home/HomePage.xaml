@@ -12,7 +12,6 @@
              Title="">
 
     <ContentPage.Resources>
-        <controls:TierToBadgeKindConverter x:Key="TierBadge" />
         <controls:TierToBrushConverter x:Key="TierBrush" />
 
         <!-- Peça das faixas: vistos por último e favoritos -->
@@ -74,12 +73,12 @@
                 <Grid Margin="0,12,0,0">
 
                     <VerticalStackLayout Spacing="16">
-                        <Label Style="{StaticResource Display}" FontSize="{adaptive:OnWidth Compact=34, Default=48}"
+                        <Label Style="{StaticResource Display}" FontSize="{adaptive:OnWidth Compact=34, Default={StaticResource TextHero}}"
                                CharacterSpacing="-0.4" LineHeight="1.08"
                                MaximumWidthRequest="640" HorizontalOptions="Start"
                                Text="Do controle cru ao acabado."
                                motion:Motion.Entrance="True" />
-                        <Label Style="{StaticResource BodyMuted}" FontSize="17" MaximumWidthRequest="540" HorizontalOptions="Start"
+                        <Label Style="{StaticResource BodyMuted}" MaximumWidthRequest="540" HorizontalOptions="Start"
                                Text="Componentes .NET MAUI em até quatro níveis, lado a lado, com as decisões de design e o código para copiar."
                                motion:Motion.Entrance="True" motion:Motion.Delay="90" />
                         <HorizontalStackLayout Spacing="12" Margin="0,8,0,0"
@@ -92,53 +91,68 @@
 
                 <ContentView x:Name="UpdateSlot" IsVisible="False" />
 
-                <!-- Produto real em vez de ilustração: o mesmo Switch nos três níveis, ao vivo -->
+                <!--
+                  Produto real em vez de ilustração, e também a legenda: cada nível se explica ao lado do controle que o
+                  mostra. Completa a abertura, e por isso vem antes do que é de cada pessoa (vistos e favoritos).
+                -->
                 <VerticalStackLayout Spacing="16" motion:Motion.Entrance="True" motion:Motion.Delay="300">
                     <VerticalStackLayout Spacing="4">
-                        <Label Style="{StaticResource SectionHeader}" Text="O mesmo controle, três níveis" />
-                        <Label Style="{StaticResource BodySmall}" Text="Toque nos alternadores: todos funcionam." />
+                        <Label Style="{StaticResource SectionHeader}" Text="O mesmo controle, nível por nível" />
+                        <Label Style="{StaticResource BodySmall}" Text="Experimente: todos funcionam." />
                     </VerticalStackLayout>
                     <Border Style="{StaticResource Card}">
                         <!--
-                          No desktop: selo, controle e legenda empilhados, em três colunas. No celular: uma linha
-                          por nível, com o controle à direita, como numa tela de configurações. A altura do
-                          controle é fixa porque os três alternadores têm alturas diferentes.
+                          Na janela larga: selo, controle e explicação empilhados, em quatro colunas. No celular: uma linha
+                          por nível, com o controle à direita, como numa tela de configurações. A altura do controle é fixa
+                          porque os alternadores têm alturas diferentes.
                         -->
-                        <Grid ColumnDefinitions="{adaptive:OnWidth Compact='*', Default='*,*,*'}"
-                              RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto,Auto', Default='Auto'}">
-
-                            <Grid Padding="{adaptive:OnWidth Compact='18,14', Default='28,24'}" ColumnSpacing="16"
-                                  RowSpacing="{adaptive:OnWidth Compact=8, Default=16}"
+                        <Grid ColumnDefinitions="{adaptive:OnWidth Compact='*', Medium='*,*', Default='*,*,*,*'}"
+                              RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto,Auto,Auto', Medium='Auto,Auto', Default='Auto'}">
+                            <Grid Grid.Column="{adaptive:OnWidth Compact=0, Medium=0, Default=0}" Grid.Row="{adaptive:OnWidth Compact=0, Medium=0, Default=0}"
+                                  Padding="{adaptive:OnWidth Compact='18,14', Default='24,22'}" ColumnSpacing="16"
+                                  RowSpacing="{adaptive:OnWidth Compact=6, Default=12}"
                                   ColumnDefinitions="{adaptive:OnWidth Compact='*,Auto', Default='*'}"
                                   RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto,Auto,Auto'}">
                                 <lib:OriginBadge Kind="Base" HorizontalOptions="Start" />
                                 <Grid Grid.Row="{adaptive:OnWidth Compact=0, Default=1}" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"
-                                      Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><Switch HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
-                                <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource Caption}" Text="Visual da plataforma, sem tokens." />
+                                      Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><controls:NativeLook VerticalOptions="Center"><Switch HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></controls:NativeLook></Grid>
+                                <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource BodySmall}" Text="{Binding Tiers[0].Description}" />
                             </Grid>
-
                             <BoxView Style="{StaticResource Divider}" Grid.Row="1" VerticalOptions="Start" Margin="18,0"
                                      IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
-                            <Grid Grid.Column="{adaptive:OnWidth Compact=0, Default=1}" Grid.Row="{adaptive:OnWidth Compact=1, Default=0}" Padding="{adaptive:OnWidth Compact='18,14', Default='28,24'}" ColumnSpacing="16"
-                                  RowSpacing="{adaptive:OnWidth Compact=8, Default=16}"
+                            <Grid Grid.Column="{adaptive:OnWidth Compact=0, Medium=1, Default=1}" Grid.Row="{adaptive:OnWidth Compact=1, Medium=0, Default=0}"
+                                  Padding="{adaptive:OnWidth Compact='18,14', Default='24,22'}" ColumnSpacing="16"
+                                  RowSpacing="{adaptive:OnWidth Compact=6, Default=12}"
                                   ColumnDefinitions="{adaptive:OnWidth Compact='*,Auto', Default='*'}"
                                   RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto,Auto,Auto'}">
                                 <lib:OriginBadge Kind="Styled" HorizontalOptions="Start" />
                                 <Grid Grid.Row="{adaptive:OnWidth Compact=0, Default=1}" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"
                                       Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><Switch Style="{StaticResource VaultSwitch}" HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
-                                <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource Caption}" Text="Cor de destaque do design system." />
+                                <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource BodySmall}" Text="{Binding Tiers[1].Description}" />
                             </Grid>
-
                             <BoxView Style="{StaticResource Divider}" Grid.Row="2" VerticalOptions="Start" Margin="18,0"
                                      IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
-                            <Grid Grid.Column="{adaptive:OnWidth Compact=0, Default=2}" Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" Padding="{adaptive:OnWidth Compact='18,14', Default='28,24'}" ColumnSpacing="16"
-                                  RowSpacing="{adaptive:OnWidth Compact=8, Default=16}"
+                            <Grid Grid.Column="{adaptive:OnWidth Compact=0, Medium=0, Default=2}" Grid.Row="{adaptive:OnWidth Compact=2, Medium=1, Default=0}"
+                                  Padding="{adaptive:OnWidth Compact='18,14', Default='24,22'}" ColumnSpacing="16"
+                                  RowSpacing="{adaptive:OnWidth Compact=6, Default=12}"
                                   ColumnDefinitions="{adaptive:OnWidth Compact='*,Auto', Default='*'}"
                                   RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto,Auto,Auto'}">
                                 <lib:OriginBadge Kind="Custom" HorizontalOptions="Start" />
                                 <Grid Grid.Row="{adaptive:OnWidth Compact=0, Default=1}" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"
                                       Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><lib:VaultToggle HorizontalOptions="Start" VerticalOptions="Center" IsToggled="True" /></Grid>
-                                <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource Caption}" Text="Desenhado com Microsoft.Maui.Graphics." />
+                                <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource BodySmall}" Text="{Binding Tiers[2].Description}" />
+                            </Grid>
+                            <BoxView Style="{StaticResource Divider}" Grid.Row="3" VerticalOptions="Start" Margin="18,0"
+                                     IsVisible="{adaptive:OnWidth Compact=True, Default=False}" />
+                            <Grid Grid.Column="{adaptive:OnWidth Compact=0, Medium=1, Default=3}" Grid.Row="{adaptive:OnWidth Compact=3, Medium=1, Default=0}"
+                                  Padding="{adaptive:OnWidth Compact='18,14', Default='24,22'}" ColumnSpacing="16"
+                                  RowSpacing="{adaptive:OnWidth Compact=6, Default=12}"
+                                  ColumnDefinitions="{adaptive:OnWidth Compact='*,Auto', Default='*'}"
+                                  RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto,Auto,Auto'}">
+                                <lib:OriginBadge Kind="Library" HorizontalOptions="Start" />
+                                <Grid Grid.Row="{adaptive:OnWidth Compact=0, Default=1}" Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"
+                                      Grid.Column="{adaptive:OnWidth Compact=1, Default=0}" HeightRequest="40" VerticalOptions="Center"><Label Style="{StaticResource Caption}" Text="O Switch não tem" VerticalOptions="Center" /></Grid>
+                                <Label Grid.Row="{adaptive:OnWidth Compact=1, Default=2}" Style="{StaticResource BodySmall}" Text="{Binding Tiers[3].Description}" />
                             </Grid>
                         </Grid>
                     </Border>
@@ -153,7 +167,7 @@
                         <VerticalStackLayout Spacing="16" motion:Motion.Entrance="True">
                             <Grid ColumnDefinitions="*,Auto">
                                 <Label Style="{StaticResource SectionHeader}" Text="Vistos por último" VerticalOptions="Center" />
-                                <Button Grid.Column="1" Text="Limpar" Style="{StaticResource TertiaryButton}" Command="{Binding ClearSeenCommand}"
+                                <Button Grid.Column="1" Text="Limpar" Style="{StaticResource TertiaryButton}" Margin="0,0,-12,0" Command="{Binding ClearSeenCommand}"
                                         SemanticProperties.Description="Limpar os vistos por último" />
                             </Grid>
                             <controls:OverflowScroller>
@@ -168,7 +182,7 @@
                         <VerticalStackLayout Spacing="16" motion:Motion.Entrance="True">
                             <Grid ColumnDefinitions="*,Auto">
                                 <Label Style="{StaticResource SectionHeader}" Text="Favoritos" VerticalOptions="Center" />
-                                <Button Grid.Column="1" Text="Ver todos" Style="{StaticResource TertiaryButton}" Command="{Binding OpenFavoritesCommand}"
+                                <Button Grid.Column="1" Text="Ver todos" Style="{StaticResource TertiaryButton}" Margin="0,0,-12,0" Command="{Binding OpenFavoritesCommand}"
                                         SemanticProperties.Description="Ver todos os favoritos" />
                             </Grid>
                             <controls:OverflowScroller>
@@ -181,14 +195,15 @@
                 <!-- Recentes (RF09) -->
                 <controls:DeferredView>
                     <DataTemplate x:DataType="vm:HomeViewModel">
-                        <VerticalStackLayout Spacing="16" motion:Motion.Entrance="True" motion:Motion.Delay="60">
+                        <VerticalStackLayout Spacing="16" Margin="0,0,0,24" motion:Motion.Entrance="True" motion:Motion.Delay="60">
                             <Grid ColumnDefinitions="*,Auto">
                                 <Label Style="{StaticResource SectionHeader}" Text="Adicionados recentemente" VerticalOptions="Center" />
-                                <Button Grid.Column="1" Text="Ver todos" Style="{StaticResource TertiaryButton}"
+                                <Button Grid.Column="1" Text="Ver todos" Style="{StaticResource TertiaryButton}" Margin="0,0,-12,0"
                                         Command="{Binding OpenCatalogCommand}" />
                             </Grid>
                             <Border Style="{StaticResource Card}">
-                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Recent}">
+                                <!-- A margem tira da vista a linha que fecharia o último item. -->
+                                <VerticalStackLayout Margin="0,0,0,-1" BindableLayout.ItemsSource="{Binding Recent}">
                                     <BindableLayout.ItemTemplate>
                                         <DataTemplate x:DataType="vm:ComponentCardModel">
                                             <VerticalStackLayout>
@@ -200,21 +215,16 @@
                                                                               CommandParameter="{Binding .}" />
                                                     </Grid.GestureRecognizers>
                                                     <controls:ComponentThumb WidthRequest="40" HeightRequest="40" IconName="{Binding Icon}" controls:Hero.Key="thumb" />
-                                                    <!-- Cada linha divide a largura por conta própria: o "Novo", mais curto que a contagem, deixa espaço para o nome -->
                                                     <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
-                                                            <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" MaxLines="1" LineBreakMode="TailTruncation"
-                                                                   HorizontalOptions="Start" controls:Hero.Key="title" />
-                                                            <Label Grid.Column="1" Text="Novo" FontFamily="{StaticResource FontMedium}" FontSize="13" VerticalOptions="Center"
-                                                                   TextColor="{DynamicResource AccentText}" IsVisible="{Binding IsNew}" />
-                                                        </Grid>
+                                                        <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" MaxLines="1" LineBreakMode="TailTruncation"
+                                                               HorizontalOptions="Start" controls:Hero.Key="title" />
                                                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
                                                             <Label Style="{StaticResource BodySmall}" Text="{Binding Summary}"
                                                                    MaxLines="1" LineBreakMode="TailTruncation" />
                                                             <Label Grid.Column="1" Style="{StaticResource Caption}" Text="{Binding VariantCountText}" VerticalOptions="Center" />
                                                         </Grid>
                                                     </VerticalStackLayout>
-                                                    <Label Grid.Column="2" Style="{StaticResource Caption}" Text="›" FontSize="20" VerticalOptions="Center" />
+                                                    <Label Grid.Column="2" Style="{StaticResource RowChevron}" />
                                                 </Grid>
                                                 <BoxView Style="{StaticResource Divider}" Margin="70,0,0,0" />
                                             </VerticalStackLayout>
@@ -222,34 +232,6 @@
                                     </BindableLayout.ItemTemplate>
                                 </VerticalStackLayout>
                             </Border>
-                        </VerticalStackLayout>
-                    </DataTemplate>
-                </controls:DeferredView>
-
-                <!-- Legenda dos níveis -->
-                <controls:DeferredView Wait="160">
-                    <DataTemplate x:DataType="vm:HomeViewModel">
-                        <VerticalStackLayout Spacing="16" Margin="0,0,0,32" motion:Motion.Entrance="True" motion:Motion.Delay="60">
-                            <Label Style="{StaticResource SectionHeader}" Text="Como ler os níveis" />
-                            <Grid ColumnDefinitions="{adaptive:OnWidth Compact='*', Default='*,*'}" ColumnSpacing="32" RowSpacing="18"
-                                  RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto,Auto,Auto', Default='Auto,Auto'}">
-                                <VerticalStackLayout Spacing="6">
-                                    <lib:OriginBadge Kind="{Binding Tiers[0].Tier, Converter={StaticResource TierBadge}}" Text="{Binding Tiers[0].Title}" />
-                                    <Label Style="{StaticResource BodySmall}" Text="{Binding Tiers[0].Description}" />
-                                </VerticalStackLayout>
-                                <VerticalStackLayout Grid.Column="{adaptive:OnWidth Compact=0, Default=1}" Grid.Row="{adaptive:OnWidth Compact=1, Default=0}" Spacing="6">
-                                    <lib:OriginBadge Kind="{Binding Tiers[1].Tier, Converter={StaticResource TierBadge}}" Text="{Binding Tiers[1].Title}" />
-                                    <Label Style="{StaticResource BodySmall}" Text="{Binding Tiers[1].Description}" />
-                                </VerticalStackLayout>
-                                <VerticalStackLayout Grid.Row="{adaptive:OnWidth Compact=2, Default=1}" Spacing="6">
-                                    <lib:OriginBadge Kind="{Binding Tiers[2].Tier, Converter={StaticResource TierBadge}}" Text="{Binding Tiers[2].Title}" />
-                                    <Label Style="{StaticResource BodySmall}" Text="{Binding Tiers[2].Description}" />
-                                </VerticalStackLayout>
-                                <VerticalStackLayout Grid.Column="{adaptive:OnWidth Compact=0, Default=1}" Grid.Row="{adaptive:OnWidth Compact=3, Default=1}" Spacing="6">
-                                    <lib:OriginBadge Kind="{Binding Tiers[3].Tier, Converter={StaticResource TierBadge}}" Text="{Binding Tiers[3].Title}" />
-                                    <Label Style="{StaticResource BodySmall}" Text="{Binding Tiers[3].Description}" />
-                                </VerticalStackLayout>
-                            </Grid>
                         </VerticalStackLayout>
                     </DataTemplate>
                 </controls:DeferredView>

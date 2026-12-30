@@ -47,7 +47,7 @@
         </VerticalStackLayout>
         <!-- /snippet:expander.syncfusion -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="SfExpander (Syncfusion Toolkit, MIT): cabeçalho e conteúdo livres, seta no início ou no fim, animação com duração e curva, e os eventos Expanding e Collapsing para cancelar a troca. Para um grupo com uma seção aberta por vez, há o SfAccordion." />
 
     </VerticalStackLayout>

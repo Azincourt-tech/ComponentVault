@@ -26,7 +26,7 @@
 
         <Label x:Name="ResultLabel" Style="{StaticResource Caption}" Text="Nenhuma ação escolhida ainda" />
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI não tem botão flutuante. Um Button redondo no canto do Grid resolve a posição, mas o + é texto (muda com a fonte), a cor é a da plataforma e as opções abrem num diálogo genérico, longe do botão." />
 
     </VerticalStackLayout>

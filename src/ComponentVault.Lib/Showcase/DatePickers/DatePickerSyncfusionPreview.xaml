@@ -62,7 +62,7 @@
         </VerticalStackLayout>
         <!-- /snippet:datepicker.syncfusion -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O SfCalendar (Syncfusion Toolkit, MIT) seleciona um dia, vários ou intervalos, navega por mês, ano, década e século, bloqueia datas e também abre como popup. O DatePicker do MAUI só escolhe uma data." />
 
     </VerticalStackLayout>

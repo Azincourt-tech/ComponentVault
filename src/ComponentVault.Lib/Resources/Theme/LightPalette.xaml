@@ -20,6 +20,8 @@
     <!-- Superfície que não deixa ver o que está atrás: pilhas de cartões e folhas inferiores. No Vidro, as superfícies comuns são translúcidas e o texto de trás aparecia. -->
     <Color x:Key="SurfaceOpaque">#FFFFFF</Color>
     <Color x:Key="SurfaceAlt">#EFE8E1</Color>
+    <!-- Opção escolhida num trilho SurfaceAlt -->
+    <Color x:Key="SegmentPill">#FFFFFF</Color>
     <Color x:Key="SurfaceHover">#E8DED5</Color>
     <Color x:Key="Hairline">#E6DCD2</Color>
     <Color x:Key="HairlineStrong">#D0C3B6</Color>
@@ -46,6 +48,8 @@
     <Color x:Key="AccentText">#9D0208</Color>
     <!-- Rótulo do campo da Syncfusion em foco: sem esta chave, ele sai no lilás do Material 3. -->
     <Color x:Key="SfTextInputLayoutFocusedHintTextColor">#9D0208</Color>
+    <Color x:Key="SfTabViewSelectedTextColor">#9D0208</Color>
+    <Color x:Key="SfTabViewActiveTextColor">#9D0208</Color>
     <Color x:Key="AccentTint">#1FE85D04</Color>
     <Color x:Key="SuccessText">#0F5637</Color>
     <Color x:Key="WarningText">#7A3A00</Color>

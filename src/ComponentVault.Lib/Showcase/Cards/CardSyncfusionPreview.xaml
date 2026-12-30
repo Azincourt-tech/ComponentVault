@@ -79,7 +79,7 @@
         </VerticalStackLayout>
         <!-- /snippet:card.syncfusion -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O SfCardView (Syncfusion Toolkit, MIT) traz faixa indicadora, arrastar para dispensar com esmaecimento e, com o SfCardLayout, a pilha de cards que se desfaz como um baralho." />
 
     </VerticalStackLayout>

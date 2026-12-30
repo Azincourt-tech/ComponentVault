@@ -30,7 +30,7 @@
         </VerticalStackLayout>
         <!-- /snippet:picker.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="WheelPicker: cada opção é um Label posicionado pela distância ao centro, com escala, opacidade e RotationX formando o cilindro. Arrastar gira; soltar encaixa na opção mais próxima com uma animação curta." />
 
     </VerticalStackLayout>

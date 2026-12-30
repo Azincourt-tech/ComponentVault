@@ -24,7 +24,7 @@
         </Border>
         <!-- /snippet:searchbar.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="ExpandingSearch: a busca ocupa só um botão até ser chamada. O botão estica até a largura toda enquanto o título sai, e as sugestões descem em cascata. O trecho encontrado aparece em destaque, ignorando acentos e maiúsculas." />
 
     </VerticalStackLayout>

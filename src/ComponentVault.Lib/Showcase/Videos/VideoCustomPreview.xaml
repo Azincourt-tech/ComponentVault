@@ -61,7 +61,7 @@
 
         <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="Big Buck Bunny © Blender Foundation · CC BY 3.0" />
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Do aparelho: o vídeo escolhido passa por um envio (simulado) e toca em seguida, como numa plataforma. Link: .mp4 e .m3u8 tocam com os controles do design system; YouTube e Vimeo abrem o player oficial embutido, que já traz velocidade, legendas e qualidade, e é o que os termos desses sites permitem." />
 
     </VerticalStackLayout>

@@ -26,7 +26,7 @@
             </VerticalStackLayout>
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="TrackingTimeline: os textos são Labels comuns, e o trilho é desenhado ao lado, alinhado ao título de cada etapa. O progresso percorre o trilho até a etapa atual, as feitas ganham check e a atual pulsa devagar (parado, se o sistema pedir menos movimento)." />
 
     </VerticalStackLayout>

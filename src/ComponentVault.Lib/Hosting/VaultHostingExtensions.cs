@@ -1,4 +1,5 @@
 using ComponentVault.Lib.Controls;
+using ComponentVault.Lib.Theming;
 using LiveChartsCore;
 using Microcharts.Maui;
 using LiveChartsCore.SkiaSharpView;
@@ -64,9 +65,13 @@ public static class VaultHostingExtensions
 
         RemoveNativeChrome();
         FillCameraFrame();
+        LineSpacing.Register();
+        ButtonIconColor.Register();
 #if ANDROID
-        // A área que arrasta (menu lateral) precisa ver o toque antes dos filhos.
-        builder.ConfigureMauiHandlers(handlers => handlers.AddHandler<Showcase.SideMenus.DragSurface, Showcase.SideMenus.DragSurfaceHandler>());
+        builder.ConfigureMauiHandlers(handlers => handlers
+            // A área que arrasta (menu lateral) precisa ver o toque antes dos filhos.
+            .AddHandler<Showcase.SideMenus.DragSurface, Showcase.SideMenus.DragSurfaceHandler>()
+            .AddHandler<Button, RoomyButtonHandler>());
 #endif
         return builder;
     }

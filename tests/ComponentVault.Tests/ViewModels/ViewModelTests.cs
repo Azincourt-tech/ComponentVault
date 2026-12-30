@@ -31,7 +31,7 @@ public class CatalogViewModelTests
     {
         Assert.NotEmpty(_vm.Results);
         Assert.True(_vm.Filters[0].IsSelected);
-        Assert.Null(_vm.SelectedOrigin);
+        Assert.Null(_vm.SelectedCategory);
     }
 
     [Fact]
@@ -64,16 +64,21 @@ public class CatalogViewModelTests
     }
 
     [Fact]
-    public void Chip_de_origem_combina_com_a_busca_e_limpar_volta_ao_inicio()
+    public void Chip_de_categoria_combina_com_a_busca_e_limpar_volta_ao_inicio()
     {
         var total = _vm.Results.Count;
-        var custom = _vm.Filters.Single(f => f.Origin == ComponentOrigin.Custom);
+        var actions = _vm.Filters.Single(f => f.Category == ComponentCategory.Actions);
 
-        _vm.SelectFilterCommand.Execute(custom);
+        _vm.SelectFilterCommand.Execute(actions);
 
-        Assert.True(custom.IsSelected);
+        Assert.True(actions.IsSelected);
         Assert.False(_vm.Filters[0].IsSelected);
-        Assert.All(_vm.Results, r => Assert.Contains(ComponentOrigin.Custom, r.Origins));
+        Assert.InRange(_vm.Results.Count, 1, total - 1);
+        Assert.All(_vm.Results, r => Assert.Equal(ComponentCategory.Actions, _metadata.GetById(r.Id)!.Category));
+
+        _vm.SearchText = _vm.Results[0].Name;
+
+        Assert.All(_vm.Results, r => Assert.Equal(ComponentCategory.Actions, _metadata.GetById(r.Id)!.Category));
 
         _vm.ClearSearchCommand.Execute(null);
 
@@ -82,14 +87,11 @@ public class CatalogViewModelTests
     }
 
     [Fact]
-    public void Chips_so_mostram_origens_presentes_no_catalogo()
+    public void Chips_mostram_cada_categoria_com_componente_uma_vez()
     {
-        // Nenhum chip de origem pode aparecer vazio: cada um tem pelo menos um componente no catálogo.
-        Assert.All(_vm.Filters.Where(f => f.Origin is not null),
-            f => Assert.Contains(_metadata.GetAll(), i => i.Origins.Contains(f.Origin!.Value)));
-        // Origem sem variante nenhuma (ex.: "Novo" sem item recente) não vira chip.
-        var vazias = Enum.GetValues<ComponentOrigin>().Where(o => !_metadata.GetAll().Any(i => i.Origins.Contains(o)));
-        Assert.All(vazias, o => Assert.DoesNotContain(_vm.Filters, f => f.Origin == o));
+        var used = _metadata.GetAll().Select(i => i.Category).Distinct().Order();
+
+        Assert.Equal(used, _vm.Filters.Where(f => f.Category is not null).Select(f => f.Category!.Value));
     }
 
     [Fact]
@@ -145,6 +147,20 @@ public class ComponentDetailViewModelTests
         Assert.True(_vm.IsDocsTab);
         Open("switch");
         Assert.Equal("switch", _vm.Component!.Id);
+    }
+
+    [Fact]
+    public void Seletor_de_nivel_so_aparece_onde_escolhe_algo()
+    {
+        Open("button");
+
+        var shown = Enum.GetValues<DetailTab>().Where(tab =>
+        {
+            _vm.SelectTabCommand.Execute(tab);
+            return _vm.ShowsTiers;
+        });
+
+        Assert.Equal([DetailTab.Preview, DetailTab.Code], shown);
     }
 
     [Fact]

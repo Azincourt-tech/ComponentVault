@@ -61,7 +61,7 @@
         </VerticalStackLayout>
         <!-- /snippet:list.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="SwipeRow: o fundo é desenhado e muda no limiar: um círculo de cor cresce a partir do ícone para avisar que soltar confirma. A linha sai pela borda e a altura se fecha antes de o item sair da lista. No Windows, o botão direito oferece as mesmas ações." />
 
     </VerticalStackLayout>

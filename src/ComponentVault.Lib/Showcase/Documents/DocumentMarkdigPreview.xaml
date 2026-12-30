@@ -35,7 +35,7 @@
         </VerticalStackLayout>
         <!-- /snippet:docviewer.markdig -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O Markdig cobre mais Markdown que o leitor Custom e segue o padrão CommonMark à risca. Em troca, depende de uma WebView: demora mais para aparecer e o HTML precisa de estilo próprio para combinar com o app." />
 
     </VerticalStackLayout>

@@ -21,6 +21,8 @@
     <Color x:Key="SurfaceOpaque">#131731</Color>
     <!-- Mais claro que o topo do CardFill, senão os selos e chips somem dentro dos cards -->
     <Color x:Key="SurfaceAlt">#1D2142</Color>
+    <!-- Opção escolhida num trilho SurfaceAlt -->
+    <Color x:Key="SegmentPill">#363C6A</Color>
     <Color x:Key="SurfaceHover">#262A4E</Color>
     <Color x:Key="Hairline">#1E2240</Color>
     <Color x:Key="HairlineStrong">#2E3254</Color>
@@ -46,6 +48,8 @@
     <Color x:Key="AccentText">#FAA307</Color>
     <!-- Rótulo do campo da Syncfusion em foco: sem esta chave, ele sai no lilás do Material 3. -->
     <Color x:Key="SfTextInputLayoutFocusedHintTextColor">#FAA307</Color>
+    <Color x:Key="SfTabViewSelectedTextColor">#FAA307</Color>
+    <Color x:Key="SfTabViewActiveTextColor">#FAA307</Color>
     <Color x:Key="AccentTint">#33E85D04</Color>
     <Color x:Key="SuccessText">#5CCB97</Color>
     <Color x:Key="WarningText">#FFBA08</Color>

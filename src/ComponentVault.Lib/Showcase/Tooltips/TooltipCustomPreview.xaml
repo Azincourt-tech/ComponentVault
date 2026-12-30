@@ -64,7 +64,7 @@
         <Button x:Name="ReplayButton" Text="Ver o tour de novo" Style="{StaticResource SecondaryButton}"
                 HorizontalOptions="Start" IsEnabled="False" Clicked="OnReplayClicked" />
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="SpotlightTour: um GraphicsView escurece a tela e deixa um recorte arredondado no elemento explicado, com um anel na cor de destaque. Entre as paradas o recorte desliza até o próximo alvo, e o balão vai para baixo ou para cima, onde couber." />
 
     </VerticalStackLayout>

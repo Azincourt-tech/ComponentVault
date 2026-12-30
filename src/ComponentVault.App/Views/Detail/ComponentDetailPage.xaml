@@ -7,6 +7,7 @@
              xmlns:models="clr-namespace:ComponentVault.Core.Models;assembly=ComponentVault.Core"
              xmlns:controls="clr-namespace:ComponentVault.App.Controls"
              xmlns:lib="clr-namespace:ComponentVault.Lib.Controls;assembly=ComponentVault.Lib"
+             xmlns:layouts="clr-namespace:ComponentVault.Lib.Showcase.Layouts;assembly=ComponentVault.Lib"
              xmlns:motion="clr-namespace:ComponentVault.Lib.Theming;assembly=ComponentVault.Lib"
              xmlns:mic="clr-namespace:MauiIcons.Core;assembly=MauiIcons.Core"
              xmlns:fluent="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
@@ -17,10 +18,7 @@
              Title="">
 
     <ContentPage.Resources>
-        <controls:OriginToBadgeKindConverter x:Key="BadgeKind" />
-        <controls:OriginToBrushConverter x:Key="OriginBrush" />
         <controls:TierToBrushConverter x:Key="TierBrush" />
-        <controls:TierToBadgeKindConverter x:Key="TierBadge" />
     </ContentPage.Resources>
 
     <!-- O voltar é o da barra flutuante; o do Shell duplicaria na barra de título do Windows. -->
@@ -51,7 +49,7 @@
             <Grid.GestureRecognizers><TapGestureRecognizer /></Grid.GestureRecognizers>
         </Grid>
         <VerticalStackLayout x:Name="HeaderStack" ZIndex="1" VerticalOptions="Start" BackgroundColor="Transparent"
-                             InputTransparent="True" CascadeInputTransparent="False" Padding="{adaptive:OnWidth Compact='20,12,20,0', Default='40,12,40,0'}" Spacing="18"
+                             InputTransparent="True" CascadeInputTransparent="False" Padding="{adaptive:OnWidth Compact='20,8,20,0', Default='40,12,40,0'}" Spacing="18"
                              MaximumWidthRequest="{StaticResource ContentMaxWidth}"
                              IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}">
 
@@ -60,7 +58,7 @@
               direita. Esta linha fica ao rolar, e o nome do componente aparece nela quando o título sai.
             -->
             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Margin="0,4,0,-4" IsVisible="{adaptive:OnWidth Compact=True, Default=False}">
-            <Border WidthRequest="40" HeightRequest="40" StrokeShape="RoundRectangle 20" StrokeThickness="1"
+            <Border WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22" StrokeThickness="1"
                     Stroke="{DynamicResource ChromeStroke}" BackgroundColor="{DynamicResource Chrome}"
                     HorizontalOptions="Start"
                     motion:Motion.Press="True" SemanticProperties.Description="Voltar">
@@ -70,7 +68,7 @@
                 <mic:MauiIcon Icon="{x:Static fluent:FluentIcons.ChevronLeft24}" IconSize="18"
                               IconColor="{DynamicResource Ink}" HorizontalOptions="Center" VerticalOptions="Center" />
             </Border>
-                <Label x:Name="CompactTitle" Grid.Column="1" Text="{Binding Component.Name}" FontFamily="{StaticResource FontSemiBold}" FontSize="17"
+                <Label x:Name="CompactTitle" Grid.Column="1" Text="{Binding Component.Name}" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource TextCardTitle}"
                        TextColor="{DynamicResource Ink}" LineBreakMode="TailTruncation" MaxLines="1" VerticalOptions="Center"
                        Opacity="0" InputTransparent="True" AutomationProperties.IsInAccessibleTree="False" />
                 <HorizontalStackLayout Grid.Column="2" Spacing="6">
@@ -89,13 +87,15 @@
             -->
             <Grid x:Name="Header" ColumnDefinitions="{adaptive:OnWidth Compact='Auto,*', Default='Auto,*,Auto'}"
                   ColumnSpacing="16">
-                <controls:ComponentThumb WidthRequest="56" HeightRequest="56" IconSize="26"
+                <!-- O tamanho do ícone e do nome acompanha o espaço que há (ApplyHeight, no code-behind). -->
+                <controls:ComponentThumb x:Name="HeaderThumb" WidthRequest="56" HeightRequest="56" IconSize="26"
                                          IconName="{Binding Component.Icon}" VerticalOptions="Start"
                                          controls:Hero.Key="thumb" />
-                <VerticalStackLayout Grid.Column="1" Spacing="4">
-                    <Label Style="{StaticResource PageTitle}" Text="{Binding Component.Name}"
+                <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                    <Label x:Name="HeaderTitle" Style="{StaticResource PageTitle}" Text="{Binding Component.Name}"
                            HorizontalOptions="Start" controls:Hero.Key="title" />
                     <VerticalStackLayout x:Name="HeaderDetails" Spacing="4" motion:Motion.Entrance="True" motion:Motion.Delay="140">
+                        <!-- Saem no celular (code-behind): o resumo já está no Catálogo e nos Docs, e cada linha aqui é do componente. -->
                         <Label Style="{StaticResource BodySmall}" Text="{Binding Component.Summary}" />
                         <Label Style="{StaticResource Caption}" Text="{Binding Subtitle}" />
                     </VerticalStackLayout>
@@ -107,7 +107,7 @@
                                        motion:Motion.Entrance="True" motion:Motion.Delay="200">
                     <controls:FavoriteButton HasFrame="True" IsFavorite="{Binding IsFavorite}" ItemName="{Binding Component.Name}"
                                              Command="{Binding ToggleFavoriteCommand}" />
-                    <Button Text="Apresentar" Style="{StaticResource SecondaryButtonSmall}"
+                    <Button Text="Apresentar" ImageSource="{fluent:Fluent Icon={x:Static fluent:FluentIcons.ArrowMaximize20}, IconSize=18, IconColor={DynamicResource Ink}}" Style="{StaticResource SecondaryButtonSmall}"
                             VerticalOptions="Center" Command="{Binding TogglePresentationCommand}"
                             SemanticProperties.Hint="Mostra só o componente, sem a interface ao redor" />
                 </HorizontalStackLayout>
@@ -119,20 +119,24 @@
               do item ficar estável e a pílula não tremer. O trilho fica parado e arredondado nas duas
               pontas; os níveis rolam dentro dele, com uma seta no lado que tem mais (OverflowScroller).
             -->
-            <!-- Níveis e abas: um embaixo do outro; lado a lado em tela baixa e larga (celular deitado, code-behind). -->
-            <Grid x:Name="NavRows" RowDefinitions="Auto,Auto" RowSpacing="18" ColumnSpacing="24">
-            <Border x:Name="TierTrack" BackgroundColor="{DynamicResource SurfaceAlt}" StrokeThickness="0"
+            <!--
+              Abas e níveis: um embaixo do outro; lado a lado em tela baixa e larga (celular deitado, code-behind). As
+              abas vêm antes porque o nível só vale para duas delas: quando ele some, elas não saem do lugar.
+            -->
+            <Grid x:Name="NavRows" RowDefinitions="Auto,Auto" RowSpacing="{adaptive:OnWidth Compact=12, Default=16}" ColumnSpacing="24">
+            <Border x:Name="TierTrack" Grid.Row="1" IsVisible="{Binding ShowsTiers}" BackgroundColor="{DynamicResource SurfaceAlt}" StrokeThickness="0"
                     StrokeShape="RoundRectangle 24" Padding="0" HorizontalOptions="Start"
                     motion:Motion.Entrance="True" motion:Motion.Delay="220">
                 <controls:OverflowScroller x:Name="TierScroller">
-                    <Grid Padding="4">
-                        <Border x:Name="TierPill" HeightRequest="40" WidthRequest="0" StrokeShape="RoundRectangle 20"
+                    <!-- A pílula tem 40; o toque vale nos 44. -->
+                    <Grid Padding="4,2">
+                        <Border x:Name="TierPill" HeightRequest="40" WidthRequest="0" StrokeShape="RoundRectangle 20" VerticalOptions="Center"
                                 StrokeThickness="1" Stroke="{DynamicResource Hairline}"
-                                BackgroundColor="{DynamicResource Surface}" />
+                                BackgroundColor="{DynamicResource SegmentPill}" />
                         <HorizontalStackLayout x:Name="TierRow" Spacing="4" BindableLayout.ItemsSource="{Binding Variants}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:VariantOption">
-                                    <HorizontalStackLayout Padding="16,0" HeightRequest="40" Spacing="8"
+                                    <HorizontalStackLayout Padding="16,0" HeightRequest="44" Spacing="8"
                                                            BackgroundColor="Transparent"
                                                            motion:Motion.Press="True"
                                                            SemanticProperties.Description="{Binding Title, StringFormat='Nível {0}'}">
@@ -142,8 +146,8 @@
                                         </HorizontalStackLayout.GestureRecognizers>
                                         <Ellipse WidthRequest="7" HeightRequest="7" VerticalOptions="Center"
                                                  Fill="{Binding Tier, Converter={StaticResource TierBrush}}" />
-                                        <Label Text="{Binding Title}" FontFamily="{StaticResource FontMedium}" FontSize="14"
-                                               VerticalOptions="Center" TextColor="{DynamicResource InkTertiary}">
+                                        <Label Text="{Binding Title}" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextSmall}"
+                                               VerticalOptions="Center" TextColor="{DynamicResource InkSecondary}">
                                             <Label.Triggers>
                                                 <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
                                                     <Setter Property="TextColor" Value="{DynamicResource Ink}" />
@@ -163,13 +167,13 @@
               escolhida (SlidingIndicator no code-behind), como a pílula da barra flutuante.
               O peso do texto não muda na seleção: mudar a largura da aba faria o sublinhado tremer.
             -->
-            <Grid x:Name="TabsBar" Grid.Row="1" motion:Motion.Entrance="True" motion:Motion.Delay="280">
+            <Grid x:Name="TabsBar" motion:Motion.Entrance="True" motion:Motion.Delay="280">
                 <BoxView Style="{StaticResource Divider}" VerticalOptions="End" />
                 <!-- Com fonte grande do sistema, as quatro abas não cabem no celular: a faixa rola, com seta. -->
                 <controls:OverflowScroller x:Name="TabScroller">
                 <Grid RowDefinitions="Auto,Auto">
                 <HorizontalStackLayout x:Name="TabRow" Spacing="20">
-                    <Label x:Name="PreviewTab" Text="Preview" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="15"
+                    <Label x:Name="PreviewTab" Text="Preview" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextControl}"
                            TextColor="{DynamicResource InkTertiary}" motion:Motion.Press="True">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding SelectTabCommand}" CommandParameter="{x:Static models:DetailTab.Preview}" />
@@ -180,7 +184,7 @@
                             </DataTrigger>
                         </Label.Triggers>
                     </Label>
-                    <Label x:Name="CompareTab" Text="Lado a lado" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="15"
+                    <Label x:Name="CompareTab" Text="Lado a lado" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextControl}"
                            TextColor="{DynamicResource InkTertiary}" IsVisible="{Binding CanCompare}" motion:Motion.Press="True">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding SelectTabCommand}" CommandParameter="{x:Static models:DetailTab.Compare}" />
@@ -191,7 +195,7 @@
                             </DataTrigger>
                         </Label.Triggers>
                     </Label>
-                    <Label x:Name="DocsTab" Text="Docs" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="15"
+                    <Label x:Name="DocsTab" Text="Docs" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextControl}"
                            TextColor="{DynamicResource InkTertiary}" motion:Motion.Press="True">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding SelectTabCommand}" CommandParameter="{x:Static models:DetailTab.Docs}" />
@@ -202,7 +206,7 @@
                             </DataTrigger>
                         </Label.Triggers>
                     </Label>
-                    <Label x:Name="CodeTab" Text="Código" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="15"
+                    <Label x:Name="CodeTab" Text="Código" Padding="4,12" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextControl}"
                            TextColor="{DynamicResource InkTertiary}" motion:Motion.Press="True">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding SelectTabCommand}" CommandParameter="{x:Static models:DetailTab.Code}" />
@@ -225,10 +229,10 @@
         <!-- ===== Preview (RF02) + decisões do nível ===== -->
         <controls:GestureScrollView x:Name="PreviewScroll" IsVisible="{Binding IsPreviewTab}"
                                     motion:Motion.Entrance="True" motion:Motion.Delay="340">
-            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,20,20,126', Default='40,28,40,48'}" Spacing="28"
+            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,16,20,126', Default='40,24,40,48'}" Spacing="28"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
                 <Border Style="{StaticResource PreviewCanvas}" Padding="{adaptive:OnWidth Compact=20, Default=36}">
-                    <controls:PreviewHost VariantId="{Binding SelectedVariant.Id}" />
+                    <controls:PreviewHost x:Name="Preview" VariantId="{Binding SelectedVariant.Id}" />
                 </Border>
 
                 <Grid ColumnDefinitions="{adaptive:OnWidth Compact='*', Default='*,*'}" ColumnSpacing="40" RowSpacing="24"
@@ -236,7 +240,8 @@
                       IsVisible="{Binding IsPresentationMode, Converter={toolkit:InvertedBoolConverter}}">
                     <VerticalStackLayout Spacing="8">
                         <Label Style="{StaticResource FieldLabel}" Text="Sobre este nível" />
-                        <Label Style="{StaticResource Body}" Text="{Binding SelectedVariant.Summary}" />
+                        <!-- A nota que o preview traz diz mais que o resumo do nível, que só entra na falta dela (code-behind). -->
+                        <Label x:Name="AboutTier" Style="{StaticResource Body}" />
                         <Border Style="{StaticResource Tag}" HorizontalOptions="Start" Margin="0,4,0,0"
                                 IsVisible="{Binding SelectedVariant.PackageId, Converter={toolkit:IsStringNotNullOrEmptyConverter}}">
                             <Label Style="{StaticResource TagText}" FontFamily="{StaticResource FontMono}"
@@ -249,13 +254,7 @@
                         <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding SelectedVariant.Highlights}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="x:String">
-                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-                                        <Path Data="M1 5L4.5 8.5L11 1.5" Stroke="{StaticResource Accent}" StrokeThickness="1.8"
-                                              StrokeLineCap="Round" StrokeLineJoin="Round"
-                                              WidthRequest="12" HeightRequest="10" Aspect="Uniform" Margin="0,6,0,0" VerticalOptions="Start" />
-                                        <Label Grid.Column="1" Style="{StaticResource BodySmall}" Text="{Binding .}"
-                                               TextColor="{DynamicResource Ink}" />
-                                    </Grid>
+                                    <controls:BulletLabel Text="{Binding .}" TextStyle="{StaticResource BodySmall}" />
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
@@ -266,39 +265,31 @@
 
         <!-- ===== Lado a lado: todos os níveis ao vivo, para comparar o cru com o acabado ===== -->
         <!--
-          Mesma coluna do cabeçalho (ContentMaxWidth, centralizada). Dois cards por linha no desktop:
-          a largura de cada item é calculada no code-behind (OnCompareSizeChanged), porque a base
-          percentual do FlexLayout não funciona no Windows. O espaço entre cards vem de Padding no
-          item (o FlexLayout não conta Margin) e a margem negativa absorve o da última coluna.
+          Cada card encaixa embaixo do mais curto da linha de cima (MasonryLayout): numa grade, o card baixo deixava um
+          vazio do tamanho do vizinho. O nível é o ponto e o nome; só as bibliotecas levam o selo, porque o nome delas
+          não diz o nível. A nota de cada preview fica de fora: aqui se compara com os olhos.
         -->
         <controls:GestureScrollView x:Name="CompareScroll" IsVisible="{Binding IsCompareTab}">
-            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,20,20,126', Default='40,28,40,48'}"
+            <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,20,20,126', Default='40,24,40,48'}"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
-            <FlexLayout x:Name="CompareFlex" Margin="0,0,-20,-20"
-                        Direction="Row"
-                        Wrap="Wrap" AlignItems="Start" AlignContent="Start" JustifyContent="Start"
-                        SizeChanged="OnCompareSizeChanged"
-                        ChildAdded="OnCompareChildAdded"
-                        BindableLayout.ItemsSource="{Binding CompareVariants}">
+            <layouts:MasonryLayout MinColumnWidth="380" MaxColumns="3" Spacing="20" BindableLayout.ItemsSource="{Binding CompareVariants}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:VariantOption">
-                        <Grid Padding="0,0,20,20">
-                        <Border Style="{StaticResource PreviewCanvas}" Padding="0">
+                        <Border Style="{StaticResource PreviewCanvas}" Padding="0" VerticalOptions="Start">
                             <VerticalStackLayout>
-                                <Grid ColumnDefinitions="*,Auto" Padding="22,16">
-                                    <!-- O selo diz o nível com a cor dele; o título é o nome da variante. -->
-                                    <Label Style="{StaticResource CardTitle}" Text="{Binding Title}" VerticalOptions="Center" />
-                                    <lib:OriginBadge Grid.Column="1" IsCompact="True" VerticalOptions="Center"
-                                                     Kind="{Binding Tier, Converter={StaticResource TierBadge}}" />
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" Padding="{adaptive:OnWidth Compact='20,14', Default='24,16'}">
+                                    <Ellipse WidthRequest="8" HeightRequest="8" VerticalOptions="Center" Fill="{Binding Tier, Converter={StaticResource TierBrush}}" />
+                                    <Label Grid.Column="1" Style="{StaticResource CardTitle}" Text="{Binding Title}" VerticalOptions="Center" />
+                                    <Label Grid.Column="2" Style="{StaticResource Caption}" Text="Biblioteca" VerticalOptions="Center"
+                                           IsVisible="{Binding PackageId, Converter={toolkit:IsStringNotNullOrEmptyConverter}}" />
                                 </Grid>
                                 <BoxView Style="{StaticResource Divider}" />
-                                <controls:PreviewHost VariantId="{Binding Id}" Margin="22,20,22,24" />
+                                <controls:PreviewHost VariantId="{Binding Id}" Margin="{adaptive:OnWidth Compact='20,18,20,22', Default='24,20,24,24'}" />
                             </VerticalStackLayout>
                         </Border>
-                        </Grid>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
-            </FlexLayout>
+            </layouts:MasonryLayout>
             </VerticalStackLayout>
         </controls:GestureScrollView>
 
@@ -308,12 +299,35 @@
             <VerticalStackLayout Padding="{adaptive:OnWidth Compact='20,24,20,126', Default='40,32,40,48'}"
                                  MaximumWidthRequest="{StaticResource ContentMaxWidth}">
             <VerticalStackLayout Spacing="32" MaximumWidthRequest="760" HorizontalOptions="Start">
-                <Label Style="{StaticResource Body}" FontSize="17" Text="{Binding Docs.Overview}" />
+                <Label Style="{StaticResource Body}" Text="{Binding Docs.Overview}" />
+
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource SectionHeader}" Text="Quando usar" />
+                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Docs.UseCases}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <controls:BulletLabel Text="{Binding .}" TextStyle="{StaticResource Body}" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="12">
+                    <Label Style="{StaticResource SectionHeader}" Text="Limitações conhecidas" />
+                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Docs.Limitations}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <controls:BulletLabel Text="{Binding .}" TextStyle="{StaticResource BodyMuted}" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="12">
                     <Label Style="{StaticResource SectionHeader}" Text="Propriedades principais" />
                     <Border Style="{StaticResource Card}">
-                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Docs.Properties}">
+                        <!-- A margem tira da vista a linha que fecharia o último item. -->
+                        <VerticalStackLayout Margin="0,0,0,-1" BindableLayout.ItemsSource="{Binding Docs.Properties}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="models:DocProperty">
                                     <VerticalStackLayout>
@@ -328,28 +342,6 @@
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
                     </Border>
-                </VerticalStackLayout>
-
-                <VerticalStackLayout Spacing="12">
-                    <Label Style="{StaticResource SectionHeader}" Text="Quando usar" />
-                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Docs.UseCases}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="x:String">
-                                <Label Style="{StaticResource Body}" Text="{Binding ., StringFormat='—  {0}'}" />
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </VerticalStackLayout>
-                </VerticalStackLayout>
-
-                <VerticalStackLayout Spacing="12">
-                    <Label Style="{StaticResource SectionHeader}" Text="Limitações conhecidas" />
-                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Docs.Limitations}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="x:String">
-                                <Label Style="{StaticResource BodyMuted}" Text="{Binding ., StringFormat='—  {0}'}" />
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </VerticalStackLayout>
             </VerticalStackLayout>
@@ -404,10 +396,10 @@
         <!-- Aviso de cópia: pílula em tinta, some sozinho em 2s (ADR-007). No celular, acima da barra, que o escondia. -->
         <Border ZIndex="2" Margin="{adaptive:OnWidth Compact='16,0,16,104', Default='16,0,16,28'}" Padding="18,12"
                 HorizontalOptions="Center" VerticalOptions="End"
-                StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                StrokeThickness="0" StrokeShape="RoundRectangle 14"
                 BackgroundColor="{DynamicResource Ink}"
                 IsVisible="{Binding HasCopyFeedback}">
-            <Label Text="{Binding CopyFeedback}" FontFamily="{StaticResource FontMedium}" FontSize="14"
+            <Label Text="{Binding CopyFeedback}" FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextSmall}"
                    TextColor="{DynamicResource OnInk}" />
         </Border>
 
@@ -433,7 +425,7 @@
             <!-- Qual componente e qual nível -->
             <VerticalStackLayout Spacing="6" InputTransparent="True">
                 <!-- O nome sozinho na linha: assim um nome longo quebra em duas em vez de sair da tela. O ponto do nível vai embaixo. -->
-                <Label Style="{StaticResource CardTitle}" FontSize="20" HorizontalTextAlignment="Center" LineBreakMode="WordWrap">
+                <Label Style="{StaticResource CardTitle}" FontSize="{adaptive:OnWidth Expanded=26, Default=19}" HorizontalTextAlignment="Center" LineBreakMode="WordWrap">
                     <Label.FormattedText>
                         <FormattedString>
                             <Span Text="{Binding Component.Name}" />
@@ -453,7 +445,8 @@
               O componente. A moldura abraça o conteúdo e, se ele for mais alto que a tela, rola por dentro em
               vez de sair cortado (a altura da rolagem é calculada no code-behind: sozinha, ela ocuparia a
               tela toda no Android). O respiro da moldura também vem do code-behind: depende da largura e da altura. O palco deixa passar o toque, para o gesto de trocar de nível, e a
-              rolagem repassa o deslizar para os lados feito sobre o próprio componente (GestureScrollView).
+              rolagem repassa o deslizar para os lados feito sobre o próprio componente (GestureScrollView). Numa tela grande,
+              a moldura inteira é ampliada até encher o palco (também no code-behind).
             -->
             <Grid x:Name="PresentStage" Grid.Row="1" Margin="0,24" InputTransparent="True" CascadeInputTransparent="False"
                   SizeChanged="OnPresentSizeChanged">
@@ -469,12 +462,12 @@
             <!-- Controle: anterior · pontos dos níveis · próximo | sair -->
             <VerticalStackLayout Grid.Row="2" Spacing="10" HorizontalOptions="Center">
                 <Border BackgroundColor="{DynamicResource Chrome}" Stroke="{DynamicResource ChromeStroke}"
-                        StrokeThickness="1" StrokeShape="RoundRectangle 25" Padding="5" HorizontalOptions="Center">
+                        StrokeThickness="1" StrokeShape="RoundRectangle 27" Padding="4" HorizontalOptions="Center">
                     <Border.Shadow>
                         <Shadow Brush="Black" Opacity="0.22" Radius="30" Offset="0,10" />
                     </Border.Shadow>
                     <HorizontalStackLayout Spacing="2">
-                        <Grid WidthRequest="40" HeightRequest="40" motion:Motion.Press="True"
+                        <Grid WidthRequest="44" HeightRequest="44" motion:Motion.Press="True"
                               ToolTipProperties.Text="Nível anterior (←)" SemanticProperties.Description="Nível anterior">
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding PreviousVariantCommand}" />
@@ -483,29 +476,31 @@
                                           IconColor="{DynamicResource Ink}" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Grid>
 
-                        <HorizontalStackLayout Spacing="6" Padding="8,0" VerticalOptions="Center"
+                        <HorizontalStackLayout Padding="4,0" VerticalOptions="Center"
                                                BindableLayout.ItemsSource="{Binding Variants}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:VariantOption">
-                                    <Border HeightRequest="8" WidthRequest="8" StrokeThickness="0" StrokeShape="RoundRectangle 4"
-                                            BackgroundColor="{DynamicResource HairlineStrong}" VerticalOptions="Center"
-                                            SemanticProperties.Description="{Binding Title, StringFormat='Nível {0}'}">
-                                        <Border.GestureRecognizers>
+                                    <!-- O ponto tem 8; o toque vale na altura toda da barra. -->
+                                    <Grid HeightRequest="44" Padding="4,0" SemanticProperties.Description="{Binding Title, StringFormat='Nível {0}'}">
+                                        <Grid.GestureRecognizers>
                                             <TapGestureRecognizer Command="{Binding SelectVariantCommand, Source={RelativeSource AncestorType={x:Type vm:ComponentDetailViewModel}}, x:DataType=vm:ComponentDetailViewModel}"
                                                                   CommandParameter="{Binding .}" />
-                                        </Border.GestureRecognizers>
-                                        <Border.Triggers>
-                                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
-                                                <Setter Property="WidthRequest" Value="24" />
-                                                <Setter Property="BackgroundColor" Value="{DynamicResource Ink}" />
-                                            </DataTrigger>
-                                        </Border.Triggers>
-                                    </Border>
+                                        </Grid.GestureRecognizers>
+                                        <Border HeightRequest="8" WidthRequest="8" StrokeThickness="0" StrokeShape="RoundRectangle 4" InputTransparent="True"
+                                                BackgroundColor="{DynamicResource HairlineStrong}" VerticalOptions="Center">
+                                            <Border.Triggers>
+                                                <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter Property="WidthRequest" Value="24" />
+                                                    <Setter Property="BackgroundColor" Value="{DynamicResource Ink}" />
+                                                </DataTrigger>
+                                            </Border.Triggers>
+                                        </Border>
+                                    </Grid>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </HorizontalStackLayout>
 
-                        <Grid WidthRequest="40" HeightRequest="40" motion:Motion.Press="True"
+                        <Grid WidthRequest="44" HeightRequest="44" motion:Motion.Press="True"
                               ToolTipProperties.Text="Próximo nível (→)" SemanticProperties.Description="Próximo nível">
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding NextVariantCommand}" />
@@ -518,10 +513,10 @@
                                  VerticalOptions="Center" />
 
                         <!-- Botão de verdade: recebe o foco ao entrar, e é por ele que as teclas chegam no Windows -->
-                        <Button x:Name="ExitPresentationButton" Text="✕  Sair" Command="{Binding ExitPresentationCommand}"
-                                HeightRequest="40" Padding="14,0" CornerRadius="20" BorderWidth="0"
+                        <Button x:Name="ExitPresentationButton" Text="Sair" ImageSource="{fluent:Fluent Icon={x:Static fluent:FluentIcons.Dismiss20}, IconSize=16, IconColor={DynamicResource Ink}}" Command="{Binding ExitPresentationCommand}"
+                                HeightRequest="44" Padding="14,0" CornerRadius="22" BorderWidth="0"
                                 BackgroundColor="Transparent" TextColor="{DynamicResource Ink}"
-                                FontFamily="{StaticResource FontMedium}" FontSize="14"
+                                FontFamily="{StaticResource FontMedium}" FontSize="{StaticResource TextSmall}"
                                 ToolTipProperties.Text="Sair da apresentação (Esc)"
                                 SemanticProperties.Description="Sair da apresentação" />                    </HorizontalStackLayout>
                 </Border>

@@ -124,7 +124,7 @@
         </VerticalStackLayout>
         <!-- /snippet:screenstate.base -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI não tem um controle de estados: as peças estão prontas, mas a troca é seca, e cada tela decide sozinha quando mostrar o quê." />
 
     </VerticalStackLayout>

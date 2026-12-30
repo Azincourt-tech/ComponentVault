@@ -21,7 +21,7 @@
 
         <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="Toque num cabeçalho para ordenar." />
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Grid, Label e BoxView com os tokens. O cabeçalho diz por qual coluna está ordenado e em que sentido; números alinham à direita para comparar de olho; no celular a coluna de data sai, para o resto caber sem rolar." />
 
     </VerticalStackLayout>

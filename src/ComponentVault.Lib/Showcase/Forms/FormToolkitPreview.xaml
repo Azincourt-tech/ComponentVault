@@ -266,7 +266,7 @@
         </VerticalStackLayout>
         <!-- /snippet:form.toolkit.focus -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Os comportamentos se penduram no Entry comum e não pedem ViewModel. Eles dizem se o texto vale ou não vale, mas não dizem o motivo: a frase de erro é escrita à mão, uma para cada campo." />
 
     </VerticalStackLayout>

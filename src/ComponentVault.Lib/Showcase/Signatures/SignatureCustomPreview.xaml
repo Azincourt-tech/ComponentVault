@@ -37,7 +37,7 @@
 
         <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="Nenhuma assinatura ainda." />
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="SignaturePad: um GraphicsView que guarda os traços e os desenha em curvas entre os pontos. O traço afina quando o dedo corre, como uma caneta, e a linha com × diz onde assinar até o primeiro traço." />
 
     </VerticalStackLayout>

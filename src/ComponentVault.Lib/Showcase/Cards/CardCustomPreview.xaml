@@ -71,7 +71,7 @@
         </VerticalStackLayout>
         <!-- /snippet:card.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="FlipCard: duas faces no mesmo espaço e um giro em RotationY em duas metades (140ms + 160ms), trocando a face quando o card está de lado. O leitor de tela anuncia qual face ficou visível." />
 
     </VerticalStackLayout>

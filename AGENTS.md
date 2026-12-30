@@ -108,7 +108,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Snippets:** são extraídos do próprio código. A Lib embute os `.xaml`/`.cs` como recurso, e as regiões ficam entre `<!-- snippet:id -->` / `<!-- /snippet:id -->` ou `// snippet:id` / `// /snippet:id`. O `CatalogConsistencyTests` falha se um snippet ou preview citado não existir.
 - **Adicionar um componente:**
   1. Crie a pasta em `Lib/Showcase/<NomeNoPlural>`. Use o plural para não colidir com o nome do tipo (ex.: `Buttons`, não `Button`).
-  2. Crie as Views com os marcadores de snippet e o `Previews.cs` com os atributos.
+  2. Crie as Views com os marcadores de snippet e o `Previews.cs` com os atributos. A explicação do exemplo vai num `Label` no fim, fora do snippet, com o estilo `PreviewNote`: o `PreviewHost` a tira dali, o Detalhe a mostra embaixo da moldura, e no Apresentar e no Lado a lado ela não aparece. Instrução de uso ("toque duplo amplia") não é explicação: fica junto do controle, em outro estilo.
   3. Adicione a entrada no `ComponentCatalog.<Categoria>.cs`.
   4. Rode os testes.
 - **Navegação:** a Home é a única raiz do Shell. O Catálogo (`catalog`), o Detalhe (`component`), o Sobre (`about`) e a Licença (`license`) são empilhados. As barras nativas do Shell ficam escondidas, e a navegação visível é a `NavDock` (`App/Controls/NavDock.cs`). Ela tem duas formas, conforme a largura:
@@ -116,7 +116,9 @@ tests/ComponentVault.Tests xUnit v3.
   - **Compacta:** barra inferior em largura total, com Início, Catálogo, Sobre e Tema. Seção nova entra no `NavSection`, nas duas formas da barra, na cápsula recolhida (`MiniContent`) e no `UpdateSectionFromStack`. Tocar em Tema troca a barra pelo seletor de temas. No Detalhe, o voltar fica no topo da página. Ao rolar para baixo, a barra se recolhe numa cápsula com a seção atual.
 
   Página nova entra com `<controls:NavDock Grid.Row="{adaptive:OnWidth Compact=2, Default=0}" Section="..." />` num Grid `Auto,*,Auto`. No celular o conteúdo rola por baixo da barra: a barra leva `ZIndex="1"`, o conteúdo ocupa `Grid.RowSpan="{adaptive:OnWidth Compact=2, Default=1}"` com folga no fim (uns 100 px de `Padding`), e um `<controls:DockScrim Grid.Row="2" ZIndex="1" .../>` esmaece o que passa por trás (veja a Home). Dê `x:Name` aos dois e ligue a rolagem no construtor: `Dock.FoldWith(this, DockFade, ARolagem)`, com uma `ScrollView` ou `CollectionView` por aba.
-- **Cabeçalho do Detalhe:** recolhe com a rolagem, em todos os componentes e nas quatro abas (`App/Controls/CollapsingHeader.cs`). Saem o ícone, o título e o resumo; ficam os níveis, as abas e, na faixa compacta, o voltar com o nome pequeno.
+- **Cabeçalho do Detalhe:** recolhe com a rolagem, em todos os componentes e nas quatro abas (`App/Controls/CollapsingHeader.cs`). Saem o ícone, o título e o resumo; ficam as abas, os níveis e, na faixa compacta, o voltar com o nome pequeno.
+  - O seletor de nível fica embaixo das abas e só aparece em Preview e Código (`ShowsTiers`), onde escolhe algo. Em cima delas, ao sumir ele tirava do lugar a aba que a pessoa acabou de tocar.
+  - O tamanho do ícone, do nome e dos vãos muda com o espaço, no `ApplyHeight`. No celular, o resumo sai do cabeçalho: ele já está no Catálogo e nos Docs.
   - O cabeçalho fica por cima das rolagens, e cada uma começa com um `Padding` do tamanho dele. Aba nova: ponha a rolagem no Grid sem `Grid.Row`, com `x:Name`, e passe-a ao `CollapsingHeader`.
   - O que passa por trás das abas é recortado na view nativa (`EdgeClip`), porque o fundo animado não deixa tampar com uma cor. O `Clip` do MAUI refaz a geometria a cada quadro da rolagem.
   - O `OnNavigatedTo` ignora parâmetros repetidos: o Shell os entrega de novo quando uma modal fecha por cima da página.
@@ -146,7 +148,7 @@ tests/ComponentVault.Tests xUnit v3.
   - O fundo do Escuro e do Vidro é o Ink Black `#03071E`. Texto em destaque: Oxblood no Claro, Orange no Escuro e Amber Flame no Vidro.
   - Ícone e splash são quatro camadas nas cores dos níveis, do Base (embaixo) à cor de destaque (em cima), sobre o Ink Black. O dono escolheu em 29/12/2026: o degradê anterior lembrava o Instagram. O desenho fica dentro do círculo do meio (300 de 456), que é o que o Android mostra.
   - Atenção: branco sobre `#E85D04` dá cerca de 3,3:1, abaixo do AA para texto pequeno.
-- **Cor por nível,** em todo ponto e selo de nível. Use `OriginBadge Kind="Base|Styled|Custom|Library"` ou os conversores `TierToBrush` e `TierToBadgeKind`:
+- **Cor por nível,** em todo ponto e selo de nível. Use `OriginBadge Kind="Base|Styled|Custom|Library"` ou o conversor `TierToBrush`:
   - Base: aço `#8B93A1`;
   - Estilizado: Cayenne `#E85D04`;
   - Custom: verde-água `#14A394` (fica frio de propósito, para não se confundir com os níveis quentes);
@@ -185,7 +187,7 @@ tests/ComponentVault.Tests xUnit v3.
 
 ### Encontradas no Android (17/12/2026)
 
-- **Degradê radial é medido pelo lado maior.** Numa mancha retangular, o degradê passava do lado menor e terminava numa borda reta. O `AmbientBackground` usa quadrados esticados por `ScaleY`.
+- **Degradê radial é medido pelo lado maior.** Numa mancha retangular, o degradê passava do lado menor e terminava numa borda reta. Use um quadrado esticado por `ScaleY`.
 - **`DynamicResource` em cada `Span` congela a troca de tema.** Cada mudança de cor remonta o texto inteiro: com centenas de tokens na aba Código, trocar o tema travava o app por 40 s. O `CodeView` fixa as cores e se refaz uma vez no `PaletteChanged`.
 - **Não monte o que está escondido.** A aba Código e o modo Apresentar só recebem conteúdo quando aparecem (`VisibleSnippets`, `PresentVariantId`, como já era o `CompareVariants`).
 - **Margem negativa é recortada** pelo `Border` que contém o elemento. Use menos `Padding` na moldura.
@@ -229,7 +231,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Pinça simulada:** o `sendevent` é negado, mas o console do emulador aceita: `adb emu event send EV_ABS:ABS_MT_SLOT:0 EV_ABS:ABS_MT_TRACKING_ID:101 EV_ABS:ABS_MT_POSITION_X:... EV_ABS:ABS_MT_POSITION_Y:... EV_ABS:ABS_MT_PRESSURE:1024 EV_SYN:0:0`, um `SLOT` por dedo, posições de 0 a 32767. Sem `PRESSURE`, o toque é ignorado, e os dedos precisam terminar a mais de uns 450 px um do outro.
 - **`ScrollView` com `Orientation="Both"` toma o arrasto para os lados** no Android, mesmo sem ter o que rolar: um `SwipeGestureRecognizer` dentro dela não dispara. Troque para `Vertical` quando não houver ampliação (veja `PdfReaderPage.LayoutSheets`).
 - **`ScrollView` horizontal numa linha `Auto`** ocupa a altura toda: fixe o `HeightRequest`.
-- **Botão num `FlexLayout` pode perder 1 px de largura** e jogar a última palavra para uma segunda linha, que não aparece ("Abrir outro PDF" virou "Abrir outro"). Dois botões lado a lado ficam num `Grid` com colunas `*,*`.
+- **Botão num `FlexLayout` perdia até 1 px de largura** e jogava a última palavra, ou letra, para uma segunda linha, que não aparece ("Abrir outro PDF" virou "Abrir outro"; "Grande", "Grand"). O `RoomyButtonHandler` dá essa folga a todo botão no Android. Dois botões lado a lado continuam num `Grid` com colunas `*,*`.
 - **Toque simples e duplo na mesma view:** o simples dispara também no duplo. Espere uns 260 ms antes de agir (veja `PdfReaderPage.OnTap`).
 - **PDF no Android:** o `PdfRenderer` abre uma página por vez (o `PdfPages` faz fila). Busca, texto, links e senha só a partir do Android 15 (API 35). Ele ignora link interno gravado como `/Dest`, que é o que o SkiaSharp gera; só vê `/A << /S /GoTo ... >>`.
 - **Aviso CA1416 dentro de lambda:** o analisador ignora a checagem de versão e o atributo na lambda. Ponha o código num método próprio com `[SupportedOSPlatform("android35.0")]`.
@@ -508,17 +510,42 @@ tests/ComponentVault.Tests xUnit v3.
 - **O Debug do Android ganha a permissão `INTERNET` sozinho; o Release, não.** Confira as permissões no APK de Release com `aapt2 dump permissions`. O manifesto já a declara: sem ela, os vídeos por link não carregavam no Release.
 - **`INSTALL_FAILED_INSUFFICIENT_STORAGE` no emulador:** `adb shell pm trim-caches 4G` limpa só os caches. Confira o "Success" do `adb install`: se falhar, o app aberto é o antigo.
 
+### Encontradas na revisão visual (30/12/2026)
+
+- **O nível Base precisa sair cru no Android.** Os controles nativos pegam a cor de destaque do tema do app, que é a da marca. O `colors.xml` guarda a cor de fábrica (azul), o `BrandColors` (`styles.xml`, posto na `MainActivity`) põe a da marca por cima, e o `controls:NativeLook` devolve a de fábrica ao que está dentro dele: o `PreviewHost` embrulha todo preview `.base`. O botão e a caixa de marcar leem direto do `colors.xml`, porque o MAUI embrulha o contexto deles de novo.
+- **`LineHeight` quer dizer uma coisa em cada sistema:** no Windows, múltiplo do tamanho da letra; no Android, da altura natural da linha (1,26 na Plus Jakarta). O `LineSpacing` faz o Android seguir o Windows. Num `Span`, use `LineSpacing.ForSpan`.
+- **A Plus Jakarta Sans tem o espaço alargado** de 0,17 para 0,25 da letra, no app e no site: as palavras quase se colavam. A licença permite, e o crédito avisa. Ao trocar o arquivo, refaça; o `LookTests` falha e diz como.
+- **Degradê muito transparente forma anéis:** cada canal de cor pula de nível num raio diferente. As manchas do fundo são imagens com ruído fino (`AmbientGrain`, feitas uma vez por tema e reaproveitadas), postas direto na view nativa (`AmbientLight`).
+- **Seta sobre uma faixa que rola:** o conteúdo some antes dela (`EdgeFade`). Não estreite a rolagem para abrir espaço, porque o toque treme.
+- **O componente abre no Base** (decisão do dono): a pessoa começa no controle cru e vai vendo cada nível melhorar. Não troque para o Custom.
+- **Ordem do Início** (decisão do dono): abertura, o bloco dos níveis, vistos por último, favoritos e recentes. O bloco dos níveis explica o app, e por isso vem antes do que é de cada pessoa.
+- **Filtros do Catálogo por categoria,** e não por nível: todo componente tem o Custom e quase todos têm o Base, então a lista mal mudava.
+- **Tamanho de letra e raio vêm do `Tokens.xaml`:** 48, 34, 26, 19, 16, 15 (botão e aba), 14 e 13; raios 6, 10, 14 e 20, e metade da altura em botão e pílula. Os previews ainda têm tamanhos próprios (veja o ROADMAP).
+- **Alvo de 44 no celular,** mesmo quando o desenho é menor: o toque fica num `Grid` de 44 em volta (filtros do Catálogo, pontos do Apresentar). Os botões pequenos têm 36 só no Windows.
+- **Um marcador só nas listas de texto:** `controls:BulletLabel`.
+- **Opção escolhida num trilho `SurfaceAlt`:** use `SegmentPill`. Com `Surface`, ela sumia no Vidro.
+- **Apresentar em tela grande:** a moldura inteira é ampliada por `Scale`, até 1,8 vez, e só ao trocar de nível ou de tela. Se crescesse junto com o conteúdo, mudaria de tamanho debaixo do dedo. O arrasto continua certo dentro dela.
+- **`Fit.MaxWidth` mede quem contém o elemento.** Numa célula de `Grid`, isso é a linha toda, e o cartão do Formulário passava por cima dos campos: ponha um `Grid` em volta.
+- **Cores da Syncfusion que escapam das chaves `Primary*`:** o rótulo em foco do campo e a aba escolhida saíam no roxo do Material 3. As chaves próprias estão nas três paletas (`SfTextInputLayout...`, `SfTabView...`). O fundo branco do `SfCircularProgressBar` sai com `BackgroundColor="Transparent"`.
+- **Ícones:** ficam no Fluent (`MauiIcons`). A fonte inteira tem 1,7 MB, num APK de quase 50, e o próprio pacote é um exemplo do catálogo, então trocar por uma fonte só com os usados pouparia pouco. O Fontello serve para um ícone que o Fluent não tenha: confira a licença da coleção e ponha o crédito.
+- **Conferir as 210 versões no emulador:** uns 9 s por foto no Debug, perto de 40 min com o Escuro. Rode em segundo plano, com o APK inteiro instalado (`adb install -r`), porque o emulador religado pode voltar com o antigo.
+- **Ícone de satélite na barra de status do emulador:** é falta de rede. Ligue o wifi e os dados antes do modo de demonstração.
+- **Ícone de botão segue a cor do texto** (`ButtonIconColor`): a cor escrita no `ImageSource` é lida uma vez só, e ao trocar de tema com a tela aberta o ícone sumia. Não mude a cor do ícone durante a carga: ela pede outra, uma cancela a outra, e o botão fica sem ícone.
+- **Ícone em exemplo** entra onde ajuda a reconhecer a ação (excluir, compartilhar, tirar foto), e não em todo botão. Confira o prefixo do XAML: em alguns arquivos `mi` é o `MauiIcons.Core`, e o erro só aparece ao abrir a tela.
+- **Botões da janela no Windows** ficavam azuis sem foco: o `TitleBarOverlay` os pinta com a tinta da paleta.
+- **Emulador com a tela congelada:** se o relógio da barra parar, as capturas repetem o último quadro. Reinicie. Um "isn't responding" antigo também fica por cima de tudo: `adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS`.
+
 ### Gerais
 
 
-- **No MAUI, um `Brush` só pode ter um pai.** Pincel de paleta compartilhado entre várias views some na segunda tela. Clone o pincel por instância (veja `AmbientBackground.Clone`).
+- **No MAUI, um `Brush` só pode ter um pai.** Pincel de paleta compartilhado entre várias views some na segunda tela. Clone o pincel por instância.
 - **`BoxView` ignora `Background` em degradê.** Use `Grid` ou `Border`.
 - **Na Lib, o XamlC em Release não resolve os namespaces `http://` das libs.** Use `clr-namespace:...;assembly=...`. No Sharpnado, o assembly se chama `Maui.Tabs`.
 - **Atualização de tema a partir de thread de fundo:** use `Application.Current.Dispatcher.Dispatch`. O `MainThread.BeginInvokeOnMainThread` falha na abertura do Windows com "Unable to find main thread".
 - **Abas do Shell escondidas (`TabBarIsVisible=False`) não trocam de conteúdo no Windows:** o Shell muda de rota, mas a tela fica na aba anterior. Por isso não há `TabBar`, só páginas empilhadas.
 - **`SizeChanged` de um layout dispara antes de os filhos serem posicionados.** Para ler `X`/`Width` dos filhos, adie com `Dispatcher.Dispatch`. Para pílula ou sublinhado que desliza até o item selecionado, use `Lib/Controls/SlidingIndicator.cs`, que já trata isso (usado na barra, nas abas, no seletor de nível e nos chips Custom).
 - **Numa rota com várias páginas (`catalog/component`), o Shell insere as de baixo na pilha só depois que a de cima carrega.** O `CurrentState` também pode estar atrasado no `Loaded`. Confira de novo no `Shell.Navigated` (veja `NavDock.UpdateSectionFromStack`).
-- **`FlexLayout` não conta `Margin` dos filhos ao medir** e corta os itens embaixo. Dê o espaço com um `Grid Padding="0,0,8,8"` em volta de cada item. Percentual em `FlexLayout.Basis` não funciona no Windows: calcule a largura no code-behind (veja a aba Lado a lado).
+- **`FlexLayout` não conta `Margin` dos filhos ao medir** e corta os itens embaixo. Dê o espaço com um `Grid Padding="0,0,8,8"` em volta de cada item. Percentual em `FlexLayout.Basis` não funciona no Windows: calcule a largura no code-behind, ou use o `MasonryLayout` (veja a aba Lado a lado).
 - **Larguras responsivas, nunca fixas.**
   - **`MaximumWidthRequest` engana:** com `HorizontalOptions="Fill"` ele centraliza o elemento; com `"Start"` o elemento encolhe até o conteúdo.
   - **`WidthRequest` fixo estoura** em telas e cards estreitos. O mesmo preview aparece no card da aba Lado a lado, que é mais estreito.

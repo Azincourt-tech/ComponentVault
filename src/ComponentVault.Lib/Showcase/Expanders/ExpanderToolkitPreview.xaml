@@ -86,7 +86,7 @@
             <!-- /snippet:expander.toolkit -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O Expander do CommunityToolkit.Maui cuida do toque no cabeçalho; o card só fornece a superfície. Detalhes secundários ficam recolhidos, o resumo fica sempre à vista." />
 
     </VerticalStackLayout>

@@ -42,7 +42,7 @@
         </tab:SfTabView>
         <!-- /snippet:tabs.syncfusion -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O SfTabView (Syncfusion Toolkit, MIT) traz indicador animado, troca de conteúdo com transição e deslize, barra no topo, embaixo ou nas laterais, abas com ícone e rolagem quando são muitas." />
 
     </VerticalStackLayout>

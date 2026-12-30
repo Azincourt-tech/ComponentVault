@@ -225,7 +225,7 @@ public class CodeBlock : ContentView
     {
         var label = CodeLabel();
         // Num Span, como o código: a entrelinha do Label e a do trecho não dão a mesma altura no Android.
-        var span = new Span { Text = text, LineHeight = TextPiece.TakeLineHeight(label) };
+        var span = new Span { Text = text, LineHeight = LineSpacing.ForSpan(TextPiece.TakeLineHeight(label), label.FontFamily) };
         span.SetThemeColor(Span.TextColorProperty, "InkTertiary");
         label.FormattedText = new FormattedString { Spans = { span } };
         label.HorizontalTextAlignment = TextAlignment.End;

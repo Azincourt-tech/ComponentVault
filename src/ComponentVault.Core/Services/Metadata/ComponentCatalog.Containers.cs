@@ -86,6 +86,7 @@ internal static partial class ComponentCatalog
                     [
                         Xaml("Uso", "glass.custom"),
                         CSharp("Luz ambiente (AmbientBackground.cs)", "control.ambient"),
+                        CSharp("Mancha de luz sem anéis (AmbientGrain.cs)", "control.ambientgrain"),
                         CSharp("Caminho das manchas (AmbientScene.cs)", "control.ambientscene"),
                         CSharp("Luz que pende para o toque (AmbientPull.cs)", "control.ambientpull"),
                     ],

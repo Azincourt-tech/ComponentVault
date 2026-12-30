@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
              xmlns:empty="clr-namespace:ComponentVault.Lib.Showcase.EmptyStates"
              xmlns:motion="clr-namespace:ComponentVault.Lib.Theming"
              x:Class="ComponentVault.Lib.Showcase.EmptyStates.EmptyStateCustomPreview"
@@ -43,7 +44,7 @@
             </BindableLayout.ItemTemplate>
         </FlexLayout>
 
-        <Button Text="Limpar filtros" Style="{StaticResource PrimaryButton}" HorizontalOptions="Center" Margin="0,6,0,0"
+        <Button Text="Limpar filtros" ImageSource="{mi:Fluent Icon=FilterDismiss20, IconSize=18, IconColor={StaticResource OnAccent}}" Style="{StaticResource PrimaryButton}" HorizontalOptions="Center" Margin="0,6,0,0"
                 Clicked="OnClearClicked"
                 motion:Motion.Entrance="True" motion:Motion.Delay="260" />
     </VerticalStackLayout>

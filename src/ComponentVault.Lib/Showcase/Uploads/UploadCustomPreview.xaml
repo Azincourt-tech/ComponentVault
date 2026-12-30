@@ -42,7 +42,7 @@
         </Border>
         <!-- /snippet:upload.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="UploadQueue: anel de progresso por arquivo, quanto já foi e quanto tempo falta, pausar e retomar. Um dos exemplos cai no meio de propósito: a linha diz o que houve e oferece tentar de novo, sem atrapalhar os outros. O envio é simulado." />
 
     </VerticalStackLayout>

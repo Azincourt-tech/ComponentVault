@@ -15,7 +15,7 @@
             <!-- Opaco: na pilha, o texto dos cartões de trás não pode aparecer através do da frente (tema Vidro). -->
             <Setter Property="Background" Value="{DynamicResource SurfaceOpaque}" />
             <Setter Property="Padding" Value="22,20" />
-            <Setter Property="HeightRequest" Value="180" />
+            <Setter Property="HeightRequest" Value="196" />
         </Style>
         <Style x:Key="TipIcon" TargetType="Border">
             <Setter Property="WidthRequest" Value="40" />
@@ -85,7 +85,7 @@
         </VerticalStackLayout>
         <!-- /snippet:carousel.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="CardStack: os cartões de trás descem e encolhem um pouco por nível; o de cima segue o dedo e inclina, voa ao passar do limite e vai para o fim da pilha. Os botões fazem o mesmo com mouse e teclado." />
 
     </VerticalStackLayout>

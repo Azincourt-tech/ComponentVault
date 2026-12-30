@@ -95,7 +95,7 @@
         </VerticalStackLayout>
         <!-- /snippet:mediacarousel.styled -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Cada slide fica 5 segundos. Tocar na foto ou no botão pausa até tocar de novo; arrastar pausa só enquanto o dedo está nela. Com &quot;reduzir movimento&quot; ligado no sistema, nada passa sozinho." />
 
     </VerticalStackLayout>

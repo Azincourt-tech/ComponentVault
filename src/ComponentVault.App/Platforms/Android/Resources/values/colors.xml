@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  A cor de fábrica dos controles nativos: é a que o nível Base mostra. A da marca entra por cima, no tema da janela
+  (BrandColors, em styles.xml). O MAUI lê a cor do botão e da caixa de marcar direto daqui, sem passar pelo tema.
+-->
 <resources>
-    <color name="colorPrimary">#E85D04</color>
-    <color name="colorPrimaryDark">#DC2F02</color>
-    <color name="colorAccent">#E85D04</color>
+    <color name="colorPrimary">#4F8EF7</color>
+    <color name="colorPrimaryDark">#3A7CE8</color>
+    <color name="colorAccent">#4F8EF7</color>
 </resources>

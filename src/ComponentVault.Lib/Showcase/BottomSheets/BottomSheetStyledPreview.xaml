@@ -43,7 +43,7 @@
                         <BoxView Style="{StaticResource Divider}" />
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                             <Button Text="Fechar" Style="{StaticResource SecondaryButton}" Clicked="OnCloseClicked" />
-                            <Button Grid.Column="1" Text="Iniciar" Style="{StaticResource PrimaryButton}" Clicked="OnCloseClicked" />
+                            <Button Grid.Column="1" Text="Iniciar" ImageSource="{mi:Fluent Icon=Navigation20, IconSize=18, IconColor={StaticResource OnAccent}}" Style="{StaticResource PrimaryButton}" Clicked="OnCloseClicked" />
                         </Grid>
                     </VerticalStackLayout>
                 </Border>
@@ -51,7 +51,7 @@
             <!-- /snippet:bottomsheet.styled -->
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O mesmo Border do Base com os tokens do design system: alça, cantos de cima arredondados, fundo que escurece e fecha ao tocar, e a folha subindo da borda com TranslateTo. Não arrasta: os pontos de parada ficam para o Custom." />
 
     </VerticalStackLayout>

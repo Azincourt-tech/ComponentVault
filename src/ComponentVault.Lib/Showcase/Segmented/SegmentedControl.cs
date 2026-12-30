@@ -1,4 +1,6 @@
 using ComponentVault.Lib.Theming;
+using MauiIcons.Core;
+using MauiIcons.Fluent;
 using Microsoft.Maui.Controls.Shapes;
 
 namespace ComponentVault.Lib.Showcase.Segmented;
@@ -14,12 +16,17 @@ public class SegmentedControl : ContentView
         nameof(Items), typeof(IList<string>), typeof(SegmentedControl), null,
         propertyChanged: (b, _, _) => ((SegmentedControl)b).Rebuild());
 
+    public static readonly BindableProperty IconsProperty = BindableProperty.Create(
+        nameof(Icons), typeof(IList<string>), typeof(SegmentedControl), null,
+        propertyChanged: (b, _, _) => ((SegmentedControl)b).Rebuild());
+
     public static readonly BindableProperty SelectedIndexProperty = BindableProperty.Create(
         nameof(SelectedIndex), typeof(int), typeof(SegmentedControl), 0, BindingMode.TwoWay,
         propertyChanged: (b, _, _) => ((SegmentedControl)b).OnSelectedIndexChanged());
 
     private readonly Grid _grid = new() { ColumnSpacing = 0 };
     private readonly List<Label> _labels = [];
+    private readonly List<MauiIcon> _icons = [];
     private readonly Border _indicator = new()
     {
         StrokeShape = new RoundRectangle { CornerRadius = 8 },
@@ -28,7 +35,7 @@ public class SegmentedControl : ContentView
 
     public SegmentedControl()
     {
-        _indicator.SetThemeColor(BackgroundColorProperty, "Surface");
+        _indicator.SetThemeColor(BackgroundColorProperty, "SegmentPill");
         _indicator.SetThemeBrush(Border.StrokeProperty, "Hairline");
 
         var track = new Border
@@ -52,6 +59,13 @@ public class SegmentedControl : ContentView
         set => SetValue(ItemsProperty, value);
     }
 
+    /// <summary>Um ícone por opção, na mesma ordem (nomes do Fluent, como "Grid20"). Sem eles, só o texto.</summary>
+    public IList<string>? Icons
+    {
+        get => (IList<string>?)GetValue(IconsProperty);
+        set => SetValue(IconsProperty, value);
+    }
+
     public int SelectedIndex
     {
         get => (int)GetValue(SelectedIndexProperty);
@@ -63,6 +77,7 @@ public class SegmentedControl : ContentView
         _grid.Children.Clear();
         _grid.ColumnDefinitions.Clear();
         _labels.Clear();
+        _icons.Clear();
 
         var items = Items ?? [];
         // A largura é dividida por igual: a letra grande do sistema cresce até onde a palavra ainda cabe inteira.
@@ -87,9 +102,21 @@ public class SegmentedControl : ContentView
                 Padding = new Thickness(items.Count > 3 || scale > 1.2 ? 2 : 12, 8),
                 MinimumHeightRequest = 36,
             };
-            label.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => SelectedIndex = index) });
             _labels.Add(label);
-            _grid.Add(label, i, 0);
+            var segment = (View)label;
+            if (Icons is { } icons && i < icons.Count && Enum.TryParse<FluentIcons>(icons[i], out var glyph))
+            {
+                label.Padding = new Thickness(0, 8);
+                var icon = new MauiIcon { Icon = glyph, IconSize = 18, IconAutoScaling = false, VerticalOptions = LayoutOptions.Center };
+                _icons.Add(icon);
+                segment = new Grid
+                {
+                    BackgroundColor = Colors.Transparent, // o toque vale no segmento todo, e não só no texto
+                    Children = { new HorizontalStackLayout { Spacing = 7, HorizontalOptions = LayoutOptions.Center, InputTransparent = true, Children = { icon, label } } },
+                };
+            }
+            segment.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => SelectedIndex = index) });
+            _grid.Add(segment, i, 0);
         }
 
         UpdateLabels();
@@ -110,6 +137,7 @@ public class SegmentedControl : ContentView
             var selected = i == SelectedIndex;
             _labels[i].SetThemeColor(Label.TextColorProperty, selected ? "Ink" : "InkSecondary");
             _labels[i].FontFamily = selected ? "JakartaSemiBold" : "JakartaMedium";
+            if (i < _icons.Count) _icons[i].SetThemeColor(MauiIcon.IconColorProperty, selected ? "Ink" : "InkSecondary");
             SemanticProperties.SetDescription(_labels[i],
                 $"{_labels[i].Text}, {i + 1} de {_labels.Count}{(selected ? ", selecionado" : string.Empty)}");
         }

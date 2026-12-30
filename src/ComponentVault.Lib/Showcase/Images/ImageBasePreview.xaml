@@ -21,7 +21,7 @@
             </VerticalStackLayout>
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O Image mostra a imagem e escolhe como ela cabe: inteira com faixas (AspectFit), cortando as bordas (AspectFill) ou esticada (Fill). Não arredonda os cantos, não mostra nada enquanto carrega e não dá zoom." />
 
     </VerticalStackLayout>

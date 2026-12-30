@@ -32,7 +32,7 @@
             <!-- /snippet:colorpicker.styled -->
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Amostras em Border com os tokens: as cores da marca primeiro, depois os neutros. O anel e o check marcam a escolhida também para quem não distingue a cor, e o campo aceita a cor exata em hexadecimal, com aviso quando o valor não é válido." />
 
     </VerticalStackLayout>

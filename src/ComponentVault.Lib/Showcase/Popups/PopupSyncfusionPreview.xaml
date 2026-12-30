@@ -70,7 +70,7 @@
         </VerticalStackLayout>
         <!-- /snippet:popup.syncfusion -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O SfPopup (Syncfusion Toolkit, MIT) traz cabeçalho, mensagem e rodapé com um ou dois botões, fundo desfocado, seis animações de entrada, posição relativa a outra view e modo tela cheia." />
 
     </VerticalStackLayout>

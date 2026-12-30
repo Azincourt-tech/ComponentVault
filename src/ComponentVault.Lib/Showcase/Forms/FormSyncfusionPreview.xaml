@@ -81,7 +81,7 @@
         </VerticalStackLayout>
         <!-- /snippet:form.syncfusion.numbers -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="A parte gratuita da Syncfusion tem o campo com rótulo, ajuda, erro e contador, mas não tem formulário pronto nem máscara: o DataForm e o MaskedEntry são da versão paga. Por isso a regra vem do MVVM Toolkit, e a máscara, do design system." />
 
     </VerticalStackLayout>

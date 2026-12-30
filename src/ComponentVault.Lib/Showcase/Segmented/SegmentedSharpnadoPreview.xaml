@@ -46,7 +46,7 @@
         </VerticalStackLayout>
         <!-- /snippet:segmented.sharpnado -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O Sharpnado.Tabs entrega abas segmentadas, sublinhadas e de rodapé prontas, com separadores e efeito de toque. O ViewSwitcher só mantém visível a visão selecionada." />
 
     </VerticalStackLayout>

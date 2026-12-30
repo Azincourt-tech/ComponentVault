@@ -17,10 +17,10 @@
                 <Label x:Name="PositionLabel" Style="{StaticResource Caption}" Text="1 de 4" />
             </VerticalStackLayout>
             <Button x:Name="PreviousButton" Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}"
-                    Text="‹" FontSize="18" WidthRequest="40" Padding="0" Clicked="OnPreviousClicked"
+                    ImageSource="{mi:Fluent Icon=ChevronLeft20, IconSize=18, IconColor={DynamicResource Ink}}" WidthRequest="40" Padding="0" Clicked="OnPreviousClicked"
                     SemanticProperties.Description="Slide anterior" />
             <Button x:Name="NextButton" Grid.Column="2" Style="{StaticResource SecondaryButtonSmall}"
-                    Text="›" FontSize="18" WidthRequest="40" Padding="0" Clicked="OnNextClicked"
+                    ImageSource="{mi:Fluent Icon=ChevronRight20, IconSize=18, IconColor={DynamicResource Ink}}" WidthRequest="40" Padding="0" Clicked="OnNextClicked"
                     SemanticProperties.Description="Próximo slide" />
         </Grid>
 

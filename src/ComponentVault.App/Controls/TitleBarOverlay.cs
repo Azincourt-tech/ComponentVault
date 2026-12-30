@@ -1,3 +1,5 @@
+using ComponentVault.Lib.Theming;
+
 namespace ComponentVault.App.Controls;
 
 /// <summary>
@@ -32,7 +34,22 @@ public static class TitleBarOverlay
             hooked = true;
             root.LayoutUpdated += (_, _) => Apply(root);
             Apply(root);
+            // Minimizar, maximizar e fechar: sem isto, com a janela sem foco, eles ficavam no azul do Windows.
+            ThemeColors.PaletteChanged += (_, _) => PaintButtons(native);
+            native.Activated += (_, _) => PaintButtons(native);
+            PaintButtons(native);
         };
+    }
+
+    private static void PaintButtons(Microsoft.UI.Xaml.Window native)
+    {
+        if (native.AppWindow?.TitleBar is not { } bar) return;
+        var (ink, quiet, hover) = (Native("Ink"), Native("InkTertiary"), Native("SurfaceAlt"));
+        bar.ButtonForegroundColor = bar.ButtonHoverForegroundColor = bar.ButtonPressedForegroundColor = ink;
+        bar.ButtonInactiveForegroundColor = quiet;
+        bar.ButtonHoverBackgroundColor = bar.ButtonPressedBackgroundColor = hover;
+
+        static Windows.UI.Color Native(string key) => Microsoft.Maui.Platform.ColorExtensions.ToWindowsColor(ThemeColors.Resolve(key, Colors.Gray));
     }
 
     private static Microsoft.UI.Xaml.FrameworkElement? _content;

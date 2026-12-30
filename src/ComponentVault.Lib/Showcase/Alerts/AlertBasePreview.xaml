@@ -25,7 +25,7 @@
             <!-- /snippet:alert.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI não tem aviso em linha: o DisplayAlertAsync é um diálogo modal, que interrompe a tarefa (veja o componente Popup). Feitos à mão com Border e Label, erro e sucesso ficam iguais, sem ícone, sem tom e sem ação ou fechar." />
 
     </VerticalStackLayout>

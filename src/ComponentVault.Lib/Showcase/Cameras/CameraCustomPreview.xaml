@@ -29,7 +29,7 @@
         <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="Nada sai do aparelho: as capturas ficam numa pasta temporária do app." />
         <!-- /snippet:camera.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="CameraPage: a imagem ao vivo vem do CameraView do Toolkit, e todo o resto é desenhado aqui. O que aparece na moldura é exatamente o que fica guardado: a foto é cortada, desvirada e regravada sem os dados escondidos, como o local." />
 
     </VerticalStackLayout>

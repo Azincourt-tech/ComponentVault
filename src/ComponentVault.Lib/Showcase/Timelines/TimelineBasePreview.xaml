@@ -19,7 +19,7 @@
             </VerticalStackLayout>
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI não tem linha do tempo. Labels empilhados contam a ordem, mas não mostram o que já passou, em que etapa o pedido está agora e o que ainda falta: tudo tem o mesmo peso." />
 
     </VerticalStackLayout>

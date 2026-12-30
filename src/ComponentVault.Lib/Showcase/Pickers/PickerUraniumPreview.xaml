@@ -25,7 +25,7 @@
             <!-- /snippet:picker.uranium -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Mesmo comportamento do TextField: o título flutua para a borda depois da escolha, e o AllowClear devolve o campo ao estado vazio." />
 
     </VerticalStackLayout>

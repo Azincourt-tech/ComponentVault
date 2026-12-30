@@ -23,8 +23,8 @@
                     <Label Style="{StaticResource CardTitle}" FontSize="17" HorizontalTextAlignment="Center"
                            Text="Nenhum componente para “gráfico de radar”" />
                     <Label Style="{StaticResource BodySmall}" HorizontalTextAlignment="Center"
-                           Text="Confira a grafia ou tire o filtro de origem para buscar em todo o catálogo." />
-                    <Button Text="Limpar filtros" Style="{StaticResource PrimaryButton}" HorizontalOptions="Center"
+                           Text="Confira a grafia ou tire o filtro de categoria para buscar em todo o catálogo." />
+                    <Button Text="Limpar filtros" ImageSource="{fluent:Fluent Icon=FilterDismiss20, IconSize=18, IconColor={StaticResource OnAccent}}" Style="{StaticResource PrimaryButton}" HorizontalOptions="Center"
                             Margin="0,6,0,0" />
                 </VerticalStackLayout>
             </Border>

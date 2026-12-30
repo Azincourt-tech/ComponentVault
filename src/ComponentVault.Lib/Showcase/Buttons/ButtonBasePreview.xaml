@@ -16,7 +16,7 @@
             <Label x:Name="CounterLabel" Style="{StaticResource Caption}" Text="Nenhum clique ainda" />
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodyMuted}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Sem estilo, o Button segue o visual nativo: WinUI no Windows, Material no Android. Altura, raio e cores mudam de plataforma para plataforma, e não há estado de carregamento." />
 
     </VerticalStackLayout>

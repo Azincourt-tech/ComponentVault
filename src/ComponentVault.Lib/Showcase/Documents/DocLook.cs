@@ -121,8 +121,8 @@ public sealed class TextPiece(Label label, VisualElement owner, IReadOnlyList<(s
                     if (start > absolute) { end = Math.Min(end, start - position); break; }
                 }
                 var span = new Span { Text = part[at..end] };
-                if (_lineHeight > 0) span.LineHeight = _lineHeight;
                 style(span, Resolve);
+                if (_lineHeight > 0) span.LineHeight = LineSpacing.ForSpan(_lineHeight, span.FontFamily ?? Label.FontFamily);
                 if (mark >= 0)
                 {
                     span.BackgroundColor = mark == current ? Current : Found;

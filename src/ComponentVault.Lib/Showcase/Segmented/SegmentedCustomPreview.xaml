@@ -36,7 +36,7 @@
         <!-- /snippet:segmented.custom -->
 
         <VerticalStackLayout Spacing="12">
-            <Label Style="{StaticResource FieldLabel}" Text="Duas opções, largura do conteúdo" />
+            <Label Style="{StaticResource FieldLabel}" Text="Duas opções, com ícone" />
             <segmented:SegmentedControl fit:Fit.MaxWidth="220">
                 <segmented:SegmentedControl.Items>
                     <x:Array Type="{x:Type x:String}">
@@ -44,10 +44,16 @@
                         <x:String>Grade</x:String>
                     </x:Array>
                 </segmented:SegmentedControl.Items>
+                <segmented:SegmentedControl.Icons>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>AppsList20</x:String>
+                        <x:String>Grid20</x:String>
+                    </x:Array>
+                </segmented:SegmentedControl.Icons>
             </segmented:SegmentedControl>
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI não tem controle segmentado. Este usa só Border e Label: a trilha é neutra, o indicador desliza em 200ms e cada segmento anuncia posição e seleção para o leitor de tela." />
 
     </VerticalStackLayout>

@@ -73,15 +73,6 @@ public class ComponentMetadataServiceTests
     }
 
     [Fact]
-    public void Filtro_de_origem_mantem_componentes_com_ao_menos_uma_variante_daquela_origem()
-    {
-        var custom = _service.Search(null, ComponentOrigin.Custom);
-
-        Assert.NotEmpty(custom);
-        Assert.All(custom, i => Assert.Contains(i.Variants, v => v.Origin == ComponentOrigin.Custom));
-    }
-
-    [Fact]
     public void Recentes_vem_do_mais_novo_para_o_mais_antigo()
     {
         var recent = _service.GetRecent(3);

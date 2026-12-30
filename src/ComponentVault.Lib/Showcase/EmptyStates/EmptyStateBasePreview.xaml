@@ -15,7 +15,7 @@
             <!-- /snippet:emptystate.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O EmptyView aceita um texto ou qualquer View. Só com texto, o MAUI mostra a frase solta no meio da lista, sem destaque, sem explicar o porquê e sem uma saída: a pessoa fica sem saber o que fazer." />
 
     </VerticalStackLayout>

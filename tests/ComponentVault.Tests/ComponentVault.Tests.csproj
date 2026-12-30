@@ -48,6 +48,7 @@
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Touches\TouchMath.cs" LinkBase="Touches" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Layouts\LayoutPlans.cs" LinkBase="Layouts" />
     <Compile Include="..\..\src\ComponentVault.App\Controls\DockFold.cs" LinkBase="Controls" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Controls\AmbientGrain.cs" LinkBase="Controls" />
     <Compile Include="..\..\src\ComponentVault.Lib\Controls\AmbientPull.cs" LinkBase="Controls" />
     <Compile Include="..\..\src\ComponentVault.Lib\Controls\AmbientScene.cs" LinkBase="Controls" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\PdfViewers\PdfMarkPlan.cs" LinkBase="PdfViewers" />

@@ -52,7 +52,7 @@
                     </Border>
                     <Label Style="{StaticResource CardTitle}" Text="Pôr do sol na Paulista" />
                     <Label Style="{StaticResource BodyMuted}" Text="Foto de Ana Souza · 26 de novembro" />
-                    <Button x:Name="ShareButton" Text="Compartilhar" Style="{StaticResource PrimaryButton}" HorizontalOptions="Start" Clicked="OnShareClicked" />
+                    <Button x:Name="ShareButton" Text="Compartilhar" ImageSource="{mi:Fluent Icon=Share20, IconSize=18, IconColor={StaticResource OnAccent}}" Style="{StaticResource PrimaryButton}" HorizontalOptions="Start" Clicked="OnShareClicked" />
                     <Label x:Name="ResultLabel" Style="{StaticResource Caption}" />
                 </VerticalStackLayout>
 
@@ -89,7 +89,7 @@
         </Border>
         <!-- /snippet:popup.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="BottomSheet: fundo que escurece e folha que sobe da borda (260ms), com alça para arrastar e fechar. Na tela do celular, é o padrão para ações rápidas: o polegar alcança e o contexto continua visível atrás." />
 
     </VerticalStackLayout>

@@ -25,7 +25,7 @@
         <Border x:Name="LiveFrame" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="0" BackgroundColor="Black" SizeChanged="OnFrameSizeChanged">
             <Grid>
                 <ContentView x:Name="Live" />
-                <Button x:Name="StartButton" Text="Ligar a câmera" Style="{StaticResource PrimaryButton}" HorizontalOptions="Center" VerticalOptions="Center" Clicked="OnStartClicked" />
+                <Button x:Name="StartButton" Text="Ligar a câmera" ImageSource="{mi:Fluent Icon=Camera20, IconSize=18, IconColor={StaticResource OnAccent}}" Style="{StaticResource PrimaryButton}" HorizontalOptions="Center" VerticalOptions="Center" Clicked="OnStartClicked" />
             </Grid>
         </Border>
 
@@ -91,7 +91,7 @@
 
         <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="A câmera só liga quando você pedir." />
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O CameraView é o único jeito gratuito e mantido de ter a imagem ao vivo dentro da página. Ele entrega a imagem e os comandos; permissão, enquadramento, revisão e aparência ficam por conta do app, como no Custom." />
 
     </VerticalStackLayout>

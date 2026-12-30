@@ -58,7 +58,7 @@
         </VerticalStackLayout>
         <!-- /snippet:stepper.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="RollingStepper: o número rola na direção da mudança (sobe ao aumentar, desce ao diminuir) dentro de uma janela recortada. No limite, o botão fica apagado no lugar, sem mexer no layout." />
 
     </VerticalStackLayout>

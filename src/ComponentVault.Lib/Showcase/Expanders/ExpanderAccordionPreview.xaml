@@ -63,7 +63,7 @@
         </VerticalStackLayout>
         <!-- /snippet:expander.accordion -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O SfAccordion (Syncfusion Toolkit, MIT) controla um grupo de seções: um aberto por vez ou vários, seta no início ou no fim, animação e rolagem até o item aberto. Para uma seção solta, há o SfExpander." />
 
     </VerticalStackLayout>

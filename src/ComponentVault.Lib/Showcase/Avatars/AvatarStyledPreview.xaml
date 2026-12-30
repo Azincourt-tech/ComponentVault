@@ -97,7 +97,7 @@
         </VerticalStackLayout>
         <!-- /snippet:avatar.styled -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O mesmo Border com Label do Base, agora com estilos por tamanho, tons da paleta por pessoa, anel para empilhar e ponto de status. Tudo em tokens: troca de tema sem tocar em cor nenhuma." />
 
     </VerticalStackLayout>

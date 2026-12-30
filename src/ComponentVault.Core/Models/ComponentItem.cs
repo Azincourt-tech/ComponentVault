@@ -28,10 +28,6 @@ public sealed record ComponentItem
     public required ComponentDocs Docs { get; init; }
 
     public required IReadOnlyList<ComponentVariant> Variants { get; init; }
-
-    /// <summary>Origens distintas presentes nas variantes, na ordem do enum.</summary>
-    public IReadOnlyList<ComponentOrigin> Origins =>
-        Variants.Select(v => v.Origin).Distinct().Order().ToArray();
 }
 
 public sealed record ComponentVariant

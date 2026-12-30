@@ -31,8 +31,10 @@ public static class MauiProgram
             .UseVaultDesignSystem();
 
 #if ANDROID
-        builder.ConfigureMauiHandlers(handlers =>
-            handlers.AddHandler<Controls.GestureScrollView, GestureScrollViewHandler>());
+        builder.ConfigureMauiHandlers(handlers => handlers
+            .AddHandler<Controls.GestureScrollView, GestureScrollViewHandler>()
+            .AddHandler<Controls.EdgeFade, EdgeFadeHandler>()
+            .AddHandler<Controls.NativeLook, NativeLookHandler>());
 #endif
 
 #if DEBUG

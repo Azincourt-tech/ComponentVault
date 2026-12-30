@@ -19,7 +19,7 @@
             <!-- /snippet:pagination.styled -->
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Borders e Labels montados no código com os tokens. A página atual fica na cor de destaque, setas apagadas nas pontas, alvos de 40px e uma descrição por botão para o leitor de tela (&quot;Página 7&quot;, &quot;Página atual, 3&quot;)." />
 
     </VerticalStackLayout>

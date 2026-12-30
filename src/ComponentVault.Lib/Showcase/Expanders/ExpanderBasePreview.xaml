@@ -18,7 +18,7 @@
             <!-- /snippet:expander.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O MAUI não tem expander fora do CommunityToolkit. Um Button que liga e desliga o IsVisible funciona, mas o conteúdo aparece de uma vez e empurra a tela, o estado só aparece no texto do botão e o leitor de tela não sabe que é uma seção." />
 
     </VerticalStackLayout>

@@ -15,7 +15,7 @@
             <!-- /snippet:datepicker.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="DatePicker e TimePicker abrem o seletor nativo de cada plataforma. Sem rótulo e sem ícone, não dá para saber o que a data significa." />
 
     </VerticalStackLayout>

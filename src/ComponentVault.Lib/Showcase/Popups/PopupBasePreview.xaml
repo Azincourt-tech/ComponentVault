@@ -17,7 +17,7 @@
             <Label x:Name="ResultLabel" Text="Nenhum diálogo aberto ainda" />
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="DisplayAlertAsync e DisplayActionSheetAsync usam o diálogo nativo: acessível e rápido, mas sem controle de visual, sem ícone e com botões genéricos." />
 
     </VerticalStackLayout>

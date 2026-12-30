@@ -80,7 +80,7 @@
         </VerticalStackLayout>
         <!-- /snippet:chips.syncfusion -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O SfChipGroup (Syncfusion Toolkit, MIT) tem quatro tipos prontos: Choice, Filter, Input e Action. Seleção, check e botão de remover já vêm feitos; as cores vêm dos tokens." />
 
     </VerticalStackLayout>

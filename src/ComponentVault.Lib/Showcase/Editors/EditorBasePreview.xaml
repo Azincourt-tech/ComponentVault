@@ -15,7 +15,7 @@
             <!-- /snippet:editor.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O Editor é o campo de várias linhas. Sem altura ele colapsa; com AutoSize ele cresce, mas não mostra limite nem quanto falta para chegar nele." />
 
     </VerticalStackLayout>

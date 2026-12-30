@@ -15,7 +15,7 @@
             <Label x:Name="ResultLabel" Style="{StaticResource Caption}" Text="Pressione Enter para buscar" />
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O SearchBar traz ícone e botão de limpar nativos, mas o visual varia muito entre plataformas e a lista de sugestões fica por sua conta." />
 
     </VerticalStackLayout>

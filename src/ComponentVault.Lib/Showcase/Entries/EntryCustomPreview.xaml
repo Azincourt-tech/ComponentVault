@@ -34,7 +34,7 @@
         </VerticalStackLayout>
         <!-- /snippet:entry.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="FloatingField: o rótulo é um Label que sobe e encolhe (160ms) sobre o Entry, dentro da moldura de campo do design system. No erro, a moldura e o rótulo ficam vermelhos e o campo sacode de leve." />
 
     </VerticalStackLayout>

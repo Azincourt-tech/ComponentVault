@@ -20,13 +20,13 @@ O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou
 
 Uma passada pelo app inteiro para cada uma, com um commit por revisão. As regras do `AGENTS.md` valem mais que as das skills.
 
-- [ ] **Visual, com a `impeccable`:** Início, Catálogo, Detalhe (as quatro abas), Apresentar, Sobre e Licença, nos 3 temas, no celular e na janela larga. Olhar hierarquia, espaçamento, tipografia, contraste, estados e movimento. Listar os achados por gravidade e mostrar ao dono o que mudar a aparência antes de mexer.
 - [ ] **Temas e paleta, com a `impeccable`,** no app e no site (pedido do dono em 29/12/2026): conferir se o Claro, o Escuro e o Vidro têm cara própria ou parecem interface feita por IA. A skill cita como visuais gastos o fundo quase preto com um destaque forte e o creme com terracota, e os nossos passam perto. Conferir também se o site e o app usam as mesmas cores (o `site/estilo.css` repete as da paleta à mão). Mudança de cor só com o dono vendo antes.
 - [ ] **Leitor de tela, com a `maui-accessibility`:** `SemanticProperties` nos controles Custom, títulos, avisos do que muda na tela e ordem de foco. Conferir com o TalkBack no emulador.
 - [ ] **Textos em português, com a `better-portuguese`:** revisar o app inteiro, para ficarem naturais. Vem antes da tradução, senão o inglês herda os problemas. Nomes de API e trechos de código não mudam. Sobrou o nome antigo em dois exemplos: "Componentes no vault" (Glass) e "vault" no cartão (Card).
 
 ### Pontos já conhecidos
 
+- [ ] **Letra e cantos dentro dos exemplos:** as telas do app já usam os tamanhos do `Tokens.xaml`, e os previews ainda têm os próprios (12, 17, 18, 20, 22 e 24, com mais de dez raios). Trocar pelos do `Tokens.xaml` e conferir as 210 versões.
 - [ ] **Desempenho, no emulador:** com a estrela em cada linha, a rolagem bem rápida do catálogo ainda atrasa mais quadros (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha. A cena do Lottie tocando levou cerca de 36 ms por quadro em 29/12/2026, contra 19 ms parada.
 - [ ] `dono` **Aparelho físico,** de preferência modesto. Até aqui, tudo rodou só no emulador, que usa uma GPU traduzida. Conferir:
   - [ ] fluidez (no emulador, ~23 ms por quadro), bateria e o custo do fundo animado
@@ -65,6 +65,8 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 
 ## 3. Melhorias
 
+- [ ] **Painel lateral na janela** (o dono gostou do desenho em 30/12/2026): voltar, busca (Ctrl F), Início, Favoritos, os componentes por categoria, Tema e Sobre. Na janela estreita, só os ícones; no celular, a barra de baixo continua. Os itens precisam ser botões de verdade: os da cápsula de hoje são áreas de toque, e o Tab não chega neles. Alt e seta para a esquerda, e o botão lateral do mouse, voltam.
+- [ ] **Ver os componentes no Windows, no site:** uma chave "Celular" e "Windows" junto do aparelho da vitrine. Fazer depois do painel lateral e da escolha das cores, porque são 112 capturas da janela.
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD. Depois de traduzir, passar a `humanizer` nos textos em inglês.
 
 ## 4. Esperando terceiros

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
              xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.Buttons"
              xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
              x:Class="ComponentVault.Lib.Showcase.Buttons.ButtonCustomPreview">
@@ -22,13 +23,13 @@
                               Text="Segure para excluir" DoneText="Projeto excluído"
                               Confirmed="OnConfirmed" />
 
-            <Button x:Name="UndoButton" Text="Desfazer" Style="{StaticResource TertiaryButton}"
+            <Button x:Name="UndoButton" Text="Desfazer" ImageSource="{mi:Fluent Icon=ArrowUndo20, IconSize=18, IconColor={DynamicResource AccentText}}" Style="{StaticResource TertiaryButton}"
                     HorizontalOptions="Start" IsVisible="False" Clicked="OnUndoClicked" />
 
         </VerticalStackLayout>
         <!-- /snippet:button.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Desenhado com GraphicsView: trilha, preenchimento recortado pela forma do botão e animação ligada ao tempo segurado. Funciona com dedo e com mouse, e anuncia o resultado ao leitor de tela." />
 
     </VerticalStackLayout>

@@ -30,7 +30,7 @@
         </Border>
         <!-- /snippet:docviewer.base -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O texto simples serve. No Markdown sobram os sinais (#, **, |) e a tabela desalinha; o Word nem é texto, então a pessoa sai do app para ler." />
 
     </VerticalStackLayout>

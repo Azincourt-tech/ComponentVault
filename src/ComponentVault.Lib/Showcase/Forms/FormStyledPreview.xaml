@@ -222,7 +222,7 @@
         </VerticalStackLayout>
         <!-- /snippet:form.styled.masks -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="As regras moram na ViewModel, e a tela só decide quando mostrar. O padrão aqui é ao sair do campo: ninguém gosta de ouvir que o e-mail está errado na terceira letra. Depois que o erro aparece, ele some assim que é corrigido." />
 
     </VerticalStackLayout>

@@ -28,7 +28,7 @@
             </VerticalStackLayout>
         </Border>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="A dica e o menu vêm prontos, no visual de cada sistema. No Windows a dica aparece ao passar o mouse e o menu no botão direito; no Android a dica só aparece ao segurar, ninguém descobre que ela existe, e o ContextFlyout não funciona." />
 
     </VerticalStackLayout>

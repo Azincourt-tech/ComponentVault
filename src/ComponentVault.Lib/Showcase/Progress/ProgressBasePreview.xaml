@@ -16,7 +16,7 @@
             <!-- /snippet:progress.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodyMuted}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Sem rótulo, sem porcentagem e sem contexto: quem olha não sabe o que está carregando nem quanto falta." />
 
     </VerticalStackLayout>

@@ -22,22 +22,17 @@ public sealed partial class ComponentCardModel(ComponentItem item, bool isNew) :
 
     public bool IsNew { get; } = isNew;
 
-    public IReadOnlyList<ComponentOrigin> Origins => Item.Origins;
-
-    /// <summary>Origem usada na cor da miniatura: a mais "rica" (custom, lib) vence a nativa.</summary>
-    public ComponentOrigin AccentOrigin => Item.Origins.Count == 0 ? ComponentOrigin.Native : Item.Origins[^1];
-
     public string CategoryText => Labels.Category(Item.Category);
 
-    public string VariantCountText => Labels.Count(Item.Variants.Count, "nível", "níveis");
+    public string VariantCountText => Labels.Count(Item.Variants.Count, "versão", "versões");
 
     /// <summary>A propriedade que fez a busca trazer este componente, quando o nome e o resumo não dizem por quê.</summary>
     public string? MatchedProperty { get; init; }
 
     public bool HasMatchedProperty => MatchedProperty is not null;
 
-    /// <summary>Ex.: "Base MAUI · Estilizado · Biblioteca".</summary>
-    public string TiersText => string.Join(" · ", Item.Variants.Select(v => Labels.Tier(v.Tier)).Distinct());
+    /// <summary>Ex.: "Base · Estilizado · Biblioteca". Sem o "MAUI" do primeiro nível, para a coluna ficar curta.</summary>
+    public string TiersText => string.Join(" · ", Item.Variants.Select(v => v.Tier).Distinct().Select(t => t == VariantTier.Base ? "Base" : Labels.Tier(t)));
 
     public string TagsText => string.Join(" · ", Item.Tags.Take(3));
 }

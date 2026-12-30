@@ -18,7 +18,7 @@
             <!-- /snippet:entry.uranium -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O rótulo flutua para a borda ao focar ou preencher, e o AllowClear adiciona o botão de limpar. Tudo pronto, sem estilo próprio." />
 
     </VerticalStackLayout>

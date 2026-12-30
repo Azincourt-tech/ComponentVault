@@ -74,7 +74,7 @@
         </VerticalStackLayout>
         <!-- /snippet:barcode.custom.maker -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="CodeScannerPage: a imagem ao vivo vem do CameraView, os quadros são lidos em C# puro, e o resto é desenhado aqui. No gerador, cada desenho é lido de volta antes de você usar: código bonito que não abre não serve." />
 
     </VerticalStackLayout>

@@ -20,7 +20,7 @@
             <!-- /snippet:badge.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Não existe badge no MAUI. Montar à mão funciona, mas cada tela repete cores, raio e padding, e o tema escuro fica por conta de quem usa: o azul-claro fixo acima ofusca no escuro." />
 
     </VerticalStackLayout>

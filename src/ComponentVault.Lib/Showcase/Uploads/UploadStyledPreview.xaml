@@ -29,7 +29,7 @@
         </VerticalStackLayout>
         <!-- /snippet:upload.styled -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Border tracejado e os tokens. A área diz o que é aceito antes de a pessoa tentar; cada arquivo mostra tipo, tamanho e o andamento do envio, e o X tira o arquivo da lista. Os dois primeiros arquivos são de exemplo." />
 
     </VerticalStackLayout>

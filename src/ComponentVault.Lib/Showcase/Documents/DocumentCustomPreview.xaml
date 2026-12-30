@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
              xmlns:documents="clr-namespace:ComponentVault.Lib.Showcase.Documents"
              xmlns:theming="clr-namespace:ComponentVault.Lib.Theming"
              x:Class="ComponentVault.Lib.Showcase.Documents.DocumentCustomPreview">
@@ -14,7 +15,7 @@
             <Border Style="{StaticResource Card}" Padding="0">
                 <VerticalStackLayout x:Name="Files" />
             </Border>
-            <Button Text="Abrir do aparelho" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" Clicked="OnPickClicked" />
+            <Button Text="Abrir do aparelho" ImageSource="{mi:Fluent Icon=FolderOpen20, IconSize=18, IconColor={DynamicResource Ink}}" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" Clicked="OnPickClicked" />
         </VerticalStackLayout>
 
         <!-- O DocumentView também entra em qualquer tela, só com o texto em Markdown. -->
@@ -82,7 +83,7 @@
         </VerticalStackLayout>
         <!-- /snippet:docviewer.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O leitor em tela cheia tem busca com destaque, sumário, tamanho e tipo de letra, papel branco, sépia ou noturno, leitura em voz alta que acompanha o texto, ver o original, copiar, compartilhar e baixar. Ele volta ao ponto em que você parou." />
 
     </VerticalStackLayout>

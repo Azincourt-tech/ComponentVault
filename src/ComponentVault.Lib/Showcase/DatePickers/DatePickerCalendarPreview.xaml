@@ -99,7 +99,7 @@
         </Border>
         <!-- /snippet:datepicker.calendar -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O Plugin.Maui.Calendar (MIT) é um calendário de agenda: marca os dias com eventos, lista os do dia escolhido, troca de mês deslizando e alterna entre semana, duas semanas e mês." />
 
     </VerticalStackLayout>

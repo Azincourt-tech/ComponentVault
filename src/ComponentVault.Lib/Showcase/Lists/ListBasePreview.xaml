@@ -110,7 +110,7 @@
             <!-- /snippet:list.base.reorder -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="A CollectionView traz tudo isso pronto e só monta o que aparece, mas não tem separadores, altura mínima de toque, alça para arrastar nem um destaque de seleção igual nas duas plataformas." />
 
     </VerticalStackLayout>

@@ -16,7 +16,7 @@
             <!-- /snippet:radio.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Cada plataforma desenha o próprio círculo. Content aceita só texto simples, a não ser que se troque o ControlTemplate." />
 
     </VerticalStackLayout>

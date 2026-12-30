@@ -24,8 +24,10 @@
         </VerticalStackLayout>
         <!-- /snippet:mediacarousel.custom -->
 
-        <Label Style="{StaticResource BodySmall}"
-               Text="StoryView: as fotos ficam empilhadas e trocam com fade, e a atual aproxima devagar no ritmo do traço. Toque nos lados para trocar, deslize, ou segure para pausar e ver a foto sem o texto." />
+        <Label Style="{StaticResource Caption}" Text="Toque nos lados para trocar, deslize, ou segure para pausar e ver a foto sem o texto." />
+
+        <Label Style="{StaticResource PreviewNote}"
+               Text="StoryView: as fotos ficam empilhadas e trocam com fade, e a atual aproxima devagar no ritmo do traço." />
 
     </VerticalStackLayout>
 

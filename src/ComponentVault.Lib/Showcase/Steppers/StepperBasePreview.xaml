@@ -17,7 +17,7 @@
             <!-- /snippet:stepper.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O Stepper nativo não mostra o valor: ele precisa de um rótulo ao lado. No Windows os botões são pequenos para toque." />
 
     </VerticalStackLayout>

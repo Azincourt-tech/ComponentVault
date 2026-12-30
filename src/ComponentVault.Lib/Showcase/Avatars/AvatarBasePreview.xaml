@@ -19,7 +19,7 @@
             <!-- /snippet:avatar.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Funciona, mas cada tamanho exige recalcular raio e fonte à mão, e não há fallback de imagem para iniciais." />
 
     </VerticalStackLayout>

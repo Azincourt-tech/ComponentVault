@@ -36,11 +36,11 @@ public sealed partial class CatalogViewModel : BaseViewModel, INavigationAware
 
         Filters =
         [
-            new OriginFilterOption(null, "Todos") { IsSelected = true },
-            new OriginFilterOption(null, "Favoritos", isFavorites: true),
-            .. Enum.GetValues<ComponentOrigin>()
-                .Where(o => metadata.GetAll().Any(i => i.Origins.Contains(o)))
-                .Select(o => new OriginFilterOption(o, Labels.Origin(o))),
+            new CatalogFilterOption(null, "Todos") { IsSelected = true },
+            new CatalogFilterOption(null, "Favoritos", isFavorites: true),
+            .. Enum.GetValues<ComponentCategory>()
+                .Where(c => metadata.GetAll().Any(i => i.Category == c))
+                .Select(c => new CatalogFilterOption(c, Labels.Category(c))),
         ];
 
         // A estante e esta ViewModel vivem o app inteiro: não há de quem se desligar.
@@ -48,10 +48,13 @@ public sealed partial class CatalogViewModel : BaseViewModel, INavigationAware
         ApplyFilter();
     }
 
-    /// <summary>Todos, favoritos e origens. Só aparecem origens que existem no catálogo.</summary>
-    public IReadOnlyList<OriginFilterOption> Filters { get; }
+    /// <summary>
+    /// Todos, favoritos e as categorias que têm componente. Não filtra por nível: todo componente tem o Custom e quase
+    /// todos têm o Base, então a lista quase não mudava.
+    /// </summary>
+    public IReadOnlyList<CatalogFilterOption> Filters { get; }
 
-    public ComponentOrigin? SelectedOrigin => Filters.First(f => f.IsSelected).Origin;
+    public ComponentCategory? SelectedCategory => Filters.First(f => f.IsSelected).Category;
 
     /// <summary>A lista mostra só os favoritos.</summary>
     public bool ShowsFavorites => Filters.First(f => f.IsSelected).IsFavorites;
@@ -79,12 +82,12 @@ public sealed partial class CatalogViewModel : BaseViewModel, INavigationAware
     partial void OnSearchTextChanged(string value) => ApplyFilter();
 
     [RelayCommand]
-    private void SelectFilter(OriginFilterOption? option)
+    private void SelectFilter(CatalogFilterOption? option)
     {
         if (option is null || option.IsSelected) return;
 
         foreach (var filter in Filters) filter.IsSelected = ReferenceEquals(filter, option);
-        OnPropertyChanged(nameof(SelectedOrigin));
+        OnPropertyChanged(nameof(SelectedCategory));
         OnPropertyChanged(nameof(ShowsFavorites));
         ApplyFilter();
     }
@@ -136,8 +139,8 @@ public sealed partial class CatalogViewModel : BaseViewModel, INavigationAware
     private void ApplyFilter()
     {
         _favoritesChanged = false;
-        Results = _metadata.Search(SearchText, SelectedOrigin)
-            .Where(i => !ShowsFavorites || _shelf.IsFavorite(i.Id))
+        Results = _metadata.Search(SearchText)
+            .Where(i => (SelectedCategory is not { } category || i.Category == category) && (!ShowsFavorites || _shelf.IsFavorite(i.Id)))
             .Select(i => new ComponentCardModel(i, _metadata.IsNew(i)) { IsFavorite = _shelf.IsFavorite(i.Id), MatchedProperty = _metadata.MatchedProperty(i, SearchText)?.Name })
             .ToArray();
 
@@ -157,11 +160,11 @@ public sealed class ComponentGroup(string title, IReadOnlyList<ComponentCardMode
     public string CountText => Labels.Count(Count, "componente", "componentes");
 }
 
-public sealed partial class OriginFilterOption(ComponentOrigin? origin, string label, bool isFavorites = false) : ObservableObject
+public sealed partial class CatalogFilterOption(ComponentCategory? category, string label, bool isFavorites = false) : ObservableObject
 {
     public bool IsFavorites { get; } = isFavorites;
 
-    public ComponentOrigin? Origin { get; } = origin;
+    public ComponentCategory? Category { get; } = category;
 
     public string Label { get; } = label;
 

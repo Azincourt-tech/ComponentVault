@@ -41,7 +41,7 @@
             <!-- No celular, um anel por linha: lado a lado, os rótulos quebravam no meio da palavra. -->
             <Grid ColumnDefinitions="{fit:OnWidth Compact='Auto,*', Default='Auto,*,Auto,*'}" RowDefinitions="{fit:OnWidth Compact='Auto,Auto', Default='Auto'}"
                   ColumnSpacing="16" RowSpacing="16">
-                <pb:SfCircularProgressBar Progress="72" WidthRequest="88" HeightRequest="88"
+                <pb:SfCircularProgressBar Progress="72" BackgroundColor="Transparent" WidthRequest="88" HeightRequest="88"
                                           TrackThickness="8" ProgressThickness="8"
                                           ProgressCornerStyle="BothCurve"
                                           TrackFill="{DynamicResource HairlineStrong}"
@@ -55,7 +55,7 @@
                     <Label Style="{StaticResource Body}" FontFamily="{StaticResource FontSemiBold}" LineHeight="1.2" Text="Armazenamento" />
                     <Label Style="{StaticResource Caption}" Text="7,2 GB de 10 GB" />
                 </VerticalStackLayout>
-                <pb:SfCircularProgressBar Grid.Column="{fit:OnWidth Compact=0, Default=2}" Grid.Row="{fit:OnWidth Compact=1, Default=0}" IsIndeterminate="True" WidthRequest="44" HeightRequest="44" HorizontalOptions="Center"
+                <pb:SfCircularProgressBar Grid.Column="{fit:OnWidth Compact=0, Default=2}" Grid.Row="{fit:OnWidth Compact=1, Default=0}" IsIndeterminate="True" BackgroundColor="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Center"
                                           TrackThickness="4" ProgressThickness="4" ProgressCornerStyle="BothCurve"
                                           TrackFill="{DynamicResource HairlineStrong}"
                                           ProgressFill="{StaticResource Accent}" />
@@ -68,7 +68,7 @@
         </VerticalStackLayout>
         <!-- /snippet:progress.syncfusion -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O Syncfusion Toolkit (MIT) traz barra linear com progresso secundário e segmentos, e anel com conteúdo dentro e pontas arredondadas, todos animados. No MAUI puro, nada disso existe." />
 
     </VerticalStackLayout>

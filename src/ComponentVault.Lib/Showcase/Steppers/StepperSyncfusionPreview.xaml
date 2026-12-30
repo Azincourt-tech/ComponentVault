@@ -69,7 +69,7 @@
         </Grid>
         <!-- /snippet:stepper.syncfusion -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O SfNumericUpDown junta o campo e os botões num controle só: formatação (moeda, porcentagem), limites, passo e digitação livre. O Stepper do MAUI não mostra o valor." />
 
     </VerticalStackLayout>

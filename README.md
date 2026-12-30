@@ -40,9 +40,9 @@ Cada componente tem quatro abas:
 
 | Aba | O que tem |
 |---|---|
-| **Preview** | O componente funcionando, para tocar, digitar e arrastar. |
+| **Preview** | O componente funcionando, para tocar, digitar e arrastar, com as decisões de design e usabilidade. |
 | **Lado a lado** | Todos os níveis juntos, para comparar de relance. |
-| **Docs** | Propriedades, quando usar, limitações e as decisões de design e usabilidade. |
+| **Docs** | Quando usar, limitações e as propriedades principais. |
 | **Código** | O XAML e o C# com realce de sintaxe, para copiar ou mandar como arquivo. |
 
 E um modo **Apresentar**, em tela cheia, que troca de nível com as setas do teclado ou deslizando o dedo.
@@ -62,7 +62,7 @@ Uma vez por dia, o app pergunta ao GitHub se há uma **versão nova**. Se houver
 | ![](https://img.shields.io/badge/-%20-14A394) | **Custom** | Desenhado à mão, com Microsoft.Maui.Graphics, SkiaSharp e handlers. |
 | ![](https://img.shields.io/badge/-%20-FFBA08) | **Biblioteca** | Feito com libs livres do ecossistema. Quando mais de uma lib tem o componente, cada uma ganha a sua aba. |
 
-A cor de cada nível é a mesma em todo o app: no seletor de nível, nos selos, na legenda da Home e no modo Apresentar.
+A cor de cada nível é a mesma em todo o app: no seletor de nível, nos selos, na tela Início e no modo Apresentar.
 
 ## Catálogo
 

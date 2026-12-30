@@ -90,7 +90,7 @@
         </Border>
         <!-- /snippet:audio.styled -->
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="Capa no degradê da marca, título, barra de posição com os tempos em fonte mono (os números não dançam), voltar e avançar 10 segundos (o mais usado em áudio falado), velocidade e repetir, que acendem na cor de destaque quando ligados." />
 
         <!-- snippet:audio.sticky -->

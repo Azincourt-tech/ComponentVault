@@ -5,15 +5,6 @@ namespace ComponentVault.Core.Presentation;
 /// <summary>Textos exibidos para os enums do domínio. Ponto único para a futura migração para .resx (RF11).</summary>
 public static class Labels
 {
-    public static string Origin(ComponentOrigin origin) => origin switch
-    {
-        ComponentOrigin.Native => "Nativo",
-        ComponentOrigin.Custom => "Custom",
-        ComponentOrigin.FreeLibrary => "Lib Gratuita",
-        ComponentOrigin.Syncfusion => "Syncfusion",
-        _ => origin.ToString(),
-    };
-
     public static string Tier(VariantTier tier) => tier switch
     {
         VariantTier.Base => "Base MAUI",

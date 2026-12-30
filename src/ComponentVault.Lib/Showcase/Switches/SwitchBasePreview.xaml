@@ -17,7 +17,7 @@
             <!-- /snippet:switch.base -->
         </VerticalStackLayout>
 
-        <Label Style="{StaticResource BodySmall}"
+        <Label Style="{StaticResource PreviewNote}"
                Text="O Switch nativo só expõe OnColor e ThumbColor. A cor da trilha desligada, o tamanho e a animação ficam com a plataforma, e o rótulo precisa ser montado ao lado." />
 
     </VerticalStackLayout>
