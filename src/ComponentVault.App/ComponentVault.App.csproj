@@ -32,6 +32,19 @@
   </PropertyGroup>
 
   <!--
+    Atualização pelo próprio app. O pacote da Play Store sai sem ela (e sem a permissão de instalar), porque a loja não
+    aceita app que se atualiza por conta própria: `-p:StoreBuild=true`. Para testar sem um Release de verdade, aponte para
+    um servidor local: `-p:TestUpdateFeed=http://10.0.2.2:4180/latest`. O endereço de teste não existe no app publicado.
+  -->
+  <PropertyGroup>
+    <DefineConstants Condition="'$(StoreBuild)' == 'true'">$(DefineConstants);STORE</DefineConstants>
+    <DefineConstants Condition="'$(TestUpdateFeed)' != ''">$(DefineConstants);TEST_UPDATE_FEED</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TestUpdateFeed)' != ''">
+    <AssemblyMetadata Include="TestUpdateFeed" Value="$(TestUpdateFeed)" />
+  </ItemGroup>
+
+  <!--
     Pacote do Windows para o Release: `dotnet publish -f net10.0-windows10.0.19041.0 -p:RuntimeIdentifierOverride=win-x64`.
     Leva junto o .NET e o Windows App SDK, para a pessoa abrir sem instalar nada. Fica aqui, e não na linha de
     comando, porque lá o `-r` e o `SelfContained` valem também para o Android e para a Lib, e a restauração falha.

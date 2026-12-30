@@ -44,10 +44,25 @@ Fica só em `AppVersion`, no `Directory.Build.props`, no formato `maior.menor.co
 
 `.github/workflows/release.yml`: uma tag `vX.Y.Z`, igual à `AppVersion`, roda os testes, gera os dois APKs (arm64 e x64) e o zip do Windows, e deixa um Release em **rascunho**, que o dono publica. O texto fica em `.github/release-notes.md`.
 
+- **A cada versão, reescreva a seção "O que mudou na X.Y.Z"** do `release-notes.md`, uma frase por item: o app a mostra a quem vai atualizar. O teste falha enquanto o título não tiver a `AppVersion`.
 - **Ensaio:** mudar o próprio `release.yml` na `develop` gera os arquivos sem criar Release, assinados com uma chave de teste. Eles ficam 7 dias na página da execução.
 - **Os nomes dos arquivos não levam a versão,** para o link `releases/latest/download/<arquivo>` da página do app não mudar.
 - **Zip do Windows:** use `-p:RuntimeIdentifierOverride=win-x64`, e não `-r win-x64`, que tenta restaurar também o Android e falha. Leva o .NET e o Windows App SDK.
 - **O `.exe` e o `.pri` são renomeados juntos** para "Component Gallery": o Windows procura os recursos pelo nome do programa, e só com o `.exe` renomeado o app cai ao abrir (`0xC000027B`).
+
+## Atualização pelo próprio app
+
+A `UpdateViewModel` (Core) conduz tudo, do aviso à instalação, e vive o app inteiro: o Início mostra o aviso, e a tela Sobre, o resto. O `UpdateFeed` fala com a API de Releases, o `UpdateDownload` baixa e confere, e o `IUpdateInstaller` é a parte de cada sistema.
+
+- **Consulta:** no máximo uma por dia, 4 s depois da primeira tela, e calada quando falha. A resposta fica guardada, para o aviso não depender da internet na abertura seguinte. O GitHub aceita 60 consultas por hora de cada rede.
+- **Nada acontece sem a pessoa mandar:** baixar e instalar são dois toques.
+- **O arquivo se chama `.part` até o SHA-256 bater** com o `SHA256SUMS.txt`. O que tem o nome final está sempre conferido.
+- **Android:** quem instala é a tela do sistema, aberta com `ACTION_VIEW` numa tarefa própria. Ela libera a origem na primeira vez, recusa outra assinatura, apaga caches se faltar espaço (até o próprio APK: o app baixa de novo) e oferece abrir no fim. Num app que o Google ainda não conhece, o Play Protect pede para enviar o arquivo antes. A permissão `REQUEST_INSTALL_PACKAGES` está no `AndroidUpdateInstaller.cs`, e não no manifesto.
+- **Windows:** o app avisa, mostra os passos e abre a página do Release. O auxiliar que trocava os arquivos e reabria o app foi feito e retirado em 29/12/2026: no primeiro build de Release com ele, a `ComponentVault.App.dll` sumiu do `obj`, e nada mais pôde ser gravado com aquele nome, ao que tudo indica por ação do antivírus. Quem baixasse o app correria o mesmo risco. Não refaça sem um certificado.
+- **Play Store:** gere com `-p:StoreBuild=true`, sem a consulta, a seção e a permissão.
+- **Testar sem um Release:** `-p:TestUpdateFeed=http://localhost:4180/latest` (no emulador, `10.0.2.2`) aponta para um servidor local que imita a API, e `-p:AppVersion=0.2.0` gera a versão nova. Esse endereço não existe no app publicado.
+  - Para repetir a consulta do dia, adiante o relógio do emulador: `adb shell cmd alarm set-time <ms>`, com `settings put global auto_time 0` antes e `1` no fim.
+  - Um servidor em Node fecha a conexão 5 s depois de mandar tudo, e o emulador perde o fim do arquivo: aumente o `keepAliveTimeout`.
 
 ## Página do app
 

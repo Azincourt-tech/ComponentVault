@@ -276,6 +276,6 @@ fetch('https://api.github.com/repos/Azincourt-tech/ComponentVault/releases/lates
     if (meu) { principal.href = meu.browser_download_url; principal.textContent = `Baixar para ${onde}`; }
 
     const data = new Date(release.published_at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
-    document.querySelector('[data-versao]').textContent = `Versão ${release.tag_name.replace(/^v/, '')}, de ${data}. O app não tem cadastro nem anúncio, e os favoritos e as preferências ficam só no seu aparelho.`;
+    document.querySelector('[data-versao]').textContent = `Versão ${release.tag_name.replace(/^v/, '')}, de ${data}. O app não tem cadastro nem anúncio, e os favoritos e as preferências ficam só no seu aparelho. Depois de instalado, ele avisa quando sai uma versão nova.`;
   })
   .catch(() => { });

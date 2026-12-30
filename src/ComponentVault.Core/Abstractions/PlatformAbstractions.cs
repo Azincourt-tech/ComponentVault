@@ -55,6 +55,25 @@ public interface IAppInfoService
     string Version { get; }
 }
 
+/// <summary>O que cada sistema faz de diferente para instalar a versão nova.</summary>
+public interface IUpdateInstaller
+{
+    /// <summary>Falso no pacote da Play Store: lá quem atualiza é a loja, e o app nem pergunta ao GitHub.</summary>
+    bool IsSupported { get; }
+
+    /// <summary>O arquivo do Release que serve neste aparelho. Nulo quando a instalação é à mão: o app abre a página do Release.</summary>
+    string? FileName { get; }
+
+    /// <summary>O que a pessoa precisa saber antes de instalar.</summary>
+    string HowTo { get; }
+
+    /// <summary>Pasta temporária do que foi baixado. O app a apaga inteira depois de atualizado.</summary>
+    string Folder { get; }
+
+    /// <summary>Entrega o arquivo ao sistema, que conduz o resto. Falso quando ele não abriu a instalação.</summary>
+    Task<bool> InstallAsync(string path);
+}
+
 /// <summary>Aplica o tema escolhido na aplicação em execução.</summary>
 public interface IThemeApplier
 {

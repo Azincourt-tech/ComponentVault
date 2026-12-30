@@ -46,6 +46,45 @@ internal sealed class FakeFileExport : IFileExportService
     }
 }
 
+internal sealed class FakeAppInfo(string version = "1.2.3") : IAppInfoService
+{
+    public string Version => version;
+}
+
+internal sealed class FakeLinks : ILinkService
+{
+    public bool Works { get; set; } = true;
+
+    public List<string> Opened { get; } = [];
+
+    public Task<bool> OpenAsync(string url)
+    {
+        Opened.Add(url);
+        return Task.FromResult(Works);
+    }
+}
+
+internal sealed class FakeInstaller(string folder) : IUpdateInstaller
+{
+    public bool IsSupported { get; set; } = true;
+
+    public string? FileName { get; set; } = "app.apk";
+
+    public string Folder => folder;
+
+    public string HowTo => "Confirme na tela do sistema.";
+
+    public bool Works { get; set; } = true;
+
+    public List<string> Installed { get; } = [];
+
+    public Task<bool> InstallAsync(string path)
+    {
+        Installed.Add(path);
+        return Task.FromResult(Works);
+    }
+}
+
 internal sealed class FakeThemeApplier : IThemeApplier
 {
     public List<AppThemePreference> Applied { get; } = [];

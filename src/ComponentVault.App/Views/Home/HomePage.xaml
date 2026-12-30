@@ -36,6 +36,25 @@
                 </VerticalStackLayout>
             </Border>
         </DataTemplate>
+
+        <!-- Aviso de versão nova. Quase nunca existe: só é montado quando há o que avisar. -->
+        <DataTemplate x:Key="UpdateNotice" x:DataType="vm:UpdateViewModel">
+            <Border Style="{StaticResource Card}" motion:Motion.Entrance="True">
+                <Grid Padding="16,14" RowSpacing="12" ColumnSpacing="16"
+                      ColumnDefinitions="{adaptive:OnWidth Compact='*', Default='*,Auto'}" RowDefinitions="{adaptive:OnWidth Compact='Auto,Auto', Default='Auto'}">
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Style="{StaticResource CardTitle}" Text="{Binding Headline}" />
+                        <Label Style="{StaticResource BodySmall}" Text="{Binding Teaser}" MaxLines="2" LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                    <Grid Grid.Row="{adaptive:OnWidth Compact=1, Default=0}" Grid.Column="{adaptive:OnWidth Compact=0, Default=1}"
+                          ColumnDefinitions="Auto,Auto,*" ColumnSpacing="6" VerticalOptions="Center" motion:LargeText.Stack="True">
+                        <Button Style="{StaticResource SecondaryButton}" Text="Ver e atualizar" Command="{Binding OpenDetailsCommand}" />
+                        <Button Grid.Column="1" Style="{StaticResource TertiaryButton}" Text="Agora não" Command="{Binding DismissCommand}"
+                                SemanticProperties.Hint="Esconde o aviso até a próxima versão" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </DataTemplate>
     </ContentPage.Resources>
 
     <Grid x:Name="Root" RowDefinitions="Auto,*,Auto" Padding="{DynamicResource TitleBarInset}">
@@ -70,6 +89,8 @@
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
                 </Grid>
+
+                <ContentView x:Name="UpdateSlot" IsVisible="False" />
 
                 <!-- Produto real em vez de ilustração: o mesmo Switch nos três níveis, ao vivo -->
                 <VerticalStackLayout Spacing="16" motion:Motion.Entrance="True" motion:Motion.Delay="300">

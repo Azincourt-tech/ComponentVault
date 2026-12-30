@@ -52,6 +52,28 @@ public sealed class MauiAppInfoService : IAppInfoService
     public string Version => string.Join('.', AppInfo.Current.VersionString.Split('.').Take(3));
 }
 
+/// <summary>
+/// No Windows, o app avisa e abre a página do Release, e a pessoa troca a pasta. Um programa que baixa um pacote, troca
+/// os próprios arquivos e reabre se parece com um malicioso, e o app não tem certificado que diga o contrário.
+/// No pacote da Play Store, nem o aviso existe: quem atualiza é a loja (veja StoreBuild no .csproj).
+/// </summary>
+public sealed class ManualUpdateInstaller : IUpdateInstaller
+{
+#if STORE
+    public bool IsSupported => false;
+#else
+    public bool IsSupported => true;
+#endif
+
+    public string? FileName => null;
+
+    public string HowTo => "Baixe o zip no GitHub, feche o app e extraia no lugar da pasta antiga. Favoritos e preferências continuam.";
+
+    public string Folder => Path.Combine(FileSystem.Current.CacheDirectory, "atualizacao");
+
+    public Task<bool> InstallAsync(string path) => Task.FromResult(false);
+}
+
 public sealed class MauiLinkService : ILinkService
 {
     public async Task<bool> OpenAsync(string url)

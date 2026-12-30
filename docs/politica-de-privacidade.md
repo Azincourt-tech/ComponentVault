@@ -10,12 +10,14 @@ O Component Gallery é uma vitrine de componentes de interface, feita por Willia
 - Não temos servidor: nada do que você faz no app é enviado a nós.
 - Favoritos, tema e outras preferências ficam no seu aparelho.
 - Alguns recursos usam serviços de outras empresas, como o reconhecimento de fala do sistema e os players do YouTube e do Vimeo. Isso só acontece quando você os usa.
+- A única consulta que o app faz sozinho é ao GitHub, uma vez por dia, para saber se há uma versão nova. Dá para desligar.
 
 ## O que fica guardado no seu aparelho
 
 - **Preferências:** o tema escolhido, e o tamanho e o tipo de letra do leitor de documentos.
 - **Favoritos e vistos por último:** quais componentes você marcou ou abriu, e quando.
 - **Leitura:** o nome dos arquivos abertos nos leitores, a página ou o ponto em que você parou e as páginas marcadas.
+- **Versão nova:** a resposta da última consulta ao GitHub, a hora dela e, no Android, o instalador que você mandou baixar, até a atualização terminar.
 - **Arquivos temporários:** fotos e vídeos feitos no app, e cópias de documentos que você abre ou exporta.
 - **Registro de erros, só no Windows:** se o app falhar, ele grava os detalhes técnicos do erro num arquivo do seu computador. O arquivo não é enviado a ninguém.
 
@@ -28,13 +30,15 @@ O sistema pede sua autorização antes, e você pode recusar ou mudar de ideia n
 - **Câmera:** para tirar fotos, gravar vídeos e ler códigos. As imagens são tratadas no próprio aparelho.
 - **Microfone:** para gravar vídeos com som e para os exemplos de fala para texto.
 - **Arquivos, até o Android 12:** para salvar o que você pedir.
+- **Instalar apps, no Android:** só para abrir a atualização que você mandou baixar. O Android pede a sua confirmação a cada vez. A versão da Google Play não tem esta permissão.
 
 O app só lê as fotos, os vídeos e os documentos que você escolhe. Ele não pede a sua localização.
 
 ## Quando dados saem do aparelho
 
-Só com uma ação sua. Nesses casos, quem recebe os dados é outra empresa, e vale a política de privacidade dela.
+Só com uma ação sua, com uma exceção: a procura por versão nova. Em todos os casos, quem recebe os dados é outra empresa, e vale a política de privacidade dela.
 
+- **Versão nova do app:** ao abrir, no máximo uma vez por dia, o app pergunta ao GitHub, da Microsoft, qual é a última versão publicada. O GitHub recebe o seu endereço IP e o nome do app, e nada do que você faz nele. Se você mandar atualizar, o arquivo também vem de lá. O GitHub nos mostra só quantas vezes cada arquivo foi baixado. Para desligar a consulta, abra a tela Sobre e desmarque "Procurar sozinho". A versão da Google Play não faz esta consulta.
 - **Fala para texto:** o áudio vai para o serviço de fala do sistema, que no Android costuma ser o do Google e no Windows é o da Microsoft. Esse serviço pode processar a fala nos servidores dele. Um dos exemplos tem a opção "Só no aparelho", que pede o reconhecimento sem internet, quando o aparelho permite. O app não guarda o áudio da fala.
 - **Leitura em voz alta:** o texto vai para a voz instalada no sistema. Algumas vozes usam a internet.
 - **Vídeos por link:** se você colar um link do YouTube ou do Vimeo, o player oficial é aberto dentro do app. Essas empresas recebem o seu endereço IP e dados do aparelho, e podem usar cookies. Pedimos os modos de privacidade que elas oferecem. Num link direto de vídeo, quem recebe o endereço IP é o site do vídeo.
@@ -63,7 +67,7 @@ O sistema também pode apagar os arquivos temporários para liberar espaço. O q
 
 ## Segurança
 
-Os dados ficam na área do sistema reservada ao app ou ao seu usuário. As conexões com o YouTube, o Vimeo e o NuGet são criptografadas. Num link direto, a segurança depende do endereço que você usar.
+Os dados ficam na área do sistema reservada ao app ou ao seu usuário. As conexões com o YouTube, o Vimeo, o NuGet e o GitHub são criptografadas, e, no Android, o arquivo de uma atualização só é aberto se bater com o código SHA-256 publicado junto com ele. Num link direto, a segurança depende do endereço que você usar.
 
 ## Crianças
 

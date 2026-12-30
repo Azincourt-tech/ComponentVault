@@ -95,21 +95,4 @@ public partial class CreditsTests
         await about.OpenCodeCommand.ExecuteAsync(null);
         Assert.Contains(CreditList.App.Url, about.ErrorMessage);
     }
-
-    private sealed class FakeAppInfo : IAppInfoService
-    {
-        public string Version => "1.2.3";
-    }
-
-    private sealed class FakeLinks : ILinkService
-    {
-        public bool Works { get; set; } = true;
-        public List<string> Opened { get; } = [];
-
-        public Task<bool> OpenAsync(string url)
-        {
-            Opened.Add(url);
-            return Task.FromResult(Works);
-        }
-    }
 }

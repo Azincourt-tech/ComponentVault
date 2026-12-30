@@ -34,11 +34,57 @@
                     <Label Style="{StaticResource Body}"
                            Text="O Component Gallery é uma vitrine de componentes .NET MAUI, feita por Willian da Silva Almeida. O código é aberto: dá para ler, copiar e usar nos seus apps." />
                     <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="10" motion:LargeText.Stack="True">
-                        <Button Style="{StaticResource PrimaryButton}" Text="Ver o código" Command="{Binding OpenCodeCommand}" />
+                        <Button x:Name="CodeButton" Style="{StaticResource PrimaryButton}" Text="Ver o código" Command="{Binding OpenCodeCommand}" />
                         <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Text="Licença do app" Command="{Binding OpenAppLicenseCommand}" />
                     </Grid>
                     <Label Style="{StaticResource BodySmall}" TextColor="{DynamicResource DangerText}" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" />
                 </VerticalStackLayout>
+
+                <!-- Atualização. O contexto é a UpdateViewModel, que vive o app inteiro: sair daqui não interrompe o download. -->
+                <Border x:Name="UpdateCard" Style="{StaticResource Card}" x:DataType="vm:UpdateViewModel" IsVisible="{Binding IsSupported}">
+                    <VerticalStackLayout>
+                        <VerticalStackLayout Padding="16,16,16,18" Spacing="16">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Style="{StaticResource CardTitle}" Text="{Binding Headline}" LineBreakMode="WordWrap" MaxLines="3" />
+                                <Label Style="{StaticResource BodySmall}" Text="{Binding Detail}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="6" IsVisible="{Binding HasChanges}">
+                                <Label Style="{StaticResource FieldLabel}" Text="O que mudou" />
+                                <VerticalStackLayout Spacing="4" BindableLayout.ItemsSource="{Binding Changes}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                                <Label Style="{StaticResource BodySmall}" Text="•" AutomationProperties.IsInAccessibleTree="False" />
+                                                <Label Grid.Column="1" Style="{StaticResource BodySmall}" TextColor="{DynamicResource Ink}" Text="{Binding .}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+
+                            <Label Style="{StaticResource BodySmall}" Text="{Binding ManualSteps}" IsVisible="{Binding HasManualSteps}" />
+                            <ProgressBar Style="{StaticResource VaultProgressBar}" Progress="{Binding Progress}" IsVisible="{Binding IsDownloading}"
+                                         SemanticProperties.Description="Progresso do download" />
+                            <Label Style="{StaticResource BodySmall}" TextColor="{DynamicResource DangerText}" Text="{Binding TroubleText}" IsVisible="{Binding HasTrouble}" />
+
+                            <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="10" motion:LargeText.Stack="True">
+                                <Button x:Name="ActionButton" Style="{StaticResource SecondaryButton}" Text="{Binding ActionText}" Command="{Binding ActCommand}" IsEnabled="{Binding CanAct}" />
+                                <Button Grid.Column="1" Style="{StaticResource TertiaryButton}" Text="{Binding SideText}" Command="{Binding SideCommand}" IsVisible="{Binding HasSide}" />
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <BoxView Style="{StaticResource Divider}" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" Padding="16,14">
+                            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                <Label Style="{StaticResource CardTitle}" Text="Procurar sozinho" />
+                                <Label Style="{StaticResource BodySmall}" Text="Uma vez por dia, ao abrir o app. A consulta vai para o GitHub." />
+                            </VerticalStackLayout>
+                            <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="{Binding ChecksAlone}" VerticalOptions="Center"
+                                    SemanticProperties.Description="Procurar atualização sozinho, uma vez por dia" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
 
                 <VerticalStackLayout Spacing="6">
                     <Label Style="{StaticResource SectionHeader}" Text="Feito com o trabalho de muita gente" />

@@ -2,6 +2,7 @@ using ComponentVault.App.Controls;
 using ComponentVault.Core.Models;
 using ComponentVault.Core.Services.Shelf;
 using ComponentVault.Core.Services.Theming;
+using ComponentVault.Core.ViewModels;
 using ComponentVault.Lib.Controls;
 using ComponentVault.Lib.Theming;
 using Microsoft.Extensions.Logging;
@@ -86,7 +87,11 @@ public partial class App : Application
         if (sender is not Shell shell) return;
         shell.Loaded -= OnShellLoaded;
         // Pela fila da tela: a leitura começa atrás do primeiro quadro, e o aviso dela volta para esta thread.
-        shell.Dispatcher.Dispatch(() => _ = _services.GetRequiredService<IComponentShelf>().InitializeAsync());
+        shell.Dispatcher.Dispatch(() =>
+        {
+            _ = _services.GetRequiredService<IComponentShelf>().InitializeAsync();
+            _ = _services.GetRequiredService<UpdateViewModel>().StartAsync(); // uma vez por dia, e bem depois da tela pronta
+        });
     }
 
     private static async Task RestoreThemeAsync(IThemeService theme, ILogger logger)

@@ -12,6 +12,7 @@ using ComponentVault.Core.Services.Shelf;
 using ComponentVault.Core.Services.Snippets;
 using ComponentVault.Core.Services.Storage;
 using ComponentVault.Core.Services.Theming;
+using ComponentVault.Core.Services.Updates;
 using ComponentVault.Core.ViewModels;
 using ComponentVault.Lib.Hosting;
 using Microsoft.Extensions.Logging;
@@ -78,12 +79,19 @@ public static class MauiProgram
         services.AddSingleton<IAppInfoService, MauiAppInfoService>();
         services.AddSingleton<ILinkService, MauiLinkService>();
         services.AddSingleton<INavigationService, ShellNavigationService>();
+#if ANDROID && !STORE
+        services.AddSingleton<IUpdateInstaller, AndroidUpdateInstaller>();
+#else
+        services.AddSingleton<IUpdateInstaller, ManualUpdateInstaller>();
+#endif
+        services.AddSingleton(_ => CreateUpdateFeed());
 
         // ViewModels e páginas. A ViewModel do catálogo é singleton para manter busca e filtro ao voltar;
         // a página é nova a cada vez, porque agora é empilhada (uma página não pode entrar duas vezes na pilha).
         services.AddSingleton<AppearanceViewModel>();
         services.AddTransient<HomeViewModel>();
         services.AddSingleton<CatalogViewModel>();
+        services.AddSingleton<UpdateViewModel>();
         services.AddTransient<ComponentDetailViewModel>();
         services.AddTransient<AboutViewModel>();
         services.AddTransient<LicenseViewModel>();
@@ -96,5 +104,17 @@ public static class MauiProgram
         services.AddTransient<LicensePage>();
 
         return builder.Build();
+    }
+
+    private static UpdateFeed CreateUpdateFeed()
+    {
+#if TEST_UPDATE_FEED
+        // Só nos builds de teste. O leitor em C# puro aceita o http local, que o do Android recusa.
+        var address = System.Reflection.CustomAttributeExtensions.GetCustomAttributes<System.Reflection.AssemblyMetadataAttribute>(typeof(MauiProgram).Assembly)
+            .First(a => a.Key == "TestUpdateFeed").Value!;
+        return new UpdateFeed(new HttpClient(new SocketsHttpHandler()), new Uri(address));
+#else
+        return new UpdateFeed(new HttpClient(), new Uri(UpdateFeed.Latest));
+#endif
     }
 }

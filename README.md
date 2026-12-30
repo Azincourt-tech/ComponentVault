@@ -49,6 +49,8 @@ E um modo **Apresentar**, em tela cheia, que troca de nível com as setas do tec
 
 A estrela guarda os **favoritos**, que têm filtro próprio no Catálogo, e a tela Início mostra os **vistos por último**, cada um no nível em que você parou. Tudo fica só no aparelho.
 
+Uma vez por dia, o app pergunta ao GitHub se há uma **versão nova**. Se houver, ele avisa no Início, e a tela Sobre mostra o que mudou. No Android, ela também baixa, confere e abre a instalação; no Windows, leva à página do Release. Dá para desligar a consulta.
+
 > O repositório, os projetos e o identificador do app mantêm o nome antigo, ComponentVault.
 
 ## Os quatro níveis

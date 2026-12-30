@@ -1,5 +1,14 @@
 Uma vitrine de componentes .NET MAUI para Android e Windows. Cada componente aparece em até quatro níveis: o controle cru, o mesmo controle estilizado, uma versão desenhada à mão e uma feita com bibliotecas gratuitas. O código de cada um está no próprio app.
 
+<!-- O app mostra esta lista a quem vai atualizar. Escreva-a de novo a cada versão, uma frase por item: um teste falha enquanto o título não tiver a AppVersion. -->
+## O que mudou na 0.1.0
+
+- Primeira versão, com o catálogo completo no Android e no Windows.
+- Três temas: Claro, Escuro e Vidro.
+- Código de cada exemplo, para copiar ou mandar como arquivo.
+- Favoritos, vistos por último e busca pelo nome de uma propriedade.
+- Aviso de versão nova. No Android, o app também baixa e abre a instalação.
+
 ## Qual arquivo baixar
 
 | Aparelho | Arquivo |
