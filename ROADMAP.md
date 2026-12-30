@@ -66,7 +66,6 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 
 ## 3. Melhorias
 
-- [ ] **Ver os componentes no Windows, no site:** uma chave "Celular" e "Windows" junto do aparelho da vitrine. Fazer depois do painel lateral e da escolha das cores, porque são 112 capturas da janela.
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD. Depois de traduzir, passar a `humanizer` nos textos em inglês.
 
 ## 4. Esperando terceiros

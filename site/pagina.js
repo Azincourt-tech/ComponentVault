@@ -2,7 +2,7 @@
 const raiz = document.documentElement;
 
 // ---- Tema: vale para a página toda, como no app ----
-const botoesTema = document.querySelectorAll('.seletor button');
+const botoesTema = document.querySelectorAll('[data-usar]');
 function usarTema(tema, guardar) {
   raiz.dataset.tema = tema;
   botoesTema.forEach(b => b.setAttribute('aria-pressed', b.dataset.usar === tema));

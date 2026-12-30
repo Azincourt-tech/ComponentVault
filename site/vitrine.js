@@ -1,5 +1,6 @@
 'use strict';
-// O celular do catálogo: mostra o componente escolhido, em captura ou funcionando, e passa de um para outro com o dedo.
+// O aparelho do catálogo: mostra o componente escolhido num celular, em captura ou funcionando, ou na janela do Windows, e
+// passa de um para outro com o dedo.
 
 const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -46,6 +47,7 @@ function criarMola(aplicar) {
 const embalo = velocidade => velocidade / 1000 * 0.99 / 0.01;
 
 const vitrine = (() => {
+  const vitrine = document.querySelector('.vitrine');
   const mostra = document.querySelector('.mostra');
   const celular = mostra.querySelector('.celular');
   const nomes = [...document.querySelectorAll('.indice button')];
@@ -60,25 +62,27 @@ const vitrine = (() => {
   });
 
   const claro = () => document.documentElement.dataset.tema === 'claro';
-  const imagem = nome => `img/componentes/${claro() ? 'claro' : 'escuro'}/${nome.dataset.id}.jpg`;
+  const naJanela = () => vitrine.dataset.onde === 'janela';
+  const vivo = nome => !naJanela() && aoVivo[nome.dataset.id]; // só o celular da página tem componentes que funcionam
+  const imagem = nome => `img/${naJanela() ? 'janelas' : 'componentes'}/${claro() ? 'claro' : 'escuro'}/${nome.dataset.id}.jpg`;
   const rotulo = nome => nome.firstChild.textContent;
   const seguinte = d => nomes[(nomes.indexOf(atual) + d + nomes.length) % nomes.length];
 
   function encher(tela, nome) {
     const id = nome.dataset.id;
-    if (aoVivo[id]) {
+    if (vivo(nome)) {
       const demo = prontas[id] ??= aoVivo[id]();
       demo.querySelector('.topo b').textContent = `${rotulo(nome)} · Custom`;
       tela.replaceChildren(demo);
       return;
     }
-    const figura = tela.firstElementChild?.tagName === 'IMG' ? tela.firstElementChild : Object.assign(new Image(), { width: 360, height: 800, draggable: false });
-    figura.alt = `${rotulo(nome)} no app, na versão Custom`;
-    figura.dataset.de = id;
+    const figura = tela.firstElementChild?.tagName === 'IMG' ? tela.firstElementChild : Object.assign(new Image(), { draggable: false });
+    figura.alt = `${rotulo(nome)} no app${naJanela() ? ' do Windows' : ''}, na versão Custom`;
     // Só troca quando a nova chegou: sem isso, a tela ficaria vazia entre uma e outra.
-    const nova = new Image();
-    nova.onload = () => { if (figura.dataset.de === id) figura.src = nova.src; };
-    nova.src = imagem(nome);
+    const nova = new Image(), endereco = imagem(nome);
+    figura.dataset.de = endereco;
+    nova.onload = () => { if (figura.dataset.de === endereco) figura.src = endereco; };
+    nova.src = endereco;
     if (figura.parentNode !== tela) tela.replaceChildren(figura);
   }
 
@@ -91,7 +95,7 @@ const vitrine = (() => {
     });
     mostra.querySelector('figcaption strong').textContent = rotulo(nome); // só o da legenda: o seletor de cor tem outro
     mostra.querySelector('figcaption span').textContent = nome.dataset.resumo;
-    mostra.toggleAttribute('data-vivo', !!aoVivo[nome.dataset.id]);
+    mostra.toggleAttribute('data-vivo', !!vivo(nome));
   }
 
   const mola = criarMola(x => {
@@ -110,7 +114,7 @@ const vitrine = (() => {
     vizinho = null;
     mola.por(0);
     // As duas próximas já ficam a caminho.
-    [1, -1].map(seguinte).filter(n => !aoVivo[n.dataset.id]).forEach(n => { new Image().src = imagem(n); });
+    [1, -1].map(seguinte).filter(n => !vivo(n)).forEach(n => { new Image().src = imagem(n); });
   }
 
   /** Pega a tela no meio do caminho: a que já tomou a maior parte vira a atual, e tudo continua no mesmo lugar. */
@@ -179,6 +183,18 @@ const vitrine = (() => {
     b.addEventListener('pointerleave', () => clearTimeout(espera));
   });
   mostra.querySelectorAll('[data-passo]').forEach(b => b.addEventListener('click', () => passar(+b.dataset.passo)));
+
+  // ---- Celular ou janela ----
+  const onde = [...mostra.querySelectorAll('[data-onde]')];
+  onde.forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.onde === (vitrine.dataset.onde ?? 'celular')) return;
+    vitrine.dataset.onde = b.dataset.onde;
+    onde.forEach(o => o.setAttribute('aria-pressed', o === b));
+    assentar(0);
+    frente.replaceChildren(); // a captura do celular não pode aparecer esticada na janela enquanto a outra não chega
+    encher(frente, atual);
+    dizer(atual);
+  }));
 
   // ---- O dedo ----
   let gesto = null;

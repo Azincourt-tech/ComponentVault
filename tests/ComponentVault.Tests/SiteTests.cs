@@ -46,14 +46,14 @@ public partial class SiteTests
     }
 
     [Fact]
-    public void Cada_componente_tem_a_captura_no_claro_e_no_escuro()
+    public void Cada_componente_tem_a_captura_do_celular_e_da_janela_no_claro_e_no_escuro()
     {
         var missing =
             from item in new ComponentMetadataService(TimeProvider.System).GetAll()
+            from device in new[] { "componentes", "janelas" }
             from theme in new[] { "claro", "escuro" }
-            let path = Path.Combine(Root(), "site", "img", "componentes", theme, item.Id + ".jpg")
-            where !File.Exists(path)
-            select $"{theme}/{item.Id}";
+            where !File.Exists(Path.Combine(Root(), "site", "img", device, theme, item.Id + ".jpg"))
+            select $"{device}/{theme}/{item.Id}";
         Assert.Empty(missing);
     }
 
