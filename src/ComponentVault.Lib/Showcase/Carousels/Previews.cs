@@ -97,7 +97,7 @@ public partial class CarouselSyncfusionPreview : ContentView
     private readonly List<CoverItem> _items =
     [
         new("Paleta", "10 tons de pôr do sol", FluentIcons.PaintBrush24, Gradient("#FFBA08", "#F48C06")),
-        new("Componentes", "30 no catálogo", FluentIcons.Board24, Gradient("#FAA307", "#E85D04")),
+        new("Componentes", "56 no catálogo", FluentIcons.Board24, Gradient("#FAA307", "#E85D04")),
         new("Lançamento", "Versão 1.0 em dezembro", FluentIcons.Rocket24, Gradient("#E85D04", "#D00000")),
         new("Equipe", "6 pessoas no projeto", FluentIcons.PeopleTeam24, Gradient("#DC2F02", "#9D0208")),
         new("Ideias", "Sugira um componente", FluentIcons.Lightbulb24, Gradient("#9D0208", "#370617")),

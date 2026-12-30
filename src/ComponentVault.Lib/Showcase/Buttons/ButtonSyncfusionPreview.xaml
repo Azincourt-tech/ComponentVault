@@ -14,7 +14,7 @@
 
             <!-- Degradê no fundo: o SfButton aceita qualquer Brush, não só uma cor. -->
             <VerticalStackLayout Spacing="10">
-                <Label Style="{StaticResource FieldLabel}" Text="Degradê e alternar" />
+                <Label Style="{StaticResource FieldLabel}" Text="Degradê e modo liga e desliga" />
                 <!-- Quebra para a linha de baixo quando não cabe (celular). O espaço vem do Grid: o FlexLayout não conta Margin. -->
                 <FlexLayout Wrap="Wrap" Margin="0,0,0,-10">
                     <Grid Padding="0,0,12,10">
@@ -82,7 +82,7 @@
         <!-- /snippet:button.syncfusion -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O SfButton (Syncfusion Toolkit, MIT) aceita degradê no fundo, contorno tracejado, ícone em qualquer lado, modo alternar (IsCheckable) e conteúdo livre, coisas que o Button do MAUI não tem." />
+               Text="O SfButton (Syncfusion Toolkit, MIT) aceita degradê no fundo, contorno tracejado, ícone em qualquer lado, modo liga e desliga (IsCheckable) e conteúdo livre, coisas que o Button do MAUI não tem." />
 
     </VerticalStackLayout>
 

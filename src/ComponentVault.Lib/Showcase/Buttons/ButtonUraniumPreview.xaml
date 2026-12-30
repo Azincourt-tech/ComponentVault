@@ -33,7 +33,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Depois de UseUraniumUI() e UseUraniumUIMaterial() no MauiProgram, basta o StyleClass. A paleta é a do Material 3 padrão; para casar com a marca, passe ColorsOverride ao StyleResource." />
+               Text="Depois de UseUraniumUI() e UseUraniumUIMaterial() no MauiProgram, basta o StyleClass. A paleta é a do Material 3 padrão; para combinar com a marca, passe ColorsOverride ao StyleResource." />
 
     </VerticalStackLayout>
 

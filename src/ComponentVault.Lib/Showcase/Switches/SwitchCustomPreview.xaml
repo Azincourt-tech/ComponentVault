@@ -52,7 +52,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Desenhado num GraphicsView: trilha, sombra e animação de 180ms são código nosso, idênticos no Android e no Windows. A trilha desligada acompanha o tema." />
+               Text="Desenhado num GraphicsView: trilha, sombra e animação de 180 ms são código nosso, idênticos no Android e no Windows. A trilha desligada acompanha o tema." />
 
     </VerticalStackLayout>
 

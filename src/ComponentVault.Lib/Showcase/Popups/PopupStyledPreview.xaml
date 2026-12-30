@@ -52,7 +52,7 @@
         <!-- /snippet:popup.styled -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Sem lib: o diálogo é uma camada na mesma célula do Grid, com tokens do design system. Diz o que vai acontecer e o que dá para desfazer, e o botão destrutivo fica à direita, na cor de perigo." />
+               Text="Sem biblioteca: o diálogo é uma camada na mesma célula do Grid, com tokens do design system. Diz o que vai acontecer e o que dá para desfazer, e o botão destrutivo fica à direita, na cor de perigo." />
 
     </VerticalStackLayout>
 

@@ -45,7 +45,7 @@
         <!-- /snippet:editor.custom -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="MarkdownView: cada bloco vira um Label (títulos, listas, citação, código) e o meio da linha vira Spans (negrito, itálico, código, link). Sem WebView, então segue as fontes e os três temas do app." />
+               Text="MarkdownView: cada bloco vira um Label (títulos, listas, citação, código) e o meio da linha vira Spans (negrito, itálico, código, link). Sem WebView, ele segue as fontes e os três temas do app." />
 
     </VerticalStackLayout>
 

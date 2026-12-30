@@ -17,13 +17,13 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 10),
             Docs = new ComponentDocs
             {
-                Overview = "O Button é o controle de ação mais básico do MAUI. Sem estilo ele herda o visual da plataforma; com o design system ganha hierarquia clara (um primário por tela), estados de toque e altura mínima de 44px.",
+                Overview = "O Button é o controle de ação mais básico do MAUI. Sem estilo, ele herda o visual da plataforma; com o design system, ganha hierarquia clara (um botão primário por tela), estados de toque e altura mínima de 44 px.",
                 Properties =
                 [
                     new("Text", "Rótulo: verbo + objeto (\"Salvar rascunho\", não \"OK\")."),
                     new("Command / CommandParameter", "Ação executada no MVVM. Prefira ao evento Clicked."),
                     new("ImageSource + ContentLayout", "Ícone ao lado do texto e sua posição."),
-                    new("IsEnabled", "Quando o Command expõe CanExecute, é controlado por ele."),
+                    new("IsEnabled", "Quando o Command tem CanExecute, é ele quem controla esta propriedade."),
                 ],
                 UseCases =
                 [
@@ -32,7 +32,7 @@ internal static partial class ComponentCatalog
                 ],
                 Limitations =
                 [
-                    "O Button nativo não tem estado de carregamento: é preciso compor com ActivityIndicator.",
+                    "O Button nativo não tem estado de carregamento: é preciso juntar um ActivityIndicator.",
                 ],
             },
             Variants =
@@ -44,13 +44,13 @@ internal static partial class ComponentCatalog
                     Title = "Estilizado",
                     Tier = VariantTier.Styled,
                     Origin = ComponentOrigin.Native,
-                    Summary = "Hierarquia primário, secundário, terciário e destrutivo, com ícones, tamanhos e carregamento.",
+                    Summary = "Botões primário, secundário, terciário e destrutivo, com ícones, tamanhos e estado de carregamento.",
                     Highlights =
                     [
-                        "Primário em tinta e um só por tela; a cor de destaque fica para ações de criação.",
-                        "Carregando troca o rótulo para \"Salvando…\" e ignora um segundo toque, evitando envio duplicado.",
-                        "Toque encolhe para 98,5% e desce 1px: resposta imediata, sem bounce.",
-                        "Botão só de ícone tem 44×44 e descrição para leitor de tela.",
+                        "Um só botão primário por tela, na cor de destaque: ele diz qual é a ação principal.",
+                        "Ao carregar, o rótulo vira \"Salvando…\" e um segundo toque é ignorado, o que evita o envio duplicado.",
+                        "Ao toque, o botão encolhe para 98,5% e desce 1 px: a resposta é imediata, sem quicar.",
+                        "O botão só de ícone tem 44×44 e uma descrição para o leitor de tela.",
                     ],
                     Snippets = [Xaml("Uso", "button.styled"), Xaml("Estilos (VaultTheme.xaml)", "styles.button")],
                 },
@@ -60,7 +60,7 @@ internal static partial class ComponentCatalog
                     Title = "Custom",
                     Tier = VariantTier.Custom,
                     Origin = ComponentOrigin.Custom,
-                    Summary = "Segurar para confirmar: o preenchimento cruza o botão enquanto se segura, para ações destrutivas.",
+                    Summary = "Segurar para confirmar uma ação destrutiva: a cor preenche o botão enquanto a pessoa segura.",
                     Highlights =
                     [
                         "Substitui o diálogo \"Tem certeza?\": a confirmação está no próprio gesto, sem tela a mais.",
@@ -80,8 +80,8 @@ internal static partial class ComponentCatalog
                     Summary = "Botões Material Design 3 via StyleClass, sem escrever estilos à mão.",
                     Highlights =
                     [
-                        "As cinco ênfases do Material 3 (filled, tonal, elevated, outlined, text) com uma linha cada.",
-                        "Estilos mesclados só nesta View, para não vazar para o resto do app.",
+                        "As cinco ênfases do Material 3 (filled, tonal, elevated, outlined, text) com uma linha de código cada.",
+                        "Os estilos são mesclados só nesta View, para não vazarem para o resto do app.",
                     ],
                     Snippets = [Xaml("Uso", "button.uranium")],
                 },
@@ -92,12 +92,12 @@ internal static partial class ComponentCatalog
                     Tier = VariantTier.Library,
                     Origin = ComponentOrigin.Syncfusion,
                     PackageId = "Syncfusion.Maui.Toolkit",
-                    Summary = "SfButton com degradê, modo alternar, contorno tracejado e conteúdo livre.",
+                    Summary = "SfButton com degradê, modo liga e desliga, contorno tracejado e conteúdo livre.",
                     Highlights =
                     [
                         "Fundo aceita qualquer Brush: degradê da paleta sem desenhar nada.",
-                        "IsCheckable faz o mesmo botão ligar e desligar, com o texto dizendo o estado.",
-                        "DashArray no contorno vira área de soltar arquivos, com ícone acima do texto.",
+                        "IsCheckable faz o mesmo botão ligar e desligar, e o texto diz o estado.",
+                        "O contorno tracejado (DashArray) faz do botão uma área de soltar arquivos, com o ícone acima do texto.",
                         "Content aceita qualquer layout: ícone, título e detalhe dentro do botão.",
                     ],
                     Snippets = [Xaml("Uso", "button.syncfusion")],
@@ -125,11 +125,11 @@ internal static partial class ComponentCatalog
                 UseCases =
                 [
                     "Filtros rápidos acima de uma lista.",
-                    "Tags digitadas pelo usuário num formulário.",
+                    "Tags digitadas pela pessoa num formulário.",
                 ],
                 Limitations =
                 [
-                    "Com muitos itens, prefira um Picker ou uma lista: chips são para até ~8 opções.",
+                    "Com muitos itens, prefira um Picker ou uma lista: chips servem para até umas oito opções.",
                 ],
             },
             Variants =
@@ -140,12 +140,12 @@ internal static partial class ComponentCatalog
                     Title = "Base MAUI",
                     Tier = VariantTier.Base,
                     Origin = ComponentOrigin.Native,
-                    Summary = "Sem chips no MAUI: RadioButton para escolher um e CheckBox para filtrar vários.",
+                    Summary = "O MAUI não tem chips: RadioButton para escolher um e CheckBox para filtrar vários.",
                     Highlights =
                     [
                         "Funciona e é acessível, mas ocupa mais espaço e não lembra um chip.",
                         "O CheckBox não tem rótulo: o texto vai num Label ao lado.",
-                        "No Windows o CheckBox reserva ~120px de largura, então o rótulo fica longe da caixa.",
+                        "No Windows, o CheckBox reserva cerca de 120 px de largura, e o rótulo fica longe da caixa.",
                     ],
                     Snippets = [Xaml("Escolha", "chips.base"), Xaml("Filtro", "chips.base.filter")],
                 },
@@ -155,13 +155,13 @@ internal static partial class ComponentCatalog
                     Title = "Estilizado",
                     Tier = VariantTier.Styled,
                     Origin = ComponentOrigin.Native,
-                    Summary = "Chips de escolha, de filtro e de entrada, com 36px de altura.",
+                    Summary = "Chips de escolha, de filtro e de entrada, com 36 px de altura.",
                     Highlights =
                     [
-                        "Escolha tem sempre exatamente um ativo; filtro aceita vários.",
-                        "Filtro ativo ganha um check, para o estado não depender só da cor.",
+                        "Na escolha, há sempre exatamente um ativo; o filtro aceita vários.",
+                        "O filtro ativo ganha um check, para o estado não depender só da cor.",
                         "O resumo abaixo diz em texto o que está sendo filtrado.",
-                        "Tags removíveis têm um alvo de toque próprio para o X.",
+                        "Nas tags removíveis, o X tem um alvo de toque próprio.",
                     ],
                     Snippets = [Xaml("Uso", "chips.styled")],
                 },
@@ -175,7 +175,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Uma pílula só para a escolha: o olho acompanha a mudança, em vez de ver dois chips trocarem de cor.",
-                        "No filtro, o chip abre espaço e o check cresce dentro dele; ao ligar, um pulo de 6%.",
+                        "No filtro, o chip abre espaço e o check cresce dentro dele; ao ligar, dá um pulo de 6%.",
                         "O estado continua legível sem cor: check no filtro, texto em destaque na escolha.",
                         "O deslize é o mesmo SlidingIndicator da barra de navegação e das abas do app.",
                     ],
@@ -198,7 +198,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "ChipType troca o comportamento: Choice (um), Filter (vários, com check), Input (com remover).",
-                        "Um estilo só para os três grupos: altura de 36px, raio de pílula e fonte do design system.",
+                        "Um estilo só para os três grupos: altura de 36 px, raio de pílula e fonte do design system.",
                         "Escolha preenchida na cor de destaque; filtro no tom leve, para os dois não competirem.",
                     ],
                     Snippets = [Xaml("Uso", "chips.syncfusion")],
@@ -216,7 +216,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 28),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI não tem botão flutuante. O Base usa um Button redondo no canto do Grid; o Estilizado é um FAB estendido que encolhe ao rolar; e o Custom abre as ações em leque a partir do próprio botão. Nenhuma lib livre com .NET 10 traz um FAB pronto.",
+                Overview = "O MAUI não tem botão flutuante. O Base usa um Button redondo no canto do Grid; o Estilizado é um FAB estendido que encolhe ao rolar; e o Custom abre as ações em leque a partir do próprio botão. Nenhuma biblioteca livre com .NET 10 traz um FAB pronto.",
                 Properties =
                 [
                     new("HorizontalOptions / VerticalOptions = End", "Prende o botão no canto do Grid, por cima do conteúdo."),
@@ -228,7 +228,7 @@ internal static partial class ComponentCatalog
             },
             Variants =
             [
-                Base("fab.base", "Button redondo no canto do Grid, abrindo a lista de ações nativa.",
+                Base("fab.base", "Button redondo no canto do Grid, que abre a lista de ações nativa.",
                     "O + é texto e muda com a fonte da plataforma.",
                     "As opções abrem num diálogo genérico, longe do botão."),
                 new()
@@ -242,7 +242,7 @@ internal static partial class ComponentCatalog
                     [
                         "O rótulo diz a ação (\"Nova nota\") enquanto a lista está no topo.",
                         "Rolar para baixo recolhe o rótulo; rolar para cima estende de novo.",
-                        "Cantos de 18 e a única sombra do app, para flutuar sobre o conteúdo.",
+                        "Cantos de 18 e sombra, para flutuar sobre o conteúdo.",
                     ],
                     Snippets = [Xaml("Uso", "fab.styled")],
                 },
@@ -255,8 +255,8 @@ internal static partial class ComponentCatalog
                     Summary = "SpeedDial: o + vira × e as ações saem do botão num quarto de círculo, com mola.",
                     Highlights =
                     [
-                        "As ações aparecem junto do dedo, em vez de num diálogo no meio da tela.",
-                        "Saem uma depois da outra (40ms) e voltam na ordem inversa.",
+                        "As ações aparecem junto do dedo, e não num diálogo no meio da tela.",
+                        "Saem uma depois da outra (40 ms) e voltam na ordem inversa.",
                         "O fundo escurece; tocar fora ou numa ação fecha.",
                         "Cada ação tem rótulo, também para o leitor de tela.",
                     ],
@@ -330,7 +330,7 @@ internal static partial class ComponentCatalog
                     [
                         "O cartão encolhe em 90 ms: a resposta chega antes de a ação terminar.",
                         "Todo gesto tem um botão que faz o mesmo: Curtir, Selecionar e a seta que troca de coluna.",
-                        "O toque duplo só curte. Tocar rápido demais não desfaz sem querer.",
+                        "O toque duplo só curte: tocar rápido demais não desfaz a curtida sem querer.",
                         "Segurar vibra na hora em que passa a valer, com o dedo ainda em cima.",
                         "A coluna que vai receber a tarefa acende enquanto se arrasta.",
                     ],
@@ -350,13 +350,13 @@ internal static partial class ComponentCatalog
                     Title = "Custom",
                     Tier = VariantTier.Custom,
                     Origin = ComponentOrigin.Custom,
-                    Summary = "Área que reconhece o gesto e desenha o caminho do dedo, cor que nasce no ponto tocado, cartão que inclina e número que acelera.",
+                    Summary = "Área que reconhece o gesto e desenha o caminho do dedo, cor que nasce no ponto tocado, cartão que se inclina e número que acelera.",
                     Highlights =
                     [
                         "Um anel se fecha em volta do dedo parado até virar toque longo.",
                         "A onda não é enfeite: ela é a troca de ligado para desligado.",
-                        "O ingresso inclina para o dedo, e o reflexo anda junto. No Windows, basta passar o mouse.",
-                        "Segurar o + acelera e passa a andar de 5 em 5 e de 10 em 10, sempre em número redondo.",
+                        "O ingresso se inclina para o dedo, e o reflexo anda junto. No Windows, basta passar o mouse.",
+                        "Segurar o + acelera a contagem, que passa a andar de 5 em 5 e de 10 em 10, sempre em números redondos.",
                     ],
                     Snippets =
                     [
@@ -365,7 +365,7 @@ internal static partial class ComponentCatalog
                         CSharp("As regras do gesto (TouchReader.cs)", "control.touchreader"),
                         CSharp("O desenho (TouchPad.cs)", "control.touchpad"),
                         CSharp("Bloco com onda (RippleTile.cs)", "control.rippletile"),
-                        CSharp("Cartão que inclina (TiltCard.cs)", "control.tiltcard"),
+                        CSharp("Cartão que se inclina (TiltCard.cs)", "control.tiltcard"),
                         CSharp("Segurar acelera (HoldStepper.cs)", "control.holdstepper"),
                         CSharp("As contas (TouchMath.cs)", "control.touchmath"),
                     ],
@@ -398,7 +398,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Efeitos separados para encostar, soltar e segurar, que podem se somar.",
-                        "A onda sai do ponto tocado, com tamanho inicial, duração e esmaecer ajustáveis.",
+                        "A onda sai do ponto tocado, com tamanho inicial, duração e esmaecimento ajustáveis.",
                         "Selection guarda o estado em IsSelected, para listas com escolha.",
                     ],
                     Snippets = [Xaml("Uso", "touch.syncfusion"), CSharp("Os eventos", "touch.syncfusion.code")],

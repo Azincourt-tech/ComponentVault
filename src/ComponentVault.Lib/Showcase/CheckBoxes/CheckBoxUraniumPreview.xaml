@@ -30,7 +30,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O CheckBox do UraniumUI (sobre o InputKit) já traz o texto clicável, três estilos de caixa e suporte a validação em formulários." />
+               Text="O CheckBox da UraniumUI (sobre o InputKit) já traz o texto clicável, três estilos de caixa e suporte a validação em formulários." />
 
     </VerticalStackLayout>
 

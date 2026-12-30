@@ -33,7 +33,7 @@
         <!-- /snippet:searchbar.uranium -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O AutoCompleteTextField do UraniumUI (MIT) junta o campo Material e a lista de sugestões, filtrando enquanto se digita. O SearchBar do MAUI não sugere nada: a lista fica por conta de quem usa." />
+               Text="O AutoCompleteTextField da UraniumUI (MIT) junta o campo Material e a lista de sugestões, filtrando enquanto se digita. O SearchBar do MAUI não sugere nada: a lista fica por conta de quem usa." />
 
     </VerticalStackLayout>
 

@@ -22,7 +22,7 @@
             <Border Padding="0" StrokeThickness="1" StrokeShape="RoundRectangle 16" Stroke="{DynamicResource Hairline}" BackgroundColor="{DynamicResource SurfaceOpaque}">
                 <WebView x:Name="Browser" HeightRequest="600" Navigated="OnNavigated" Navigating="OnNavigating" />
             </Border>
-            <Label Style="{StaticResource Caption}" Text="Em Só o padrão, tabelas, notas, avisos e emojis voltam a ser texto." />
+            <Label Style="{StaticResource Caption}" Text="Em “Só o padrão”, tabelas, notas, avisos e emojis voltam a ser texto." />
         </VerticalStackLayout>
 
         <VerticalStackLayout Spacing="12">

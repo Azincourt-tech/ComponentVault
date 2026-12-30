@@ -65,7 +65,7 @@
         <!-- /snippet:checkbox.custom -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="AnimatedCheck desenhado com GraphicsView: o preenchimento cresce do centro e o traço do check é desenhado de ponta a ponta, em 220ms. O contorno forte deixa a caixa vazia visível sem depender da cor." />
+               Text="AnimatedCheck desenhado com GraphicsView: o preenchimento cresce do centro e o traço do check é desenhado de ponta a ponta, em 220 ms. O contorno forte deixa a caixa vazia visível sem depender da cor." />
 
     </VerticalStackLayout>
 

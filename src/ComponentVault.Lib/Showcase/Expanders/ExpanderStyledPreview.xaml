@@ -87,7 +87,7 @@
         <!-- /snippet:expander.styled -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O mesmo IsVisible do Base, com o design system: cabeçalho inteiro tocável, resumo à vista mesmo fechado, seta que gira 180° e conteúdo que entra com fade. Sem lib e sem animar a altura: isso fica para o Custom." />
+               Text="O mesmo IsVisible do Base, com o design system: cabeçalho inteiro tocável, resumo à vista mesmo fechado, seta que gira 180° e conteúdo que aparece aos poucos. Sem biblioteca e sem animar a altura: isso fica para o Custom." />
 
     </VerticalStackLayout>
 

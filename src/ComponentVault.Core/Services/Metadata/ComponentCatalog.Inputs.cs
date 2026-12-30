@@ -17,7 +17,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 12),
             Docs = new ComponentDocs
             {
-                Overview = "O Entry captura texto de uma linha. Sozinho ele não tem rótulo, dica nem estado de erro: a versão estilizada embrulha o Entry num controle com essas peças e altura mínima de 48px.",
+                Overview = "O Entry captura texto de uma linha. Sozinho, ele não tem rótulo, dica nem estado de erro: a versão estilizada o põe num controle com essas peças e altura mínima de 48 px.",
                 Properties =
                 [
                     new("Text (TwoWay)", "Valor digitado."),
@@ -28,8 +28,8 @@ internal static partial class ComponentCatalog
                 UseCases = ["Formulários de cadastro e login.", "Busca em tempo real."],
                 Limitations =
                 [
-                    "A borda nativa difere entre Android (sublinhado) e Windows (caixa); o estilizado remove e desenha a própria.",
-                    "Não existe estado de erro nativo: precisa ser modelado na ViewModel.",
+                    "A borda nativa difere entre Android (sublinhado) e Windows (caixa); o Estilizado tira essa borda e desenha a própria.",
+                    "Não existe estado de erro nativo: ele precisa vir da ViewModel.",
                 ],
             },
             Variants =
@@ -45,9 +45,9 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Rótulo sempre visível acima; o placeholder só sugere o formato.",
-                        "Valida no envio, não a cada tecla; depois do erro, revalida ao digitar para ele sumir assim que corrigido.",
+                        "Confere no envio, e não a cada tecla; depois de um erro, confere de novo ao digitar, e o aviso some assim que o campo é corrigido.",
                         "Cada erro aparece embaixo do próprio campo, e uma linha de status resume o resultado.",
-                        "Foco com anel de 2px na cor de destaque e botão de limpar que só aparece com texto.",
+                        "Foco com anel de 2 px na cor de destaque e botão de limpar que só aparece com texto.",
                     ],
                     Snippets = [Xaml("Uso", "entry.styled"), Xaml("Controle (VaultTextField.xaml)", "control.textfield")],
                 },
@@ -62,7 +62,7 @@ internal static partial class ComponentCatalog
                     [
                         "O rótulo nunca some como um placeholder: o campo continua dizendo o que é.",
                         "No erro, a moldura e o rótulo ficam vermelhos e o campo sacode de leve.",
-                        "Tocar em qualquer ponto da moldura foca o campo, inclusive sobre o rótulo.",
+                        "Tocar em qualquer ponto da moldura dá o foco ao campo, inclusive sobre o rótulo.",
                     ],
                     Snippets = [Xaml("Uso", "entry.custom"), CSharp("Controle (FloatingField.cs)", "control.floatingfield")],
                 },
@@ -77,7 +77,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Rótulo flutuante: economiza altura em formulários longos.",
-                        "AllowClear e AccentColor resolvidos por propriedade, sem template.",
+                        "Botão de limpar (AllowClear) e cor (AccentColor) por propriedade, sem template.",
                     ],
                     Snippets = [Xaml("Uso", "entry.uranium")],
                 },
@@ -111,7 +111,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 21),
             Docs = new ComponentDocs
             {
-                Overview = "O Editor é o campo de várias linhas do MAUI. Com AutoSize=\"TextChanges\" ele cresce conforme o texto; o estilizado limita essa altura e mostra quanto falta para o limite.",
+                Overview = "O Editor é o campo de várias linhas do MAUI. Com AutoSize=\"TextChanges\" ele cresce conforme o texto; o Estilizado limita essa altura e mostra quanto falta para o limite.",
                 Properties =
                 [
                     new("AutoSize", "TextChanges faz o Editor crescer com o conteúdo."),
@@ -119,7 +119,7 @@ internal static partial class ComponentCatalog
                     new("MinimumHeightRequest / MaximumHeightRequest", "Faixa de altura antes de começar a rolar."),
                 ],
                 UseCases = ["Descrições, comentários e observações."],
-                Limitations = ["Sem altura definida, o Editor colapsa para uma linha em alguns layouts."],
+                Limitations = ["Sem altura definida, o Editor encolhe para uma linha em alguns layouts."],
             },
             Variants =
             [
@@ -133,9 +133,9 @@ internal static partial class ComponentCatalog
                     Summary = "Editor na moldura do design system, com crescimento limitado e contador de caracteres.",
                     Highlights =
                     [
-                        "Começa com 3 linhas e cresce até ~8; depois rola, para o formulário não pular.",
-                        "Contador fica neutro, vira aviso a 90% e erro no limite.",
-                        "O leitor de tela anuncia quantos caracteres restam, não a fração.",
+                        "Começa com 3 linhas e cresce até umas 8; depois rola, para o formulário não pular.",
+                        "O contador começa neutro, vira aviso em 90% e erro no limite.",
+                        "O leitor de tela anuncia quantos caracteres restam, e não a fração.",
                     ],
                     Snippets = [Xaml("Uso", "editor.styled")],
                 },
@@ -145,12 +145,12 @@ internal static partial class ComponentCatalog
                     Title = "Custom",
                     Tier = VariantTier.Custom,
                     Origin = ComponentOrigin.Custom,
-                    Summary = "Editor de Markdown com prévia renderizada em Labels, sem WebView.",
+                    Summary = "Editor de Markdown com prévia montada com Labels, sem WebView.",
                     Highlights =
                     [
-                        "Escrever e Prévia na mesma área, com a pílula deslizante e um fade curto.",
+                        "Escrever e Prévia na mesma área, com a pílula deslizante e uma transição curta.",
                         "Títulos, listas, citação, bloco de código, negrito, itálico, código e links.",
-                        "A prévia usa as fontes e os tokens do app, então acompanha os três temas.",
+                        "A prévia usa as fontes e os tokens do app, e por isso acompanha os três temas.",
                         "Contagem de palavras e tempo de leitura ao lado das abas.",
                     ],
                     Snippets = [Xaml("Uso", "editor.custom"), CSharp("Controle (MarkdownView.cs)", "control.markdownview")],
@@ -168,7 +168,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 22),
             Docs = new ComponentDocs
             {
-                Overview = "O SearchBar nativo traz ícone e limpar, mas a lista de sugestões fica por conta do app. O estilizado usa o VaultTextField e filtra uma lista enquanto se digita.",
+                Overview = "O SearchBar nativo traz ícone e botão de limpar, mas a lista de sugestões fica por conta do app. O Estilizado usa o VaultTextField e filtra uma lista enquanto se digita.",
                 Properties =
                 [
                     new("Text / TextChanged", "Termo atual; filtra a cada alteração."),
@@ -176,7 +176,7 @@ internal static partial class ComponentCatalog
                     new("Placeholder", "Diga o que dá para buscar."),
                 ],
                 UseCases = ["Encontrar um item numa lista conhecida.", "Atalho para telas e comandos."],
-                Limitations = ["Em listas grandes, filtre na ViewModel com debounce para não travar a digitação."],
+                Limitations = ["Em listas grandes, filtre na ViewModel com uma pequena espera (debounce), para a digitação não travar."],
             },
             Variants =
             [
@@ -191,7 +191,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Sem texto, mostra as buscas recentes em vez de uma lista vazia.",
-                        "O trecho que casou aparece em negrito, para conferir o resultado num relance.",
+                        "O trecho encontrado aparece em negrito, para conferir o resultado num relance.",
                         "Ignora maiúsculas e acentos ao comparar.",
                         "Sem resultado, repete o termo buscado e sugere o que tentar.",
                     ],
@@ -206,10 +206,10 @@ internal static partial class ComponentCatalog
                     Summary = "Busca recolhida numa lupa que se expande sobre o título, com sugestões em cascata.",
                     Highlights =
                     [
-                        "Ocupa só um botão até ser chamada; abre na largura toda em 280ms.",
-                        "Sem texto mostra sugestões; digitando, até cinco resultados com o trecho em destaque.",
+                        "Ocupa só um botão até ser chamada; abre na largura toda em 280 ms.",
+                        "Sem texto, mostra sugestões; ao digitar, até cinco resultados, com o trecho em destaque.",
                         "Ignora acentos e maiúsculas (\"icone\" acha \"Ícones\").",
-                        "Enter abre o primeiro resultado; o X fecha na ordem inversa.",
+                        "Enter abre o primeiro resultado; o X desfaz a animação e fecha a busca.",
                     ],
                     Snippets = [Xaml("Uso", "searchbar.custom"), CSharp("Controle (ExpandingSearch.cs)", "control.expandingsearch")],
                 },
@@ -264,14 +264,14 @@ internal static partial class ComponentCatalog
                 ],
                 Limitations =
                 [
-                    "O texto precisa poder ser corrigido: nenhum reconhecedor acerta tudo, e nomes próprios erram mais.",
+                    "Deixe a pessoa corrigir o texto: nenhum reconhecedor acerta tudo, e os nomes próprios são os que mais saem errados.",
                     "Não dê à voz o que não pode ser desfeito, como pagar ou apagar, sem uma confirmação na tela.",
                     "O serviço do sistema pode mandar o áudio pela internet: diga isso na política de privacidade do app.",
                     "O modo só no aparelho pede Android 14 e o idioma baixado; no Windows, o idioma de fala instalado.",
                     "No Android, o silêncio que encerra é um pedido: cada serviço de fala decide se obedece.",
                     "O volume da voz só existe no Android. No Windows, a esfera reage quando o sistema percebe que alguém fala.",
                     "As palavras esperadas e a transcrição de uma gravação só valem no Android 13 ou mais novo, e a gravação precisa ser um WAV de 16 bits.",
-                    "Palavra de ativação (\"Ei, app\") fica de fora: exige o microfone sempre ligado, e isso é do assistente do sistema.",
+                    "Palavra de ativação (\"Ei, app\") fica de fora: exige o microfone sempre ligado, o que só o assistente do sistema pode fazer.",
                 ],
             },
             Variants =
@@ -337,7 +337,7 @@ internal static partial class ComponentCatalog
                         "As duas versões têm a mesma interface: trocar uma pela outra é uma linha.",
                         "Idioma, texto enquanto fala e silêncio que encerra, para mudar e ouvir de novo.",
                         "A lista de avisos mostra como o aparelho se comporta: o que chega, quando e em que estado.",
-                        "Os erros vêm como texto do motor; aqui eles viram uma frase com saída.",
+                        "Os erros vêm como texto do motor; aqui, viram uma frase que diz o que fazer.",
                     ],
                     Snippets = [Xaml("Uso", "speech.toolkit"), CSharp("Ouvir (Previews.cs)", "speech.toolkit.code")],
                 },
@@ -354,7 +354,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 15),
             Docs = new ComponentDocs
             {
-                Overview = "O Stepper aumenta e diminui um valor em passos. O nativo não mostra o número; o estilizado junta − valor + numa só moldura, com alvos de 44px.",
+                Overview = "O Stepper aumenta e diminui um valor em passos. O nativo não mostra o número; o Estilizado junta os dois botões e o valor numa só moldura, com alvos de 44 px.",
                 Properties =
                 [
                     new("Minimum / Maximum", "Faixa permitida."),
@@ -377,9 +377,9 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "O valor fica entre os botões, sempre visível.",
-                        "No mínimo e no máximo o botão é desabilitado, em vez de aceitar um toque que não faz nada.",
-                        "O limite está escrito no texto da linha, antes de o usuário esbarrar nele.",
-                        "Botões de 44×44 com descrição para leitor de tela.",
+                        "No mínimo e no máximo, o botão fica desabilitado, em vez de aceitar um toque que não faz nada.",
+                        "O limite está escrito no texto da linha, antes de a pessoa esbarrar nele.",
+                        "Botões de 44×44 com descrição para o leitor de tela.",
                     ],
                     Snippets = [Xaml("Uso", "stepper.styled")],
                 },
@@ -392,7 +392,7 @@ internal static partial class ComponentCatalog
                     Summary = "Contador em que o número rola na direção da mudança, com total que acompanha.",
                     Highlights =
                     [
-                        "Ao aumentar o número sobe; ao diminuir, desce: a direção confirma o toque.",
+                        "Ao aumentar, o número sobe; ao diminuir, desce: a direção confirma o toque.",
                         "No limite, o botão fica apagado no lugar, sem mexer no layout.",
                         "O total e a contagem em texto se atualizam a cada toque.",
                     ],
@@ -410,7 +410,7 @@ internal static partial class ComponentCatalog
                     [
                         "Campo e botões num controle só: dá para digitar o valor em vez de tocar várias vezes.",
                         "CustomFormat formata sem código: quantidade inteira, porcentagem, moeda.",
-                        "Limites e passo (SmallChange) declarados no XAML; no limite o botão desabilita.",
+                        "Limites e passo (SmallChange) declarados no XAML; no limite, o botão se desabilita.",
                     ],
                     Snippets = [Xaml("Uso", "stepper.syncfusion")],
                 },
@@ -427,7 +427,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 25),
             Docs = new ComponentDocs
             {
-                Overview = "Não existe controle de OTP no MAUI. O OtpInput usa um único Entry invisível para a digitação e caixas só para desenhar os dígitos, então teclado, colar e leitor de tela continuam funcionando.",
+                Overview = "O MAUI não tem controle de OTP. O OtpInput usa um único Entry invisível para a digitação e caixas só para desenhar os dígitos: assim, o teclado, o colar e o leitor de tela continuam funcionando.",
                 Properties =
                 [
                     new("Length", "Quantidade de dígitos (padrão 6)."),
@@ -454,9 +454,9 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Colar \"123 456\" ou \"123-456\" funciona: só os dígitos são aproveitados.",
-                        "A caixa da próxima posição ganha o anel de foco; não há caixa para tocar uma a uma.",
+                        "A caixa da próxima posição ganha o anel de foco; ninguém precisa tocar de caixa em caixa.",
                         "Confere sozinho ao completar, sem botão de enviar.",
-                        "Reenviar fica bloqueado por 30s com contagem visível.",
+                        "Reenviar fica bloqueado por 30 s, com a contagem à vista.",
                     ],
                     Snippets = [Xaml("Uso", "otp.custom"), CSharp("Controle (OtpInput.cs)", "control.otp")],
                 },
@@ -489,14 +489,14 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 16),
             Docs = new ComponentDocs
             {
-                Overview = "O Picker abre a lista nativa de cada plataforma. O estilizado põe o Picker sem borda dentro da moldura do design system, com rótulo fixo acima e chevron indicando que é um menu.",
+                Overview = "O Picker abre a lista nativa de cada plataforma. O Estilizado põe o Picker sem borda dentro da moldura do design system, com rótulo fixo acima e uma seta que indica o menu.",
                 Properties =
                 [
                     new("ItemsSource / ItemDisplayBinding", "Itens e como exibi-los."),
                     new("SelectedIndex / SelectedItem (TwoWay)", "Escolha atual."),
                     new("Title", "Texto exibido antes da escolha."),
                 ],
-                UseCases = ["Escolher uma entre 5 e ~15 opções."],
+                UseCases = ["Escolher uma entre 5 e umas 15 opções."],
                 Limitations =
                 [
                     "Até 4 opções, chips ou RadioButton mostram tudo sem abrir nada.",
@@ -512,13 +512,13 @@ internal static partial class ComponentCatalog
                     Title = "Estilizado",
                     Tier = VariantTier.Styled,
                     Origin = ComponentOrigin.Native,
-                    Summary = "BorderlessPicker na moldura de campo, com chevron, valor padrão e estado desabilitado.",
+                    Summary = "BorderlessPicker na moldura de campo, com seta, valor padrão e estado desabilitado.",
                     Highlights =
                     [
                         "O rótulo continua acima depois da escolha; o Title sozinho some.",
-                        "Chevron deixa claro que é um menu, não um campo de texto.",
+                        "A seta deixa claro que é um menu, e não um campo de texto.",
                         "A dica abaixo muda com a escolha e explica o efeito dela.",
-                        "Desabilitado diz o motivo em vez de só esmaecer.",
+                        "Desabilitado, ele diz o motivo em vez de só esmaecer.",
                     ],
                     Snippets = [Xaml("Uso", "picker.styled")],
                 },
@@ -544,10 +544,10 @@ internal static partial class ComponentCatalog
                     Tier = VariantTier.Library,
                     Origin = ComponentOrigin.FreeLibrary,
                     PackageId = "UraniumUI.Material",
-                    Summary = "PickerField Material com título flutuante e limpar.",
+                    Summary = "PickerField Material com título flutuante e botão de limpar.",
                     Highlights =
                     [
-                        "Mesmo visual do TextField da biblioteca: formulário consistente sem esforço.",
+                        "Mesmo visual do TextField da biblioteca: o formulário fica uniforme sem esforço.",
                         "AllowClear permite voltar ao estado sem escolha.",
                     ],
                     Snippets = [Xaml("Uso", "picker.uranium")],
@@ -564,7 +564,7 @@ internal static partial class ComponentCatalog
                     [
                         "Roda como no iOS: as opções vizinhas ficam visíveis, o que a lista do Picker esconde.",
                         "Várias colunas no mesmo controle, cada uma com cabeçalho.",
-                        "Também abre como popup com confirmar e cancelar; há versões prontas para data e hora.",
+                        "Também abre como popup com botões de confirmar e cancelar; há versões prontas para data e hora.",
                     ],
                     Snippets = [Xaml("Uso", "picker.syncfusion")],
                 },
@@ -581,7 +581,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 19),
             Docs = new ComponentDocs
             {
-                Overview = "DatePicker e TimePicker abrem os seletores nativos. No .NET 10, Date e Time passaram a aceitar nulo; o estilizado combina os dois num formulário com ícones e um resumo em linguagem natural.",
+                Overview = "DatePicker e TimePicker abrem os seletores nativos. No .NET 10, Date e Time passaram a aceitar nulo; o Estilizado combina os dois num formulário com ícones e um resumo em frase.",
                 Properties =
                 [
                     new("Date / Time", "Valor escolhido (anuláveis no .NET 10)."),
@@ -619,7 +619,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Pressione e arraste, ou toque na entrada e depois na saída.",
-                        "A faixa é desenhada e estica até o dia sob o dedo (180ms).",
+                        "A faixa é desenhada e estica até o dia sob o dedo (180 ms).",
                         "Dias passados ficam bloqueados; hoje tem um ponto embaixo.",
                         "Resumo em frase com o número de noites.",
                     ],
@@ -632,7 +632,7 @@ internal static partial class ComponentCatalog
                     Tier = VariantTier.Library,
                     Origin = ComponentOrigin.FreeLibrary,
                     PackageId = "UraniumUI.Material",
-                    Summary = "DatePickerField e TimePickerField Material, com estado vazio e limpar.",
+                    Summary = "DatePickerField e TimePickerField Material, com estado vazio e botão de limpar.",
                     Highlights =
                     [
                         "Vazio é um estado válido: bom para datas opcionais.",
@@ -666,9 +666,9 @@ internal static partial class ComponentCatalog
                     Summary = "Calendário de agenda: pontos nos dias com compromisso e a lista do dia escolhido.",
                     Highlights =
                     [
-                        "Um ponto coral embaixo dos dias com eventos; no dia escolhido, o ponto fica branco.",
+                        "Um ponto laranja embaixo dos dias com eventos; no dia escolhido, o ponto fica escuro.",
                         "Tocar num dia mostra os compromissos dele logo abaixo do mês (EventTemplate).",
-                        "Troca de mês deslizando; também tem as visões de semana e duas semanas.",
+                        "Deslizar troca o mês; também há as visões de uma e de duas semanas.",
                     ],
                     Snippets = [Xaml("Uso", "datepicker.calendar")],
                 },
@@ -701,7 +701,7 @@ internal static partial class ComponentCatalog
                 ],
                 Limitations =
                 [
-                    "Uma assinatura desenhada não tem valor jurídico por si: para isso entra uma assinatura digital com certificado.",
+                    "Uma assinatura desenhada não tem valor jurídico por si: para isso existe a assinatura digital com certificado.",
                     "Dentro de uma página que rola, o campo precisa ficar com o gesto, senão a página rola no lugar do traço.",
                 ],
             },
@@ -716,7 +716,7 @@ internal static partial class ComponentCatalog
                     Summary = "SignaturePad: traço em curvas que afina com a velocidade, linha de base com × e desfazer por traço.",
                     Highlights =
                     [
-                        "Curvas entre os pontos: sem os degraus de ligar ponto a ponto quando o dedo corre.",
+                        "Curvas entre os pontos: sem os degraus que aparecem ao ligar ponto a ponto quando o dedo corre.",
                         "Mais rápido, mais fino, como uma caneta; a espessura muda aos poucos, sem saltos.",
                         "A linha com × e \"Assine aqui\" diz onde assinar e some no primeiro traço.",
                         "Confirmar só liga depois do primeiro traço; desfazer tira só o último.",
@@ -839,7 +839,7 @@ internal static partial class ComponentCatalog
                 [
                     new("DataTrigger, MultiTrigger (MAUI)", "Mudam um elemento quando uma condição vale, ou quando todas valem juntas. BindingCondition olha outro elemento, e PropertyCondition, o próprio."),
                     new("[ObservableProperty], [NotifyDataErrorInfo] (Mvvm)", "A propriedade confere as próprias regras a cada mudança."),
-                    new("[NotifyCanExecuteChangedFor] (Mvvm)", "Avisa o comando para perguntar de novo se o botão pode habilitar."),
+                    new("[NotifyCanExecuteChangedFor] (Mvvm)", "Avisa o comando para conferir de novo se o botão pode ser habilitado."),
                     new("[RelayCommand(IncludeCancelCommand = true)] (Mvvm)", "Gera o comando de enviar e o de cancelar. IsRunning diz se está no meio."),
                     new("ObservableValidator (Mvvm)", "ValidateAllProperties, ValidateProperty, TrySetProperty, ClearErrors, GetErrors e HasErrors."),
                     new("MaskedBehavior (Toolkit)", "Mask e UnmaskedCharacter, o caractere que marca o lugar vago."),
@@ -871,7 +871,7 @@ internal static partial class ComponentCatalog
                     "O [EmailAddress] do .NET aceita ana@gmail, e o [Phone] aceita um número só: por isso há regras próprias.",
                     "O FormView confere os campos na tela, e não a ViewModel. O botão IsSubmitButton não cancela: para isso, chame o SubmitAsync com um CancellationToken. A caixa de seleção mostra só o ícone de erro, sem a frase.",
                     "A Syncfusion gratuita não tem DataForm nem MaskedEntry; os dois são da versão paga.",
-                    "Com o celular deitado, o Android abre um editor em tela cheia nos campos crus e nos das bibliotecas, e o rótulo e o erro só voltam ao fechar o teclado. O VaultTextField e o FloatingField desligam isso.",
+                    "Com o celular deitado, o Android abre um editor em tela cheia nos campos do próprio MAUI e nos das bibliotecas, e o rótulo e o erro só voltam ao fechar o teclado. O VaultTextField e o FloatingField desligam isso.",
                     "O rótulo, a ajuda e os números da Syncfusion não crescem com a letra do sistema.",
                     "O preenchimento automático só existe no Android, e depende do serviço que a pessoa escolheu nele.",
                     "Fora dos exemplos: ObservableRecipient e Messenger, que trocam mensagens entre telas, e EventToCommandBehavior, que serve a qualquer controle.",
@@ -879,9 +879,9 @@ internal static partial class ComponentCatalog
             },
             Variants =
             [
-                Base("form.base", "Entry, Picker e CheckBox crus, com a conferência no envio.",
+                Base("form.base", "Entry, Picker e CheckBox sem estilo, com a conferência no envio.",
                     "Teclado certo para cada campo e a tecla Próximo levando ao seguinte.",
-                    "Botão que habilita só com gatilhos no XAML: DataTrigger para um campo vazio, MultiTrigger para todos juntos.",
+                    "Botão que se habilita só com gatilhos no XAML: DataTrigger para um campo vazio, MultiTrigger para todos juntos.",
                     "O aviso de erro do próprio Android e do Windows, pelo Handler.") with
                 {
                     Snippets = [Xaml("Uso", "form.base"), Xaml("Esperar todos os campos (MultiTrigger)", "form.base.multitrigger"), Xaml("Aviso do sistema", "form.base.native"), CSharp("Conferir no envio (Previews.cs)", "form.base.code"), CSharp("Regras (FormRules.cs)", "form.rules")],
@@ -898,9 +898,9 @@ internal static partial class ComponentCatalog
                     [
                         "O erro aparece ao sair do campo e some assim que é corrigido.",
                         "A frase diz o que falta: \"Faltam 3 números\", e não \"CPF inválido\".",
-                        "O botão aceita o toque com campo faltando e leva ao primeiro erro.",
+                        "O botão aceita o toque mesmo com campos faltando e leva ao primeiro erro.",
                         "O CEP traz rua e cidade, e o foco pula para o número.",
-                        "\"ana@gmial.com\" ganha uma sugestão, em vez de passar calado.",
+                        "\"ana@gmial.com\" ganha uma sugestão, em vez de passar despercebido.",
                         "O e-mail recusado pelo servidor vira erro do campo, e o que foi digitado continua.",
                         "Máscara que vira CNPJ na primeira letra e aceita texto colado de qualquer jeito.",
                     ],
@@ -961,7 +961,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Conferir enquanto digita, com todos os erros de uma vez.",
-                        "Botão que só habilita com tudo certo.",
+                        "Botão que só se habilita com tudo certo.",
                         "Envio com cancelar e com nova tentativa quando a rede cai.",
                         "Regra que olha dois campos, valor errado recusado e conferência de tudo numa chamada.",
                         "Um laboratório para ver o que cada atributo do .NET aceita.",
@@ -970,7 +970,7 @@ internal static partial class ComponentCatalog
                     [
                         Xaml("Uso", "form.mvvm"),
                         CSharp("Conferir enquanto digita", "form.mvvm.typing"),
-                        CSharp("Botão que só habilita com tudo certo", "form.mvvm.canexecute"),
+                        CSharp("Botão que só se habilita com tudo certo", "form.mvvm.canexecute"),
                         CSharp("Enviar com cancelar", "form.mvvm.cancel"),
                         CSharp("Regra que olha dois campos", "form.mvvm.cross"),
                         CSharp("Recusar o valor errado", "form.mvvm.tryset"),

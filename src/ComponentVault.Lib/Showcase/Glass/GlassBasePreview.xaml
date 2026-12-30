@@ -10,7 +10,7 @@
             <!-- snippet:glass.base -->
             <Border BackgroundColor="#40FFFFFF" Padding="20" StrokeThickness="0" MaximumWidthRequest="340" HorizontalOptions="Start">
                 <VerticalStackLayout Spacing="4">
-                    <Label Text="Componentes no vault" />
+                    <Label Text="Componentes no catálogo" />
                     <Label Text="30" FontSize="32" FontAttributes="Bold" />
                 </VerticalStackLayout>
             </Border>
@@ -18,7 +18,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Só transparência não faz vidro. Sem algo vivo atrás e sem a aresta de luz, o painel vira um cinza lavado, e no tema Claro quase some. O MAUI também não tem desfoque de fundo multiplataforma." />
+               Text="Só transparência não faz vidro. Sem uma luz atrás e sem a aresta clara, o painel vira um cinza lavado, e no tema Claro quase some. O MAUI também não tem desfoque de fundo multiplataforma." />
 
     </VerticalStackLayout>
 

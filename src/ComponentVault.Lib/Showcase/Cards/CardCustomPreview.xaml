@@ -38,7 +38,7 @@
                         <Grid ColumnDefinitions="*,Auto">
                             <Border WidthRequest="40" HeightRequest="30" StrokeThickness="0" StrokeShape="RoundRectangle 6" BackgroundColor="#FFD79A"
                                     HorizontalOptions="Start" />
-                            <Label Grid.Column="1" Style="{StaticResource OnCardLabel}" FontFamily="JakartaBold" FontSize="18" Text="vault" />
+                            <Label Grid.Column="1" Style="{StaticResource OnCardLabel}" FontFamily="JakartaBold" FontSize="18" Text="gallery" />
                         </Grid>
                         <Label Grid.Row="2" Style="{StaticResource OnCardLabel}" FontFamily="JetBrainsMono" FontSize="19" Text="•••• •••• •••• 4021" />
                         <Grid Grid.Row="3" ColumnDefinitions="*,Auto">
@@ -72,7 +72,7 @@
         <!-- /snippet:card.custom -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="FlipCard: duas faces no mesmo espaço e um giro em RotationY em duas metades (140ms + 160ms), trocando a face quando o card está de lado. O leitor de tela anuncia qual face ficou visível." />
+               Text="FlipCard: duas faces no mesmo espaço e um giro em RotationY em duas metades (140 ms + 160 ms), trocando a face quando o card está de lado. O leitor de tela anuncia qual face ficou visível." />
 
     </VerticalStackLayout>
 

@@ -277,7 +277,7 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
             _exporting = false;
         }
         if (result.Outcome == ExportOutcome.Saved) await ShowFeedbackAsync($"{result.FileName ?? name} salvo");
-        else if (result.Outcome == ExportOutcome.Failed) await ShowFeedbackAsync("Não deu para criar o arquivo. O botão Copiar continua valendo.");
+        else if (result.Outcome == ExportOutcome.Failed) await ShowFeedbackAsync("Não deu para criar o arquivo. O botão Copiar continua funcionando.");
     }
 
     private async Task ShowFeedbackAsync(string text, CodeSnippetModel? copied = null)

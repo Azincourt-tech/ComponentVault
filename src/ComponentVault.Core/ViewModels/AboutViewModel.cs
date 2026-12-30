@@ -21,7 +21,7 @@ public sealed partial class AboutViewModel : BaseViewModel
         [
             Group("Bibliotecas dos componentes", CreditGroup.Components),
             Group("Base do app", CreditGroup.Foundation),
-            Group("Letras e ícones", CreditGroup.Look),
+            Group("Fontes e ícones", CreditGroup.Look),
             Group("Mídia", CreditGroup.Media),
         ];
     }

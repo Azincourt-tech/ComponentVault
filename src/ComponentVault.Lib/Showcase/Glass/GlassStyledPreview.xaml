@@ -17,7 +17,7 @@
                       ColumnSpacing="16" RowSpacing="16">
                     <Border Style="{StaticResource Card}" Padding="20">
                         <VerticalStackLayout Spacing="4">
-                            <Label Style="{StaticResource Caption}" Text="Componentes no vault" />
+                            <Label Style="{StaticResource Caption}" Text="Componentes no catálogo" />
                             <HorizontalStackLayout Spacing="10">
                                 <Label Style="{StaticResource Display}" FontSize="36" Text="30" />
                                 <Label Style="{StaticResource Caption}" TextColor="{DynamicResource SuccessText}"
@@ -63,7 +63,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="A mesma marcação muda com o tema: nos temas Claro e Escuro são cards sólidos; no tema Vidro, Surface vira vidro fumê, um azul-noite translúcido, e CardStroke vira a aresta de luz, sobre o fundo ambiente do app. Troque o tema na barra para ver." />
+               Text="A mesma marcação muda com o tema: nos temas Claro e Escuro são cards sólidos; no tema Vidro, Surface vira vidro fumê, um azul-noite translúcido, e CardStroke vira a aresta de luz, sobre o fundo ambiente do app. Troque o tema para ver." />
 
     </VerticalStackLayout>
 

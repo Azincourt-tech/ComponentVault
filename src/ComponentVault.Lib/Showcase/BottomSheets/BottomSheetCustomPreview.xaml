@@ -81,7 +81,7 @@
         <Label x:Name="StopLabel" Style="{StaticResource Caption}" />
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="SnapSheet: três paradas (recolhido, metade e cheio) como nos apps de mapa. O painel acompanha o dedo e, ao soltar, vai para a parada seguinte na direção do arrasto. O fundo só escurece entre a metade e a cheia." />
+               Text="SnapSheet: três paradas (recolhido, metade e cheio) como nos apps de mapa. O painel acompanha o dedo e, ao soltar, vai para a parada seguinte na direção do arrasto. O fundo só escurece da metade para cima." />
 
     </VerticalStackLayout>
 

@@ -46,7 +46,7 @@
         <!-- /snippet:chart.microcharts -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O Microcharts (MIT) desenha gráficos simples com SkiaSharp: barras, linha, pontos, rosca, radar e medidores. É leve e direto para mini gráficos em cards; para eixos, zoom e dicas, prefira LiveCharts ou Syncfusion." />
+               Text="O Microcharts (MIT) desenha gráficos simples com SkiaSharp: barras, linha, pontos, rosca, radar e medidores. É leve e direto para minigráficos em cards; para eixos, zoom e dicas, prefira LiveCharts ou Syncfusion." />
 
     </VerticalStackLayout>
 

@@ -20,7 +20,7 @@ O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou
 
 Uma passada pelo app inteiro para cada uma, com um commit por revisão. As regras do `AGENTS.md` valem mais que as das skills.
 
-- [ ] **Textos em português, com a `better-portuguese`:** revisar o app inteiro, para ficarem naturais. Vem antes da tradução, senão o inglês herda os problemas. Nomes de API e trechos de código não mudam. Sobrou o nome antigo em dois exemplos: "Componentes no vault" (Glass) e "vault" no cartão (Card).
+- [ ] **Textos do site e do README, com a `better-portuguese`:** o app já foi revisado em 30/12/2026, e o bordão dele virou "Um componente, quatro jeitos."; a página, o README e o texto do Release ainda dizem "do cru ao acabado". O título da página foi desenhado para duas linhas de até 7,4 vezes o tamanho da letra, e "Um componente," tem 8,1: ali é preciso outra frase ou um ajuste do título. Refazer também as capturas do Card e do Glass, que ainda mostram "vault".
 
 ### Pontos já conhecidos
 

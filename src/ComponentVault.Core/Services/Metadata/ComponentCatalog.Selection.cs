@@ -17,15 +17,15 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 18),
             Docs = new ComponentDocs
             {
-                Overview = "O Switch representa uma escolha binária aplicada na hora. O MAUI só deixa trocar as cores; para controlar forma, tamanho e animação, a variante custom desenha o controle inteiro com Microsoft.Maui.Graphics.",
+                Overview = "O Switch representa uma escolha binária aplicada na hora. O MAUI só deixa trocar as cores; para controlar forma, tamanho e animação, o Custom desenha o controle inteiro com Microsoft.Maui.Graphics.",
                 Properties =
                 [
                     new("IsToggled (TwoWay)", "Estado atual."),
                     new("OnColor / ThumbColor", "Cores da trilha ligada e do botão."),
-                    new("Toggled (evento)", "Disparado a cada mudança; no MVVM prefira o binding."),
+                    new("Toggled (evento)", "Disparado a cada mudança; no MVVM, prefira o binding."),
                 ],
-                UseCases = ["Preferências com efeito imediato (tema, notificações).", "Não use quando a escolha precisa de confirmação: aí cabe CheckBox + botão."],
-                Limitations = ["A cor da trilha desligada não é exposta pelo Switch nativo.", "Tamanho e animação seguem a plataforma."],
+                UseCases = ["Preferências com efeito imediato (tema, notificações).", "Não use quando a escolha precisa de confirmação: nesse caso, cabe um CheckBox com um botão."],
+                Limitations = ["O Switch nativo não deixa mudar a cor da trilha desligada.", "Tamanho e animação seguem a plataforma."],
             },
             Variants =
             [
@@ -39,8 +39,8 @@ internal static partial class ComponentCatalog
                     Summary = "Linhas de configuração com título e descrição; a linha inteira alterna.",
                     Highlights =
                     [
-                        "A linha inteira é o alvo de toque, não só os 40px do controle.",
-                        "Título diz o quê; descrição diz a consequência.",
+                        "A linha inteira é o alvo de toque, não só os 40 px do controle.",
+                        "O título diz o que é; a descrição, a consequência.",
                         "Opção indisponível mostra o motivo em texto, não só esmaecida.",
                     ],
                     Snippets = [Xaml("Uso", "switch.styled"), Xaml("Estilos (VaultTheme.xaml)", "styles.controls")],
@@ -54,8 +54,8 @@ internal static partial class ComponentCatalog
                     Summary = "VaultToggle desenhado com GraphicsView: trilha, sombra e animação próprias.",
                     Highlights =
                     [
-                        "Mesmo desenho no Android e no Windows, com animação de 180ms sem bounce.",
-                        "A trilha desligada usa o token do tema e muda junto com claro/escuro.",
+                        "Mesmo desenho no Android e no Windows, com animação de 180 ms, sem quicar.",
+                        "A trilha desligada usa o token do tema e muda junto com ele.",
                         "Estado anunciado em texto (\"Ligado\"/\"Desligado\") para leitores de tela.",
                     ],
                     Snippets = [Xaml("Uso", "switch.custom"), CSharp("Desenho (VaultToggle.cs)", "control.toggle")],
@@ -73,7 +73,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 19),
             Docs = new ComponentDocs
             {
-                Overview = "O CheckBox do MAUI é só a caixa: não tem texto, não tem estado indeterminado e o rótulo ao lado não responde ao toque. As variantes mostram como resolver isso compondo ou usando o UraniumUI.",
+                Overview = "O CheckBox do MAUI é só a caixa: não tem texto, não tem estado indeterminado e o rótulo ao lado não responde ao toque. Os outros níveis mostram como resolver isso à mão ou com a UraniumUI.",
                 Properties =
                 [
                     new("IsChecked (TwoWay)", "Estado da caixa."),
@@ -97,7 +97,7 @@ internal static partial class ComponentCatalog
                     [
                         "Selecionar tudo em três estados: vazio, traço (alguns) e marcado (todos).",
                         "Contador \"2 de 3\" deixa o estado explícito sem depender da caixa.",
-                        "Toque na linha inteira marca; a caixa sozinha seria um alvo de 20px.",
+                        "Tocar em qualquer ponto da linha marca; a caixa sozinha seria um alvo de 20 px.",
                         "Item bloqueado explica por que não pode ser desmarcado.",
                     ],
                     Snippets = [Xaml("Uso", "checkbox.styled"), Xaml("Estilos (VaultTheme.xaml)", "styles.controls")],
@@ -108,10 +108,10 @@ internal static partial class ComponentCatalog
                     Title = "Custom",
                     Tier = VariantTier.Custom,
                     Origin = ComponentOrigin.Custom,
-                    Summary = "Check desenhado: a caixa se enche do centro e o traço do check é desenhado de ponta a ponta.",
+                    Summary = "Check desenhado: a caixa se enche a partir do centro, e o traço aparece de ponta a ponta.",
                     Highlights =
                     [
-                        "Animação de 220ms que mostra a ação acontecendo, não só o estado final.",
+                        "Animação de 220 ms que mostra a ação acontecendo, não só o estado final.",
                         "Estado indeterminado (um traço) no \"Todas\" quando só parte está marcada.",
                         "A linha inteira é o alvo de toque; o contorno forte deixa a caixa vazia visível.",
                     ],
@@ -129,7 +129,7 @@ internal static partial class ComponentCatalog
                     [
                         "Texto faz parte do controle: tocar no rótulo marca a caixa.",
                         "Tipos Regular, Filled e Material sem estilo próprio.",
-                        "Suporta validação dentro de formulários do UraniumUI.",
+                        "Aceita validação dentro dos formulários da UraniumUI.",
                     ],
                     Snippets = [Xaml("Uso", "checkbox.uranium")],
                 },
@@ -154,7 +154,7 @@ internal static partial class ComponentCatalog
                     new("Content", "Texto ou, com ControlTemplate, qualquer View."),
                     new("ControlTemplate", "Substitui o visual inteiro mantendo o comportamento."),
                 ],
-                UseCases = ["Escolha de plano, frete ou forma de pagamento.", "Até ~5 opções visíveis; mais que isso, use Picker."],
+                UseCases = ["Escolha de plano, frete ou forma de pagamento.", "Até umas cinco opções visíveis; com mais do que isso, use um Picker."],
                 Limitations = ["Sem ControlTemplate, o círculo e o texto seguem a plataforma."],
             },
             Variants =
@@ -170,7 +170,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "O card inteiro é o alvo de toque e continua sendo um RadioButton de verdade.",
-                        "Seleção dupla: borda de 2px na cor de destaque e fundo suave, não só o círculo.",
+                        "Seleção dupla: borda de 2 px na cor de destaque e fundo suave, não só o círculo.",
                         "Preço alinhado à direita para comparar opções num relance.",
                         "Linha de status confirma a escolha em texto.",
                     ],
@@ -220,15 +220,15 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 22),
             Docs = new ComponentDocs
             {
-                Overview = "O Slider escolhe um valor contínuo entre Minimum e Maximum. Para valores legíveis é preciso encaixar em passos e mostrar o valor; para faixas (mínimo e máximo) o MAUI não tem controle, e a variante custom desenha um.",
+                Overview = "O Slider escolhe um valor contínuo entre Minimum e Maximum. Para valores legíveis, é preciso encaixar em passos e mostrar o valor; para faixas (mínimo e máximo), o MAUI não tem controle, e o Custom desenha um.",
                 Properties =
                 [
                     new("Minimum / Maximum / Value", "Limites e valor atual (double)."),
-                    new("MinimumTrackColor / MaximumTrackColor / ThumbColor", "Cores da trilha e do polegar."),
+                    new("MinimumTrackColor / MaximumTrackColor / ThumbColor", "Cores da trilha e do marcador."),
                     new("ValueChanged (evento)", "Útil para encaixar o valor em passos."),
                 ],
                 UseCases = ["Ajustes com prévia imediata (volume, tamanho do texto).", "Filtros de faixa, como preço mínimo e máximo."],
-                Limitations = ["Sem passo nativo: o valor é contínuo.", "Sem slider de faixa no MAUI."],
+                Limitations = ["Sem passo nativo: o valor é contínuo.", "O MAUI não tem slider de faixa."],
             },
             Variants =
             [
@@ -254,11 +254,11 @@ internal static partial class ComponentCatalog
                     Title = "Custom",
                     Tier = VariantTier.Custom,
                     Origin = ComponentOrigin.Custom,
-                    Summary = "RangeSlider com dois polegares desenhado em GraphicsView.",
+                    Summary = "RangeSlider com dois marcadores, desenhado num GraphicsView.",
                     Highlights =
                     [
-                        "O polegar mais perto do toque é o que se move; os dois nunca se cruzam.",
-                        "Halo no polegar ativo mostra qual está sendo arrastado.",
+                        "O marcador mais perto do toque é o que se move; os dois nunca se cruzam.",
+                        "Um halo mostra qual marcador está sendo arrastado.",
                         "Faixa escrita por extenso (\"R$ 120 – R$ 680\") acima do controle.",
                     ],
                     Snippets = [Xaml("Uso", "slider.custom"), CSharp("Controle (RangeSlider.cs)", "control.rangeslider")],
@@ -271,12 +271,12 @@ internal static partial class ComponentCatalog
             Name = "Segmented control",
             Icon = "Tabs24",
             Category = ComponentCategory.Selection,
-            Summary = "Alterna entre 2 a 5 visões do mesmo conteúdo.",
+            Summary = "Troca a visão de um mesmo conteúdo, com 2 a 5 opções.",
             Tags = ["segmentado", "abas", "período", "filtro", "sharpnado", "toggle group"],
             AddedOn = new DateOnly(2026, 11, 23),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI não tem controle segmentado. A variante custom é montada com Border e Label e um indicador animado; a de biblioteca usa as abas segmentadas do Sharpnado.Tabs com ViewSwitcher.",
+                Overview = "O MAUI não tem controle segmentado. O Custom é montado com Border, Label e um indicador animado; o de biblioteca usa as abas segmentadas do Sharpnado.Tabs com ViewSwitcher.",
                 Properties =
                 [
                     new("Items (SegmentedControl)", "Textos dos segmentos."),
@@ -313,8 +313,8 @@ internal static partial class ComponentCatalog
                     Summary = "Trilha neutra com indicador que desliza até a opção escolhida.",
                     Highlights =
                     [
-                        "Indicador desliza em 200ms (ease-out, sem bounce) em vez de piscar.",
-                        "Segmentos de largura igual e altura mínima de 36px.",
+                        "O indicador desliza em 200 ms, sem quicar, em vez de piscar.",
+                        "Segmentos de largura igual e altura mínima de 36 px.",
                         "Cada segmento anuncia \"2 de 4, selecionado\" ao leitor de tela.",
                     ],
                     Snippets = [Xaml("Uso", "segmented.custom"), CSharp("Controle (SegmentedControl.cs)", "control.segmented")],
@@ -331,7 +331,7 @@ internal static partial class ComponentCatalog
                     [
                         "Separadores e contorno prontos, sem desenhar nada.",
                         "ViewSwitcher mantém só a visão escolhida visível.",
-                        "Seleção em tinta (preto/branco) segue o primário do design system.",
+                        "A opção escolhida fica na tinta do tema, com o texto invertido.",
                     ],
                     Snippets = [Xaml("Uso", "segmented.sharpnado")],
                 },
@@ -342,13 +342,13 @@ internal static partial class ComponentCatalog
                     Tier = VariantTier.Library,
                     Origin = ComponentOrigin.Syncfusion,
                     PackageId = "Syncfusion.Maui.Toolkit",
-                    Summary = "SfSegmentedControl com pílula preenchida e, na mesma lib, a versão sublinhada.",
+                    Summary = "SfSegmentedControl com pílula preenchida e, na mesma biblioteca, a versão sublinhada.",
                     Highlights =
                     [
                         "Pílula animada, sublinhado ou borda: só muda o SelectionIndicatorPlacement.",
                         "Rola sozinho quando há mais segmentos do que cabem (VisibleSegmentsCount).",
                         "Navegação por teclado e realce de foco já vêm prontos.",
-                        "Toolkit open source (MIT): não pede chave, diferente da linha paga do Syncfusion.",
+                        "Toolkit de código aberto (MIT): não pede chave, diferente da linha paga da Syncfusion.",
                     ],
                     Snippets = [Xaml("Uso", "segmented.syncfusion")],
                 },
@@ -365,7 +365,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 24),
             Docs = new ComponentDocs
             {
-                Overview = "Não há controle de avaliação no MAUI: o Base improvisa com botões, e o CommunityToolkit.Maui traz um RatingView pronto. O Custom desenha as estrelas com PathF e recorta a parte preenchida pela fração do valor, servindo tanto para votar quanto para exibir médias.",
+                Overview = "O MAUI não tem controle de avaliação: o Base improvisa com botões, e o CommunityToolkit.Maui traz um RatingView pronto. O Custom desenha as estrelas com PathF e recorta a parte preenchida pela fração do valor, e serve tanto para votar quanto para exibir médias.",
                 Properties =
                 [
                     new("Value (TwoWay)", "Nota atual; aceita frações na exibição."),
@@ -387,7 +387,7 @@ internal static partial class ComponentCatalog
                     Title = "Custom",
                     Tier = VariantTier.Custom,
                     Origin = ComponentOrigin.Custom,
-                    Summary = "RatingView desenhado com Graphics: toque, meia estrela, prévia no hover e só leitura.",
+                    Summary = "RatingView desenhado com Graphics: toque, meia estrela, prévia ao passar o mouse e só leitura.",
                     Highlights =
                     [
                         "Significado da nota em texto (\"Muito bom\") logo abaixo das estrelas.",
@@ -406,7 +406,7 @@ internal static partial class ComponentCatalog
                     Summary = "RatingView do CommunityToolkit.Maui com estrela, coração e média só para leitura.",
                     Highlights =
                     [
-                        "Formas prontas (estrela, coração, círculo, like) ou um Path próprio.",
+                        "Formas prontas (estrela, coração, círculo, curtir) ou um Path próprio.",
                         "Cores de preenchimento, vazio e contorno ligadas aos tokens do tema.",
                         "Nota fracionada para leitura; ao tocar, a nota é sempre inteira.",
                         "Evento RatingChanged para mostrar o significado da nota em texto.",

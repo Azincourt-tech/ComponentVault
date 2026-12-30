@@ -78,7 +78,7 @@
         <!-- /snippet:avatar.custom -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="StoryAvatar: anel desenhado como um anel par-ímpar com o degradê da paleta, e status com forma própria (traço no ocupado, lua no ausente), para não depender só da cor." />
+               Text="StoryAvatar: o anel é desenhado com o degradê da paleta, e o status tem forma própria (traço no ocupado, lua no ausente), para não depender só da cor." />
 
     </VerticalStackLayout>
 

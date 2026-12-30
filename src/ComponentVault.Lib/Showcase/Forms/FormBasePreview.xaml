@@ -8,7 +8,7 @@
         <!-- snippet:form.base -->
         <!-- Um teclado para cada campo, e a tecla "Próximo" leva ao seguinte. O erro fica embaixo do campo dele. -->
         <VerticalStackLayout Spacing="4">
-            <Label Style="{StaticResource FieldLabel}" Text="Cadastro com os controles crus" Margin="0,0,0,8" />
+            <Label Style="{StaticResource FieldLabel}" Text="Cadastro com os controles sem estilo" Margin="0,0,0,8" />
 
             <Entry x:Name="NameEntry" Placeholder="Nome completo" ReturnType="Next" Completed="OnNext">
                 <Entry.Keyboard>
@@ -48,7 +48,7 @@
           igualdade, então ele vê se tem texto, e não se o e-mail está certo.
         -->
         <VerticalStackLayout Spacing="4">
-            <Label Style="{StaticResource FieldLabel}" Text="Botão que habilita só com XAML" Margin="0,0,0,8" />
+            <Label Style="{StaticResource FieldLabel}" Text="Botão que se habilita só com XAML" Margin="0,0,0,8" />
             <Entry x:Name="LoginEntry" Text="" Placeholder="E-mail" Keyboard="Email" ReturnType="Next" />
             <Entry x:Name="PasswordEntry" Text="" Placeholder="Senha" IsPassword="True" ReturnType="Go" />
             <Button Text="Entrar" HorizontalOptions="Start" Margin="0,8,0,0">

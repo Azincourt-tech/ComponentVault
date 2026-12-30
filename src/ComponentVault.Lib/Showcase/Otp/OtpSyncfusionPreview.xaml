@@ -34,7 +34,7 @@
         <!-- /snippet:otp.syncfusion -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O SfOtpInput (Syncfusion Toolkit, MIT) cuida do avanço entre caixas, colar, apagar para trás e dos estados de sucesso, aviso e erro. Três estilos: Outlined, Filled e Underlined." />
+               Text="O SfOtpInput (Syncfusion Toolkit, MIT) cuida do avanço entre as caixas, de colar, de apagar para trás e dos estados de sucesso, aviso e erro. Três estilos: Outlined, Filled e Underlined." />
 
     </VerticalStackLayout>
 

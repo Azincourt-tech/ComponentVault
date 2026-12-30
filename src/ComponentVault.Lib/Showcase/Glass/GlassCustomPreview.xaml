@@ -97,7 +97,7 @@
             <!-- Indicador -->
             <Border Style="{StaticResource GlassPanel}" Padding="20,18">
                 <VerticalStackLayout Spacing="6">
-                    <Label Style="{StaticResource OnGlass}" Text="Componentes no vault" FontSize="13" Opacity="0.75" />
+                    <Label Style="{StaticResource OnGlass}" Text="Componentes no catálogo" FontSize="13" Opacity="0.75" />
                     <HorizontalStackLayout Spacing="10">
                         <Label Style="{StaticResource OnGlass}" Text="30" FontFamily="{StaticResource FontBold}" FontSize="40" CharacterSpacing="-1" />
                         <Label Style="{StaticResource OnGlass}" Text="+12 este mês" FontSize="14" TextColor="#7BE8B8" VerticalOptions="End" Margin="0,0,0,8" />

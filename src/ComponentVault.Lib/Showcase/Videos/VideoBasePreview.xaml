@@ -16,7 +16,7 @@
         <Label Style="{StaticResource Caption}" Text="Big Buck Bunny © Blender Foundation · CC BY 3.0 · peach.blender.org" />
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O MediaElement do CommunityToolkit.Maui toca vídeo com os controles de cada sistema: o do Android num, o do Windows noutro, cada um com as suas cores e o seu tamanho de botão. Funciona, mas não conversa com o resto do app." />
+               Text="O MediaElement do CommunityToolkit.Maui toca vídeo com os controles de cada sistema: os do Android e os do Windows têm cores e tamanhos de botão próprios. Funciona, mas não conversa com o resto do app." />
 
     </VerticalStackLayout>
 

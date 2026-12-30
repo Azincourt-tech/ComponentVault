@@ -72,8 +72,8 @@ public class StoryAvatar : ContentView, IDrawable
         _initials.FontSize = Math.Round(face * 0.36);
         SemanticProperties.SetDescription(this, Initials + Ring switch
         {
-            AvatarRing.New => ", story nova",
-            AvatarRing.Seen => ", story vista",
+            AvatarRing.New => ", story novo",
+            AvatarRing.Seen => ", story visto",
             _ => "",
         } + Status switch
         {

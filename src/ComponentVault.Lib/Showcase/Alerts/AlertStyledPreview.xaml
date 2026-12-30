@@ -14,10 +14,10 @@
                             ActionText="Ver o que mudou" />
             <alerts:Callout Kind="Success"
                             Title="Componente publicado"
-                            Message="O Slider custom já aparece no catálogo." />
+                            Message="O Slider Custom já aparece no catálogo." />
             <alerts:Callout Kind="Warning"
-                            Title="Licença Syncfusion não configurada"
-                            Message="Defina SYNCFUSION_KEY para ver as variantes Syncfusion."
+                            Title="Chave da API não configurada"
+                            Message="Defina API_KEY para ver os dados de verdade."
                             ActionText="Como configurar" />
             <alerts:Callout Kind="Danger"
                             Title="Falha ao sincronizar"

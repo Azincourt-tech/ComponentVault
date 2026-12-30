@@ -51,7 +51,7 @@
         <Label x:Name="ResultLabel" Style="{StaticResource Caption}" Text="Role a lista: o botão encolhe e volta." />
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Border com ícone e rótulo nos tokens do design system, cantos de 18 e uma sombra curta (a única do app, para ele flutuar sobre o conteúdo). O rótulo diz a ação principal da tela e some ao rolar para baixo." />
+               Text="Border com ícone e rótulo com os tokens do design system, cantos de 18 e uma sombra curta, para ele flutuar sobre o conteúdo. O rótulo diz a ação principal da tela e some ao rolar para baixo." />
 
     </VerticalStackLayout>
 

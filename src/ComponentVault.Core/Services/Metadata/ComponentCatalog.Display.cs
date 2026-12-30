@@ -17,15 +17,15 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 25),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI não tem um controle de badge. A versão base mostra como montá-lo com Border e Label; a custom encapsula isso no OriginBadge (o mesmo usado pelo app) e cobre status e contadores.",
+                Overview = "O MAUI não tem um controle de badge. O Base mostra como montá-lo com Border e Label; o Custom põe tudo no OriginBadge (o mesmo que o app usa) e cobre status e contadores.",
                 Properties =
                 [
-                    new("Kind (OriginBadge)", "Nativo, Custom, Lib Gratuita, Syncfusion ou Novo: define texto e cor do ponto."),
+                    new("Kind (OriginBadge)", "De onde vem o componente (Base, Estilizado, Custom, Biblioteca...): define o texto e a cor do ponto."),
                     new("IsCompact (OriginBadge)", "Versão menor para listas."),
                     new("Text (OriginBadge)", "Substitui o texto padrão (ex.: \"v2\")."),
                 ],
                 UseCases = ["Status de item, origem e contagem de não lidos."],
-                Limitations = ["Texto longo quebra o formato: mantenha em uma ou duas palavras."],
+                Limitations = ["Texto longo quebra o formato: use uma ou duas palavras."],
             },
             Variants =
             [
@@ -59,16 +59,16 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 19),
             Docs = new ComponentDocs
             {
-                Overview = "Sem biblioteca, o avatar é um Border arredondado com Label. O AvatarView do CommunityToolkit resolve imagem com fallback para iniciais, borda e raio.",
+                Overview = "Sem biblioteca, o avatar é um Border arredondado com Label. O AvatarView do CommunityToolkit cuida da imagem, das iniciais que entram no lugar dela quando falta, da borda e do raio.",
                 Properties =
                 [
                     new("Text", "Iniciais exibidas quando não há imagem."),
                     new("ImageSource", "Foto; se falhar, as iniciais aparecem."),
                     new("CornerRadius", "Metade do tamanho para um círculo."),
-                    new("BorderColor / BorderWidth", "Anel; da cor da superfície em grupos."),
+                    new("BorderColor / BorderWidth", "Anel; em grupos, da cor da superfície."),
                 ],
                 UseCases = ["Listas de pessoas, comentários, autoria e presença."],
-                Limitations = ["O tamanho e o raio precisam ser definidos juntos; não há presets de tamanho."],
+                Limitations = ["O tamanho e o raio precisam ser definidos juntos; não há tamanhos prontos."],
             },
             Variants =
             [
@@ -98,7 +98,7 @@ internal static partial class ComponentCatalog
                     Summary = "Anel de stories no degradê da paleta e status desenhado na borda do avatar.",
                     Highlights =
                     [
-                        "Anel novo em degradê, visto em cinza fino: dá para saber o que é novidade de relance.",
+                        "Anel em degradê no que é novo e cinza fino no que já foi visto: dá para reconhecer a novidade de relance.",
                         "Status com forma própria (traço no ocupado, lua no ausente), não só cor.",
                         "O ponto de status é recortado do avatar por um contorno na cor da superfície.",
                     ],
@@ -134,7 +134,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 20),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI renderiza ícones por FontImageSource, mas não traz nenhum conjunto. O MauiIcons empacota o Fluent (e outros) com um controle e extensões XAML.",
+                Overview = "O MAUI desenha ícones com FontImageSource, mas não traz nenhum conjunto. O MauiIcons empacota o Fluent (e outros) com um controle e extensões XAML.",
                 Properties =
                 [
                     new("Icon", "Valor do enum, ex.: FluentIcons.Home24."),
@@ -172,7 +172,7 @@ internal static partial class ComponentCatalog
                     Summary = "Ícones desenhados que se transformam: menu em X, play em pausa e curtir com explosão.",
                     Highlights =
                     [
-                        "A forma muda no lugar (320ms), em vez de trocar um glifo pelo outro.",
+                        "A forma muda no lugar (320 ms), em vez de trocar um glifo pelo outro.",
                         "Cada desenho interpola os próprios pontos com Microsoft.Maui.Graphics.",
                         "O coração pula e solta seis pontos só ao curtir; descurtir é discreto.",
                         "O leitor de tela ouve a ação do próximo toque (\"Pausar\", \"Fechar menu\").",
@@ -235,7 +235,7 @@ internal static partial class ComponentCatalog
                     Title = "Estilizado",
                     Tier = VariantTier.Styled,
                     Origin = ComponentOrigin.Native,
-                    Summary = "Acompanhamento de pedido com ponto e trecho de linha por etapa, nos tokens do design system.",
+                    Summary = "Acompanhamento de pedido com ponto e trecho de linha por etapa, com os tokens do design system.",
                     Highlights =
                     [
                         "Passado na cor de destaque, etapa atual com anel e \"Agora\", futuro apagado.",
@@ -253,7 +253,7 @@ internal static partial class ComponentCatalog
                     Summary = "TrackingTimeline: trilho desenhado com progresso animado, check nas etapas feitas e pulso na atual.",
                     Highlights =
                     [
-                        "O progresso percorre o trilho até a etapa atual: 700ms ao abrir, 420ms a cada avanço.",
+                        "O progresso percorre o trilho até a etapa atual: 700 ms ao abrir, 420 ms a cada avanço.",
                         "Textos são Labels comuns: leitor de tela e fonte grande continuam funcionando.",
                         "A etapa atual pulsa devagar; com \"reduzir movimento\" ligado, fica parada.",
                     ],
@@ -309,7 +309,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "A proporção vem da largura: a mesma foto cabe no celular e no desktop, sem altura fixa.",
-                        "Enquanto carrega, um bloco pulsa no lugar; a foto entra com fade, sem pular o layout.",
+                        "Enquanto carrega, um bloco pulsa no lugar; a foto aparece aos poucos, sem mexer no layout.",
                         "A legenda fica sobre um degradê escuro, legível em qualquer foto e tema.",
                     ],
                     Snippets = [Xaml("Uso", "image.styled"), CSharp("Proporção e carregamento (Previews.cs)", "image.styled.code")],
@@ -372,7 +372,7 @@ internal static partial class ComponentCatalog
                     Summary = "Mosaico com uma foto grande, duas menores e \"+2\" no lugar das que faltam.",
                     Highlights =
                     [
-                        "A primeira foto manda no olhar; a última diz quantas faltam em vez de cortar a lista.",
+                        "A primeira foto puxa o olhar; a última diz quantas faltam em vez de cortar a lista.",
                         "Cantos de 14 e fotos cortadas para encher (AspectFill).",
                         "A altura do mosaico vem da largura.",
                     ],
@@ -549,7 +549,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "O MediaElement fica invisível e só toca; o resto é o design system.",
-                        "Tempos em fonte mono: os números não dançam enquanto tocam.",
+                        "Tempos em fonte mono: os números não dançam enquanto a faixa toca.",
                         "Voltar e avançar 10 segundos, o mais usado em áudio falado.",
                         "Velocidade (0,75× a 2×) e repetir acendem na cor de destaque quando ligados.",
                         "Ao rolar a página, o botão e a parte que está tocando continuam no alto.",
@@ -569,7 +569,7 @@ internal static partial class ComponentCatalog
                     Title = "Custom",
                     Tier = VariantTier.Custom,
                     Origin = ComponentOrigin.Custom,
-                    Summary = "Tocando agora: uma barra fixa que vira o player inteiro no ritmo do dedo. E a mensagem de voz com a forma de onda da própria faixa.",
+                    Summary = "Tocando agora: uma barra fixa que vira o player inteiro no ritmo do dedo; e a mensagem de voz com a forma de onda da própria faixa.",
                     Highlights =
                     [
                         "A capa, o título e o botão são os mesmos na barra e no player aberto: eles andam de um lugar ao outro.",
@@ -612,7 +612,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 12, 22),
             Docs = new ComponentDocs
             {
-                Overview = "O CarouselView mostra fotos com texto, mas não passa sozinho nem diz quanto falta para o próximo slide. O Estilizado acrescenta os dois, com traços de progresso e pausa ao tocar; o Custom é um story: toque nos lados, segurar para pausar e foto que aproxima devagar.",
+                Overview = "O CarouselView mostra fotos com texto, mas não passa sozinho nem diz quanto falta para o próximo slide. O Estilizado acrescenta os dois, com traços de progresso e pausa ao tocar; o Custom é um story: toque nos lados, segurar para pausar e foto que se aproxima devagar.",
                 Properties =
                 [
                     new("StoryProgress.Count / Show(índice)", "Quantos traços e qual é o atual."),
@@ -627,7 +627,7 @@ internal static partial class ComponentCatalog
                 ],
                 Limitations =
                 [
-                    "Quem passa sozinho precisa de um jeito de pausar: não tire o botão.",
+                    "O que passa sozinho precisa de um jeito de pausar: não tire o botão.",
                     "Nunca ponha algo essencial só no terceiro slide: muita gente não chega lá.",
                     "O StoryView mantém todas as fotos montadas; para dezenas delas, use o CarouselView.",
                 ],
@@ -653,7 +653,7 @@ internal static partial class ComponentCatalog
                     Snippets =
                     [
                         Xaml("Uso", "mediacarousel.styled"),
-                        CSharp("Autoplay e pausa (Previews.cs)", "mediacarousel.styled.code"),
+                        CSharp("Passar sozinho e pausar (Previews.cs)", "mediacarousel.styled.code"),
                         CSharp("Traços (StoryProgress.cs)", "control.storyprogress"),
                     ],
                 },
@@ -668,7 +668,7 @@ internal static partial class ComponentCatalog
                     [
                         "Toque à direita avança, à esquerda volta; deslizar também troca.",
                         "Segurar pausa e esconde o texto; soltar continua do mesmo ponto.",
-                        "A foto aproxima devagar no ritmo do traço e para junto com ele.",
+                        "A foto se aproxima devagar, no ritmo do traço, e para junto com ele.",
                         "Anterior, Pausar e Próximo em botões, para mouse, teclado e leitor de tela.",
                     ],
                     Snippets =
@@ -715,12 +715,12 @@ internal static partial class ComponentCatalog
                     "PDF com senha abre no Windows e no Android 15 ou mais novo.",
                     "Link interno só funciona quando o PDF o grava como ação GoTo; o Android ignora o destino solto (Dest).",
                     "A cópia que mantém o texto deixa a marca à parte no arquivo: num editor de PDF, ela pode ser retirada. Se isso importa, use a cópia em imagem.",
-                    "PDF com senha ou com restrições não se deixa editar: a cópia dele sai em imagem. E assinatura digital deixa de valer em qualquer cópia marcada.",
+                    "PDF com senha ou com restrições não se deixa editar: a cópia dele sai em imagem. E a assinatura digital deixa de valer em qualquer cópia marcada.",
                     "A leitura obrigatória conta o tempo na página; não prova que a pessoa leu.",
                     "Sem seleção de trechos com o dedo, sem preencher formulários e sem anotações.",
                     "O papel noturno clareia também as fotos escuras.",
                     "Imprimir direto só no Android; no Windows, use Abrir em outro app.",
-                    "No iOS e no Mac seria preciso ligar o PDFKit no PdfPages.",
+                    "No iOS e no Mac, seria preciso ligar o PDFKit ao PdfPages.",
                 ],
             },
             Variants =
@@ -802,7 +802,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 12, 22),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI só mostra texto cru. Aqui cada tipo de arquivo vira a forma mais fácil de ler: Markdown e Word formatados, código com cores, JSON em árvore, CSV em tabela que ordena e registro com filtro. O Base usa o Label; o Estilizado leva o Label ao limite; o Custom é um leitor em tela cheia feito com controles do MAUI; o de biblioteca usa o Markdig numa WebView.",
+                Overview = "O MAUI só mostra texto puro. Aqui cada tipo de arquivo vira a forma mais fácil de ler: Markdown e Word formatados, código com cores, JSON em árvore, CSV em tabela que ordena e registro com filtro. O Base usa o Label; o Estilizado leva o Label ao limite; o Custom é um leitor em tela cheia feito com controles do MAUI; o de biblioteca usa o Markdig numa WebView.",
                 Properties =
                 [
                     new("DocumentReaderPage.OpenAsync(navegação, caminho)", "Descobre o tipo do arquivo e abre o leitor certo, inclusive o de PDF."),

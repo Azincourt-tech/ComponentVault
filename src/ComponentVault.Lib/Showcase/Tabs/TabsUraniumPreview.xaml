@@ -60,7 +60,7 @@
         <!-- /snippet:tabs.uranium -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O TabView do UraniumUI (MIT) monta abas com conteúdo no próprio XAML, cada TabItem com título e conteúdo, troca animada e barra em qualquer lado. Também aceita ItemsSource com modelos." />
+               Text="O TabView da UraniumUI (MIT) monta abas com conteúdo no próprio XAML, cada TabItem com título e conteúdo, troca animada e barra em qualquer lado. Também aceita ItemsSource com modelos." />
 
     </VerticalStackLayout>
 

@@ -74,7 +74,7 @@ public partial class EditorCustomPreview : ContentView
         O **modo Apresentar** agora abre em tela cheia no Windows. Use as setas para trocar o nível e `Esc` para sair.
 
         ## O que mudou
-        - Fundo de _galáxia_ animado nos três temas
+        - Fundo de _luz_ animado nos três temas
         - Campos preenchidos com anel de foco
         - Dez controles Custom novos
 

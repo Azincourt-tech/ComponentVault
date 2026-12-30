@@ -17,22 +17,22 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 25),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI não tem desfoque de fundo multiplataforma. O efeito de vidro sai de três camadas: algo vivo atrás (gradientes radiais), uma superfície branca translúcida e uma aresta com brilho no topo. O tema Vidro do app usa a mesma técnica, com vidro fumê: um azul-noite translúcido, que escurece a luz atrás do texto.",
+                Overview = "O MAUI não tem desfoque de fundo multiplataforma. O efeito de vidro sai de três camadas: uma luz atrás (degradês radiais), uma superfície branca translúcida e uma aresta com brilho no topo. O tema Vidro do app usa a mesma técnica, com vidro fumê: um azul-noite translúcido, que escurece a luz atrás do texto.",
                 Properties =
                 [
-                    new("BackgroundColor (#2EFFFFFF)", "Branco com ~18% de opacidade: deixa a cor de trás atravessar."),
+                    new("BackgroundColor (#2EFFFFFF)", "Branco com cerca de 18% de opacidade: deixa passar a cor de trás."),
                     new("Stroke (LinearGradientBrush)", "Aresta clara em cima, quase invisível embaixo: simula a luz batendo no vidro."),
                     new("Shadow", "Sombra larga e difusa para descolar o painel do fundo."),
                     new("RadialGradientBrush", "Manchas de luz que dão contraste e profundidade ao vidro."),
                 ],
                 UseCases =
                 [
-                    "Camadas flutuantes sobre conteúdo rico: players, barras de ferramentas, cards de destaque.",
+                    "Camadas que flutuam sobre cores e imagens: players, barras de ferramentas, cards de destaque.",
                     "Temas de marca onde a interface deve parecer leve e luminosa.",
                 ],
                 Limitations =
                 [
-                    "Sem desfoque real, o vidro depende de um fundo suave; sobre texto ou imagem detalhada, a leitura cai.",
+                    "Sem desfoque real, o vidro depende de um fundo suave; sobre texto ou imagem detalhada, fica difícil ler.",
                     "Texto sobre vidro precisa de contraste alto (branco sobre fundo escuro).",
                 ],
             },
@@ -64,7 +64,7 @@ internal static partial class ComponentCatalog
                         "Nenhuma cor fixa: Surface e CardStroke vêm da paleta ativa.",
                         "No tema Vidro, Surface vira vidro fumê e CardStroke vira a aresta de luz. O fumê escurece a luz atrás do texto; o vidro branco a clareava.",
                         "O fundo vivo é o AmbientBackground do app, não uma cena própria do componente.",
-                        "É assim que o app inteiro vira vidro: troca de paleta, não de marcação.",
+                        "É assim que o app inteiro vira vidro: muda a paleta, e não a marcação.",
                     ],
                     Snippets = [Xaml("Uso", "glass.styled")],
                 },
@@ -78,9 +78,9 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Aresta com degradê (branco 60% → 4%): a luz parece vir de cima, como no Liquid Glass.",
-                        "Cápsulas de 44px na barra flutuante: alvo de toque confortável sem pesar o vidro.",
+                        "Cápsulas de 44 px na barra flutuante: alvo de toque confortável sem pesar o vidro.",
                         "Texto sempre branco sobre a cena escura; metadado a 75% de opacidade, nunca abaixo.",
-                        "A mesma receita alimenta o tema Vidro do app, com a luz ambiente derivando devagar.",
+                        "O tema Vidro do app segue a mesma receita, com a luz do fundo se movendo devagar.",
                     ],
                     Snippets =
                     [
@@ -104,7 +104,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 20),
             Docs = new ComponentDocs
             {
-                Overview = "No MAUI o card é montado com Border (o Frame está obsoleto desde o .NET 9). O design system padroniza raio de 16, linha fina no lugar de sombra e espaçamentos.",
+                Overview = "No MAUI o card é montado com Border (o Frame está obsoleto desde o .NET 9). O design system padroniza raio de 20, linha fina no lugar de sombra e espaçamentos.",
                 Properties =
                 [
                     new("StrokeShape", "Forma da borda, ex.: RoundRectangle 16."),
@@ -126,10 +126,10 @@ internal static partial class ComponentCatalog
                     Summary = "Card de resumo, card com lista e card clicável do design system.",
                     Highlights =
                     [
-                        "Linha fina de 1px no lugar de sombra: separa sem pesar, nos dois temas.",
+                        "Linha fina de 1 px no lugar de sombra: separa sem pesar, nos três temas.",
                         "Uma única ação por card, no botão secundário; o primário fica para a tela.",
-                        "Linhas de lista com 56px de altura mínima e a linha inteira como alvo de toque.",
-                        "O card clicável responde ao hover subindo 2px e escurecendo a borda.",
+                        "Linhas de lista com 56 px de altura mínima e a linha inteira como alvo de toque.",
+                        "Com o mouse em cima, o card clicável sobe 2 px e escurece a borda.",
                     ],
                     Snippets = [Xaml("Uso", "card.styled"), Xaml("Estilos (VaultTheme.xaml)", "styles.card")],
                 },
@@ -177,7 +177,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 28),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI só tem expander no CommunityToolkit. O Base liga e desliga o IsVisible; o Estilizado dá cabeçalho, resumo e seta; o Custom anima a altura e abre uma seção por vez; e as bibliotecas trazem o Expander do Toolkit, o SfExpander e o SfAccordion.",
+                Overview = "O MAUI não tem expander. O Base liga e desliga o IsVisible; o Estilizado dá cabeçalho, resumo e seta; o Custom anima a altura e abre uma seção por vez; e as bibliotecas trazem o Expander do CommunityToolkit, o SfExpander e o SfAccordion.",
                 Properties =
                 [
                     new("IsExpanded", "Se a seção está aberta."),
@@ -203,9 +203,9 @@ internal static partial class ComponentCatalog
                     Summary = "Seções de configurações num card, com resumo no cabeçalho e seta que gira.",
                     Highlights =
                     [
-                        "Cabeçalho inteiro tocável, com 56px de altura mínima.",
+                        "Cabeçalho inteiro tocável, com 56 px de altura mínima.",
                         "Resumo à vista mesmo fechado (\"2,4 de 5 GB\").",
-                        "A seta gira 180° e o conteúdo entra com fade.",
+                        "A seta gira 180° e o conteúdo aparece aos poucos.",
                         "Sem animar a altura: isso fica para o Custom.",
                     ],
                     Snippets = [Xaml("Uso", "expander.styled")],
@@ -219,7 +219,7 @@ internal static partial class ComponentCatalog
                     Summary = "Collapsible em cartão com altura animada e AccordionStack com um aberto por vez.",
                     Highlights =
                     [
-                        "O conteúdo é medido e o recorte cresce até ele em 260ms: a tela desliza em vez de pular.",
+                        "O conteúdo é medido e o recorte cresce até ele em 260 ms: a tela desliza em vez de pular.",
                         "O + desenhado gira e vira −; a seção aberta ganha a borda de destaque.",
                         "O preço fica no cabeçalho, visível mesmo fechado.",
                         "Abrir um plano fecha o outro (AllowMultiple libera vários).",
@@ -236,8 +236,8 @@ internal static partial class ComponentCatalog
                     Summary = "Seções recolhíveis de um pedido, com o Expander do CommunityToolkit.",
                     Highlights =
                     [
-                        "Cabeçalho inteiro clicável, com 52px de altura mínima.",
-                        "A seta gira 180° para mostrar o estado, além do conteúdo aparecer.",
+                        "Cabeçalho inteiro clicável, com 52 px de altura mínima.",
+                        "A seta gira 180° para mostrar o estado, além de o conteúdo aparecer.",
                         "Resumo à vista no cabeçalho (ex.: \"Cartão final 4021\") sem precisar abrir.",
                     ],
                     Snippets = [Xaml("Uso", "expander.toolkit")],
@@ -304,7 +304,7 @@ internal static partial class ComponentCatalog
                 UseCases = ["Caixas de entrada, configurações e resultados de busca."],
                 Limitations =
                 [
-                    "Deslizar não é descoberto com mouse: ofereça também menu de contexto.",
+                    "Com o mouse, ninguém descobre que dá para deslizar: ofereça também um menu de contexto.",
                     "BindableLayout não virtualiza; para centenas de itens use CollectionView.",
                     "Reordenar só funciona arrastando: para teclado e leitor de tela, ofereça também botões de subir e descer.",
                     "Dentro de uma página que rola, defina a altura da CollectionView: sem isso, ela monta todos os itens de uma vez.",
@@ -313,7 +313,7 @@ internal static partial class ComponentCatalog
             },
             Variants =
             [
-                Base("list.base", "CollectionView com o visual padrão: seleção, rolagem infinita, grupos e reordenar.",
+                Base("list.base", "CollectionView com o visual padrão: seleção, rolagem infinita, grupos e reordenação.",
                     "Escolher um ou vários, com o resultado à vista.",
                     "Perto do fim, a lista busca a próxima página sozinha.",
                     "Grupos com cabeçalho e rodapé, e um atalho para cada letra.",
@@ -363,8 +363,8 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Passado um terço da largura, um círculo de cor cresce a partir do ícone: soltar confirma.",
-                        "Soltar antes do limiar devolve a linha ao lugar.",
-                        "A linha sai pela borda e a altura se fecha antes de o item sair, sem salto na lista.",
+                        "Soltar antes desse ponto devolve a linha ao lugar.",
+                        "A linha sai pela borda, e o espaço dela se fecha antes de o item ser removido: a lista não salta.",
                         "No Windows, o botão direito oferece Arquivar e Excluir.",
                     ],
                     Snippets = [Xaml("Uso", "list.custom"), CSharp("Controle (SwipeRow.cs)", "control.swiperow")],
@@ -398,19 +398,19 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 23),
             Docs = new ComponentDocs
             {
-                Overview = "A CarouselView mostra itens um a um com rolagem horizontal e se liga a uma IndicatorView. Use para conteúdo de mesmo peso em que a ordem importa, como um passo a passo.",
+                Overview = "O CarouselView mostra itens um a um, com rolagem horizontal, e se liga a um IndicatorView. Use para conteúdos de igual importância em que a ordem conta, como um passo a passo.",
                 Properties =
                 [
                     new("PeekAreaInsets", "Quanto do próximo item fica visível na borda."),
                     new("Position / PositionChanged", "Índice atual e o evento de troca."),
-                    new("Loop", "Volta ao início no fim. Desligue em sequências com começo e fim."),
+                    new("Loop", "Depois do último item, volta ao primeiro. Desligue em sequências com começo e fim."),
                     new("IndicatorView", "Indicador de posição ligado ao carrossel."),
                 ],
-                UseCases = ["Onboarding e destaques de mesmo peso."],
+                UseCases = ["Telas de boas-vindas e destaques de igual importância."],
                 Limitations =
                 [
                     "Conteúdo escondido é pouco visto: nunca coloque ali algo essencial.",
-                    "No Windows sem toque, o arrasto não é óbvio: inclua setas.",
+                    "No Windows, sem tela de toque, o arrasto não é óbvio: inclua setas.",
                 ],
             },
             Variants =
@@ -422,13 +422,13 @@ internal static partial class ComponentCatalog
                     Title = "Estilizado",
                     Tier = VariantTier.Styled,
                     Origin = ComponentOrigin.Native,
-                    Summary = "Cartões com espiada do próximo, setas, \"2 de 4\" e indicador que se estica.",
+                    Summary = "Cartões que deixam ver um pedaço do próximo, com setas, \"2 de 4\" e um indicador que se estica.",
                     Highlights =
                     [
                         "A borda do próximo cartão aparece: fica claro que há mais conteúdo.",
                         "Setas e posição em texto funcionam com mouse, teclado e leitor de tela.",
-                        "Nunca avança sozinho e não dá a volta: o usuário controla o ritmo.",
-                        "O ponto atual vira uma barra em 200ms, sem bounce.",
+                        "Nunca avança sozinho e não dá a volta: a pessoa controla o ritmo.",
+                        "O ponto atual vira uma barra em 200 ms, sem quicar.",
                     ],
                     Snippets = [Xaml("Uso", "carousel.styled"), CSharp("Indicador e navegação", "carousel.styled.code")],
                 },
@@ -499,7 +499,7 @@ internal static partial class ComponentCatalog
                 ],
                 Limitations =
                 [
-                    "Nenhum destes reaproveita elementos: para listas longas, use o CollectionView.",
+                    "Nenhum destes reaproveita elementos: para listas longas, use a CollectionView.",
                     "O UniformItemsLayout não tem vão entre as células. Cada item traz a própria folga.",
                     "O FlexLayout usa a margem dos itens como vão, e ela não entra na conta da altura.",
                     "No FlexLayout, o AlignContent só aparece quando há mais de uma linha, e o Shrink, quando falta espaço com NoWrap.",
@@ -530,7 +530,7 @@ internal static partial class ComponentCatalog
                         "O painel conta as colunas pela própria largura, e não pela da janela.",
                         "Com letra grande, a coluna mínima cresce junto, e o número de colunas diminui.",
                         "A foto fica sobre a capa com RowSpan, sem margem negativa.",
-                        "No celular, a imagem fica em cima do texto; daí para cima, ao lado.",
+                        "No celular, a imagem fica em cima do texto; nas telas maiores, ao lado.",
                     ],
                     Snippets =
                     [

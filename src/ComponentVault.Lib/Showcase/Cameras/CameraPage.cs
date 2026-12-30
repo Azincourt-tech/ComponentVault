@@ -288,7 +288,7 @@ public partial class CameraPage : ContentPage
             var wanted = _options.Front ? CameraPosition.Front : CameraPosition.Rear;
             if ((_cameras.FirstOrDefault(c => c.Position == wanted) ?? _cameras.FirstOrDefault()) is not { } first)
             {
-                ShowNotice(FluentIcons.CameraOff24, "Nenhuma câmera", "Este aparelho não tem câmera, ou outro app está usando.", null, null);
+                ShowNotice(FluentIcons.CameraOff24, "Nenhuma câmera", "Este aparelho não tem câmera, ou ela está em uso por outro app.", null, null);
                 return;
             }
             if (_closing) return;

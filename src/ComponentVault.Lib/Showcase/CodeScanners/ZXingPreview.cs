@@ -131,7 +131,7 @@ public partial class BarcodeZXingPreview : ContentView
         var text = e.NewTextValue ?? "";
         var fits = text.Length > 0 && (Kinds[_kind].Format != BarcodeFormat.Ean13 || CodeDigits.IsProduct(text) && text.Length == 13);
         ValueField.State = fits ? FieldState.Normal : FieldState.Error;
-        ValueField.Hint = fits ? "" : text.Length == 0 ? "Escreva alguma coisa" : "O EAN-13 pede 13 números, com o último conferindo";
+        ValueField.Hint = fits ? "" : text.Length == 0 ? "Escreva alguma coisa" : "O EAN-13 pede 13 números, e o último confere os outros";
         if (fits) Generator.Value = text;
     }
 

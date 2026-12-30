@@ -42,14 +42,14 @@ public partial class SkeletonCustomPreview : ContentView
             Skeleton.IsVisible = false;
             LoadedContent.IsVisible = true;
             await LoadedContent.FadeToAsync(1, 200, Easing.CubicOut);
-            StatusLabel.Text = "Conteúdo carregado no lugar exato dos placeholders.";
+            StatusLabel.Text = "Conteúdo carregado no lugar exato do esqueleto.";
         }
         else
         {
             LoadedContent.Opacity = 0;
             LoadedContent.IsVisible = false;
             Skeleton.IsVisible = true;
-            StatusLabel.Text = "Carregando com placeholders que imitam o layout final.";
+            StatusLabel.Text = "Carregando com um esqueleto que imita o layout final.";
             StartPulse();
         }
     }

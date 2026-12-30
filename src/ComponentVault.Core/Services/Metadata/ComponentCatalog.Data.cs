@@ -17,7 +17,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 24),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI não tem gráficos prontos. Para indicadores pequenos, desenhar com Microsoft.Maui.Graphics é leve e sem dependência; para eixos, legendas e interação, o LiveCharts2 entrega tudo sobre SkiaSharp.",
+                Overview = "O MAUI não tem gráficos prontos. Para indicadores pequenos, desenhar com Microsoft.Maui.Graphics é leve e dispensa bibliotecas; para eixos, legendas e interação, o LiveCharts2 já traz tudo, sobre o SkiaSharp.",
                 Properties =
                 [
                     new("Series", "Séries do LiveCharts (ColumnSeries, LineSeries, PieSeries)."),
@@ -54,7 +54,7 @@ internal static partial class ComponentCatalog
                     Summary = "Cards de indicador com sparkline e minibarras desenhadas em GraphicsView.",
                     Highlights =
                     [
-                        "O número é o protagonista; o gráfico só mostra a tendência, sem eixos.",
+                        "O número vem em primeiro lugar; o gráfico só mostra a tendência, sem eixos.",
                         "Variação com seta e texto, não só pela cor vermelha ou verde.",
                         "Só o período atual na cor de destaque; o resto fica neutro.",
                     ],
@@ -71,7 +71,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Paleta tirada dos tokens: destaque para o dado, tinta para a meta, neutros para o resto.",
-                        "Grade só horizontal e em linha fina; rótulos de 13px legíveis.",
+                        "Grade só horizontal e em linha fina; rótulos de 13 px legíveis.",
                         "Rosca com legenda ao lado em vez de rótulos espremidos nas fatias.",
                         "Recria as cores ao trocar entre claro e escuro.",
                     ],
@@ -84,7 +84,7 @@ internal static partial class ComponentCatalog
                     Tier = VariantTier.Library,
                     Origin = ComponentOrigin.Syncfusion,
                     PackageId = "Syncfusion.Maui.Toolkit",
-                    Summary = "Colunas com o mês atual em destaque e rosca com o total no meio, nos tokens do design system.",
+                    Summary = "Colunas com o mês atual em destaque e rosca com o total no meio, com os tokens do design system.",
                     Highlights =
                     [
                         "PointColorPath dá cor por ponto: só o mês atual em destaque, o resto neutro.",
@@ -123,7 +123,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 12, 21),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI não tem tabela, e nenhuma lib livre com .NET 10 traz uma (o Maui.DataGrid parou no .NET 9). O Base escreve as células num Grid; o Estilizado monta a tabela no código com ordenação e linhas alternadas; o Custom fixa a primeira coluna e rola as outras para os lados.",
+                Overview = "O MAUI não tem tabela, e nenhuma biblioteca livre com .NET 10 traz uma (o Maui.DataGrid parou no .NET 9). O Base escreve as células num Grid; o Estilizado monta a tabela no código com ordenação e linhas alternadas; o Custom fixa a primeira coluna e rola as outras para os lados.",
                 Properties =
                 [
                     new("Load(columns, items) (DataTable)", "Colunas (título, largura, texto e chave de ordenação) e as linhas."),
@@ -155,8 +155,8 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "O cabeçalho diz por qual coluna está ordenado e em que sentido (↑ ↓).",
-                        "Números à direita, para comparar de olho; o nível com o ponto na cor do nível.",
-                        "No celular a coluna de data sai, para o resto caber sem rolar.",
+                        "Números à direita, para comparar de relance; o nível vem com o ponto na cor dele.",
+                        "No celular, a coluna de data sai, para o resto caber sem rolar.",
                     ],
                     Snippets = [Xaml("Uso", "datagrid.styled")],
                 },

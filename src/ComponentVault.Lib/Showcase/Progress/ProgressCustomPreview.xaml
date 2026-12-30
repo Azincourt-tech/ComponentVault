@@ -48,7 +48,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O anel é desenhado num GraphicsView: pontas arredondadas, trilha no tom do tema e transição de 600ms até o valor novo, sem passar do ponto." />
+               Text="O anel é desenhado num GraphicsView: pontas arredondadas, trilha no tom do tema e transição de 600 ms até o valor novo, sem passar do ponto." />
 
     </VerticalStackLayout>
 

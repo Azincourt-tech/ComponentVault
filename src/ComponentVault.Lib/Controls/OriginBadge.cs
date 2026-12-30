@@ -75,7 +75,7 @@ public class OriginBadge : Border
     {
         BadgeKind.Native => "Nativo",
         BadgeKind.Custom => "Custom",
-        BadgeKind.FreeLibrary => "Lib Gratuita",
+        BadgeKind.FreeLibrary => "Biblioteca livre",
         BadgeKind.Syncfusion => "Syncfusion",
         BadgeKind.New => "Novo",
         BadgeKind.Base => "Base MAUI",

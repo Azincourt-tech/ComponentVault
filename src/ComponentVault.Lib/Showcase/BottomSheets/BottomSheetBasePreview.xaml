@@ -27,7 +27,7 @@
         </Border>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O MAUI não tem bottom sheet. Um Border no fim do Grid resolve o básico, mas surge do nada, não escurece o fundo, não fecha tocando fora nem arrastando, e as cores fixas não acompanham o tema." />
+               Text="O MAUI não tem bottom sheet. Um Border no fim do Grid resolve o básico, mas aparece de repente, não escurece o fundo, não fecha tocando fora nem arrastando, e as cores fixas não acompanham o tema." />
 
     </VerticalStackLayout>
 

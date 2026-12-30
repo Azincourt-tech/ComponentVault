@@ -17,7 +17,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 22),
             Docs = new ComponentDocs
             {
-                Overview = "ProgressBar mostra progresso determinado e ActivityIndicator, espera indeterminada. Bom progresso sempre diz o que está acontecendo, quanto falta e como cancelar.",
+                Overview = "A ProgressBar mostra quanto já foi feito; o ActivityIndicator, uma espera sem prazo. Um bom indicador sempre diz o que está acontecendo, quanto falta e como cancelar.",
                 Properties =
                 [
                     new("Progress (ProgressBar)", "Valor de 0 a 1."),
@@ -44,13 +44,13 @@ internal static partial class ComponentCatalog
                     Title = "Estilizado",
                     Tier = VariantTier.Styled,
                     Origin = ComponentOrigin.Native,
-                    Summary = "Barra com arquivo, porcentagem e tempo restante; etapas; carregamento em linha com cancelar.",
+                    Summary = "Barra com o nome do arquivo, a porcentagem e o tempo restante; etapas; e carregamento em linha que dá para cancelar.",
                     Highlights =
                     [
                         "Diz o que está carregando, quanto já foi e quanto falta.",
-                        "O botão de envio fica desabilitado durante o envio: nada de upload duplicado.",
-                        "Etapas mostram onde o usuário está e o que vem depois.",
-                        "Espera indeterminada sempre com uma saída (Cancelar).",
+                        "O botão de envio fica desabilitado enquanto o arquivo sobe: nada é enviado duas vezes.",
+                        "Etapas mostram onde a pessoa está e o que vem depois.",
+                        "Toda espera sem prazo tem uma saída (Cancelar).",
                     ],
                     Snippets = [Xaml("Uso", "progress.styled"), Xaml("Estilos (VaultTheme.xaml)", "styles.controls")],
                 },
@@ -64,7 +64,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Pontas arredondadas e trilha no tom do tema, idênticas no Android e no Windows.",
-                        "Transição de 600ms até o novo valor, sem passar do ponto.",
+                        "Transição de 600 ms até o novo valor, sem passar do ponto.",
                         "O valor é anunciado para leitores de tela.",
                     ],
                     Snippets = [Xaml("Uso", "progress.custom"), CSharp("Desenho (ProgressRing.cs)", "control.progressring")],
@@ -82,7 +82,7 @@ internal static partial class ComponentCatalog
                         "SecondaryProgress mostra o que já foi carregado atrás do que foi assistido, como nos players.",
                         "SegmentCount divide a mesma barra em etapas, sem montar várias barras à mão.",
                         "O anel aceita qualquer conteúdo no meio (Content) e pontas arredondadas.",
-                        "Indeterminado para espera sem prazo, com a mesma espessura e cor.",
+                        "O modo indeterminado serve para esperas sem prazo, com a mesma espessura e a mesma cor.",
                     ],
                     Snippets = [Xaml("Uso", "progress.syncfusion")],
                 },
@@ -94,20 +94,20 @@ internal static partial class ComponentCatalog
             Name = "Skeleton",
             Icon = "Apps24",
             Category = ComponentCategory.Feedback,
-            Summary = "Placeholders com a forma do conteúdo enquanto ele carrega.",
+            Summary = "Blocos com a forma do conteúdo, enquanto ele carrega.",
             Tags = ["skeleton", "shimmer", "placeholder", "carregando", "loading"],
             AddedOn = new DateOnly(2026, 11, 23),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI não tem skeleton. Ele é montado com BoxView arredondados no mesmo layout do conteúdo final e um pulso lento de opacidade.",
+                Overview = "O MAUI não tem skeleton. Ele é montado com BoxViews arredondadas no mesmo layout do conteúdo final e um pulso lento de opacidade.",
                 Properties =
                 [
                     new("BoxView.CornerRadius", "Arredonda os blocos (círculos para avatar)."),
-                    new("Animation + Commit(repeat)", "Pulso em loop; pare no Unloaded."),
+                    new("Animation + Commit(repeat)", "Pulso que se repete; pare no Unloaded."),
                     new("SemanticProperties.Description", "Anuncia \"Carregando\" para leitores de tela."),
                 ],
-                UseCases = ["Listas e cards que carregam da rede em mais de ~300ms."],
-                Limitations = ["Para esperas curtas (< 300ms), mostrar o skeleton causa mais piscada do que ajuda."],
+                UseCases = ["Listas e cards que levam mais de uns 300 ms para chegar da rede."],
+                Limitations = ["Em esperas de menos de 300 ms, o skeleton mais pisca do que ajuda."],
             },
             Variants =
             [
@@ -117,14 +117,14 @@ internal static partial class ComponentCatalog
                     Title = "Custom",
                     Tier = VariantTier.Custom,
                     Origin = ComponentOrigin.Custom,
-                    Summary = "Lista e card em placeholder, com pulso de 2,8s e troca suave pelo conteúdo real.",
+                    Summary = "Lista e card em esqueleto, com pulso de 2,8 s e troca suave pelo conteúdo real.",
                     Highlights =
                     [
                         "A mesma geometria do conteúdo final: nada pula quando os dados chegam.",
-                        "Pulso lento (2,8s) em vez de brilho correndo: sinaliza sem chamar atenção.",
-                        "A animação para ao sair da tela; nenhum loop fica rodando escondido.",
+                        "Pulso lento (2,8 s) em vez de um brilho que corre: avisa sem chamar atenção.",
+                        "A animação para ao sair da tela: nada continua rodando escondido.",
                     ],
-                    Snippets = [Xaml("Placeholders", "skeleton.custom")],
+                    Snippets = [Xaml("Esqueleto", "skeleton.custom")],
                 },
                 new()
                 {
@@ -155,17 +155,17 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 21),
             Docs = new ComponentDocs
             {
-                Overview = "Não existe alerta em linha no MAUI (DisplayAlertAsync é um diálogo modal). O Callout junta ícone, título, texto, ação opcional e fechar, em quatro tons semânticos.",
+                Overview = "O MAUI não tem aviso em linha (o DisplayAlertAsync é um diálogo modal). O Callout junta ícone, título, texto, ação opcional e botão de fechar, em quatro tons: informação, sucesso, atenção e erro.",
                 Properties =
                 [
                     new("Kind", "Info, Success, Warning ou Danger: define ícone e tom."),
                     new("Title / Message", "Título curto e uma frase de explicação."),
                     new("ActionText + ActionClicked", "Ação opcional (\"Tentar de novo\")."),
-                    new("IsDismissible", "Mostra o botão de fechar com alvo de 44px."),
+                    new("IsDismissible", "Mostra o botão de fechar com alvo de 44 px."),
                 ],
                 UseCases =
                 [
-                    "Problemas que o usuário precisa saber sem ser interrompido.",
+                    "Problemas que a pessoa precisa conhecer sem ser interrompida.",
                     "Confirmações persistentes no topo de um formulário.",
                 ],
                 Limitations = ["Para decisões que bloqueiam o fluxo, use um diálogo (Popup)."],
@@ -178,10 +178,10 @@ internal static partial class ComponentCatalog
                     Title = "Base MAUI",
                     Tier = VariantTier.Base,
                     Origin = ComponentOrigin.Native,
-                    Summary = "Sem aviso em linha no MAUI: Border e Label montados à mão, sem tom, ícone, ação ou fechar.",
+                    Summary = "O MAUI não tem aviso em linha: Border e Label montados à mão, sem tom, ícone, ação nem botão de fechar.",
                     Highlights =
                     [
-                        "DisplayAlertAsync existe, mas é modal: bloqueia a tarefa para dar uma notícia.",
+                        "O DisplayAlertAsync existe, mas é modal: bloqueia a tarefa para dar uma notícia.",
                         "Erro e sucesso ficam com a mesma cara; a pessoa precisa ler para saber a gravidade.",
                     ],
                     Snippets = [Xaml("Uso", "alert.base")],
@@ -192,13 +192,13 @@ internal static partial class ComponentCatalog
                     Title = "Estilizado",
                     Tier = VariantTier.Styled,
                     Origin = ComponentOrigin.Native,
-                    Summary = "Callout em quatro tons, com ação, fechar animado e erros que não podem ser dispensados.",
+                    Summary = "Callout em quatro tons, com ação, fechamento animado e erros que não podem ser dispensados.",
                     Highlights =
                     [
                         "A cor fica no fundo suave e no ícone; o texto segue com contraste alto.",
-                        "Título diz o que houve; o texto, o que fazer.",
+                        "O título diz o que houve; o texto, o que fazer.",
                         "Erros que exigem ação não têm botão de fechar.",
-                        "Fechar some em 150ms e libera o espaço.",
+                        "Ao fechar, o aviso some em 150 ms e libera o espaço.",
                     ],
                     Snippets = [Xaml("Uso", "alert.styled"), CSharp("Controle (Callout.cs)", "control.callout")],
                 },
@@ -231,10 +231,10 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 11, 24),
             Docs = new ComponentDocs
             {
-                Overview = "Toast confirma uma ação sem interromper. O do CommunityToolkit usa o aviso nativo; o InAppToast fica dentro da tela e aceita ação, como Desfazer.",
+                Overview = "O toast confirma uma ação sem interromper. O do CommunityToolkit usa o aviso nativo; o InAppToast fica dentro da tela e aceita ação, como Desfazer.",
                 Properties =
                 [
-                    new("ShowAsync(mensagem, tipo, ação)", "InAppToast: mostra, espera ~3s e esconde."),
+                    new("ShowAsync(mensagem, tipo, ação)", "InAppToast: mostra, espera uns 3 s e esconde."),
                     new("Toast.Make(texto, duração, tamanho)", "CommunityToolkit: cria o aviso nativo."),
                     new("ToastDuration", "Short ou Long."),
                 ],
@@ -245,7 +245,7 @@ internal static partial class ComponentCatalog
                 ],
                 Limitations =
                 [
-                    "No Windows o Toast do Toolkit vira notificação do sistema, fora do app.",
+                    "No Windows, o Toast do Toolkit vira notificação do sistema, fora do app.",
                     "Não use toast para erros que exigem ação: o aviso some antes de ser lido.",
                 ],
             },
@@ -273,13 +273,13 @@ internal static partial class ComponentCatalog
                     Title = "Custom",
                     Tier = VariantTier.Custom,
                     Origin = ComponentOrigin.Custom,
-                    Summary = "InAppToast: entra em 200ms, some em 3s, substitui o anterior e oferece Desfazer.",
+                    Summary = "InAppToast: entra em 200 ms, some em 3 s, substitui o anterior e oferece Desfazer.",
                     Highlights =
                     [
                         "Excluir é imediato e reversível: Desfazer no lugar de \"Tem certeza?\".",
                         "Um aviso novo substitui o anterior em vez de empilhar.",
                         "Anunciado para leitores de tela.",
-                        "Superfície invertida (tinta) se destaca nos dois temas.",
+                        "A superfície invertida (tinta) se destaca em qualquer tema.",
                     ],
                     Snippets = [Xaml("Uso", "toast.custom"), CSharp("Controle (InAppToast.cs)", "control.toast")],
                 },
@@ -294,7 +294,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Uma linha de código e o visual nativo de cada sistema.",
-                        "Falha tratada: se a plataforma não suportar, o app explica em vez de quebrar.",
+                        "Falha tratada: se a plataforma não aceitar o toast, o app explica em vez de cair.",
                     ],
                     Snippets = [CSharp("Uso", "toast.toolkit")],
                 },
@@ -319,7 +319,7 @@ internal static partial class ComponentCatalog
                     new("Uma ação", "Primária quando resolve o problema; secundária quando só sugere."),
                 ],
                 UseCases = ["Busca sem resultado, primeiro uso e listas vazias."],
-                Limitations = ["Evite humor ou ilustração em erros: o usuário está tentando resolver algo."],
+                Limitations = ["Evite humor ou ilustração em erros: a pessoa está tentando resolver um problema."],
             },
             Variants =
             [
@@ -346,9 +346,9 @@ internal static partial class ComponentCatalog
                     Summary = "Busca sem resultado, primeiro uso e versão compacta em linha.",
                     Highlights =
                     [
-                        "O título repete o termo buscado: o usuário vê o que digitou.",
+                        "O título repete o termo buscado: a pessoa vê o que digitou.",
                         "Uma única ação, a que resolve (Limpar filtros).",
-                        "Primeiro uso explica o benefício, não só que está vazio.",
+                        "Primeiro uso explica o benefício, e não só que está vazio.",
                         "Versão em linha para listas que não podem ocupar a tela.",
                     ],
                     Snippets = [Xaml("Uso", "emptystate.styled")],
@@ -362,8 +362,8 @@ internal static partial class ComponentCatalog
                     Summary = "Busca sem resultado com ilustração animada desenhada em código e sugestões de busca em chips.",
                     Highlights =
                     [
-                        "Ilustração em Microsoft.Maui.Graphics, sem imagem: cores da paleta, acompanha o tema.",
-                        "Movimento lento (ciclo de 5s): dá vida sem competir com o texto.",
+                        "Ilustração em Microsoft.Maui.Graphics, sem imagem: usa as cores da paleta e acompanha o tema.",
+                        "Movimento lento (ciclo de 5 s): dá vida sem competir com o texto.",
                         "Sugestões em chips dizem o que tentar; tocar troca o termo buscado.",
                         "Uma ação só (Limpar filtros), e o conteúdo entra em sequência.",
                     ],
@@ -392,14 +392,14 @@ internal static partial class ComponentCatalog
                     new("StateContainer.CurrentState (Toolkit)", "Um texto escolhe o StateView. Nulo ou vazio mostra o conteúdo."),
                     new("StateView.StateKey (Toolkit)", "O nome do estado em que aquele elemento aparece."),
                     new("StateContainer.CanStateChange (Toolkit)", "Falso durante a animação. Ligue ao CanExecute dos botões."),
-                    new("ChangeStateWithAnimation (Toolkit)", "Troca com o esmaecer padrão ou com uma animação de saída e uma de entrada. Aceita cancelamento."),
+                    new("ChangeStateWithAnimation (Toolkit)", "Troca com o esmaecimento padrão ou com uma animação de saída e uma de entrada. Aceita cancelamento."),
                     new("LazyView (Toolkit)", "LoadViewAsync monta o que é pesado só na primeira vez, e HasLazyViewLoaded diz se já montou."),
                     new("DynamicContentView (UraniumUI)", "Value e uma lista de ValueCondition: Equal, Not, GreaterThan e LessThan, cada uma com um molde."),
                     new("RefreshView, CollectionView.EmptyView, BindableLayout.EmptyView (MAUI)", "Puxar para atualizar e o vazio da própria lista."),
                     new("ScreenLoader", "State, Items, IsRefreshing, RefreshFailed, IsSlow e UpdatedAt. LoadTimes define as três esperas: 0,3 s, 0,5 s e 4 s."),
-                    new("ShowWhen.State, ShowWhen.Is, ShowWhen.Says", "Mostram um filho por estado, com esmaecer, e avisam o leitor de tela."),
+                    new("ShowWhen.State, ShowWhen.Is, ShowWhen.Says", "Mostram um filho por estado, com esmaecimento, e avisam o leitor de tela."),
                     new("StateSwitcher", "Monta cada caso só na vez dele e anima a altura."),
-                    new("AutoSkeleton.IsLoading, AutoSkeleton.IsBlock", "Tira o esqueleto do próprio conteúdo. IsBlock junta um contêiner num osso só."),
+                    new("AutoSkeleton.IsLoading, AutoSkeleton.IsBlock", "Tira o esqueleto do próprio conteúdo. IsBlock junta um contêiner num bloco só."),
                     new("AutoRetry", "Tenta de novo em 5, 10, 20, 40 e 60 segundos. TryNow não espera o resto."),
                 ],
                 UseCases =
@@ -411,17 +411,17 @@ internal static partial class ComponentCatalog
                 ],
                 Limitations =
                 [
-                    "Só a busca de pacotes, no Estilizado, usa uma API de verdade. Nos outros exemplos o servidor é de mentira, para dar para escolher a resposta.",
+                    "Só a busca de pacotes, no Estilizado, usa uma API de verdade. Nos outros exemplos, o servidor é de mentira, e dá para escolher a resposta.",
                     "O StateContainer lança uma exceção se o estado mudar no meio de uma animação ou se não houver um StateView com aquele nome. Todos os StateViews são criados junto com a tela, mesmo os que nunca aparecem.",
                     "O DynamicContentView cria o molde de novo a cada troca: um texto digitado dentro dele se perde.",
                     "O AutoSkeleton mede o conteúdo de verdade. Enquanto carrega, os rótulos precisam de um texto qualquer (FallbackValue) para ter tamanho.",
                     "Puxar para atualizar é gesto de toque. No Windows, com mouse, é preciso um botão.",
-                    "Fora dos exemplos: o Syncfusion gratuito não tem troca de estados. O SfShimmer está em Skeleton, e o SfPullToRefresh, em List.",
+                    "Fora dos exemplos: a Syncfusion gratuita não tem troca de estados. O SfShimmer está em Skeleton, e o SfPullToRefresh, em List.",
                 ],
             },
             Variants =
             [
-                Base("screenstate.base", "Gatilhos, VisualStateManager, RefreshView e EmptyView: as peças prontas do MAUI, com troca seca.",
+                Base("screenstate.base", "Gatilhos, VisualStateManager, RefreshView e EmptyView: as peças prontas do MAUI, sem animação na troca.",
                     "Quatro caminhos, sem biblioteca: DataTrigger, VisualStateManager, EmptyView e BindableLayout.EmptyView.",
                     "O RefreshView puxa para atualizar, e o vazio da lista continua puxável.",
                     "Cada gatilho repete o mesmo código: com cinco estados, a tela vira uma lista de condições.") with
@@ -496,7 +496,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Funciona em qualquer layout: o conteúdo de sempre fica onde está, e os outros estados entram no lugar dele.",
-                        "Três animações de troca: o esmaecer pronto e duas próprias.",
+                        "Três animações de troca: o esmaecimento pronto e duas próprias.",
                         "CanStateChange desliga os botões durante a animação e evita a exceção da troca no meio.",
                         "O gráfico de 52 barras só é montado quando alguém pede para ver.",
                     ],
@@ -536,7 +536,7 @@ internal static partial class ComponentCatalog
             AddedOn = new DateOnly(2026, 12, 21),
             Docs = new ComponentDocs
             {
-                Overview = "O MAUI tem dica (ToolTipProperties) e menu de contexto (ContextFlyout), mas no visual do sistema e pensados para mouse: no Android a dica só aparece ao segurar e o menu não abre. O Estilizado abre balão e menu junto do botão; o Custom faz um tour que destaca um elemento de cada vez.",
+                Overview = "O MAUI tem dica (ToolTipProperties) e menu de contexto (ContextFlyout), mas com o visual do sistema e pensados para o mouse: no Android, a dica só aparece ao segurar, e o menu não abre. O Estilizado abre balão e menu junto do botão; o Custom faz um tour que destaca um elemento de cada vez.",
                 Properties =
                 [
                     new("ToolTipProperties.Text", "Dica nativa: passar o mouse no Windows, segurar no Android."),
@@ -567,8 +567,8 @@ internal static partial class ComponentCatalog
                     Summary = "ToolTipProperties num Button e um MenuFlyout no botão direito.",
                     Highlights =
                     [
-                        "No Windows a dica aparece ao passar o mouse e o menu no botão direito.",
-                        "No Android a dica só aparece ao segurar, e ninguém descobre que ela existe.",
+                        "No Windows, a dica aparece ao passar o mouse, e o menu, com o botão direito.",
+                        "No Android, a dica só aparece ao segurar, e ninguém descobre que ela existe.",
                         "O ContextFlyout não abre no Android.",
                     ],
                     Snippets = [Xaml("Uso", "tooltip.base")],
@@ -585,7 +585,7 @@ internal static partial class ComponentCatalog
                         "A dica fica num ⓘ que se vê, porque no celular não há mouse para passar por cima.",
                         "O balão some sozinho em 4 segundos; tocar fora fecha balão e menu.",
                         "A ação destrutiva fica separada no fim do menu, em vermelho.",
-                        "Abrem com 120ms de escala e opacidade, sem sair das bordas do palco.",
+                        "Abrem com 120 ms de escala e opacidade, sem sair das bordas do palco.",
                     ],
                     Snippets = [Xaml("Uso", "tooltip.styled"), CSharp("Abrir junto do botão (Previews.cs)", "tooltip.styled.code")],
                 },
@@ -598,7 +598,7 @@ internal static partial class ComponentCatalog
                     Summary = "SpotlightTour: escurece a tela e recorta o elemento da vez, com balão e \"1 de 3\".",
                     Highlights =
                     [
-                        "O recorte desliza e muda de tamanho até o próximo alvo (380ms).",
+                        "O recorte desliza e muda de tamanho até o próximo alvo (380 ms).",
                         "O balão vai para baixo do alvo, ou para cima se não couber.",
                         "\"Pular\" sempre à mão; cada parada é anunciada ao leitor de tela.",
                         "Com \"reduzir movimento\", o recorte pula direto para o alvo.",

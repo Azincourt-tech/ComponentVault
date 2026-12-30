@@ -16,7 +16,7 @@
     <VerticalStackLayout Spacing="20">
 
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-            <Label x:Name="StatusLabel" Style="{StaticResource BodySmall}" Text="Carregando com placeholders que imitam o layout final."
+            <Label x:Name="StatusLabel" Style="{StaticResource BodySmall}" Text="Carregando com um esqueleto que imita o layout final."
                    VerticalOptions="Center" />
             <Button x:Name="ToggleButton" Grid.Column="1" Text="Mostrar conteúdo"
                     Style="{StaticResource SecondaryButtonSmall}" Clicked="OnToggleClicked" />
@@ -96,7 +96,7 @@
                                    HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                         <Label Style="{StaticResource CardTitle}" Text="Uso de componentes em novembro" />
-                        <Label Style="{StaticResource BodySmall}" Text="O Button continua no topo; o Slider custom subiu duas posições." />
+                        <Label Style="{StaticResource BodySmall}" Text="O Button continua no topo; o Slider Custom subiu duas posições." />
                     </VerticalStackLayout>
                 </Border>
             </VerticalStackLayout>

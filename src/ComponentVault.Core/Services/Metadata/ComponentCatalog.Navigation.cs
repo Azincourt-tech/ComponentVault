@@ -12,7 +12,7 @@ internal static partial class ComponentCatalog
             Name = "Tabs",
             Icon = "Tabs24",
             Category = ComponentCategory.Navigation,
-            Summary = "Alterna entre visões irmãs do mesmo contexto.",
+            Summary = "Alterna entre partes da mesma tela.",
             Tags = ["abas", "tabs", "segmentado", "sharpnado", "navegação"],
             AddedOn = new DateOnly(2026, 11, 24),
             Docs = new ComponentDocs
@@ -25,7 +25,7 @@ internal static partial class ComponentCatalog
                     new("IsSegmented", "Vira um controle segmentado com contorno."),
                 ],
                 UseCases = ["Visões de um mesmo objeto (visão geral, atividade, membros).", "Filtros de período (dia, semana, mês)."],
-                Limitations = ["Mais de 4 abas fixas quebram no telefone: use rolagem ou outra navegação."],
+                Limitations = ["Mais de 4 abas fixas não cabem no celular: use rolagem ou outra navegação."],
             },
             Variants =
             [
@@ -54,7 +54,7 @@ internal static partial class ComponentCatalog
                     Summary = "Abas de largura igual com sublinhado que desliza entre elas.",
                     Highlights =
                     [
-                        "Um único sublinhado que desliza em 200ms: o olho acompanha a troca.",
+                        "Um único sublinhado que desliza em 200 ms: o olho acompanha a troca.",
                         "Aba ativa em tinta e as demais em cinza legível, não só pela cor do sublinhado.",
                         "O leitor de tela anuncia qual aba está selecionada.",
                     ],
@@ -70,7 +70,7 @@ internal static partial class ComponentCatalog
                     Summary = "TabHostView com abas sublinhadas, ViewSwitcher e controle segmentado.",
                     Highlights =
                     [
-                        "TabHostView e ViewSwitcher compartilham o SelectedIndex: zero código de ligação.",
+                        "TabHostView e ViewSwitcher compartilham o SelectedIndex: não é preciso código de ligação.",
                         "O mesmo componente vira controle segmentado com IsSegmented.",
                         "Cores do design system aplicadas por propriedade, inclusive no tema escuro.",
                     ],
@@ -211,7 +211,7 @@ internal static partial class ComponentCatalog
             Name = "Bottom sheet",
             Icon = "PanelBottom20",
             Category = ComponentCategory.Navigation,
-            Summary = "Painel que sobe da borda de baixo, com paradas em meia altura e cheio.",
+            Summary = "Painel que sobe da borda de baixo, com paradas em meia altura e em altura cheia.",
             Tags = ["bottom sheet", "painel", "folha", "gaveta", "mapa", "arrastar", "drawer"],
             AddedOn = new DateOnly(2026, 11, 28),
             Docs = new ComponentDocs
@@ -230,7 +230,7 @@ internal static partial class ComponentCatalog
             Variants =
             [
                 Base("bottomsheet.base", "Border no fim do Grid, mostrado e escondido por IsVisible.",
-                    "Surge do nada, sem animação nem fundo escurecido.",
+                    "Surge de repente, sem animação nem fundo escurecido.",
                     "Não fecha tocando fora nem arrastando.",
                     "Cores fixas que não acompanham o tema."),
                 new()
@@ -243,7 +243,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Cantos de cima arredondados, alça e linhas finas do design system.",
-                        "Sobe em 260ms com TranslateTo; o fundo escurece junto.",
+                        "Sobe em 260 ms com TranslateTo; o fundo escurece junto.",
                         "Tocar fora fecha; Fechar e Iniciar dividem a largura.",
                         "Não arrasta: as paradas ficam para o Custom.",
                     ],
@@ -259,8 +259,8 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "O painel acompanha o dedo e, ao soltar, vai para a parada seguinte na direção do arrasto.",
-                        "Tocar no cabeçalho sobe uma parada; cheio, tocar no fundo volta à metade.",
-                        "O fundo só escurece entre a metade e a cheia: na metade, o mapa continua usável.",
+                        "Tocar no cabeçalho sobe uma parada; com a folha cheia, tocar no fundo volta à metade.",
+                        "O fundo só escurece da metade para cima: na metade, ainda dá para usar o mapa.",
                         "A lista rola normalmente; o arrasto fica no cabeçalho.",
                     ],
                     Snippets = [Xaml("Uso", "bottomsheet.custom"), CSharp("Controle (SnapSheet.cs)", "control.snapsheet")],
@@ -344,7 +344,7 @@ internal static partial class ComponentCatalog
                     [
                         "O arrasto e as três linhas que viram seta continuam sendo os do Android.",
                         "Reserva parte da borda da tela, para o arrasto não virar o gesto de voltar.",
-                        "Janela larga: o menu fica fixo ao lado (Split), sem recriar a página.",
+                        "Na janela larga, o menu fica fixo ao lado (Split), sem recriar a página.",
                         "No Windows, fechado, ele vira uma faixa de ícones que diz o nome ao passar o mouse.",
                         "Trocar de pasta reaproveita a tela: ela não pisca atrás do menu que fecha.",
                     ],
@@ -457,7 +457,7 @@ internal static partial class ComponentCatalog
                         "Primeira e última página sempre à vista; a atual com os vizinhos no meio.",
                         "Uma página escondida só vira número, não reticências: \"1 2 3\" em vez de \"1 … 3\".",
                         "\"Mostrando 21–30 de 118\" diz o que a página tem.",
-                        "Alvos de 40px e uma descrição por botão para o leitor de tela.",
+                        "Alvos de 40 px e uma descrição por botão para o leitor de tela.",
                     ],
                     Snippets = [Xaml("Uso", "pagination.styled"), CSharp("Quais páginas mostrar (Previews.cs)", "pagination.styled.pages")],
                 },
@@ -471,7 +471,7 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "A posição chega com frações a cada quadro do arrasto, não só quando a página troca.",
-                        "Primeiro a cabeça avança, depois a cauda alcança: o movimento conta para onde se vai.",
+                        "Primeiro a cabeça avança, depois a cauda alcança: o movimento mostra para onde se vai.",
                         "Tocar num ponto leva àquela página.",
                     ],
                     Snippets =

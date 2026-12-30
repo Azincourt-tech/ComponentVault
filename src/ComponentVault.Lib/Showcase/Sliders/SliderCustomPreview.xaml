@@ -26,7 +26,7 @@
         <!-- /snippet:slider.custom -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O MAUI não tem slider de faixa. Este é desenhado num GraphicsView: o polegar mais perto do toque é o que se move, os valores encaixam de 10 em 10 e nunca se cruzam." />
+               Text="O MAUI não tem slider de faixa. Este é desenhado num GraphicsView: o marcador mais perto do toque é o que se move, os valores encaixam de 10 em 10 e nunca se cruzam." />
 
     </VerticalStackLayout>
 

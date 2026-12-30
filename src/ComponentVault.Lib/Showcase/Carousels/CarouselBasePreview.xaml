@@ -34,7 +34,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Funciona com gesto de arrastar, mas no Windows sem tela de toque não há como avançar sem botões. Os indicadores são pontos genéricos sem contexto de posição." />
+               Text="Funciona com o gesto de arrastar, mas, no Windows sem tela de toque, não há como avançar sem botões. Os indicadores são pontos genéricos, que não dizem a posição." />
 
     </VerticalStackLayout>
 

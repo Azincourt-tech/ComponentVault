@@ -33,7 +33,7 @@
         <!-- /snippet:rating.custom -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Estrelas desenhadas com PathF e recortadas pela fração do valor, então 4,3 aparece como 4,3 e não arredondado. No Windows, passar o mouse mostra a prévia antes de confirmar." />
+               Text="Estrelas desenhadas com PathF e recortadas pela fração do valor, por isso 4,3 aparece como 4,3, sem arredondar. No Windows, passar o mouse mostra a prévia antes de confirmar." />
 
     </VerticalStackLayout>
 

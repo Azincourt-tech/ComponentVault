@@ -41,7 +41,7 @@
         <!-- /snippet:toast.styled -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Sem lib: Border, ícone, texto e um botão de ação, animados com FadeTo e TranslateTo. Diz o que aconteceu em poucas palavras, some sozinho e deixa desfazer, em vez de pedir confirmação antes." />
+               Text="Sem biblioteca: Border, ícone, texto e um botão de ação, animados com FadeTo e TranslateTo. Diz o que aconteceu em poucas palavras, some sozinho e deixa desfazer, em vez de pedir confirmação antes." />
 
     </VerticalStackLayout>
 

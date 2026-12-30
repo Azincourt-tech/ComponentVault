@@ -100,7 +100,7 @@ public static class CreditList
         new("google-android", "Material, Guava, Gson, Tink e Kotlin", "Apoio às bibliotecas do Android", Apache,
             "Google LLC e JetBrains s.r.o.", "https://github.com/material-components/material-components-android", CreditGroup.Foundation)
             { TextName = "apache-2.0", Note = "Só na versão Android." },
-        new("glide", "Glide", "Carga de imagens no Android", "BSD, MIT e Apache 2.0",
+        new("glide", "Glide", "Carregamento de imagens no Android", "BSD, MIT e Apache 2.0",
             "Copyright 2014 Google, Inc. All rights reserved.", "https://github.com/bumptech/glide", CreditGroup.Foundation)
             { TextName = "glide", Note = "Só na versão Android." },
         new("windows-app-sdk", "Windows App SDK e Win2D", "Janelas e controles no Windows", "Termos da Microsoft",
@@ -111,10 +111,10 @@ public static class CreditList
             { TextName = "webview2", Note = "Só na versão Windows." },
 
         // Letras e ícones
-        new("jakarta", "Plus Jakarta Sans", "A letra do app", "SIL OFL 1.1",
+        new("jakarta", "Plus Jakarta Sans", "A fonte do app", "SIL OFL 1.1",
             "Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)", "https://github.com/tokotype/PlusJakartaSans", CreditGroup.Look)
             { TextName = "ofl-1.1", Note = "Com o espaço entre as palavras alargado para este app." },
-        new("jetbrains-mono", "JetBrains Mono", "A letra dos códigos e dos números", "SIL OFL 1.1",
+        new("jetbrains-mono", "JetBrains Mono", "A fonte dos códigos e dos números", "SIL OFL 1.1",
             "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)", "https://github.com/JetBrains/JetBrainsMono", CreditGroup.Look)
             { TextName = "ofl-1.1" },
         new("fluent-icons", "Fluent System Icons", "O desenho dos ícones", Mit,

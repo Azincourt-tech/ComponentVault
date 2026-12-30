@@ -36,7 +36,7 @@
         <Button Text="Carregar de novo" ImageSource="{mi:Fluent Icon=ArrowClockwise20, IconSize=18, IconColor={DynamicResource Ink}}" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" Clicked="OnReloadClicked" />
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O mesmo Image, dentro de um Border com cantos de 20. A proporção vem da largura (16:9), sem altura fixa; enquanto carrega, um bloco pulsa no lugar, e a foto entra com fade. A legenda fica sobre um degradê escuro, legível em qualquer foto e tema." />
+               Text="O mesmo Image, dentro de um Border com cantos de 20. A proporção vem da largura (16:9), sem altura fixa; enquanto carrega, um bloco pulsa no lugar, e a foto aparece aos poucos. A legenda fica sobre um degradê escuro, legível em qualquer foto e tema." />
 
     </VerticalStackLayout>
 

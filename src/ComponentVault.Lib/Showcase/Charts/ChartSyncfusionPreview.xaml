@@ -79,7 +79,7 @@
         <!-- /snippet:chart.syncfusion -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Os gráficos do Syncfusion Toolkit (MIT) cobrem cartesiano, circular, polar, funil, pirâmide e spark, com tooltip, animação e cor por ponto (PointColorPath). Eixos e grade aceitam os tokens do design system." />
+               Text="Os gráficos do Syncfusion Toolkit (MIT) trazem os tipos cartesiano, circular, polar, funil, pirâmide e spark, com tooltip, animação e cor por ponto (PointColorPath). Eixos e grade aceitam os tokens do design system." />
 
     </VerticalStackLayout>
 

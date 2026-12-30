@@ -28,7 +28,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O grupo do UraniumUI substitui o GroupName por um contêiner com SelectedItem e validação, o que simplifica o binding no MVVM." />
+               Text="O grupo da UraniumUI substitui o GroupName por um contêiner com SelectedItem e validação, o que simplifica o binding no MVVM." />
 
     </VerticalStackLayout>
 

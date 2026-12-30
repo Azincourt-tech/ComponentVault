@@ -19,7 +19,7 @@
                             ActionText="Limpar cache" />
             <alerts:Callout Kind="Success"
                             Title="Componente publicado"
-                            Message="O Slider custom já aparece no catálogo." />
+                            Message="O Slider Custom já aparece no catálogo." />
             <alerts:Callout Kind="Info"
                             Title="Nova versão do design system"
                             Message="Os tokens de cor mudaram. Revise componentes com cores fixas." />

@@ -67,8 +67,8 @@ public sealed partial class CatalogViewModel : BaseViewModel, INavigationAware
     public string EmptyTitle => HasNoFavoritesYet ? "Nenhum favorito ainda" : "Nada encontrado";
 
     public string EmptyText => HasNoFavoritesYet
-        ? "Toque na estrela de um componente para guardá-lo aqui."
-        : ShowsFavorites ? "Nenhum favorito casa com a busca." : "Nenhum componente casa com a busca e o filtro.";
+        ? "Marque a estrela de um componente para guardá-lo aqui."
+        : ShowsFavorites ? "Nenhum favorito corresponde à busca." : "Nenhum componente corresponde à busca e ao filtro.";
 
     public string ResultSummary => (IsEmpty, ShowsFavorites) switch
     {

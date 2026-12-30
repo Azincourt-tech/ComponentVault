@@ -20,7 +20,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Funciona, mas cada tamanho exige recalcular raio e fonte à mão, e não há fallback de imagem para iniciais." />
+               Text="Funciona, mas cada tamanho exige recalcular raio e fonte à mão, e nada põe as iniciais no lugar da foto que não carregou." />
 
     </VerticalStackLayout>
 

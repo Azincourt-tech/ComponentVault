@@ -138,7 +138,7 @@ public class UploadQueue : VerticalStackLayout
             JobState.Failed => $"A conexão caiu em {job.Progress:P0} · tente de novo",
             JobState.Paused => $"Pausado em {FileBits.Size(sent)} de {FileBits.Size(job.Bytes)}",
             JobState.Waiting => $"Na fila · {FileBits.Size(job.Bytes)}",
-            _ => $"{FileBits.Size(sent)} de {FileBits.Size(job.Bytes)} · faltam {seconds:0}\u00A0s", // espaço que não quebra: "1 s" fica junto
+            _ => $"{FileBits.Size(sent)} de {FileBits.Size(job.Bytes)} · faltam {seconds:0}\u00A0 s", // espaço que não quebra: "1 s" fica junto
         };
         job.Status.SetThemeColor(Label.TextColorProperty, job.State == JobState.Failed ? "DangerText" : "InkSecondary");
 

@@ -111,7 +111,7 @@ public sealed partial class UpdateViewModel : ObservableObject
 
     public string Detail => Stage switch
     {
-        UpdateStage.Checking => "Perguntando ao GitHub.",
+        UpdateStage.Checking => "Consultando o GitHub.",
         UpdateStage.UpToDate when _checkedAt is { } at => $"Conferido {Day(at)} às {Local(at):HH:mm}.",
         UpdateStage.Downloading => $"{Megabytes(Received)} de {Megabytes(File?.Size ?? 0)} MB",
         UpdateStage.Ready => _installer.HowTo,

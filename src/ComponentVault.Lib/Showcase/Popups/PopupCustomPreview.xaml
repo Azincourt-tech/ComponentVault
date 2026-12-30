@@ -90,7 +90,7 @@
         <!-- /snippet:popup.custom -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="BottomSheet: fundo que escurece e folha que sobe da borda (260ms), com alça para arrastar e fechar. Na tela do celular, é o padrão para ações rápidas: o polegar alcança e o contexto continua visível atrás." />
+               Text="BottomSheet: fundo que escurece e folha que sobe da borda (260 ms), com alça para arrastar e fechar. Na tela do celular, é o padrão para ações rápidas: o polegar alcança e o contexto continua visível atrás." />
 
     </VerticalStackLayout>
 

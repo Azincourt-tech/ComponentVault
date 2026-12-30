@@ -39,7 +39,7 @@
         <!-- /snippet:sidemenu.styled -->
 
         <Label Style="{StaticResource BodySmall}"
-               Text="{OnPlatform WinUI='Fechado, sobra uma faixa de ícones (CollapseStyle Partial, só no Windows).', Default='No celular o MAUI usa sempre a gaveta: Split e SplitOnLandscape só valem em tablet e no Windows.'}" />
+               Text="{OnPlatform WinUI='Fechado, sobra uma faixa de ícones (CollapseStyle Partial, só no Windows).', Default='No celular, o MAUI usa sempre a gaveta: Split e SplitOnLandscape só valem em tablet e no Windows.'}" />
     </VerticalStackLayout>
 
 </ContentView>

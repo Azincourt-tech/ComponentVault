@@ -27,7 +27,7 @@
         <Label Style="{StaticResource Caption}" Text="Toque nos lados para trocar, deslize, ou segure para pausar e ver a foto sem o texto." />
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="StoryView: as fotos ficam empilhadas e trocam com fade, e a atual aproxima devagar no ritmo do traço." />
+               Text="StoryView: as fotos ficam empilhadas e trocam com uma transição suave, e a atual se aproxima devagar, no ritmo do traço." />
 
     </VerticalStackLayout>
 

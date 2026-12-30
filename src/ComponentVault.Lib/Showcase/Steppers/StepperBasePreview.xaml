@@ -18,7 +18,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O Stepper nativo não mostra o valor: ele precisa de um rótulo ao lado. No Windows os botões são pequenos para toque." />
+               Text="O Stepper nativo não mostra o valor: ele precisa de um rótulo ao lado. No Windows, os botões são pequenos para o toque." />
 
     </VerticalStackLayout>
 

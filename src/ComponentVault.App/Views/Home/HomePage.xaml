@@ -76,7 +76,7 @@
                         <Label Style="{StaticResource Display}" FontSize="{adaptive:OnWidth Compact=34, Default={StaticResource TextHero}}"
                                CharacterSpacing="-0.4" LineHeight="1.08"
                                MaximumWidthRequest="640" HorizontalOptions="Start"
-                               Text="Do controle cru ao acabado."
+                               Text="Um componente, quatro jeitos."
                                motion:Motion.Entrance="True" />
                         <Label Style="{StaticResource BodyMuted}" MaximumWidthRequest="540" HorizontalOptions="Start"
                                Text="Componentes .NET MAUI em até quatro níveis, lado a lado, com as decisões de design e o código para copiar."

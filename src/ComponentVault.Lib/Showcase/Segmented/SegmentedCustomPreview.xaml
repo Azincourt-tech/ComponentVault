@@ -54,7 +54,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O MAUI não tem controle segmentado. Este usa só Border e Label: a trilha é neutra, o indicador desliza em 200ms e cada segmento anuncia posição e seleção para o leitor de tela." />
+               Text="O MAUI não tem controle segmentado. Este usa só Border e Label: a trilha é neutra, o indicador desliza em 200 ms e cada segmento anuncia posição e seleção para o leitor de tela." />
 
     </VerticalStackLayout>
 

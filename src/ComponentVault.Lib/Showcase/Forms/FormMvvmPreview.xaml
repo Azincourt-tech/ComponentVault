@@ -25,7 +25,7 @@
             <VerticalStackLayout.BindingContext>
                 <forms:ContactForm />
             </VerticalStackLayout.BindingContext>
-            <Label Style="{StaticResource FieldLabel}" Text="Botão que só habilita com tudo certo" />
+            <Label Style="{StaticResource FieldLabel}" Text="Botão que só se habilita com tudo certo" />
             <Grid ColumnDefinitions="{fit:OnWidth Compact='*', Default='*,*'}" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="16">
                 <controls:VaultTextField Label="CPF" Text="{Binding Cpf}" forms:ErrorFor.Property="Cpf" Mask="Cpf" Placeholder="529.982.247-25"
                                          Keyboard="Numeric" Next="{x:Reference MobileField}" />

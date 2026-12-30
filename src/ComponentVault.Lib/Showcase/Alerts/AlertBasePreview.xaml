@@ -18,7 +18,7 @@
                 <Border Padding="12" Stroke="Gray">
                     <VerticalStackLayout>
                         <Label Text="Componente publicado" FontAttributes="Bold" />
-                        <Label Text="O Slider custom já aparece no catálogo." />
+                        <Label Text="O Slider Custom já aparece no catálogo." />
                     </VerticalStackLayout>
                 </Border>
             </VerticalStackLayout>
@@ -26,7 +26,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O MAUI não tem aviso em linha: o DisplayAlertAsync é um diálogo modal, que interrompe a tarefa (veja o componente Popup). Feitos à mão com Border e Label, erro e sucesso ficam iguais, sem ícone, sem tom e sem ação ou fechar." />
+               Text="O MAUI não tem aviso em linha: o DisplayAlertAsync é um diálogo modal, que interrompe a tarefa (veja o componente Popup). Feitos à mão com Border e Label, erro e sucesso ficam iguais, sem ícone, sem tom, sem ação e sem botão de fechar." />
 
     </VerticalStackLayout>
 

@@ -22,7 +22,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Campos Material com título flutuante e limpar: a data vazia mostra o título no lugar do valor, e o horário preenchido o leva para a borda. Úteis quando a data é opcional, porque vazio é um estado válido, diferente do DatePicker nativo, que sempre tem um valor." />
+               Text="Campos Material com título flutuante e botão de limpar: a data vazia mostra o título no lugar do valor, e o horário preenchido o leva para a borda. Úteis quando a data é opcional, porque vazio é um estado válido, ao contrário do que acontece no DatePicker nativo, que sempre tem um valor." />
 
     </VerticalStackLayout>
 

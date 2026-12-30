@@ -33,7 +33,7 @@
         <Label x:Name="ResultLabel" Style="{StaticResource Caption}" Text="Toque no + para abrir o leque." />
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="SpeedDial: o + gira e vira ×, o fundo escurece e as ações saem do centro do botão num quarto de círculo, uma depois da outra, com mola. As opções aparecem junto do dedo, em vez de num diálogo no meio da tela." />
+               Text="SpeedDial: o + gira e vira ×, o fundo escurece e as ações saem do centro do botão num quarto de círculo, uma depois da outra, com mola. As opções aparecem junto do dedo, e não num diálogo no meio da tela." />
 
     </VerticalStackLayout>
 

@@ -74,18 +74,18 @@
                         <BoxView Style="{StaticResource Divider}" />
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" Padding="16,14">
                             <VerticalStackLayout Spacing="2" VerticalOptions="Center">
-                                <Label Style="{StaticResource CardTitle}" Text="Procurar sozinho" />
-                                <Label Style="{StaticResource BodySmall}" Text="Uma vez por dia, ao abrir o app. A consulta vai para o GitHub." />
+                                <Label Style="{StaticResource CardTitle}" Text="Procurar automaticamente" />
+                                <Label Style="{StaticResource BodySmall}" Text="Uma vez por dia, ao abrir o app. A consulta é feita ao GitHub." />
                             </VerticalStackLayout>
                             <Switch Grid.Column="1" Style="{StaticResource VaultSwitch}" IsToggled="{Binding ChecksAlone}" VerticalOptions="Center"
-                                    SemanticProperties.Description="Procurar atualização sozinho, uma vez por dia" />
+                                    SemanticProperties.Description="Procurar atualização automaticamente, uma vez por dia" />
                         </Grid>
                     </VerticalStackLayout>
                 </Border>
 
                 <VerticalStackLayout Spacing="6">
                     <Label Style="{StaticResource SectionHeader}" Text="Feito com o trabalho de muita gente" />
-                    <Label Style="{StaticResource BodySmall}" Text="Tudo o que é de terceiros e vai dentro do app. Abra um item para ler a licença. As fotos, as faixas de áudio e as animações dos exemplos foram geradas por código para o catálogo." />
+                    <Label Style="{StaticResource BodySmall}" Text="O que vem de terceiros e faz parte do app. Abra um item para ler a licença. As fotos, as faixas de áudio e as animações dos exemplos foram geradas por código para o catálogo." />
                 </VerticalStackLayout>
 
                 <!-- Um grupo monta por vez: são mais de trinta linhas. -->

@@ -45,7 +45,7 @@
                             <mic:MauiIcon Icon="{mi:Fluent Icon=Board24}" IconSize="20" IconColor="{DynamicResource AccentText}" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                         <Label Style="{StaticResource CardTitle}" Text="Compare os níveis" />
-                        <Label Style="{StaticResource BodyMuted}" Text="A aba Lado a lado mostra o controle cru, o estilizado e os desenhados juntos." />
+                        <Label Style="{StaticResource BodyMuted}" Text="A aba Lado a lado mostra todos os níveis juntos, do Base à Biblioteca." />
                     </VerticalStackLayout>
                 </Border>
                 <Border Style="{StaticResource TipCard}">
@@ -86,7 +86,7 @@
         <!-- /snippet:carousel.custom -->
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="CardStack: os cartões de trás descem e encolhem um pouco por nível; o de cima segue o dedo e inclina, voa ao passar do limite e vai para o fim da pilha. Os botões fazem o mesmo com mouse e teclado." />
+               Text="CardStack: os cartões de trás descem e encolhem um pouco por nível; o de cima segue o dedo e se inclina, voa ao passar do limite e vai para o fim da pilha. Os botões fazem o mesmo com mouse e teclado." />
 
     </VerticalStackLayout>
 

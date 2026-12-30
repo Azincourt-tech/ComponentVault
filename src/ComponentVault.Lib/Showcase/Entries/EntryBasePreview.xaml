@@ -18,7 +18,7 @@
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Sem rótulo, dica nem estado de erro: o placeholder acaba fazendo papel de rótulo e some ao digitar. No Android o campo é um sublinhado; no Windows, uma caixa com destaque inferior no foco." />
+               Text="Sem rótulo, dica nem estado de erro: o placeholder acaba fazendo papel de rótulo e some ao digitar. No Android, o campo é um sublinhado; no Windows, uma caixa com destaque inferior no foco." />
 
     </VerticalStackLayout>
 

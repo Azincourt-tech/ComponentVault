@@ -31,7 +31,7 @@
                 <card:SfCardView x:Name="BuildCard" Style="{StaticResource NoticeCard}" IndicatorColor="{StaticResource Success}">
                     <VerticalStackLayout Padding="18,14" Spacing="2">
                         <Label Style="{StaticResource Body}" FontFamily="{StaticResource FontSemiBold}" LineHeight="1.2" Text="Build concluído" />
-                        <Label Style="{StaticResource Caption}" Text="Windows e Android passaram nos 67 testes." />
+                        <Label Style="{StaticResource Caption}" Text="Windows e Android passaram em todos os testes." />
                     </VerticalStackLayout>
                 </card:SfCardView>
                 <card:SfCardView x:Name="ReviewCard" Style="{StaticResource NoticeCard}" IndicatorColor="{StaticResource Accent}">
@@ -70,7 +70,7 @@
                         <VerticalStackLayout Padding="20,18" Spacing="4">
                             <Label Style="{StaticResource Caption}" Text="1 de 3" />
                             <Label Style="{StaticResource CardTitle}" Text="Bem-vindo ao Component Gallery" />
-                            <Label Style="{StaticResource BodySmall}" Text="Compare cada componente do cru ao acabado." />
+                            <Label Style="{StaticResource BodySmall}" Text="Compare os níveis de cada componente." />
                         </VerticalStackLayout>
                     </card:SfCardView>
                 </card:SfCardLayout>
