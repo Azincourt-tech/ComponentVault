@@ -178,7 +178,7 @@
                                             Stroke="{DynamicResource InkTertiary}" BackgroundColor="Transparent" VerticalOptions="Center" />
                                     <Border x:Name="Tick" IsVisible="False" WidthRequest="24" HeightRequest="24" StrokeShape="RoundRectangle 12" StrokeThickness="0"
                                             BackgroundColor="{StaticResource Accent}" VerticalOptions="Center" SemanticProperties.Description="Escolhida">
-                                        <mic:MauiIcon Icon="{mi:Fluent Icon=Checkmark24}" IconSize="14" IconColor="White"
+                                        <mic:MauiIcon Icon="{mi:Fluent Icon=Checkmark24}" IconSize="14" IconColor="{StaticResource OnAccent}"
                                                       HorizontalOptions="Center" VerticalOptions="Center" />
                                     </Border>
                                     <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
-  Tema Claro "Pérola" (paleta Fiery Red Sunset): fundo perolado quente, texto em Ink Black,
-  cards como metal claro com aresta em tom bronze (clara em cima, mais escura embaixo) e um
-  brilho de pôr do sol bem suave no fundo, em açafrão, ocre e âmbar.
+  Tema Claro "Pérola": fundo frio, texto em Ink Black, cards brancos com aresta de aço (clara em cima, mais escura
+  embaixo) e uma luz quente e fraca por trás, que é o que dá a pérola. O fundo já foi creme: com laranja, virava o
+  visual mais gasto de telas feitas por IA.
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -11,45 +11,46 @@
     <Color x:Key="Ink">#03071E</Color>
     <Color x:Key="InkHover">#1C2038</Color>
     <Color x:Key="OnInk">#FFFFFF</Color>
-    <Color x:Key="InkSecondary">#404156</Color>
-    <Color x:Key="InkTertiary">#565769</Color>
+    <Color x:Key="InkSecondary">#3D4158</Color>
+    <Color x:Key="InkTertiary">#535870</Color>
 
-    <Color x:Key="Ground">#F6F1EC</Color>
+    <Color x:Key="Ground">#EEF0F5</Color>
     <Color x:Key="Surface">#FFFFFF</Color>
     <Color x:Key="SurfaceRaised">#FFFFFF</Color>
     <!-- Superfície que não deixa ver o que está atrás: pilhas de cartões e folhas inferiores. No Vidro, as superfícies comuns são translúcidas e o texto de trás aparecia. -->
     <Color x:Key="SurfaceOpaque">#FFFFFF</Color>
-    <Color x:Key="SurfaceAlt">#EFE8E1</Color>
+    <Color x:Key="SurfaceAlt">#E2E5EE</Color>
     <!-- Opção escolhida num trilho SurfaceAlt -->
     <Color x:Key="SegmentPill">#FFFFFF</Color>
-    <Color x:Key="SurfaceHover">#E8DED5</Color>
-    <Color x:Key="Hairline">#E6DCD2</Color>
-    <Color x:Key="HairlineStrong">#D0C3B6</Color>
+    <Color x:Key="SurfaceHover">#D8DCE8</Color>
+    <Color x:Key="Hairline">#DADEE9</Color>
+    <Color x:Key="HairlineStrong">#BCC2D3</Color>
     <!-- Campo preenchido: tom pérola em repouso, contorno quase invisível; no foco clareia e ganha o anel -->
-    <Color x:Key="FieldFill">#F4EEE8</Color>
-    <Color x:Key="FieldStroke">#E4D9CE</Color>
-    <!-- Metal claro: branco em cima, levemente perolado embaixo -->
+    <Color x:Key="FieldFill">#EAEDF4</Color>
+    <Color x:Key="FieldStroke">#D5DAE6</Color>
+    <!-- Branco em cima, um cinza frio embaixo -->
     <LinearGradientBrush x:Key="CardFill" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#FFFFFF" Offset="0" />
-        <GradientStop Color="#FBF8F4" Offset="0.5" />
-        <GradientStop Color="#F1EAE3" Offset="1" />
+        <GradientStop Color="#F9FAFD" Offset="0.5" />
+        <GradientStop Color="#E9ECF4" Offset="1" />
     </LinearGradientBrush>
-    <!-- Aresta em bronze claro: clara em cima, mais escura embaixo, com a luz vindo de cima -->
+    <!-- Aresta de aço: clara em cima, mais escura embaixo, com a luz vindo de cima -->
     <LinearGradientBrush x:Key="CardStroke" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#E9DFD5" Offset="0" />
-        <GradientStop Color="#D3C4B5" Offset="0.5" />
-        <GradientStop Color="#B5A08C" Offset="1" />
+        <GradientStop Color="#E3E7F0" Offset="0" />
+        <GradientStop Color="#BEC5D6" Offset="0.5" />
+        <GradientStop Color="#8E97AE" Offset="1" />
     </LinearGradientBrush>
+
     <!-- Barra flutuante: quase opaca, para o conteúdo que passa por baixo não brigar com ela -->
     <Color x:Key="Chrome">#F2FFFFFF</Color>
-    <Color x:Key="ChromeStroke">#DCCFC2</Color>
+    <Color x:Key="ChromeStroke">#C9CFDE</Color>
 
-    <!-- Texto em destaque: Oxblood (contraste alto sobre branco) -->
-    <Color x:Key="AccentText">#9D0208</Color>
+    <!-- Texto em destaque: Cayenne escurecido. Não é o Oxblood, que ficou só para erro: com a mesma cor, "Limpar" parecia um aviso. -->
+    <Color x:Key="AccentText">#943800</Color>
     <!-- Rótulo do campo da Syncfusion em foco: sem esta chave, ele sai no lilás do Material 3. -->
-    <Color x:Key="SfTextInputLayoutFocusedHintTextColor">#9D0208</Color>
-    <Color x:Key="SfTabViewSelectedTextColor">#9D0208</Color>
-    <Color x:Key="SfTabViewActiveTextColor">#9D0208</Color>
+    <Color x:Key="SfTextInputLayoutFocusedHintTextColor">#943800</Color>
+    <Color x:Key="SfTabViewSelectedTextColor">#943800</Color>
+    <Color x:Key="SfTabViewActiveTextColor">#943800</Color>
     <Color x:Key="AccentTint">#1FE85D04</Color>
     <Color x:Key="SuccessText">#0F5637</Color>
     <Color x:Key="WarningText">#7A3A00</Color>
@@ -71,18 +72,18 @@
 
     <!-- Pôr do sol suave: açafrão, Cayenne e âmbar, bem mais discretos que no Vidro. Mais forte que isto, o texto do fundo cai de 4,5:1 -->
     <RadialGradientBrush x:Key="AmbientBlue" Center="0.5,0.5" Radius="0.5">
-        <GradientStop Color="#30F48C06" Offset="0" />
-        <GradientStop Color="#11F48C06" Offset="0.5" />
+        <GradientStop Color="#24F48C06" Offset="0" />
+        <GradientStop Color="#0DF48C06" Offset="0.5" />
         <GradientStop Color="#00F48C06" Offset="1" />
     </RadialGradientBrush>
     <RadialGradientBrush x:Key="AmbientTeal" Center="0.5,0.5" Radius="0.5">
-        <GradientStop Color="#1CE85D04" Offset="0" />
-        <GradientStop Color="#09E85D04" Offset="0.5" />
+        <GradientStop Color="#12E85D04" Offset="0" />
+        <GradientStop Color="#07E85D04" Offset="0.5" />
         <GradientStop Color="#00E85D04" Offset="1" />
     </RadialGradientBrush>
     <RadialGradientBrush x:Key="AmbientRose" Center="0.5,0.5" Radius="0.5">
-        <GradientStop Color="#2EFFBA08" Offset="0" />
-        <GradientStop Color="#10FFBA08" Offset="0.5" />
+        <GradientStop Color="#1CFFBA08" Offset="0" />
+        <GradientStop Color="#0AFFBA08" Offset="0.5" />
         <GradientStop Color="#00FFBA08" Offset="1" />
     </RadialGradientBrush>
 

@@ -26,7 +26,7 @@
                         </Border>
                         <Border WidthRequest="32" HeightRequest="32" StrokeThickness="2" Stroke="{DynamicResource SurfaceOpaque}" StrokeShape="RoundRectangle 16"
                                 Padding="0" BackgroundColor="{StaticResource Accent}" HorizontalOptions="End" VerticalOptions="End">
-                            <mic:MauiIcon Icon="{mi:Fluent Icon=Camera24}" IconSize="16" IconColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                            <mic:MauiIcon Icon="{mi:Fluent Icon=Camera24}" IconSize="16" IconColor="{StaticResource OnAccent}" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                     </Grid>
                     <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">

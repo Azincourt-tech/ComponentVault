@@ -52,7 +52,7 @@
                         BackgroundColor="{StaticResource Accent}" VerticalOptions="Center" motion:Motion.Press="True"
                         SemanticProperties.Description="Tocar ou pausar">
                     <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnPlayTapped" /></Border.GestureRecognizers>
-                    <mic:MauiIcon x:Name="PlayIcon" Icon="{mi:Fluent Icon=Play24}" IconSize="22" IconColor="White"
+                    <mic:MauiIcon x:Name="PlayIcon" Icon="{mi:Fluent Icon=Play24}" IconSize="22" IconColor="{StaticResource OnAccent}"
                                   HorizontalOptions="Center" VerticalOptions="Center" />
                 </Border>
                 <local:WaveformView x:Name="Wave" Grid.Column="1" HeightRequest="48" VerticalOptions="Center" SeekRequested="OnSeekRequested" />

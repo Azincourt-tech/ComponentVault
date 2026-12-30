@@ -115,7 +115,7 @@ public partial class PaginationStyledPreview : ContentView
         if (current)
         {
             cell.SetThemeColor(BackgroundColorProperty, "Accent");
-            label.TextColor = Colors.White;
+            label.SetThemeColor(Label.TextColorProperty, "OnAccent");
             SemanticProperties.SetDescription(cell, $"Página atual, {page}");
         }
         else

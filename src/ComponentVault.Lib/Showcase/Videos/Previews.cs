@@ -121,7 +121,7 @@ public partial class VideoCustomPreview : ContentView
         {
             var on = chipKey == key;
             chip.SetThemeColor(BackgroundColorProperty, on ? "Accent" : "SurfaceAlt");
-            if (on) text.TextColor = Colors.White; else text.SetThemeColor(Label.TextColorProperty, "Ink");
+            text.SetThemeColor(Label.TextColorProperty, on ? "OnAccent" : "Ink");
         }
 
         Player.Stop();

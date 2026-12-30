@@ -14,11 +14,12 @@
 
     <!--
       Destaque da marca: Cayenne Red. Quente e longe do azul nativo do Windows e do Android:
-      o nível Estilizado se diferencia do Base à primeira vista. Hover/pressionado em Red Ochre.
+      o nível Estilizado se diferencia do Base à primeira vista. O texto por cima dele é a tinta (5,7:1): o branco
+      ficava em 3,5:1. Hover e pressionado clareiam, em Deep Saffron: o Red Ochre quase se confundia com o de perigo.
     -->
     <Color x:Key="Accent">#E85D04</Color>
-    <Color x:Key="AccentHover">#DC2F02</Color>
-    <Color x:Key="OnAccent">#FFFFFF</Color>
+    <Color x:Key="AccentHover">#F48C06</Color>
+    <Color x:Key="OnAccent">#03071E</Color>
 
     <!-- Semânticas (preenchimento): erro em Brick Ember, aviso em Deep Saffron -->
     <Color x:Key="Success">#1F8A5B</Color>

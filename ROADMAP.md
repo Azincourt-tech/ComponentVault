@@ -20,13 +20,13 @@ O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou
 
 Uma passada pelo app inteiro para cada uma, com um commit por revisão. As regras do `AGENTS.md` valem mais que as das skills.
 
-- [ ] **Temas e paleta, com a `impeccable`,** no app e no site (pedido do dono em 29/12/2026): conferir se o Claro, o Escuro e o Vidro têm cara própria ou parecem interface feita por IA. A skill cita como visuais gastos o fundo quase preto com um destaque forte e o creme com terracota, e os nossos passam perto. Conferir também se o site e o app usam as mesmas cores (o `site/estilo.css` repete as da paleta à mão). Mudança de cor só com o dono vendo antes.
 - [ ] **Leitor de tela, com a `maui-accessibility`:** `SemanticProperties` nos controles Custom, títulos, avisos do que muda na tela e ordem de foco. Conferir com o TalkBack no emulador.
 - [ ] **Textos em português, com a `better-portuguese`:** revisar o app inteiro, para ficarem naturais. Vem antes da tradução, senão o inglês herda os problemas. Nomes de API e trechos de código não mudam. Sobrou o nome antigo em dois exemplos: "Componentes no vault" (Glass) e "vault" no cartão (Card).
 
 ### Pontos já conhecidos
 
 - [ ] **Letra e cantos dentro dos exemplos:** as telas do app já usam os tamanhos do `Tokens.xaml`, e os previews ainda têm os próprios (12, 17, 18, 20, 22 e 24, com mais de dez raios). Trocar pelos do `Tokens.xaml` e conferir as 210 versões.
+- [ ] **Botões da UraniumUI em verde:** é a cor de fábrica da biblioteca, sem relação com a paleta, e o texto claro sobre ela tem pouco contraste. Decidir se o exemplo mostra a lib crua ou com as cores do app, como já fazem os campos e os da Syncfusion.
 - [ ] **Desempenho, no emulador:** com a estrela em cada linha, a rolagem bem rápida do catálogo ainda atrasa mais quadros (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha. A cena do Lottie tocando levou cerca de 36 ms por quadro em 29/12/2026, contra 19 ms parada.
 - [ ] `dono` **Aparelho físico,** de preferência modesto. Até aqui, tudo rodou só no emulador, que usa uma GPU traduzida. Conferir:
   - [ ] fluidez (no emulador, ~23 ms por quadro), bateria e o custo do fundo animado

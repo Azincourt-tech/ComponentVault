@@ -72,7 +72,7 @@
                     <Border x:Name="PlayButton" WidthRequest="60" HeightRequest="60" StrokeThickness="0" StrokeShape="RoundRectangle 30"
                             BackgroundColor="{StaticResource Accent}" motion:Motion.Press="True" SemanticProperties.Description="Tocar ou pausar">
                         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnPlayTapped" /></Border.GestureRecognizers>
-                        <mic:MauiIcon x:Name="PlayIcon" Icon="{mi:Fluent Icon=Play24}" IconSize="26" IconColor="White"
+                        <mic:MauiIcon x:Name="PlayIcon" Icon="{mi:Fluent Icon=Play24}" IconSize="26" IconColor="{StaticResource OnAccent}"
                                       HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
                     <Border Style="{StaticResource RoundHit}" SemanticProperties.Description="Avançar 10 segundos">
@@ -114,7 +114,7 @@
                                 <Border Grid.Column="1" WidthRequest="60" HeightRequest="60" StrokeThickness="0" StrokeShape="RoundRectangle 30"
                                         BackgroundColor="{StaticResource Accent}" VerticalOptions="Center" motion:Motion.Press="True" SemanticProperties.Description="Tocar ou pausar">
                                     <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTrainTapped" /></Border.GestureRecognizers>
-                                    <mic:MauiIcon x:Name="TrainIcon" Icon="{mi:Fluent Icon=Play24}" IconSize="26" IconColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    <mic:MauiIcon x:Name="TrainIcon" Icon="{mi:Fluent Icon=Play24}" IconSize="26" IconColor="{StaticResource OnAccent}" HorizontalOptions="Center" VerticalOptions="Center" />
                                 </Border>
                             </Grid>
                             <VerticalStackLayout x:Name="Parts" Spacing="0" />
@@ -130,7 +130,7 @@
                             <Border WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22" BackgroundColor="{StaticResource Accent}"
                                     SemanticProperties.Description="Tocar ou pausar">
                                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnTrainTapped" /></Border.GestureRecognizers>
-                                <mic:MauiIcon x:Name="StickyIcon" Icon="{mi:Fluent Icon=Play24}" IconSize="20" IconColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                                <mic:MauiIcon x:Name="StickyIcon" Icon="{mi:Fluent Icon=Play24}" IconSize="20" IconColor="{StaticResource OnAccent}" HorizontalOptions="Center" VerticalOptions="Center" />
                             </Border>
                             <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
                                 <Label Text="Último trem" FontFamily="{StaticResource FontSemiBold}" FontSize="15" TextColor="{DynamicResource Ink}" />

@@ -136,7 +136,7 @@ public class AmbientBackground : AbsoluteLayout
         {
             // No Vidro as superfícies são translúcidas, e uma estrela forte atrás de um card parece um ponto do texto.
             VaultPalette.Glass => 0.6,
-            VaultPalette.Dark => 0.7,
+            VaultPalette.Dark => 0,
             _ => 0.0,
         };
         _field.Largest = palette == VaultPalette.Glass ? 0.9f : 2;

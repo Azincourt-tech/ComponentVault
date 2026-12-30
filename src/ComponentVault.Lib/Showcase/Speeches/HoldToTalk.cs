@@ -101,7 +101,7 @@ public class HoldToTalk : GraphicsView, IDrawable
 
         canvas.FillColor = _ear?.IsOn == true && !on ? accent.WithAlpha(0.55f) : accent;
         canvas.FillCircle(center, 26);
-        VoiceOrb.Microphone(canvas, center, 12, Colors.White);
+        VoiceOrb.Microphone(canvas, center, 12, ThemeColors.Resolve("OnAccent", Colors.Black));
     }
 
     private void OnPaletteChanged(object? sender, AppThemeChangedEventArgs e) => Invalidate();

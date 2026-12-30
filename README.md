@@ -81,15 +81,15 @@ A cor de cada nível é a mesma em todo o app: no seletor de nível, nos selos, 
 
 ### Temas
 
-Três temas trocáveis ao vivo, pela barra de navegação:
+Três temas, cada um com o próprio material, trocáveis ao vivo pelo menu:
 
 | Tema | Visual |
 |---|---|
-| **Claro "Pérola"** | Fundo perolado, cards de metal claro com aresta em bronze e um brilho de pôr do sol suave ao fundo. |
-| **Escuro** | Fundo Ink Black, cards de metal noturno e brilho de brasa atrás do conteúdo. |
+| **Claro "Pérola"** | Fundo frio, cards brancos com aresta de aço e uma luz quente e fraca por trás, que dá a pérola. |
+| **Escuro "Titânio"** | Cinza de metal, com aresta usinada nos cards e luz de aço atrás do conteúdo. |
 | **Vidro** | Superfícies translúcidas sobre luzes vivas, inspirado no Liquid Glass da Apple. |
 
-O fundo é uma **galáxia animada**: manchas de luz que fluem como líquido e um campo de estrelas que pisca e gira devagar. É mais forte no Vidro e contido nos outros dois.
+O fundo é uma **luz animada**: manchas que fluem como líquido, contidas no Claro e no Escuro. No Vidro ela é mais forte e ganha um campo de estrelas, que pisca e gira devagar.
 
 ### Paleta "Fiery Red Sunset"
 
@@ -104,7 +104,7 @@ O fundo é uma **galáxia animada**: manchas de luz que fluem como líquido e um
 ![#FAA307](https://img.shields.io/badge/%23FAA307-FAA307)
 ![#FFBA08](https://img.shields.io/badge/%23FFBA08-FFBA08)
 
-O destaque é o **Cayenne `#E85D04`**, de propósito longe do azul nativo do Windows e do Android, para o nível Estilizado se separar do Base à primeira vista.
+O destaque é o **Cayenne `#E85D04`**, de propósito longe do azul nativo do Windows e do Android, para o nível Estilizado se separar do Base à primeira vista. O texto sobre ele é escuro, com contraste de 5,7:1.
 
 ### Princípios
 

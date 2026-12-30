@@ -133,7 +133,8 @@ tests/ComponentVault.Tests xUnit v3.
 ## Design system
 
 - **Três temas:** Claro "Pérola", Escuro "Titânio" e Vidro.
-  - **Claro e Escuro são metalizados.** Os cards usam um degradê de cima para baixo (`CardFill`) e uma aresta com brilho em cima e sombra embaixo (`CardStroke`): bronze claro no Claro, metal noturno no Escuro. A luz ambiente é de pôr do sol: suave no Claro (açafrão, Cayenne e âmbar) e de brasa no Escuro (Oxblood, Cayenne e açafrão).
+  - **Um material para cada um** (escolha do dono em 30/12/2026, entre três direções): pérola fria, titânio cinza e vidro. Antes, o Claro era creme com laranja, o visual mais gasto de telas feitas por IA, e o Escuro usava o mesmo azul-noite do Vidro.
+  - **Claro e Escuro são metalizados.** Os cards usam um degradê de cima para baixo (`CardFill`) e uma aresta com brilho em cima e sombra embaixo (`CardStroke`): de aço no Claro, usinada no Escuro. O Claro tem fundo frio e uma luz quente e fraca por trás, que é o que dá a pérola. O Escuro é cinza sem azul, com luz de aço e um pouco de Cayenne, e não tem estrelas: elas são só do Vidro.
   - **Vidro:** superfícies de vidro fumê (azul-noite translúcido, `CardFill`, `Surface*`) sobre luzes Red Ochre, Deep Saffron e Oxblood. As chaves `AmbientBlue/Teal/Rose` mantêm o nome antigo, mas as cores são as da paleta.
     - **Todo texto fica em 4,5:1 ou mais no pior ponto da luz,** e o `ThemeContrastTests` confere. Não volte ao vidro branco: ele clareia a luz justamente atrás do texto (a legenda chegava a 1,3:1).
     - **Para a luz ficar mais viva,** aumente o vermelho, que é vivo e escuro ao mesmo tempo. Laranja e amarelo clareiam muito o fundo e só cabem em dose baixa.
@@ -144,10 +145,9 @@ tests/ComponentVault.Tests xUnit v3.
 - **Campos "preenchidos":** o estilo `FieldFrame` usa `FieldFill` (tom próprio) e `FieldStroke` (contorno quase invisível), com raio 14. No foco e na validação, chame `FieldFrames.Apply(frame, focused, stateKey)` (`Lib/Theming/FieldFrames.cs`): o campo clareia e ganha o anel de 2px. Não pinte a borda à mão. O `VaultTextField` tem ícone à esquerda (acende no foco) e mostrar/ocultar senha.
   - As cores fixas ficam em `Colors.xaml`, com `StaticResource`. Elas incluem Accent, Success, Danger, Origin* e Tier*.
 - **Paleta da marca: "Fiery Red Sunset"** (`#03071E` `#370617` `#6A040F` `#9D0208` `#D00000` `#DC2F02` `#E85D04` `#F48C06` `#FAA307` `#FFBA08`), listada no topo do `Colors.xaml`.
-  - O destaque é o Cayenne `#E85D04`, com hover em Red Ochre `#DC2F02`. Ele fica de propósito longe do azul nativo do Windows e do Android, para o nível Estilizado se distinguir do Base. Aparece no botão principal, na pílula da navegação, no filtro e na aba ativos, nos switches, sliders e progresso, e no foco.
-  - O fundo do Escuro e do Vidro é o Ink Black `#03071E`. Texto em destaque: Oxblood no Claro, Orange no Escuro e Amber Flame no Vidro.
+  - O destaque é o Cayenne `#E85D04`, com hover em Deep Saffron `#F48C06` (o Red Ochre quase se confundia com o vermelho de perigo). **O que vai escrito ou desenhado sobre ele é `OnAccent`,** a tinta, com 5,7:1: o branco ficava em 3,5:1. Branco continua só no polegar de switch e slider e no botão de perigo. Ele fica de propósito longe do azul nativo do Windows e do Android, para o nível Estilizado se distinguir do Base. Aparece no botão principal, na pílula da navegação, no filtro e na aba ativos, nos switches, sliders e progresso, e no foco.
+  - O fundo do Vidro é o Ink Black `#03071E`. Texto em destaque: Cayenne escurecido no Claro, Orange no Escuro e Amber Flame no Vidro. O Oxblood ficou só para erro: com a mesma cor, "Limpar" parecia um aviso.
   - Ícone e splash são quatro camadas nas cores dos níveis, do Base (embaixo) à cor de destaque (em cima), sobre o Ink Black. O dono escolheu em 29/12/2026: o degradê anterior lembrava o Instagram. O desenho fica dentro do círculo do meio (300 de 456), que é o que o Android mostra.
-  - Atenção: branco sobre `#E85D04` dá cerca de 3,3:1, abaixo do AA para texto pequeno.
 - **Cor por nível,** em todo ponto e selo de nível. Use `OriginBadge Kind="Base|Styled|Custom|Library"` ou o conversor `TierToBrush`:
   - Base: aço `#8B93A1`;
   - Estilizado: Cayenne `#E85D04`;
@@ -161,7 +161,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Cascata em listas:** `controls:Cascade.Item="True"` na raiz do template do item, e `Cascade.Begin()` na página quando a lista deve entrar em sequência (abrir, trocar filtro). Itens que surgem fora dessa janela de 700ms entram parados.
 - **Movimento:** use `Motion.Entrance`, `Motion.Delay` e `Motion.Press` (propriedades anexadas em `Lib/Theming/Motion.cs`). O `AmbientBackground` é o fundo de galáxia dos três temas:
   - quatro manchas de luz fluem como líquido, em curvas de Lissajous com frequências inteiras num ciclo de 42s, mais escala e giro;
-  - um campo de estrelas pisca e gira devagar, só no Escuro e no Vidro;
+  - um campo de estrelas pisca e gira devagar, só no Vidro;
   - tudo se move só por `Translation`, `Scale` e `Rotation`, sem disparar layout;
   - o movimento é amplo no Vidro e contido no Claro e no Escuro.
 - **Reduzir movimento:** animação nova confere `ReducedMotion.IsOn` (`Lib/Theming/ReducedMotion.cs`) e, se ligado, mostra o estado final direto. Vale para "remover animações" no Android e efeitos de animação desligados no Windows. Animação que se repete sem fim (como a do fundo) precisa parar: com as animações do Android em 0, ela se repetiria sem parar.

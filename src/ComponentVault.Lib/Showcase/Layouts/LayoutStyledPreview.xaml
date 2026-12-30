@@ -34,7 +34,7 @@
                     <Image Grid.ColumnSpan="2" Source="cena_serra.jpg" Aspect="AspectFill" SemanticProperties.Description="Capa com a serra" />
                     <Border Grid.RowSpan="2" WidthRequest="76" HeightRequest="76" Margin="16,0,0,0" VerticalOptions="End" StrokeThickness="4" Stroke="{DynamicResource SurfaceOpaque}"
                             StrokeShape="RoundRectangle 38" BackgroundColor="{StaticResource Accent}">
-                        <Label Text="CS" TextColor="White" FontFamily="{StaticResource FontBold}" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Text="CS" TextColor="{StaticResource OnAccent}" FontFamily="{StaticResource FontBold}" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
                     <VerticalStackLayout Grid.Row="2" Grid.ColumnSpan="2" Padding="16,10,16,16" Spacing="2">
                         <Label Style="{StaticResource CardTitle}" Text="Clube da Serra" />

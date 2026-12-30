@@ -35,7 +35,7 @@
                     </Border>
                     <HorizontalStackLayout Grid.Row="2" Spacing="8">
                         <Border Style="{StaticResource MockChip}" BackgroundColor="{StaticResource Accent}" Stroke="Transparent">
-                            <Label Text="Todos" TextColor="White" FontFamily="{StaticResource FontRegular}" FontSize="14" VerticalOptions="Center" />
+                            <Label Text="Todos" TextColor="{StaticResource OnAccent}" FontFamily="{StaticResource FontRegular}" FontSize="14" VerticalOptions="Center" />
                         </Border>
                         <Border x:Name="CustomChip" Style="{StaticResource MockChip}">
                             <Label Text="Custom" TextColor="{DynamicResource Ink}" FontSize="14" VerticalOptions="Center" />
@@ -54,7 +54,7 @@
 
             <Border x:Name="Fab" WidthRequest="56" HeightRequest="56" StrokeThickness="0" StrokeShape="RoundRectangle 18"
                     BackgroundColor="{StaticResource Accent}" HorizontalOptions="End" VerticalOptions="End" Margin="16">
-                <mic:MauiIcon Icon="{mi:Fluent Icon=Add24}" IconSize="22" IconColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                <mic:MauiIcon Icon="{mi:Fluent Icon=Add24}" IconSize="22" IconColor="{StaticResource OnAccent}" HorizontalOptions="Center" VerticalOptions="Center" />
             </Border>
 
             <local:SpotlightTour x:Name="Tour" CornerRadius="20" Finished="OnTourFinished" />

@@ -91,7 +91,7 @@ public class VoiceOrb : GraphicsView, IDrawable
 
         canvas.FillColor = on ? ThemeColors.Resolve("Accent", Colors.OrangeRed) : ThemeColors.Resolve("AccentTint", Colors.MistyRose);
         canvas.FillCircle(center, radius);
-        Microphone(canvas, center, radius * 0.5f, on ? Colors.White : ThemeColors.Resolve("AccentText", Colors.OrangeRed));
+        Microphone(canvas, center, radius * 0.5f, ThemeColors.Resolve(on ? "OnAccent" : "AccentText", Colors.OrangeRed));
 
         if (State is not (EarState.Starting or EarState.Finishing)) return;
         canvas.StrokeColor = ThemeColors.Resolve("Accent", Colors.OrangeRed);
