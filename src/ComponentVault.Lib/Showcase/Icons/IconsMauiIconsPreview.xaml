@@ -48,7 +48,7 @@
 
         <VerticalStackLayout Spacing="12">
             <Label Style="{StaticResource FieldLabel}" Text="Alguns dos mais de 6 mil ícones Fluent" />
-            <FlexLayout x:Name="Gallery" Wrap="Wrap" />
+            <Grid x:Name="Gallery" ColumnSpacing="8" RowSpacing="8" SizeChanged="OnGallerySizeChanged" />
         </VerticalStackLayout>
 
     </VerticalStackLayout>

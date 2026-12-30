@@ -444,20 +444,22 @@
             </VerticalStackLayout>
 
             <!--
-              O componente. A moldura abraça o conteúdo e, se ele for mais alto que a tela, rola por dentro em
-              vez de sair cortado (a altura da rolagem é calculada no code-behind: sozinha, ela ocuparia a
-              tela toda no Android). O respiro da moldura também vem do code-behind: depende da largura e da altura. O palco deixa passar o toque, para o gesto de trocar de nível, e a
+              O componente. A moldura abraça o conteúdo e, se ele for mais alto que a tela, rola por dentro: o conteúdo vai até
+              a borda, esmaece nela, e uma seta diz que há mais (OverflowPanel). A altura da rolagem é calculada no code-behind:
+              sozinha, ela ocuparia a tela toda no Android. O respiro muda numa tela baixa, também no code-behind, mas já nasce
+              aqui: posto só lá, o exemplo aparecia por um instante colado na borda. O palco deixa passar o toque, para o gesto de trocar de nível, e a
               rolagem repassa o deslizar para os lados feito sobre o próprio componente (GestureScrollView). Numa tela grande,
               a moldura inteira é ampliada até encher o palco (também no code-behind).
             -->
             <Grid x:Name="PresentStage" Grid.Row="1" Margin="0,24" InputTransparent="True" CascadeInputTransparent="False"
                   SizeChanged="OnPresentSizeChanged">
-                <Border x:Name="PresentFrame" Style="{StaticResource PreviewCanvas}" MaximumWidthRequest="760" VerticalOptions="Center">
-                    <controls:GestureScrollView x:Name="PresentScroll" VerticalScrollBarVisibility="Never"
-                                              Swiped="OnPresentSwiped">
-                        <controls:PreviewHost x:Name="PresentHost" VariantId="{Binding PresentVariantId}"
-                                              VerticalOptions="Start" SizeChanged="OnPresentSizeChanged" />
-                    </controls:GestureScrollView>
+                <Border x:Name="PresentFrame" Style="{StaticResource PreviewCanvas}" MaximumWidthRequest="760" VerticalOptions="Center" Opacity="0">
+                    <controls:OverflowPanel>
+                        <controls:GestureScrollView x:Name="PresentScroll" VerticalScrollBarVisibility="Never" Swiped="OnPresentSwiped">
+                            <controls:PreviewHost x:Name="PresentHost" VariantId="{Binding PresentVariantId}" Margin="{adaptive:OnWidth Compact=24, Default=48}"
+                                                  VerticalOptions="Start" SizeChanged="OnPresentSizeChanged" />
+                        </controls:GestureScrollView>
+                    </controls:OverflowPanel>
                 </Border>
             </Grid>
 

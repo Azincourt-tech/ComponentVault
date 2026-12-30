@@ -26,6 +26,7 @@ public class SpeedDial : Grid
     private const double MiniSize = 48;
     private const double Edge = 20;       // distância do FAB até as bordas
     private const double Radius = 112;    // raio do leque
+    private const double Rise = 0.21;     // o primeiro item sobe uns 12°: na altura do FAB, o nome dele saía da tela
 
     private readonly BoxView _scrim;
     private readonly Border _fab;
@@ -140,11 +141,11 @@ public class SpeedDial : Grid
         return item;
     }
 
-    // Ângulos de 180° (esquerda) a 90° (para cima), divididos igualmente entre as ações.
+    // Da esquerda, um pouco acima do FAB, até 90° (para cima), divididos igualmente entre as ações.
     private Point Target(int index)
     {
         var count = Math.Max(1, _items.Count);
-        var angle = Math.PI - (count == 1 ? Math.PI / 4 : index * (Math.PI / 2) / (count - 1));
+        var angle = Math.PI - (count == 1 ? Math.PI / 4 : Rise + index * (Math.PI / 2 - Rise) / (count - 1));
         return new Point(Math.Cos(angle) * Radius, -Math.Sin(angle) * Radius);
     }
 

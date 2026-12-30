@@ -1,7 +1,7 @@
 namespace ComponentVault.App.Controls;
 
 /// <summary>
-/// Esmaece o conteúdo nas pontas, no espaço das setas da <see cref="OverflowScroller"/>. Só pinta: o tamanho da faixa e
+/// Esmaece o conteúdo nas pontas, no espaço das setas da <see cref="OverflowScroller"/> e da <see cref="OverflowPanel"/>. Só pinta: o tamanho da faixa e
 /// a posição da rolagem não mudam, porque mexer neles com o dedo na tela faz o toque tremer.
 /// </summary>
 public sealed class EdgeFade : ContentView
@@ -20,6 +20,25 @@ public sealed class EdgeFade : ContentView
     }
 
     public double Right
+    {
+        get;
+        set { field = value; Update(); }
+    }
+
+    /// <summary>Embaixo, na <see cref="OverflowPanel"/>: a altura que some por inteiro, até o meio da seta. Em cima não há seta.</summary>
+    public const double HiddenBelow = 26;
+
+    /// <summary>Altura em que o conteúdo volta aos poucos.</summary>
+    public const double SoftTall = 44;
+
+    /// <summary>Quanto da borda de cima está esmaecido, de 0 a 1. Só no Android: no Windows, a borda da moldura já corta.</summary>
+    public double Top
+    {
+        get;
+        set { field = value; Update(); }
+    }
+
+    public double Bottom
     {
         get;
         set { field = value; Update(); }

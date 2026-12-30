@@ -70,6 +70,7 @@ public static class VaultHostingExtensions
         Accessible.Register();
         Showcase.Forms.UraniumForms.NameFields();
 #if ANDROID
+        StripFade.Register();
         builder.ConfigureMauiHandlers(handlers => handlers
             // A área que arrasta (menu lateral) precisa ver o toque antes dos filhos.
             .AddHandler<Showcase.SideMenus.DragSurface, Showcase.SideMenus.DragSurfaceHandler>()

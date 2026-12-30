@@ -83,14 +83,14 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         PresentStage.Margin = isShort ? new Thickness(0, 8) : new Thickness(0, 24);
         PresentPosition.IsVisible = !isShort; // os pontos do controle, embaixo, já dizem a posição
 
-        // O respiro da moldura é por dentro do palco: com 48 em cima e embaixo, o celular deitado mostrava
+        // O respiro é por dentro do palco: com 48 em cima e embaixo, o celular deitado mostrava
         // uns 140px do componente. Adiado: posto no meio do layout, o Android só o aplicaria no próximo.
         var padding = isShort ? new Thickness(24, 16) : new Thickness(isCompact ? 24 : 48);
-        if (PresentFrame.Padding != padding)
+        if (PresentHost.Margin != padding)
         {
             Dispatcher.Dispatch(() =>
             {
-                PresentFrame.Padding = padding;
+                PresentHost.Margin = padding;
                 OnPresentSizeChanged(null, EventArgs.Empty);
             });
         }
@@ -310,6 +310,7 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
     private const int PresentSettle = 1200; // ms em que o preview ainda está se montando
     private (string? Variant, double Width, double Height) _presentKey;
     private long _presentSince;
+    private bool _presentShown;
 
     // Só ao trocar de nível ou de tela. Um componente que cresce quando se mexe nele (um item que abre) não pode
     // mudar de escala debaixo do dedo: aí a moldura rola por dentro.
@@ -319,20 +320,27 @@ public partial class ComponentDetailPage : ContentPage, IQueryAttributable
         if (key != _presentKey) (_presentKey, _presentSince) = (key, Environment.TickCount64);
         else if (Environment.TickCount64 - _presentSince > PresentSettle) return;
 
-        var frame = new Size(PresentFrame.Width, PresentHost.Height + PresentFrame.Padding.VerticalThickness + 2);
+        var frame = new Size(PresentFrame.Width, PresentContentHeight + 2);
         if (frame.Width <= 0) return;
         var scale = Math.Clamp(Math.Min(PresentStage.Height / frame.Height, PresentStage.Width * 0.9 / frame.Width), 1, MaxPresentScale);
         if (Math.Abs(PresentFrame.Scale - scale) > 0.01) PresentFrame.Scale = scale;
     }
+
+    // O respiro da moldura é do conteúdo: assim, o que rola vai até a borda dela.
+    private double PresentContentHeight => PresentHost.Height + PresentHost.Margin.VerticalThickness;
 
     // Apresentar: a moldura tem a altura do componente, até o limite do palco.
     private void OnPresentSizeChanged(object? sender, EventArgs e)
     {
         if (PresentStage.Height <= 0 || PresentHost.Height <= 0) return;
         ScalePresentation();
-        var available = PresentStage.Height / PresentFrame.Scale - PresentFrame.Padding.VerticalThickness - 2;
-        var height = Math.Max(0, Math.Min(PresentHost.Height, available));
+        var available = PresentStage.Height / PresentFrame.Scale - 2;
+        var height = Math.Max(0, Math.Min(PresentContentHeight, available));
         if (Math.Abs(PresentScroll.HeightRequest - height) > 1) PresentScroll.HeightRequest = height;
+        // Antes da primeira medida, a moldura ocupa o palco inteiro e depois encolhe: ela só aparece já no tamanho certo.
+        if (_presentShown) return;
+        _presentShown = true;
+        Dispatcher.Dispatch(() => _ = PresentFrame.FadeToAsync(1, Lib.Theming.ReducedMotion.IsOn ? 0u : 140u));
     }
 
     // Apresentar: deslizar sobre o próprio componente troca o nível, como fora dele (só no Android).

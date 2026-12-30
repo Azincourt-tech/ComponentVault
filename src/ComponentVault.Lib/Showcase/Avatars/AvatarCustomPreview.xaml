@@ -21,28 +21,31 @@
             <!-- Stories: anel em degradê = novidade; cinza fino = já visto. Os novos vêm primeiro. -->
             <VerticalStackLayout Spacing="10">
                 <Label Style="{StaticResource FieldLabel}" Text="Stories" />
-                <HorizontalStackLayout Spacing="18">
-                    <VerticalStackLayout Spacing="6">
-                        <local:StoryAvatar Initials="AS" Ring="New" FaceColor="#E85D04" />
-                        <Label Style="{StaticResource StoryName}" Text="Ana" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="6">
-                        <local:StoryAvatar Initials="BL" Ring="New" FaceColor="#14A394" />
-                        <Label Style="{StaticResource StoryName}" Text="Bruno" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="6">
-                        <local:StoryAvatar Initials="CM" Ring="New" FaceColor="#9D0208" />
-                        <Label Style="{StaticResource StoryName}" Text="Carla" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="6">
-                        <local:StoryAvatar Initials="DR" Ring="Seen" FaceColor="#8B93A1" />
-                        <Label Style="{StaticResource StoryName}" Text="Diego" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="6">
-                        <local:StoryAvatar Initials="EF" Ring="Seen" FaceColor="#F48C06" />
-                        <Label Style="{StaticResource StoryName}" Text="Elisa" />
-                    </VerticalStackLayout>
-                </HorizontalStackLayout>
+                <!-- Rola para os lados: no celular cabem quatro. -->
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                    <HorizontalStackLayout Spacing="10">
+                        <VerticalStackLayout Spacing="6">
+                            <local:StoryAvatar Initials="AS" Ring="New" FaceColor="#E85D04" />
+                            <Label Style="{StaticResource StoryName}" Text="Ana" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="6">
+                            <local:StoryAvatar Initials="BL" Ring="New" FaceColor="#14A394" />
+                            <Label Style="{StaticResource StoryName}" Text="Bruno" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="6">
+                            <local:StoryAvatar Initials="CM" Ring="New" FaceColor="#9D0208" />
+                            <Label Style="{StaticResource StoryName}" Text="Carla" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="6">
+                            <local:StoryAvatar Initials="DR" Ring="Seen" FaceColor="#8B93A1" />
+                            <Label Style="{StaticResource StoryName}" Text="Diego" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="6">
+                            <local:StoryAvatar Initials="EF" Ring="Seen" FaceColor="#F48C06" />
+                            <Label Style="{StaticResource StoryName}" Text="Elisa" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </ScrollView>
             </VerticalStackLayout>
 
             <!-- Status na borda: verde online, vermelho com traço ocupado, âmbar com lua ausente. -->

@@ -23,6 +23,8 @@ public partial class IconsMauiIconsPreview : ContentView
         FluentIcons.Cloud24, FluentIcons.ShieldCheckmark24, FluentIcons.Key24, FluentIcons.Rocket24,
     ];
 
+    private readonly List<Border> _tiles = [];
+
     public IconsMauiIconsPreview()
     {
         InitializeComponent();
@@ -44,17 +46,32 @@ public partial class IconsMauiIconsPreview : ContentView
 
             var tile = new Border
             {
-                WidthRequest = 96,
                 Padding = new Thickness(6, 14, 6, 10),
-                Margin = new Thickness(0, 0, 8, 8),
                 StrokeThickness = 1,
                 StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 10 },
                 Content = new VerticalStackLayout { Spacing = 8, Children = { glyph, name } },
             };
             tile.SetThemeBrush(Border.StrokeProperty, "Hairline");
-            SemanticProperties.SetDescription(tile, icon.ToString());
-            Gallery.Children.Add(tile);
+            SemanticProperties.SetDescription(tile, name.Text);
+            _tiles.Add(tile);
         }
+        Arrange(3);
+    }
+
+    // Colunas iguais que dividem a largura toda: com blocos de largura fixa, sobrava um vão à direita e o contorno da
+    // esquerda saía cortado.
+    private void OnGallerySizeChanged(object? sender, EventArgs e)
+    {
+        var columns = Math.Clamp((int)((Gallery.Width + 8) / 104), 3, 8);
+        if (Gallery.Width > 0 && columns != Gallery.ColumnDefinitions.Count) Dispatcher.Dispatch(() => Arrange(columns));
+    }
+
+    private void Arrange(int columns)
+    {
+        Gallery.Clear();
+        Gallery.ColumnDefinitions = [.. Enumerable.Range(0, columns).Select(_ => new ColumnDefinition(GridLength.Star))];
+        Gallery.RowDefinitions = [.. Enumerable.Range(0, (_tiles.Count + columns - 1) / columns).Select(_ => new RowDefinition(GridLength.Auto))];
+        foreach (var (index, tile) in _tiles.Index()) Gallery.Add(tile, index % columns, index / columns);
     }
 }
 
