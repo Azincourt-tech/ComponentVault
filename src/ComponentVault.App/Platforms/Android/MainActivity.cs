@@ -9,7 +9,7 @@ namespace ComponentVault.App;
 // O Label é só o texto embaixo do ícone, onde "Component Gallery" era cortado. O nome do app vem do ApplicationTitle.
 [Activity(
     Label = "Components",
-    Theme = "@style/Maui.SplashTheme",
+    Theme = "@style/AppSplash",
     MainLauncher = true,
     LaunchMode = LaunchMode.SingleTop,
     ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode

@@ -57,7 +57,7 @@
 
   <ItemGroup>
     <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#03071E" />
-    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#03071E" BaseSize="128,128" />
+    <!-- A tela de abertura é só do Android, e é nossa: Platforms/Android/Resources (splash.xml e splash_layers.xml). -->
     <MauiImage Include="Resources\Images\*" />
     <!-- Plus Jakarta Sans + JetBrains Mono (SIL OFL). Os apelidos são registrados em UseVaultDesignSystem. -->
     <MauiFont Include="Resources\Fonts\*" />

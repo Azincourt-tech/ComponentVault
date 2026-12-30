@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A tela de abertura com o sistema no modo escuro: o fundo do Titânio. A do modo claro fica em values. -->
+<resources>
+    <color name="maui_splash_color">#1D1F24</color>
+    <bool name="splash_dark_icons">false</bool>
+</resources>

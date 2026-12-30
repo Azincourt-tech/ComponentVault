@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A imagem da tela de abertura. O tema de abertura do MAUI usa este nome (Maui.SplashTheme). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="128dp" android:height="128dp" android:gravity="center" android:drawable="@drawable/splash_layers" />
+</layer-list>

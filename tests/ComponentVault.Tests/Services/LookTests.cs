@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using ComponentVault.Lib.Controls;
 
 namespace ComponentVault.Tests.Services;
@@ -26,6 +27,19 @@ public class LookTests
             Assert.Equal(0.25, Advance(File.ReadAllBytes(font), ' '), 3);
             Assert.Equal(0.25, Advance(File.ReadAllBytes(font), '\u00A0'), 3);
         }
+    }
+
+    /// <summary>A abertura do Android termina na cor em que a primeira tela começa, sem um clarão no meio.</summary>
+    [Theory]
+    [InlineData("values", "Light")]
+    [InlineData("values-night", "Dark")]
+    public void A_abertura_tem_o_fundo_do_tema(string folder, string palette)
+    {
+        var resources = File.ReadAllText(Path.Combine(Root(), "src", "ComponentVault.App", "Platforms", "Android", "Resources", folder, "splash.xml"));
+        var splash = Regex.Match(resources, "maui_splash_color\">(#\\w+)<").Groups[1].Value;
+        var theme = File.ReadAllText(Path.Combine(Root(), "src", "ComponentVault.Lib", "Resources", "Theme", palette + "Palette.xaml"));
+        Assert.Equal(Regex.Match(theme, "x:Key=\"Ground\">(#\\w+)<").Groups[1].Value, splash);
+        Assert.NotEmpty(splash);
     }
 
     [Theory]

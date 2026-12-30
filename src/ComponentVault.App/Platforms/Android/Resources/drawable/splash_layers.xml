@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  As quatro camadas do ícone (Resources/AppIcon/appiconfg.svg), com o vão entre elas recortado em vez de pintado: servem
+  sobre o fundo claro e o escuro. O MauiSplashScreen não serve aqui, porque grava a cor de fundo dentro da imagem.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="128dp" android:height="128dp" android:viewportWidth="300" android:viewportHeight="300">
+    <group android:translateX="-78" android:translateY="-78">
+        <path android:fillColor="#8B93A1" android:pathData="M163.83 279.71L133.13 296L222.29 343.56Q228 346.38 233.71 343.56L322.87 296L292.17 279.71L238.35 308.41Q238.29 308.44 238.24 308.47Q228 313.59 217.76 308.47Q217.71 308.44 217.65 308.41L163.83 279.71Z" />
+        <path android:fillColor="#14A394" android:pathData="M163.83 235.71L133.13 252L222.29 299.56Q228 302.38 233.71 299.56L322.87 252L292.17 235.71L238.35 264.41Q238.29 264.44 238.24 264.47Q228 269.59 217.76 264.47Q217.71 264.44 217.65 264.41L163.83 235.71Z" />
+        <path android:fillColor="#FFBA08" android:pathData="M163.83 191.71L133.13 208L222.29 255.56Q228 258.38 233.71 255.56L322.87 208L292.17 191.71L238.35 220.41Q238.29 220.44 238.24 220.47Q228 225.59 217.76 220.47Q217.71 220.44 217.65 220.41L163.83 191.71Z" />
+        <path android:fillColor="#E85D04" android:pathData="M233.71 211.56L322.87 164L228 113.66L133.13 164L222.29 211.56Q228 214.38 233.71 211.56Z" />
+    </group>
+</vector>

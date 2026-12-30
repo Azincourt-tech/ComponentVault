@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A tela de abertura segue o claro ou o escuro do sistema: a cor do claro fica aqui, e a do escuro, em values-night. As
+  duas são o fundo da primeira tela em cada tema (o LookTests confere). O tema de abertura do MAUI lê a cor por este nome.
+-->
+<resources>
+    <color name="maui_splash_color">#EEF0F5</color>
+    <bool name="splash_dark_icons">true</bool>
+    <style name="AppSplash" parent="Maui.SplashTheme">
+        <!-- Hora, bateria e barra de gestos: escuras sobre o fundo claro. Depois da abertura, quem cuida é o SystemBars. -->
+        <item name="android:windowLightStatusBar">@bool/splash_dark_icons</item>
+        <item name="android:windowLightNavigationBar">@bool/splash_dark_icons</item>
+    </style>
+</resources>
