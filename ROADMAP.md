@@ -66,6 +66,10 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 ## 3. Melhorias
 
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD. Depois de traduzir, passar a `humanizer` nos textos em inglês.
+- [ ] **Coleções:** listas que a pessoa cria com vários componentes, como "Para o meu projeto". Um componente pode estar em mais de uma.
+  - **No banco,** seriam as primeiras tabelas ligadas entre si: a coleção e os itens dela, que guardam só o id do componente. O catálogo continua no código.
+  - `dono` **EF Core com Migrations** no lugar do `sqlite-net`: o dono pensa em trocar, e as coleções dão um bom motivo. Medir antes a abertura e o tamanho no Release do Android, em branch separada e só quando ele pedir. Antes do primeiro Release sai mais barato, porque ninguém tem o banco instalado.
+  - **Dado novo:** revisar a política de privacidade e o formulário de segurança dos dados na mesma mudança.
 
 ## 4. Esperando terceiros
 
@@ -91,4 +95,9 @@ A conta no Play Console é paga (US$ 25). Conta pessoal criada depois de 13/11/2
 
 ### Servidor
 
-- [ ] **Sincronizar os favoritos entre aparelhos:** exige criar um servidor, com login.
+- [ ] **Sincronizar os favoritos entre aparelhos:** pede uma API, um banco e login. O objetivo do dono (30/12/2026) é ver como funciona a integração do app com uma API, então ela não precisa ser em .NET.
+  - **Onde:** Cloudflare, no plano gratuito. A API fica no Workers, em TypeScript, e o banco no D1, que usa o SQL do SQLite, como o app.
+  - **Limites do gratuito,** conferidos em 30/12/2026: por dia, 100 mil chamadas, 5 milhões de linhas lidas e 100 mil gravadas; 500 MB por banco. Os limites por dia somam todos os projetos da conta. Passando deles, as chamadas dão erro até a meia-noite UTC, sem cobrança. Conferir de novo antes de começar ([Workers](https://developers.cloudflare.com/workers/platform/limits/), [D1](https://developers.cloudflare.com/d1/platform/limits/)).
+  - **Login** pelo GitHub ou pelo Google, sem senha própria: no gratuito, cada chamada tem só 10 ms de processamento.
+  - **No app,** o SQLite continua, e tudo segue funcionando sem internet. A tabela `shelf` precisa guardar quando a estrela foi tirada: hoje essa data não existe, e o outro aparelho devolveria o favorito.
+  - **Antes de publicar,** revisar a política de privacidade e o formulário de segurança dos dados: os favoritos passam a sair do aparelho.
