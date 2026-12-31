@@ -8,7 +8,7 @@ Notas para o dono, de 29/12/2026. Este arquivo não é para publicar. A base é 
 - [ ] **Data:** preencher, e tirar a palavra "Rascunho".
 - [ ] **Nome:** a política precisa citar o app ou o desenvolvedor como aparece na loja. Se a conta for de organização (Azincourt), trocar o responsável.
 - [ ] **Crianças:** confirmar que o público-alvo declarado na loja não inclui crianças.
-- [ ] **Endereço público:** página aberta, sem login, sem bloqueio por país e que não seja PDF. O GitHub Pages do repositório serve.
+- [ ] **Endereço público:** página aberta, sem login, sem bloqueio por país e que não seja PDF. Falta escolher onde.
 - [ ] **Dentro do app:** a loja exige um link ou o texto também no app. O lugar é a tela Sobre.
 
 - [ ] **Pacote sem a atualização própria:** a loja não aceita app que se atualiza por fora dela. Gere com `-p:StoreBuild=true`: saem a consulta ao GitHub, a seção na tela Sobre e a permissão `REQUEST_INSTALL_PACKAGES`. Confira com `aapt2 dump permissions`.

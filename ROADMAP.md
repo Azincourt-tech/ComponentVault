@@ -2,7 +2,7 @@
 
 O que ainda falta no Component Gallery, em ordem de prioridade. Só entram itens pendentes: o que ficou pronto sai daqui e continua no histórico do Git.
 
-**Ordem definida pelo dono em 31/12/2026:** primeiro o que dá para fazer sem ele, depois o que depende dele, em seguida as imagens do site e, com isso resolvido, o Release.
+**Ordem definida pelo dono em 31/12/2026:** primeiro o que dá para fazer sem ele, depois o que depende dele e, com isso resolvido, o Release.
 
 **Distribuição, decidida em 29/12/2026:** o app sai por Release no GitHub, e a pessoa baixa e instala por lá. Nada pago entra. A Play Store fica por último, só para o portfólio, e o iOS saiu da lista.
 
@@ -52,7 +52,7 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 
 ### Escolhas
 
-- [ ] **Botões da UraniumUI em verde:** é a cor de fábrica da biblioteca, sem relação com a paleta, e o texto claro sobre ela tem pouco contraste. Mostrar as duas opções, e o dono escolhe: a lib crua ou as cores do app, como já fazem os campos e os da Syncfusion. Se a escolha vier antes das imagens do site, as capturas dela não precisam ser refeitas.
+- [ ] **Botões da UraniumUI em verde:** é a cor de fábrica da biblioteca, sem relação com a paleta, e o texto claro sobre ela tem pouco contraste. Mostrar as duas opções, e o dono escolhe: a lib crua ou as cores do app, como já fazem os campos e os da Syncfusion.
 - [ ] **EF Core com Migrations** no lugar do `sqlite-net`: o dono pensa em trocar, e as coleções dão um bom motivo. Medir antes a abertura e o tamanho no Release do Android, em branch separada e só quando ele pedir. Antes do primeiro Release sai mais barato, porque ninguém tem o banco instalado.
 
 ### Aparelho físico
@@ -77,29 +77,16 @@ De preferência modesto. Até aqui, tudo rodou só no emulador, que usa uma GPU 
 - [ ] fala para texto: tocar no microfone e falar (o reconhecedor em português está instalado, mas nenhuma fala passou por ele)
 - [ ] mini player de áudio: pausar pela tecla de mídia
 
-## 3. Imagens do site
+## 3. Release no GitHub
 
-Pedido do dono em 30/12/2026: imagens melhores, no celular e no Windows, e uma gama maior para mostrar. Ficam por último antes do Release (31/12/2026): tudo o que vem antes ainda pode mudar a aparência ou os textos, até a cor dos botões da UraniumUI e o que aparecer no aparelho físico.
-
-- [ ] **Capturas maiores:** hoje são 360x800 no celular e 1024x706 na janela, e ficam sem nitidez em tela de alta densidade e no notebook em tela cheia. Fazer com o dobro do tamanho, em WebP, e comparar o peso: as de agora somam 9,5 MB.
-- [ ] **As variantes:** hoje só o nível Custom tem captura, 56 das 210. Capturar também Base, Estilizado e Biblioteca, no celular e na janela, e pôr no catálogo um jeito de trocar de nível. No notebook, as abas dos níveis já existem na imagem e hoje só mostram um aviso.
-- [ ] **Tema Vidro:** os componentes só têm captura no Claro e no Escuro, e com a página no Vidro aparece a do Escuro.
-- [ ] **Telas com texto antigo:** as três do Início no celular (`celular-*.jpg`), que aparecem na cena e ainda dizem "Do controle cru ao acabado", e as do Card e do Glass, que ainda mostram "vault".
-- [ ] **Imagem de compartilhamento** (`og:image`): hoje é a janela do catálogo. Trocar por uma da cena, com a pilha ou o notebook.
-
-Decidir antes como gerar tudo de uma vez: são 210 variantes, dois aparelhos e três temas, mais de mil imagens. O `COMPONENTVAULT_LINK` faz uma captura da janela a cada 3 s. Medir também quanto isso pesa no repositório.
-
-## 4. Release no GitHub
-
-Depende do dono, nesta ordem. Com a chave pronta, a tag `v0.1.0` gera o rascunho do Release, que ele publica antes de ligar a página.
+Depende do dono, nesta ordem. Com a chave pronta, a tag `v0.1.0` gera o rascunho do Release, que ele publica.
 
 - [ ] **Chave de assinatura:** criar, guardar fora do repositório com cópia de segurança, e pôr nos segredos do GitHub: `ANDROID_KEYSTORE_BASE64` (o arquivo em base64), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`. O CI do Release já lê esses nomes. Se ela se perder, ninguém consegue atualizar o app instalado.
 - [ ] **PR da `develop` para a `main`**: a `main` só tem o commit inicial, então o README novo ainda não aparece na página do repositório.
-- [ ] **Ligar o GitHub Pages** (Settings, Pages, Source "GitHub Actions"), depois do PR para a `main` e do primeiro Release: a página é publicada da `main`, e os botões de baixar apontam para o Release.
 
 **Instalar fora da loja, no Brasil:** a verificação de desenvolvedor do Android vale desde 30/09/2026 só para as lojas participantes, e ainda não para o APK baixado direto. Ela se amplia em 2027. Daí em diante, sem registro, a pessoa libera a instalação uma vez no aparelho, com um dia de espera. A conta limitada é grátis e serve até 50 aparelhos ([perguntas frequentes do Google](https://developer.android.com/developer-verification/guides/faq)).
 
-## 5. Esperando terceiros
+## 4. Esperando terceiros
 
 - [ ] **ScrollView + UI Automation derruba o app no Windows** (bug do framework, descrito no README). Testar de novo a cada versão do MAUI e do Windows App SDK.
 - [ ] **Testes de UI** (Appium) para os fluxos principais, quando o bug de UIA do Windows for corrigido.
@@ -107,7 +94,7 @@ Depende do dono, nesta ordem. Com a chave pronta, a tag `v0.1.0` gera o rascunho
 
 As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 
-## 6. Por último, talvez nunca
+## 5. Por último, talvez nunca
 
 ### Play Store, só para o portfólio
 

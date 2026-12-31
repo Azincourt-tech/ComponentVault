@@ -1,0 +1,2 @@
+# Roda dentro do Android, que não aceita as quebras de linha do Windows.
+*.sh text eol=lf

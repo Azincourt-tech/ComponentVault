@@ -15,9 +15,47 @@ O objetivo do dono é um app que chame atenção e dê vontade de explorar. A di
 
 Os documentos de origem (PRD v2 e o design system inicial em HTML) ficaram fora do repositório, na máquina original. O README e o ROADMAP já trazem o que importa deles.
 
+## Continuar em outra máquina
+
+1. **Clone a `develop`:** `git clone -b develop https://github.com/Azincourt-tech/ComponentVault.git`. A `main` só tem o commit inicial, sem código nem guias.
+2. **Autor dos commits, antes do primeiro:** o Git daquela máquina pode estar com outro e-mail. Copie o dos commits existentes:
+
+   ```powershell
+   git config --local user.name "$(git log -1 --format=%an)"
+   git config --local user.email "$(git log -1 --format=%ae)"
+   ```
+
+3. **Instale o que está em "Ambiente"** e rode os testes. Em 31/12/2026 eram 767, todos passando. Se algum falhar num clone novo, o problema é da máquina.
+4. **Rode o app** uma vez no Windows e uma no emulador, antes de mudar qualquer coisa.
+5. **Continue pelo primeiro item da seção 1 do [ROADMAP.md](ROADMAP.md).** A ordem é do dono.
+
+**Não vêm no clone:** a skill `better-portuguese` (veja "Skills do projeto") e o emulador. Os favoritos e os vistos do app ficam em cada máquina. Ainda não existe chave de assinatura, então não há segredo para copiar.
+
+**Release do Windows:** na primeira máquina, desde 29/12/2026, o antivírus não deixa gravar a `ComponentVault.App.dll` na pasta `obj\Release`. Lá, use o Debug, e deixe o Release com o CI. Não contorne o bloqueio. Em outra máquina ele pode não existir: teste.
+
+## Como trabalhar com o dono
+
+- **Tudo o que ele lê vai em português do Brasil,** inclusive os avisos curtos no meio do trabalho.
+- **Commit e envio, só quando ele pedir.** Release, publicação e qualquer coisa paga, também.
+- **Mudança de visual ou de cor:** mostre uma imagem de antes e depois, e espere a escolha dele. Correção de defeito não precisa.
+- **Um assunto por vez.** Ao terminar, diga o que mudou, o que foi conferido e o que não foi.
+- **O computador está em uso durante os testes:** não traga janela para a frente, não abra o Apresentar no Windows, que vai para tela cheia, e não ligue a webcam. Feche só o que você abriu.
+- **Extrair o máximo de cada componente** é um pedido permanente (veja "Design system").
+- **Nenhum e-mail em arquivo do repositório,** que é público. O `[E-MAIL DE CONTATO]` da política fica como está até ele publicar.
+
 ## Ambiente
 
-- SDK .NET 10 (10.0.302 ou mais novo, ver `global.json`) com o workload MAUI. No Windows: Visual Studio com "Desenvolvimento .NET Multiplataforma" e o Android SDK instalado pelo instalador.
+- SDK .NET 10 (10.0.302 ou mais novo, ver `global.json`) com os workloads do MAUI. O Visual Studio, com "Desenvolvimento .NET Multiplataforma", instala tudo, inclusive o Android SDK. Com outro editor, como o Rider, instale pela linha de comando, na pasta do repositório:
+
+  ```powershell
+  dotnet workload install maui-windows maui-android
+  ```
+
+  ```powershell
+  dotnet build src/ComponentVault.App -t:InstallAndroidDependencies -f net10.0-android "-p:AndroidSdkDirectory=$env:LOCALAPPDATA\Android\Sdk" "-p:JavaSdkDirectory=$env:LOCALAPPDATA\Android\jdk" -p:AcceptAndroidSdkLicenses=True
+  ```
+
+  O segundo comando baixa o Android SDK e o Java que o projeto pede. Ele não foi rodado neste projeto: é o caminho da documentação da Microsoft. Emulador e imagem do sistema ficam de fora.
 - Pacotes centralizados em `Directory.Packages.props` (Central Package Management). Para atualizar uma versão, mude lá, não no `.csproj`.
 - Os testes usam o Microsoft.Testing.Platform (configurado no `global.json`):
 
@@ -27,7 +65,7 @@ dotnet build src/ComponentVault.App -c Release -f net10.0-windows10.0.19041.0
 dotnet build src/ComponentVault.App -f net10.0-windows10.0.19041.0 -t:Run
 ```
 
-- **Android:** roda no emulador desde 17/12/2026 (Pixel 7, API 36, 3 GB de RAM e 4 núcleos; a máquina de desenvolvimento é um i5 de 4 núcleos, então nada mais pesado que isso). Precisa dos workloads `maui-android` e `maui-windows` do SDK 10 (`dotnet workload install maui-windows maui-android`, rodado na pasta do repositório).
+- **Android:** roda no emulador desde 17/12/2026 (Pixel 7, API 36, 3 GB de RAM e 4 núcleos; a máquina de desenvolvimento é um i5 de 4 núcleos, então nada mais pesado que isso). Imagem `system-images;android-36;google_apis_playstore;x86_64`, 6 GB de armazenamento e gráficos em `host`. O `adb` e o `emulator` ficam em `platform-tools` e `emulator`, dentro do Android SDK, e podem não estar no PATH.
   - Debug, só o emulador: `dotnet build src/ComponentVault.App -f net10.0-android -r android-x64 -t:Install` (3 a 4 min na primeira vez, menos de 1 min depois).
   - Release para medir desempenho: `-c Release -r android-x64` (uns 6 min, com AOT de todo o código; veja `AndroidEnableProfiledAot` no `.csproj` do App). Sem o `-r`, gera as 4 arquiteturas e leva bem mais. Mais de 10 min passa do limite de comando em primeiro plano: rode em segundo plano.
   - O Debug abre em 13 a 18 s no emulador; o Release, em cerca de 2,2 s (`adb shell am start -W`, linha `TotalTime`). Meça desempenho sempre no Release.
@@ -46,7 +84,7 @@ Fica só em `AppVersion`, no `Directory.Build.props`, no formato `maior.menor.co
 
 - **A cada versão, reescreva a seção "O que mudou na X.Y.Z"** do `release-notes.md`, uma frase por item: o app a mostra a quem vai atualizar. O teste falha enquanto o título não tiver a `AppVersion`.
 - **Ensaio:** mudar o próprio `release.yml` na `develop` gera os arquivos sem criar Release, assinados com uma chave de teste. Eles ficam 7 dias na página da execução.
-- **Os nomes dos arquivos não levam a versão,** para o link `releases/latest/download/<arquivo>` da página do app não mudar.
+- **Os nomes dos arquivos não levam a versão,** para o link `releases/latest/download/<arquivo>` não mudar.
 - **Zip do Windows:** use `-p:RuntimeIdentifierOverride=win-x64`, e não `-r win-x64`, que tenta restaurar também o Android e falha. Leva o .NET e o Windows App SDK.
 - **O `.exe` e o `.pri` são renomeados juntos** para "Component Gallery": o Windows procura os recursos pelo nome do programa, e só com o `.exe` renomeado o app cai ao abrir (`0xC000027B`).
 
@@ -64,61 +102,12 @@ A `UpdateViewModel` (Core) conduz tudo, do aviso à instalação, e vive o app i
   - Para repetir a consulta do dia, adiante o relógio do emulador: `adb shell cmd alarm set-time <ms>`, com `settings put global auto_time 0` antes e `1` no fim.
   - Um servidor em Node fecha a conexão 5 s depois de mandar tudo, e o emulador perde o fim do arquivo: aumente o `keepAliveTimeout`.
 
-## Página do app
-
-**Como ela funciona, o que cada arquivo faz e como mudar cada coisa está no [site/README.md](site/README.md).** Aqui ficam as decisões do dono e as armadilhas. Esta versão foi aprovada por ele em 30/12/2026 e substituiu a primeira, que usava o GSAP.
-
-A pasta `site` é a página inteira, sem etapa de build. Para ver, `node tools/servir-site.mjs`: aberta direto pelo arquivo, ela cai na versão parada. O `pages.yml` publica quando ela muda na `main`. Não publique antes do primeiro Release: os botões de baixar ainda não têm para onde ir.
-
-**Decisões do dono** (30/12/2026):
-
-- **Inspiração:** a página do Discko (discko.vercel.app), pela cena que continua com a rolagem e pelo objeto com luz de verdade.
-- **Ordem da pilha:** a mesma em que se conta, de cima para baixo, com o Base no topo. É diferente da do ícone de propósito: na ordem dele, as placas saíam fora de sequência e parecia erro.
-- **Notebook:** aparece depois do último celular, passa pelos três temas e é o mesmo do catálogo.
-- **Placa do "Lado a lado":** o clique abre em tamanho grande, com o componente funcionando, e fechar devolve a pessoa ao mesmo ponto.
-- **Lista do catálogo:** o item sob o mouse fica todo preenchido. O clique fixa, com o alfinete, e vira o celular de frente; clicar de novo solta. Avançar pelas setas leva o alfinete junto. No código, `data-vista` é o que está à vista, e `aria-pressed`, o fixado.
-- **Troca entre Celular e Windows:** suave, com o celular se deitando e a tampa se abrindo. A chave não pode sair do lugar embaixo do dedo.
-- **Código:** um atributo por linha, sem rolagem lateral.
-- **Tela larga:** texto e aparelho ficam juntos numa faixa central de até 1560 px (`borda` e `livre`, no `medir`). Antes o texto ficava no canto, longe do celular. Peça nova no palco se posiciona por essa faixa, e não pela largura da tela.
-- **Voltar ao topo:** seta no canto de baixo, à direita, que se abre com a frase ao passar o mouse.
-- **Hospedagem:** GitHub Pages. Ele tem Cloudflare e domínio próprio, para quando houver um motivo, como a API dos favoritos.
-
-**Armadilhas:**
-
-- **O palco precisa caber na tela,** também com a barra do navegador do celular à vista. Confira em 390x664, 360x740, 1366x650, 1440x900 e 1867x1273, que é a tela do dono.
-- **Celular do catálogo sempre em 9:20,** a proporção das capturas. Só a altura muda com a tela (`--alto`, na `.vitrine`): a largura vai atrás, e os componentes que funcionam encolhem juntos (`--k`, no `vitrine.js`). Com a largura fixa e a altura no que sobrava, ele ficava achatado no celular e em notebook de tela baixa, e o dono estranhou.
-- **Contraste sobre a luz:** todo texto do palco fica em 4,5:1 ou mais em qualquer momento do movimento. O pior medido foi 4,6:1, com uma estrela atrás da letra. As estrelas do Vidro são mais fracas do lado do texto porque uma delas baixava para 4:1.
-- **Sombreador (GLSL):**
-  - compile com `KHR_parallel_shader_compile` (`preparar`, no `cena.js`): sem isso, a primeira visita travava por mais de um segundo.
-  - `pow` de número negativo vira um pontilhado na tela: multiplique o número por ele mesmo.
-  - `centroid` só nas normais. Na posição, ele quebrava as linhas retas do papel.
-  - o risco do metal precisa ser longo e fino. Curto e grosso, parece madeira.
-- **Imagens feitas no meio da rolagem** (a tela e o teclado do notebook) travavam a cena por 0,3 s: elas são preparadas antes, nas folgas do navegador.
-- **Placas que se cruzam:** cada uma precisa do próprio plano no caminho (o `desvio`, no `montar`), senão uma atravessa a outra.
-- **Quem não acompanha ganha um desenho menor,** e não menos quadros, e a nitidez volta quando dá. Em testes, `historia.cena.fixa = true` desliga isso.
-- **Peso do desenho** (otimizado em 30/12/2026, com a imagem igual ponto a ponto): o que mais custava era calcular o fundo no tamanho cheio e copiar a tela a cada placa de vidro. Ao mexer no `cena.js`:
-  - meça a placa de vídeo com `EXT_disjoint_timer_query_webgl2`, e não os quadros por segundo, que param no limite do monitor.
-  - compare com a versão de antes no mesmo instante: `requestAnimationFrame` parado, `tempo` fixo e `historia.ir(n, true)`.
-  - não ligue na placa uma imagem que ela não mostra: ler com filtro numa placa deitada é caro mesmo sem aparecer.
-- **Se a cena falhar no meio** (`desistir`, no `historia.js`), os textos escondidos precisam voltar. Estilo novo posto por script nos textos do palco precisa ser desfeito ali.
-- **Temas:** as cores ficam em `[data-tema=...]`, e não em `:root`, porque o palco e a janela do notebook podem estar num tema diferente do da página.
-- **Transição entre celular e notebook** (`startViewTransition`): os nomes só existem durante a troca (classe `trocando-aparelho`), senão atrapalham o círculo da troca de tema.
-- **Classe `amostra`** é do seletor de cor do `ao-vivo.js`. Os exemplos das placas usam `exemplo`.
-- **Nome de estado nos componentes que funcionam** (`certo`, `feito`, `quase`) não pode repetir uma classe solta da página: com o código OTP certo, a tela sumia, porque `.certo` era o visto do botão de segurar, que nasce invisível. Prenda a regra ao dono (`.segurar .certo`) e leve o componente até o fim ao testar.
-- **Classe `pronto`:** marca que a cena já foi desenhada. Se o script não chegar em 4 s, a página fica na versão parada.
-- **Movimento da vitrine:** a tela gruda no dedo e, ao soltar, uma mola segue na velocidade que ele tinha (`criarMola`). Escolher na lista troca na hora, sem animação: é ação repetida.
-- **Texto só para leitor de tela (`.so-leitor`)** dentro de uma linha que rola precisa de um pai com `position: relative`. Sem isso, ele alargava a página no celular (1353 px numa tela de 390).
-- **Nada muda de altura ao trocar de componente:** a legenda e o "Funciona aqui" guardam o lugar mesmo vazios. A página pulava embaixo do dedo.
-- **Medir e filmar:** no painel do navegador do Claude, a página fica em segundo plano e quase não anima. Use o Edge sem janela (`--headless=new` com `--remote-debugging-port`) e chame `Page.bringToFront` depois de abrir a página. Compare versões alternadas: a mesma página variou de 1 a 13% de quadros lentos no mesmo dia. Bloqueie `api.github.com` nos testes: são 60 consultas por hora para a rede inteira, as mesmas do aviso de versão do app.
-- **Página no Chrome do emulador:** o endereço é `http://10.0.2.2:4173`. Com outro navegador animando ao mesmo tempo, a memória de vídeo acaba e as capturas saem em branco; só reiniciar o emulador resolve.
-- **`SiteTests`** prende a página ao app: cores das paletas, lista, resumos e contagem do catálogo, as capturas de cada componente (celular e janela, nos dois temas), as imagens da cena e o trecho de código. Componente novo falha até a página ter o nome e as quatro capturas.
-- **Capturas** são do app de verdade. Para refazer as do catálogo, abra cada componente no modo Apresentar pelo link direto, uma passada por tema: trocar o tema a cada captura sai no meio da transição. São 360x800, em `site/img/componentes/claro` e `escuro`. Barra de status limpa no emulador: `adb shell settings put global sysui_demo_allowed 1` e `am broadcast -a com.android.systemui.demo -e command enter`.
-- **Capturas da janela** (`site/img/janelas`): a página do componente no nível Custom, com a janela em 1040x716, recortadas em 1024x706. Use o `COMPONENTVAULT_LINK` (veja "Verificação visual"): uma janela só, uns 3 s por captura. O `notebook.js` conta com esse tamanho e com o lugar do painel e das abas.
-- **Vícios a evitar,** da crítica de 29/12/2026: componente que parece funcionar e é foto, texto que passa por trás da barra, luz desfocada em toda seção, título com número e a mesma seção repetida.
-
 ## Git
 
 - Trabalhe na branch `develop`. A `main` só tem o commit inicial.
+- **As duas são protegidas no GitHub** desde 31/12/2026 (regra "Proteger main e develop"): não podem ser apagadas nem ter o histórico reescrito, então `git push --force` é recusado. Corrija mensagem ou commit antes de enviar; depois, só com um commit novo.
+- **As tags `v*` também:** depois de enviada, uma tag não se move nem se apaga (regra "Proteger as tags de Release"). Confira a `AppVersion` antes de criar a tag. Se for preciso refazer, o dono desliga a regra por um momento, em Settings, Rules.
+- **O CI só aceita ações do próprio GitHub** (`actions/...`), e o de quem é de fora espera a aprovação do dono.
 - **Identidade dos commits:** autor "Willian Almeida", com o mesmo e-mail pessoal dos commits existentes (`git log -1 --format='%an <%ae>'`). Configure com `git config --local user.name` e `user.email` antes do primeiro commit. Nunca use o e-mail corporativo.
 - Mensagens de commit em pt-BR. **Sem `Co-Authored-By` e sem citar assistente de IA.**
 - Só commite quando o dono pedir.
@@ -160,7 +149,7 @@ tests/ComponentVault.Tests xUnit v3.
   - Para testar, abra a janela num tamanho com `COMPONENTVAULT_SIZE=390x844` (ou `768x1024`, `1280x800`).
 - **Painel lateral da janela** (Windows, a partir de 600 px; pedido do dono em 30/12/2026): `SidePanel` e `PanelRow` (App/Controls), `SidePanelViewModel` (Core, com testes), dentro do menu do Shell (`FlyoutContent`, travado). É um só para o app inteiro, e por isso a busca e as categorias abertas ficam como estavam.
   - **Nasce só com os ícones** (64 px), e a pessoa expande no botão do alto (264 px). A escolha fica guardada. Só expande se a página ainda ficar com 600 px.
-  - **Aberto** (pedido do dono em 31/12/2026): o logo fica maior e no meio do alto, com o ícone de fechar no canto, e o voltar vai para a beira da página. Os vãos são 16 entre o logo, a busca e a lista, 4 entre as linhas e 8 depois de uma categoria aberta. Fechado, os ícones ficam mais juntos e não mudam de lugar: as capturas do site contam com isso.
+  - **Aberto** (pedido do dono em 31/12/2026): o logo fica maior e no meio do alto, com o ícone de fechar no canto, e o voltar vai para a beira da página. Os vãos são 16 entre o logo, a busca e a lista, 4 entre as linhas e 8 depois de uma categoria aberta. Fechado, os ícones ficam mais juntos e não mudam de lugar.
   - **Tudo o que se mexe ao abrir sai de um número só,** `PanelOpen`, de 0 a 1 (`FitPanel`, no `AppShell`, e `Slide`, no `SidePanel`). O painel já fica com a largura do fim, e a beira dele descobre o conteúdo. No caminho, use só deslocamento e opacidade: o que se mede de novo a cada passo faz a abertura engasgar.
   - Só com ícones, a categoria abre um menu do Windows com os componentes dela, e a busca é a do Catálogo.
   - **De um componente para outro, a página é a mesma:** o `ShellNavigationService` chama `SwitchTo`, que mantém a aba, e a `ComponentDetailViewModel` guarda por onde a pessoa passou. Volte sempre por `INavigationService.GoBackAsync()`, e não por `GoToAsync("..")`, que pularia esses passos.
@@ -228,7 +217,7 @@ tests/ComponentVault.Tests xUnit v3.
 - **Níveis de cada componente** (pedido do dono em 27/11/2026): cada biblioteca que tem o componente ganha a própria aba, e todo componente que dá para desenhar à mão ganha o Custom.
   - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast, Assinatura, Fala para texto e Animação Lottie não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10. Estados de tela não tem a aba da Syncfusion: ela não traz troca de estados, e o `SfShimmer` e o `SfPullToRefresh` já estão no Skeleton e na List. Layouts também não tem a da Syncfusion: ela não traz um layout próprio, e o `SfCardLayout` já está no Card.
 
-## Textos do app e do site
+## Textos do app
 
 Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto do Release. Ao escrever um texto novo:
 
@@ -237,9 +226,8 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **"A pessoa",** e não "o usuário". **"Não deu para",** e não "falha ao".
 - **Em português quando há palavra corrente:** esmaecer ou aparecer aos poucos (fade), quicar (bounce), passar o mouse (hover), biblioteca (lib), seta (chevron), esqueleto (placeholder do Skeleton), marcador (a bolinha do slider). Nome de API, de componente e de nível (Custom, Preview, Docs) não muda.
 - **"O Base", "o Estilizado", "o Custom",** e não "a variante custom". **A** UraniumUI, **a** Syncfusion, **o** Syncfusion Toolkit.
-- **Uma palavra só para cada coisa,** no app e no site: variante (e não variação nem versão), menu (e não painel) para o menu lateral do Windows.
+- **Uma palavra só para cada coisa:** variante (e não variação nem versão), menu (e não painel) para o menu lateral do Windows.
 - **Unidade separada do número:** 44 px, 200 ms, 0,3 s. "Cerca de" ou "uns", e não "~".
-- **O resumo de cada componente** também está em `site/index.html`, e o `SiteTests` cobra que sejam iguais.
 - **Mudou o visual, confira o texto que fala dele:** cor do botão primário, raio do card e sombra ficaram errados no catálogo depois das trocas de tema, e nenhum teste pega isso.
 
 ## Armadilhas já encontradas
@@ -573,7 +561,7 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 
 - **O nível Base precisa sair cru no Android.** Os controles nativos pegam a cor de destaque do tema do app, que é a da marca. O `colors.xml` guarda a cor de fábrica (azul), o `BrandColors` (`styles.xml`, posto na `MainActivity`) põe a da marca por cima, e o `controls:NativeLook` devolve a de fábrica ao que está dentro dele: o `PreviewHost` embrulha todo preview `.base`. O botão e a caixa de marcar leem direto do `colors.xml`, porque o MAUI embrulha o contexto deles de novo.
 - **`LineHeight` quer dizer uma coisa em cada sistema:** no Windows, múltiplo do tamanho da letra; no Android, da altura natural da linha (1,26 na Plus Jakarta). O `LineSpacing` faz o Android seguir o Windows. Num `Span`, use `LineSpacing.ForSpan`.
-- **A Plus Jakarta Sans tem o espaço alargado** de 0,17 para 0,25 da letra, no app e no site: as palavras quase se colavam. A licença permite, e o crédito avisa. Ao trocar o arquivo, refaça; o `LookTests` falha e diz como.
+- **A Plus Jakarta Sans tem o espaço alargado** de 0,17 para 0,25 da letra: as palavras quase se colavam. A licença permite, e o crédito avisa. Ao trocar o arquivo, refaça; o `LookTests` falha e diz como.
 - **Degradê muito transparente forma anéis:** cada canal de cor pula de nível num raio diferente. As manchas do fundo são imagens com ruído fino (`AmbientGrain`, feitas uma vez por tema e reaproveitadas), postas direto na view nativa (`AmbientLight`).
 - **Seta sobre uma faixa que rola:** o conteúdo some antes dela (`EdgeFade`). Não estreite a rolagem para abrir espaço, porque o toque treme.
 - **O componente abre no Base** (decisão do dono): a pessoa começa no controle cru e vai vendo cada nível melhorar. Não troque para o Custom.
@@ -731,8 +719,8 @@ Ficam em `.claude/skills`, só texto, cada uma com a licença do autor. **As reg
 | Skill | Quando usar |
 |---|---|
 | `grill-me` | O dono pede: perguntas para fechar um plano antes de fazer. Usa a `grilling`. |
-| `impeccable` | Página do app e revisão visual (crítica, contraste, tipografia, acabamento). |
-| `apple-design`, `gestures` | Movimento e gesto na página: arrasto que segue o dedo, mola, inércia, resistência na borda. De Emil Kowalski, escritas para a web; no app valem como ideia, não como código. |
+| `impeccable` | Revisão visual (crítica, contraste, tipografia, acabamento). |
+| `apple-design`, `gestures` | Movimento e gesto: arrasto que segue o dedo, mola, inércia, resistência na borda. De Emil Kowalski, escritas para a web; no app valem como ideia, não como código. |
 | `maui-accessibility` | Leitor de tela e ordem de foco. |
 | `maui-localization` | Tradução com `.resx`. |
 | `humanizer` | Textos em inglês, depois de traduzidos. Ela não serve para português. |
@@ -742,6 +730,11 @@ Ficam em `.claude/skills`, só texto, cada uma com a licença do autor. **As reg
 - **Skill nova:** leia tudo antes de copiar, confira a licença e procure script ou gancho.
 
 ## Verificação visual
+
+Os dois roteiros prontos ficam em `tools`, e cada um explica o uso no começo do arquivo:
+
+- `fotografar-windows.ps1`: abre o app ao fundo, percorre as telas pedidas e salva uma foto de cada, sem tomar a frente. Recusa o Apresentar.
+- `fotografar-android.sh`: roda dentro do aparelho e espera cada tela terminar de abrir.
 
 ### Android
 
@@ -759,7 +752,6 @@ adb shell "am start -n tech.azincourt.componentvault/crc64887582f37421d2a6.MainA
 
 ### Windows
 
-
 Para capturar uma tela sem interagir, abra o exe com estas variáveis:
 
 - `COMPONENTVAULT_START`: uma rota do Shell (`catalog`, `component?id=switch`, `catalog/component?id=switch`; `&variant=switch.styled` escolhe o nível e `&present=true` abre no modo Apresentar);
@@ -773,4 +765,4 @@ Para uma revisão geral, capture todas as variantes no modo Apresentar e as pág
 
 ## Próximos passos
 
-Siga o [ROADMAP.md](ROADMAP.md). O destino é um Release no GitHub, com uma página do app no GitHub Pages, e **nada pago entra** (conta de loja, certificado, servidor). A Play Store fica por último, só para o portfólio, e o iOS saiu da lista. A ordem é dele (31/12/2026): primeiro o que dá para fazer sem ele, depois o que depende dele, em seguida as imagens do site e, com isso resolvido, o Release. Item novo entra na seção certa. O ROADMAP só tem itens pendentes: ao terminar um, remova-o de lá e leve para este arquivo o que for armadilha ou decisão.
+Siga o [ROADMAP.md](ROADMAP.md). O destino é um Release no GitHub, e **nada pago entra** (conta de loja, certificado, servidor). A Play Store fica por último, só para o portfólio, e o iOS saiu da lista. A ordem é dele (31/12/2026): primeiro o que dá para fazer sem ele, depois o que depende dele e, com isso resolvido, o Release. Item novo entra na seção certa. O ROADMAP só tem itens pendentes: ao terminar um, remova-o de lá e leve para este arquivo o que for armadilha ou decisão.

@@ -26,9 +26,9 @@ Uma vitrine de componentes .NET MAUI que funcionam, com os níveis lado a lado e
 [Começando](#começando) ·
 [Roadmap](ROADMAP.md)
 
-<img src="site/img/janela-escuro.jpg" alt="Catálogo no Windows, no tema Escuro" width="100%">
+<img src="docs/img/janela-escuro.jpg" alt="Catálogo no Windows, no tema Escuro" width="100%">
 
-<img src="site/img/celular-claro.jpg" alt="Início no Android, tema Claro" width="32%"> <img src="site/img/celular-escuro.jpg" alt="Início no Android, tema Escuro" width="32%"> <img src="site/img/celular-vidro.jpg" alt="Início no Android, tema Vidro" width="32%">
+<img src="docs/img/celular-claro.jpg" alt="Início no Android, tema Claro" width="32%"> <img src="docs/img/celular-escuro.jpg" alt="Início no Android, tema Escuro" width="32%"> <img src="docs/img/celular-vidro.jpg" alt="Início no Android, tema Vidro" width="32%">
 
 </div>
 
@@ -130,7 +130,7 @@ Só entram bibliotecas **100% livres** (MIT ou equivalente, sem cadastro nem cha
 |---|---|---|
 | [Syncfusion Toolkit](https://github.com/syncfusion/maui-toolkit) | MIT | Bottom sheet, Button, Card, Carousel, Chart, Chips, DatePicker, Entry, Expander e Accordion, Formulário, List, Menu lateral, OTP, Picker, Popup, Progress, Segmented, Skeleton, Stepper, Tabs, Toque |
 | [UraniumUI](https://github.com/enisn/UraniumUI) | Apache-2.0 | Button, CheckBox, DatePicker, Entry, Estados de tela, Formulário, Layouts, Picker, RadioButton, SearchBar, Tabs, Toque |
-| [CommunityToolkit.Maui](https://github.com/CommunityToolkit/Maui) | MIT | Avatar, Estados de tela, Expander, Fala para texto, Formulário (máscaras e regras), Layouts, Popup, Rating, Toast, Toque |
+| [CommunityToolkit.Maui](https://github.com/CommunityToolkit/Maui) | MIT | Assinatura, Avatar, Estados de tela, Expander, Fala para texto, Formulário (máscaras e regras), Layouts, Popup, Rating, Toast, Toque |
 | [CommunityToolkit.Maui.MediaElement](https://github.com/CommunityToolkit/Maui) | MIT | Players de vídeo e áudio |
 | [CommunityToolkit.Maui.Camera](https://github.com/CommunityToolkit/Maui) | MIT | Câmera (imagem ao vivo, foto e vídeo) |
 | [ZXing.Net](https://github.com/micjahn/ZXing.Net) | Apache-2.0 | Leitor de código (leitura e criação) |
@@ -167,8 +167,8 @@ src/
   ComponentVault.App     app MAUI: Shell, DI, páginas
 tests/
   ComponentVault.Tests   serviços, ViewModels e consistência do catálogo com o código
-site/                    a página do app, em HTML, CSS e JavaScript puros (site/README.md)
-tools/                   servidor local para ver a página
+tools/                   roteiros que fotografam telas no Windows e no Android
+docs/                    política de privacidade, notas da loja e as imagens deste README
 ```
 
 - **Snippets nunca divergem do código.** A Lib embute o próprio fonte como recurso, e o app extrai as regiões marcadas com `<!-- snippet:id -->` / `// snippet:id`.
@@ -179,20 +179,37 @@ tools/                   servidor local para ver a página
 
 ### Requisitos
 
-- SDK do **.NET 10** com o workload **MAUI**.
-- No Windows: Visual Studio com "Desenvolvimento .NET Multiplataforma" e o Android SDK.
+- Windows 10 (versão 1809) ou mais novo.
+- SDK do **.NET 10** com os workloads do **MAUI**: `dotnet workload install maui-windows maui-android`.
+- Para o Android: o Android SDK e um emulador ou aparelho. O Visual Studio, com "Desenvolvimento .NET Multiplataforma", instala tudo; o Rider também abre o projeto.
 
 ### Rodar
+
+O trabalho fica na branch `develop`:
+
+```powershell
+git clone -b develop https://github.com/Azincourt-tech/ComponentVault.git
+```
+
+Testes, que não precisam do MAUI:
 
 ```powershell
 dotnet test --project tests/ComponentVault.Tests
 ```
 
+App no Windows:
+
 ```powershell
 dotnet build src/ComponentVault.App -f net10.0-windows10.0.19041.0 -t:Run
 ```
 
-No Visual Studio, abra `ComponentVault.slnx` e rode o perfil **Windows Machine** ou um emulador Android.
+App num emulador Android já ligado. O comando instala, e você abre pelo ícone:
+
+```powershell
+dotnet build src/ComponentVault.App -f net10.0-android -r android-x64 -t:Install
+```
+
+Pelo editor, abra `ComponentVault.slnx` e rode o projeto `ComponentVault.App`. Para continuar o trabalho em outra máquina, siga o passo a passo do [AGENTS.md](AGENTS.md).
 
 ### Variáveis de desenvolvimento
 
@@ -203,6 +220,7 @@ Servem para abrir o app direto numa tela e para fazer capturas automatizadas:
 | `COMPONENTVAULT_START` | Abre numa rota do Shell, ex.: `catalog` ou `catalog/component?id=switch`. Aceita `&variant=switch.styled`, `&present=true` e `&tab=compare\|docs\|code`. |
 | `COMPONENTVAULT_THEME` | Força `Light`, `Dark` ou `Glass` nesta execução, sem salvar a preferência. |
 | `COMPONENTVAULT_SIZE` | Abre a janela num tamanho, ex.: `390x844`, `768x1024` ou `1280x800`. |
+| `COMPONENTVAULT_LINK` | Só no Debug do Windows: um arquivo de texto em que cada `tema\|rota` gravado troca a tela, sem reabrir o app. |
 
 No Windows, uma exceção não tratada é registrada em `%LOCALAPPDATA%\Component Gallery\crash.log`.
 
