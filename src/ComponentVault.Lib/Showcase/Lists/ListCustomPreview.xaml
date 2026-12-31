@@ -47,7 +47,7 @@
             </Border>
 
             <!-- Desfazer: a última ação pode voltar, então nada precisa de confirmação. -->
-            <Border x:Name="UndoBar" IsVisible="False" Padding="16,10" StrokeThickness="0" StrokeShape="RoundRectangle 12"
+            <Border x:Name="UndoBar" IsVisible="False" Padding="16,10" StrokeThickness="0" StrokeShape="RoundRectangle 14"
                     BackgroundColor="{DynamicResource Ink}">
                 <Grid ColumnDefinitions="*,Auto">
                     <Label x:Name="UndoLabel" FontFamily="{StaticResource FontRegular}" FontSize="14"

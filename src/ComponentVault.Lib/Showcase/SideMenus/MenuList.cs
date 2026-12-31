@@ -18,7 +18,7 @@ public class MenuList : ContentView
     private readonly VerticalStackLayout _stack = new() { Spacing = 0 };
     private readonly Border _mark = new()
     {
-        StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 12 }, Margin = new Thickness(MarkInset, 0),
+        StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 10 }, Margin = new Thickness(MarkInset, 0),
         HorizontalOptions = LayoutOptions.Start, VerticalOptions = LayoutOptions.Start, InputTransparent = true, IsVisible = false,
     };
     private readonly Dictionary<string, MenuRowView> _rows = [];

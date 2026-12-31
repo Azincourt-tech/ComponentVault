@@ -9,13 +9,13 @@
         <!-- Botões "–" e "+" no lugar das setas: dizem o que fazem e têm alvo de 32px. -->
         <DataTemplate x:Key="PlusButton">
             <Grid WidthRequest="32" HeightRequest="32">
-                <Label Text="+" FontFamily="JakartaSemiBold" FontSize="20" TextColor="{StaticResource Accent}"
+                <Label Text="+" FontFamily="JakartaSemiBold" FontSize="{StaticResource TextHeadline}" TextColor="{StaticResource Accent}"
                        HorizontalOptions="Center" VerticalOptions="Center" />
             </Grid>
         </DataTemplate>
         <DataTemplate x:Key="MinusButton">
             <Grid WidthRequest="32" HeightRequest="32">
-                <Label Text="–" FontFamily="JakartaSemiBold" FontSize="20" TextColor="{StaticResource Accent}"
+                <Label Text="–" FontFamily="JakartaSemiBold" FontSize="{StaticResource TextHeadline}" TextColor="{StaticResource Accent}"
                        HorizontalOptions="Center" VerticalOptions="Center" />
             </Grid>
         </DataTemplate>

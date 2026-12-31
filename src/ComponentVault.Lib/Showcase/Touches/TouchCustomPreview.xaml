@@ -44,7 +44,7 @@
                             <GradientStop Color="#370617" Offset="1" />
                         </LinearGradientBrush>
                     </Grid.Background>
-                    <Label Text="Festival da Serra" TextColor="White" FontFamily="{StaticResource FontBold}" FontSize="24" />
+                    <Label Text="Festival da Serra" TextColor="White" FontFamily="{StaticResource FontBold}" FontSize="{StaticResource TextTitle}" />
                     <Label Grid.Row="1" Text="14 de fevereiro, às 20h" TextColor="White" FontFamily="{StaticResource FontRegular}" FontSize="15" Margin="0,4,0,0" />
                     <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
                         <Label Text="Setor B, cadeira 27" TextColor="White" FontFamily="{StaticResource FontSemiBold}" FontSize="16" />

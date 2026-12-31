@@ -16,7 +16,7 @@
             <Label Style="{StaticResource FieldLabel}" Text="Continuar lendo" />
             <Border Style="{StaticResource Card}" Padding="16">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
-                    <Border WidthRequest="104" HeightRequest="147" Padding="0" StrokeThickness="1" StrokeShape="RoundRectangle 8"
+                    <Border WidthRequest="104" HeightRequest="147" Padding="0" StrokeThickness="1" StrokeShape="RoundRectangle 6"
                             Stroke="{DynamicResource Hairline}" BackgroundColor="White" VerticalOptions="Start">
                         <Image x:Name="Cover" Aspect="AspectFill" SemanticProperties.Description="Capa do documento" />
                     </Border>

@@ -71,7 +71,7 @@ public class AlertStack : ContentView
             var wrapper = new Border
             {
                 StrokeThickness = 1,
-                StrokeShape = new RoundRectangle { CornerRadius = 12 },
+                StrokeShape = new RoundRectangle { CornerRadius = 14 },
                 VerticalOptions = LayoutOptions.Start,
                 // Escala ancorada na base: cada aviso de trás aparece por inteiro (Peek) embaixo do da frente.
                 AnchorY = 1,

@@ -19,7 +19,7 @@
 
             <Grid ColumnDefinitions="*,Auto">
                 <Label Style="{StaticResource FieldLabel}" Text="Cartão principal" VerticalOptions="Center" />
-                <Label x:Name="SideLabel" Grid.Column="1" Style="{StaticResource Caption}" Text="Toque no cartão para ver o verso" VerticalOptions="Center" />
+                <Label x:Name="SideLabel" Grid.Column="1" Style="{StaticResource Caption}" Text="{OnPlatform WinUI='Clique no cartão para ver o verso', Default='Toque no cartão para ver o verso'}" VerticalOptions="Center" />
             </Grid>
 
             <!-- Proporção de cartão (1,586:1); a largura acompanha o espaço até 360px. -->
@@ -38,7 +38,7 @@
                         <Grid ColumnDefinitions="*,Auto">
                             <Border WidthRequest="40" HeightRequest="30" StrokeThickness="0" StrokeShape="RoundRectangle 6" BackgroundColor="#FFD79A"
                                     HorizontalOptions="Start" />
-                            <Label Grid.Column="1" Style="{StaticResource OnCardLabel}" FontFamily="JakartaBold" FontSize="18" Text="gallery" />
+                            <Label Grid.Column="1" Style="{StaticResource OnCardLabel}" FontFamily="JakartaBold" FontSize="{StaticResource TextHeadline}" Text="gallery" />
                         </Grid>
                         <Label Grid.Row="2" Style="{StaticResource OnCardLabel}" FontFamily="JetBrainsMono" FontSize="19" Text="•••• •••• •••• 4021" />
                         <Grid Grid.Row="3" ColumnDefinitions="*,Auto">
@@ -60,7 +60,7 @@
                                            HorizontalOptions="Center" VerticalOptions="Center" />
                                 </Border>
                             </Grid>
-                            <Label Grid.Row="3" Style="{StaticResource OnCardLabel}" FontSize="12" Opacity="0.8" Margin="22,0"
+                            <Label Grid.Row="3" Style="{StaticResource OnCardLabel}" FontSize="{StaticResource TextLabel}" Opacity="0.8" Margin="22,0"
                                    VerticalOptions="End" Text="Código de segurança: os 3 dígitos ao lado da assinatura." />
                         </Grid>
                     </Border>

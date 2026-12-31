@@ -19,7 +19,7 @@
                     </x:Array>
                 </segmented:SegmentedControl.Items>
             </segmented:SegmentedControl>
-            <Border Padding="0" StrokeThickness="1" StrokeShape="RoundRectangle 16" Stroke="{DynamicResource Hairline}" BackgroundColor="{DynamicResource SurfaceOpaque}">
+            <Border Padding="0" StrokeThickness="1" StrokeShape="RoundRectangle 14" Stroke="{DynamicResource Hairline}" BackgroundColor="{DynamicResource SurfaceOpaque}">
                 <WebView x:Name="Browser" HeightRequest="600" Navigated="OnNavigated" Navigating="OnNavigating" />
             </Border>
             <Label Style="{StaticResource Caption}" Text="Em “Só o padrão”, tabelas, notas, avisos e emojis voltam a ser texto." />

@@ -18,7 +18,7 @@
         -->
         <VerticalStackLayout Spacing="12">
             <Label Style="{StaticResource FieldLabel}" Text="Tocando agora" />
-            <Border StrokeThickness="1" StrokeShape="RoundRectangle 24" Stroke="{DynamicResource HairlineStrong}" HeightRequest="540">
+            <Border StrokeThickness="1" StrokeShape="RoundRectangle 20" Stroke="{DynamicResource HairlineStrong}" HeightRequest="540">
                 <Grid BackgroundColor="{DynamicResource Ground}">
                     <tkv:MediaElement x:Name="Sound" ShouldShowPlaybackControls="False" HeightRequest="1" WidthRequest="1" Opacity="0" InputTransparent="True" />
                     <Grid x:Name="Screen" RowDefinitions="Auto,Auto,*" Padding="20,18,20,0" RowSpacing="14">

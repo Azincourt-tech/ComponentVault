@@ -20,7 +20,7 @@
                     <Label Style="{StaticResource Caption}" Text="Últimos 6 meses · linha tracejada é a meta" />
                 </VerticalStackLayout>
                 <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="End">
-                    <Label Style="{StaticResource SectionHeader}" FontSize="24" Text="1.176" HorizontalOptions="End" />
+                    <Label Style="{StaticResource SectionHeader}" FontSize="{StaticResource TextTitle}" Text="1.176" HorizontalOptions="End" />
                     <Label Style="{StaticResource Caption}" TextColor="{DynamicResource SuccessText}"
                            Text="+40% de jun a nov" HorizontalOptions="End" />
                 </VerticalStackLayout>
@@ -35,7 +35,7 @@
             <Grid WidthRequest="200" HeightRequest="200" HorizontalOptions="Center">
                 <lvc:PieChart x:Name="ChannelChart" BackgroundColor="Transparent" />
                 <VerticalStackLayout Spacing="0" HorizontalOptions="Center" VerticalOptions="Center" InputTransparent="True">
-                    <Label Style="{StaticResource SectionHeader}" FontSize="22" Text="1.176" HorizontalOptions="Center" />
+                    <Label Style="{StaticResource SectionHeader}" FontSize="{StaticResource TextTitle}" Text="1.176" HorizontalOptions="Center" />
                     <Label Style="{StaticResource Caption}" Text="pedidos" HorizontalOptions="Center" />
                 </VerticalStackLayout>
             </Grid>

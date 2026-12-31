@@ -63,7 +63,7 @@ public partial class PopupToolkitPreview : ContentView
             message: "As 18 tarefas e os arquivos anexados serão apagados para os 4 membros. Isso não pode ser desfeito.",
             confirmText: "Excluir projeto");
 
-        var shape = new RoundRectangle { CornerRadius = 16, StrokeThickness = 1 };
+        var shape = new RoundRectangle { CornerRadius = 20, StrokeThickness = 1 };
         shape.SetThemeBrush(Shape.StrokeProperty, "Hairline");
 
         var result = await page.ShowPopupAsync<bool>(dialog, new PopupOptions

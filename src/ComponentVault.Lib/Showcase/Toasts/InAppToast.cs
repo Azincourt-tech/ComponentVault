@@ -39,7 +39,7 @@ public class InAppToast : ContentView
         var frame = new Border
         {
             StrokeThickness = 0,
-            StrokeShape = new RoundRectangle { CornerRadius = 12 },
+            StrokeShape = new RoundRectangle { CornerRadius = 14 },
             Padding = new Thickness(16, 6, 6, 6),
             MinimumHeightRequest = 52,
         };

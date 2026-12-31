@@ -272,7 +272,7 @@ public partial class ChartStyledPreview : ContentView
             {
                 VerticalOptions = LayoutOptions.End,
                 StrokeThickness = 0,
-                StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = new CornerRadius(8, 8, 3, 3) },
+                StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = new CornerRadius(6, 6, 2, 2) },
             };
             // Altura proporcional ao maior valor (+10% de folga), recalculada quando o gráfico muda de tamanho.
             Bars.SizeChanged += (_, _) => bar.HeightRequest = Math.Max(4, Bars.Height * Week[index].Value / max);
@@ -283,7 +283,7 @@ public partial class ChartStyledPreview : ContentView
             _bars.Add(bar);
             Bars.Add(bar, i);
 
-            var day = new Label { Text = Week[i].Day, FontFamily = "JakartaMedium", FontSize = 12, HorizontalTextAlignment = TextAlignment.Center };
+            var day = new Label { Text = Week[i].Day, FontFamily = "JakartaMedium", FontSize = 13, HorizontalTextAlignment = TextAlignment.Center };
             day.SetThemeColor(Label.TextColorProperty, "InkTertiary");
             Days.Add(day, i);
         }

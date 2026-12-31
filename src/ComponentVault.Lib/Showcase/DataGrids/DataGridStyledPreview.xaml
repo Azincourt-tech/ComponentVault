@@ -19,7 +19,7 @@
         </Border>
         <!-- /snippet:datagrid.styled -->
 
-        <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="Toque num cabeçalho para ordenar." />
+        <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="{OnPlatform WinUI='Clique num cabeçalho para ordenar.', Default='Toque num cabeçalho para ordenar.'}" />
 
         <Label Style="{StaticResource PreviewNote}"
                Text="Grid, Label e BoxView com os tokens. O cabeçalho diz por qual coluna está ordenado e em que sentido; números alinham à direita para comparar de relance; no celular, a coluna de data sai, para o resto caber sem rolar." />

@@ -10,7 +10,7 @@
 
     <VerticalStackLayout Spacing="16">
 
-        <Border fit:Fit.MaxWidth="380" HeightRequest="520" StrokeThickness="1" StrokeShape="RoundRectangle 28"
+        <Border fit:Fit.MaxWidth="380" HeightRequest="520" StrokeThickness="1" StrokeShape="RoundRectangle 20"
                 Stroke="{DynamicResource HairlineStrong}" Padding="0">
             <!-- snippet:bottomsheet.syncfusion -->
             <!--
@@ -22,7 +22,7 @@
                                  AllowedState="All"
                                  HalfExpandedRatio="0.5"
                                  FullExpandedRatio="0.92"
-                                 CornerRadius="24,24,0,0"
+                                 CornerRadius="20,20,0,0"
                                  ContentPadding="20,4,20,20"
                                  ShowGrabber="True"
                                  CollapseOnOverlayTap="True"

@@ -57,7 +57,7 @@ public partial class ColorPickerStyledPreview : ContentView
             };
             var swatch = new Border
             {
-                HeightRequest = 40, StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 12 },
+                HeightRequest = 40, StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 10 },
                 StrokeThickness = 0, BackgroundColor = color, Content = check,
             };
             Motion.SetPress(swatch, true);

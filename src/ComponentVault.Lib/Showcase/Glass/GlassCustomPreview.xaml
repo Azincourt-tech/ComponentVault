@@ -18,7 +18,7 @@
             <Setter Property="BackgroundColor" Value="#2EFFFFFF" />
             <Setter Property="Stroke" Value="{StaticResource GlassEdge}" />
             <Setter Property="StrokeThickness" Value="1" />
-            <Setter Property="StrokeShape" Value="RoundRectangle 24" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 20" />
             <Setter Property="Shadow">
                 <Shadow Brush="Black" Opacity="0.22" Radius="28" Offset="0,12" />
             </Setter>
@@ -84,7 +84,7 @@
                     </Border>
                     <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
                         <Label Style="{StaticResource OnGlass}" Text="Tocando agora" FontSize="13" Opacity="0.75" />
-                        <Label Style="{StaticResource OnGlass}" Text="Luz difusa" FontFamily="{StaticResource FontSemiBold}" FontSize="17" />
+                        <Label Style="{StaticResource OnGlass}" Text="Luz difusa" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource TextBody}" />
                     </VerticalStackLayout>
                     <Border Grid.Column="2" WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22"
                             BackgroundColor="#33FFFFFF" VerticalOptions="Center"
@@ -99,7 +99,7 @@
                 <VerticalStackLayout Spacing="6">
                     <Label Style="{StaticResource OnGlass}" Text="Componentes no catálogo" FontSize="13" Opacity="0.75" />
                     <HorizontalStackLayout Spacing="10">
-                        <Label Style="{StaticResource OnGlass}" Text="30" FontFamily="{StaticResource FontBold}" FontSize="40" CharacterSpacing="-1" />
+                        <Label Style="{StaticResource OnGlass}" Text="30" FontFamily="{StaticResource FontBold}" FontSize="{StaticResource TextDisplay}" CharacterSpacing="-1" />
                         <Label Style="{StaticResource OnGlass}" Text="+12 este mês" FontSize="14" TextColor="#7BE8B8" VerticalOptions="End" Margin="0,0,0,8" />
                     </HorizontalStackLayout>
                 </VerticalStackLayout>

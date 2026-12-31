@@ -45,7 +45,7 @@ public class HoldStepper : ContentView
 
     private Button Side(string text, string description, int direction)
     {
-        var button = new Button { Text = text, WidthRequest = 56, HeightRequest = 56, Padding = 0, FontSize = 24 };
+        var button = new Button { Text = text, WidthRequest = 56, HeightRequest = 56, Padding = 0, FontSize = 26 };
         button.SetDynamicResource(StyleProperty, "SecondaryButton");
         SemanticProperties.SetDescription(button, description);
         // O Released também chega quando a rolagem toma o gesto: o número nunca fica andando sozinho.

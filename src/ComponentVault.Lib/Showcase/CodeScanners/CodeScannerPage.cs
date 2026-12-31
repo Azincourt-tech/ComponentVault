@@ -108,8 +108,8 @@ public class CodeScannerPage : ContentPage
         Accessible.SetState(_zoomButton, "1×");
         _zoomButton.Content = CameraPage.White("1×", 15, "JakartaSemiBold");
         _switch = Tool(FluentIcons.CameraSwitch24, "Trocar de câmera", SwitchCamera);
-        _reply = new Border { IsVisible = false, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 18 }, Padding = new Thickness(16, 12), HorizontalOptions = LayoutOptions.Center };
-        _panel = new Border { IsVisible = false, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 22 }, BackgroundColor = Color.FromArgb("#E603071E"), Padding = new Thickness(0, 6) };
+        _reply = new Border { IsVisible = false, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 14 }, Padding = new Thickness(16, 12), HorizontalOptions = LayoutOptions.Center };
+        _panel = new Border { IsVisible = false, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 20 }, BackgroundColor = Color.FromArgb("#E603071E"), Padding = new Thickness(0, 6) };
 
         Build();
         Content = _root;

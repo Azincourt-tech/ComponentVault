@@ -15,7 +15,7 @@ public class SayThis : ContentView
 
     public SayThis()
     {
-        var title = new Label { Text = "Diga, ou toque para ver" };
+        var title = new Label { Text = TapWord.Say("Diga, ou toque para ver") };
         title.SetDynamicResource(StyleProperty, "BodySmall");
         Content = new VerticalStackLayout { Spacing = 8, Children = { title, _phrases } };
     }

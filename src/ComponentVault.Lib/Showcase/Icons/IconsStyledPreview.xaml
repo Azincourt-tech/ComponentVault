@@ -7,7 +7,7 @@
         <!-- Glifo: cor da paleta e a fonte que tem o símbolo no Windows. -->
         <Style x:Key="Glyph" TargetType="Label">
             <Setter Property="FontFamily" Value="{OnPlatform WinUI='Segoe UI Symbol'}" />
-            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontSize" Value="{StaticResource TextHeadline}" />
             <Setter Property="TextColor" Value="{DynamicResource Ink}" />
             <Setter Property="HorizontalOptions" Value="Center" />
             <Setter Property="VerticalOptions" Value="Center" />
@@ -18,7 +18,7 @@
             <Setter Property="WidthRequest" Value="40" />
             <Setter Property="HeightRequest" Value="40" />
             <Setter Property="StrokeThickness" Value="0" />
-            <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 10" />
             <Setter Property="BackgroundColor" Value="{DynamicResource AccentTint}" />
         </Style>
     </ContentView.Resources>
@@ -66,11 +66,11 @@
                 <Label Style="{StaticResource FieldLabel}" Text="Com rótulo" />
                 <HorizontalStackLayout Spacing="20">
                     <HorizontalStackLayout Spacing="10">
-                        <Label Style="{StaticResource Glyph}" FontSize="18" TextColor="{DynamicResource InkSecondary}" Text="✉" />
+                        <Label Style="{StaticResource Glyph}" FontSize="{StaticResource TextHeadline}" TextColor="{DynamicResource InkSecondary}" Text="✉" />
                         <Label Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" Text="Mensagens" />
                     </HorizontalStackLayout>
                     <HorizontalStackLayout Spacing="10">
-                        <Label Style="{StaticResource Glyph}" FontSize="18" TextColor="{DynamicResource InkSecondary}" Text="⌂" />
+                        <Label Style="{StaticResource Glyph}" FontSize="{StaticResource TextHeadline}" TextColor="{DynamicResource InkSecondary}" Text="⌂" />
                         <Label Style="{StaticResource Body}" LineHeight="1" VerticalOptions="Center" Text="Início" />
                     </HorizontalStackLayout>
                 </HorizontalStackLayout>

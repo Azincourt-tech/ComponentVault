@@ -131,7 +131,7 @@ public partial class PaginationStyledPreview : ContentView
 
     private Border Arrow(string glyph, string description, bool enabled, Action go)
     {
-        var label = new Label { Text = glyph, FontSize = 20, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
+        var label = new Label { Text = glyph, FontSize = 19, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
         label.SetThemeColor(Label.TextColorProperty, enabled ? "Ink" : "InkTertiary");
         var cell = Cell(label);
         cell.SetThemeBrush(Border.StrokeProperty, "Hairline");
@@ -158,7 +158,7 @@ public partial class PaginationStyledPreview : ContentView
         WidthRequest = 40,
         HeightRequest = 40,
         StrokeThickness = 0,
-        StrokeShape = new RoundRectangle { CornerRadius = 12 },
+        StrokeShape = new RoundRectangle { CornerRadius = 10 },
         BackgroundColor = Colors.Transparent,
         Content = content,
     };

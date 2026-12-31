@@ -161,7 +161,7 @@ public partial class PdfReaderPage
             Margin = new Thickness(0, _top.Height + 4, 12, 0),
             HorizontalOptions = LayoutOptions.End,
             VerticalOptions = LayoutOptions.Start,
-            StrokeShape = new RoundRectangle { CornerRadius = 16 },
+            StrokeShape = new RoundRectangle { CornerRadius = 14 },
         };
         panel.SetThemeColor(BackgroundColorProperty, "SurfaceOpaque");
         panel.SetThemeBrush(Border.StrokeProperty, "HairlineStrong");

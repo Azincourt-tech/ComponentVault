@@ -87,7 +87,7 @@
             <Border Style="{StaticResource Card}" Padding="16">
                 <states:AutoSkeleton x:Name="Trip" IsLoading="{Binding IsTripLoading}">
                     <VerticalStackLayout Spacing="14">
-                        <Border HeightRequest="112" StrokeThickness="0" StrokeShape="RoundRectangle 12" states:AutoSkeleton.IsBlock="True">
+                        <Border HeightRequest="112" StrokeThickness="0" StrokeShape="RoundRectangle 10" states:AutoSkeleton.IsBlock="True">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                                     <GradientStop Offset="0" Color="#FAA307" />
@@ -95,7 +95,7 @@
                                     <GradientStop Offset="1" Color="#6A040F" />
                                 </LinearGradientBrush>
                             </Border.Background>
-                            <Label Text="Lençóis Maranhenses" FontFamily="{StaticResource FontSemiBold}" FontSize="18" TextColor="White" Margin="16,12" VerticalOptions="End" />
+                            <Label Text="Lençóis Maranhenses" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource TextHeadline}" TextColor="White" Margin="16,12" VerticalOptions="End" />
                         </Border>
                         <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
                             <Border WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22" BackgroundColor="{DynamicResource AccentTint}" states:AutoSkeleton.IsBlock="True">

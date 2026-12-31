@@ -32,7 +32,7 @@
             <Border x:Name="NoteFrame" Style="{StaticResource FieldFrame}" Padding="14,10">
                 <Grid RowDefinitions="*,Auto" RowSpacing="8">
                     <controls:BorderlessEditor x:Name="NoteEditor" Style="{StaticResource BareEditor}" AutoSize="TextChanges" MinimumHeightRequest="110"
-                            Placeholder="Escreva ou toque no microfone" Focused="OnNoteFocus" Unfocused="OnNoteFocus" TextChanged="OnNoteTyped" />
+                            Placeholder="{OnPlatform WinUI='Escreva ou clique no microfone', Default='Escreva ou toque no microfone'}" Focused="OnNoteFocus" Unfocused="OnNoteFocus" TextChanged="OnNoteTyped" />
                     <Label x:Name="NoteLive" IsVisible="False" MinimumHeightRequest="110" FontFamily="{StaticResource FontRegular}" FontSize="16" LineHeight="1" />
                     <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
                         <Label x:Name="NoteStatus" Style="{StaticResource BodySmall}" VerticalOptions="Center" />

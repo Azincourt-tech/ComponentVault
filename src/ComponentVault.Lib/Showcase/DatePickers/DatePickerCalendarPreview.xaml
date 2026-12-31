@@ -9,7 +9,7 @@
         <!-- O cabeçalho padrão da lib é azul e com setas de mês e de ano: aqui fica em tinta, só com o mês. -->
         <Style x:Key="CalMonthLabel" TargetType="Label">
             <Setter Property="FontFamily" Value="JakartaBold" />
-            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontSize" Value="{StaticResource TextBody}" />
             <Setter Property="TextColor" Value="{DynamicResource Ink}" />
             <Setter Property="HorizontalOptions" Value="Center" />
             <Setter Property="VerticalOptions" Value="Center" />
@@ -23,7 +23,7 @@
             <Setter Property="WidthRequest" Value="36" />
             <Setter Property="HeightRequest" Value="36" />
             <Setter Property="Padding" Value="0" />
-            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontSize" Value="{StaticResource TextHeadline}" />
         </Style>
         <Style x:Key="CalPrev" TargetType="Button" BasedOn="{StaticResource CalArrow}">
             <Setter Property="Text" Value="‹" />

@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ComponentVault.Lib.Theming;
 
 namespace ComponentVault.Lib.Showcase.Forms;
 
@@ -92,7 +93,7 @@ public partial class UploadForm(TimeProvider clock) : ObservableObject
         }
         catch (HttpRequestException)
         {
-            (Progress, Status) = (0, "A conexão caiu. Toque em Enviar para tentar de novo.");
+            (Progress, Status) = (0, TapWord.Say("A conexão caiu. Toque em Enviar para tentar de novo."));
         }
     }
 }

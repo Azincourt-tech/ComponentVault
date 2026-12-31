@@ -8,7 +8,7 @@
         <!-- Cada grupo fica numa linha que rola: com quebra de linha, o SfChipGroup estica cada chip na largura toda. -->
         <!-- O que é comum aos grupos: altura de toque, raio de pílula, fonte e cores do design system. -->
         <Style x:Key="VaultChipGroup" TargetType="chip:SfChipGroup">
-            <Setter Property="ChipCornerRadius" Value="17" />
+            <Setter Property="ChipCornerRadius" Value="18" />
             <Setter Property="ItemHeight" Value="36" />
             <Setter Property="ChipPadding" Value="14,0" />
             <Setter Property="ChipFontFamily" Value="JakartaMedium" />

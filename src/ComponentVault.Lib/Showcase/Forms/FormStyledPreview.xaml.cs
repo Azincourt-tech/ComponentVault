@@ -88,7 +88,7 @@ public partial class FormStyledPreview : ContentView
         {
             ErrorTiming.OnLeave => "Digite \"ana@\" e saia do campo. Volte e corrija: o erro some na hora.",
             ErrorTiming.OnTyping => "O erro muda a cada letra, mesmo sem ter terminado. Só vale para texto curto.",
-            _ => "Nada aparece até tocar em Conferir. Num formulário longo, a pessoa descobre tudo no fim.",
+            _ => TapWord.Say("Nada aparece até tocar em Conferir. Num formulário longo, a pessoa descobre tudo no fim."),
         };
     }
 

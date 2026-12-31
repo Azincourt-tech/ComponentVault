@@ -1,3 +1,5 @@
+using ComponentVault.Lib.Theming;
+
 namespace ComponentVault.Lib.Showcase.Cards;
 
 [ShowcasePreview("card.base")]
@@ -35,6 +37,6 @@ public partial class CardCustomPreview : ContentView
     private void OnCardPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         if (e.PropertyName != nameof(FlipCard.IsFlipped) || SideLabel is null) return;
-        SideLabel.Text = CreditCard.IsFlipped ? "Toque para voltar à frente" : "Toque no cartão para ver o verso";
+        SideLabel.Text = TapWord.Say(CreditCard.IsFlipped ? "Toque para voltar à frente" : "Toque no cartão para ver o verso");
     }
 }

@@ -40,7 +40,7 @@ public class Callout : ContentView
         nameof(IsDismissible), typeof(bool), typeof(Callout), true,
         propertyChanged: (b, _, _) => ((Callout)b).Refresh());
 
-    private readonly Border _frame = new() { StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 12 }, Padding = new Thickness(14, 12, 4, 12) };
+    private readonly Border _frame = new() { StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 14 }, Padding = new Thickness(14, 12, 4, 12) };
     private readonly MauiIcon _icon = new() { IconSize = 20, VerticalOptions = LayoutOptions.Start, Margin = new Thickness(0, 1, 0, 0) };
     private readonly Label _title = new() { FontFamily = "JakartaSemiBold", FontSize = 15 };
     private readonly Label _message = new() { FontFamily = "JakartaRegular", FontSize = 14, LineHeight = 1.4 };

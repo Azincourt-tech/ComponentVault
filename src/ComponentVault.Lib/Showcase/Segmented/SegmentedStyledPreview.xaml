@@ -52,7 +52,7 @@
             <Label Style="{StaticResource FieldLabel}" Text="Período" />
 
             <!-- Trilho neutro com três RadioButtons do mesmo grupo, em colunas iguais. -->
-            <Border StrokeThickness="0" StrokeShape="RoundRectangle 13" Padding="4"
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="4"
                     BackgroundColor="{DynamicResource SurfaceAlt}">
                 <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4"
                       RadioButtonGroup.GroupName="Period">

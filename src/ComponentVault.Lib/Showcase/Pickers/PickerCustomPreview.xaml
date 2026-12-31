@@ -20,7 +20,7 @@
                 <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="4">
                     <local:WheelPicker x:Name="HourWheel" SemanticProperties.Description="Hora" SelectedIndex="8" SelectionChanged="OnTimeChanged"
                                        SemanticProperties.Hint="Hora" />
-                    <Label Grid.Column="1" Text=":" FontFamily="JakartaSemiBold" FontSize="20"
+                    <Label Grid.Column="1" Text=":" FontFamily="JakartaSemiBold" FontSize="{StaticResource TextHeadline}"
                            TextColor="{DynamicResource Ink}" VerticalOptions="Center" />
                     <local:WheelPicker x:Name="MinuteWheel" SemanticProperties.Description="Minuto" Grid.Column="2" SelectedIndex="6" SelectionChanged="OnTimeChanged"
                                        SemanticProperties.Hint="Minuto" />

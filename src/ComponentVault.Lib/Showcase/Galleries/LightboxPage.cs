@@ -47,7 +47,7 @@ public class LightboxPage : ContentPage
             StrokeThickness = 0,
             StrokeShape = new RoundRectangle { CornerRadius = 22 },
             BackgroundColor = Color.FromArgb("#33FFFFFF"),
-            Content = new Label { Text = "✕", TextColor = Colors.White, FontSize = 18, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center },
+            Content = new Label { Text = "✕", TextColor = Colors.White, FontSize = 19, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center },
         };
         close.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => _ = Close()) });
         SemanticProperties.SetDescription(close, "Fechar foto");

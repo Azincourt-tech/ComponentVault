@@ -237,7 +237,7 @@ public sealed class DocRenderer(VisualElement owner)
         var name = new Label { Text = title, FontFamily = "JakartaSemiBold", FontSize = Look.Size - 1, VerticalOptions = LayoutOptions.Center };
         name.SetThemeColor(Label.TextColorProperty, color);
         inner.Add(new HorizontalStackLayout { Spacing = 8, Children = { icon, name } });
-        var frame = new Border { Padding = new Thickness(16, 14), StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 12 }, Content = inner };
+        var frame = new Border { Padding = new Thickness(16, 14), StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 14 }, Content = inner };
         frame.SetThemeColor(VisualElement.BackgroundColorProperty, tint);
         target.Add(frame);
         Render(quote.Blocks, inner, drawing, "Ink");
@@ -302,7 +302,7 @@ public sealed class DocRenderer(VisualElement owner)
         grid.SizeChanged += Hint;
         scroll.SizeChanged += Hint;
 
-        var frame = new Border { Padding = 0, StrokeThickness = 1, StrokeShape = new RoundRectangle { CornerRadius = 12 }, Content = new Grid { Children = { scroll, more } } };
+        var frame = new Border { Padding = 0, StrokeThickness = 1, StrokeShape = new RoundRectangle { CornerRadius = 14 }, Content = new Grid { Children = { scroll, more } } };
         frame.SetThemeBrush(Border.StrokeProperty, "Hairline");
         frame.SetThemeColor(VisualElement.BackgroundColorProperty, "SurfaceOpaque");
         return frame;
@@ -319,7 +319,7 @@ public sealed class DocRenderer(VisualElement owner)
             Aspect = Aspect.AspectFill,
         };
         SemanticProperties.SetDescription(picture, image.Description);
-        var frame = new Border { Padding = 0, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 12 }, Content = picture, HeightRequest = Width > 0 ? Math.Round(Width * ratio) : 180 };
+        var frame = new Border { Padding = 0, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 14 }, Content = picture, HeightRequest = Width > 0 ? Math.Round(Width * ratio) : 180 };
         frame.SetThemeColor(VisualElement.BackgroundColorProperty, "SurfaceAlt");
         frame.SizeChanged += (_, _) =>
         {

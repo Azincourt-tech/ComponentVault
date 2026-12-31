@@ -8,7 +8,7 @@
 
     <VerticalStackLayout Spacing="20">
 
-        <Border StrokeThickness="1" StrokeShape="RoundRectangle 24" Stroke="{DynamicResource HairlineStrong}" HeightRequest="460">
+        <Border StrokeThickness="1" StrokeShape="RoundRectangle 20" Stroke="{DynamicResource HairlineStrong}" HeightRequest="460">
             <!-- snippet:sidemenu.syncfusion -->
             <!-- O fundo padrão das gavetas é claro nos dois temas: daqui ele vem da paleta. -->
             <drawer:SfNavigationDrawer x:Name="Drawer" DrawerToggled="OnToggled" DrawerClosing="OnClosing">

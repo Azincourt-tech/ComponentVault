@@ -69,6 +69,7 @@
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Lotties\LottieFile.cs" LinkBase="Lotties" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\DocBlocks.cs" LinkBase="Documents" />
     <Compile Include="..\..\src\ComponentVault.Lib\Theming\AccessibleText.cs" LinkBase="Accessible" />
+    <Compile Include="..\..\src\ComponentVault.Lib\Theming\TapWord.cs" LinkBase="Accessible" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\ColorPickers\ColorWords.cs" LinkBase="Accessible" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\MarkdownReader.cs" LinkBase="Documents" />
     <Compile Include="..\..\src\ComponentVault.Lib\Showcase\Documents\WordReader.cs" LinkBase="Documents" />

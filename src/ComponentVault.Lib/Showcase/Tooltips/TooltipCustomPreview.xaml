@@ -52,7 +52,7 @@
                 </Grid>
             </Border>
 
-            <Border x:Name="Fab" WidthRequest="56" HeightRequest="56" StrokeThickness="0" StrokeShape="RoundRectangle 18"
+            <Border x:Name="Fab" WidthRequest="56" HeightRequest="56" StrokeThickness="0" StrokeShape="RoundRectangle 20"
                     BackgroundColor="{StaticResource Accent}" HorizontalOptions="End" VerticalOptions="End" Margin="16">
                 <mic:MauiIcon Icon="{mi:Fluent Icon=Add24}" IconSize="22" IconColor="{StaticResource OnAccent}" HorizontalOptions="Center" VerticalOptions="Center" />
             </Border>

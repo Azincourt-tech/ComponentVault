@@ -55,7 +55,7 @@ public class SpotlightTour : Grid, IDrawable
             MaximumWidthRequest = 300,
             Padding = new Thickness(16, 14, 12, 10),
             StrokeThickness = 1,
-            StrokeShape = new RoundRectangle { CornerRadius = 16 },
+            StrokeShape = new RoundRectangle { CornerRadius = 14 },
             Content = new VerticalStackLayout { Spacing = 6, Children = { _title, _text, actions } },
         };
         _bubble.SetThemeColor(BackgroundColorProperty, "SurfaceOpaque");

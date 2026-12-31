@@ -28,7 +28,7 @@ public sealed class ConfirmDialog : Popup<bool>
             {
                 Text = "!",
                 FontFamily = "JakartaBold",
-                FontSize = 18,
+                FontSize = 19,
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center,
             },

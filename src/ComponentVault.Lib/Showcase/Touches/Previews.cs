@@ -177,7 +177,7 @@ public partial class TouchStyledPreview : ContentView
         if (!_selecting) foreach (var row in _mails) row.IsSelected = false;
         foreach (var row in _mails) row.ShowsCheck = _selecting;
         var count = _mails.Count(row => row.IsSelected);
-        MailTitle.Text = !_selecting ? "Segurar para selecionar" : count switch { 0 => "Toque para escolher", 1 => "1 selecionada", _ => $"{count} selecionadas" };
+        MailTitle.Text = !_selecting ? "Segurar para selecionar" : count switch { 0 => TapWord.Say("Toque para escolher"), 1 => "1 selecionada", _ => $"{count} selecionadas" };
         MailButton.Text = _selecting ? "Cancelar" : "Selecionar";
     }
     // /snippet:touch.styled.select
@@ -195,7 +195,7 @@ public partial class TouchStyledPreview : ContentView
 
         var card = new Border
         {
-            StrokeThickness = 1, StrokeShape = new RoundRectangle { CornerRadius = 12 }, Padding = new Thickness(12, 4, 0, 4),
+            StrokeThickness = 1, StrokeShape = new RoundRectangle { CornerRadius = 14 }, Padding = new Thickness(12, 4, 0, 4),
             Content = new Grid { ColumnDefinitions = [new(GridLength.Star), new(GridLength.Auto)], Children = { label, arrow } },
         };
         card.SetThemeColor(BackgroundColorProperty, "SurfaceAlt");

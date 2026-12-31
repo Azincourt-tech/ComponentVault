@@ -16,7 +16,7 @@
             <Setter Property="CornerRadius" Value="10" />
             <Setter Property="BorderWidth" Value="0" />
             <Setter Property="FontFamily" Value="{StaticResource FontMedium}" />
-            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontSize" Value="{StaticResource TextHeadline}" />
             <Setter Property="BackgroundColor" Value="Transparent" />
             <Setter Property="TextColor" Value="{DynamicResource Ink}" />
             <Setter Property="VisualStateManager.VisualStateGroups">

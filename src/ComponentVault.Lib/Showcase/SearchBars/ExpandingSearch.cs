@@ -39,7 +39,7 @@ public class ExpandingSearch : ContentView
 
     public ExpandingSearch()
     {
-        _title = new Label { FontFamily = "JakartaBold", FontSize = 22, VerticalOptions = LayoutOptions.Center };
+        _title = new Label { FontFamily = "JakartaBold", FontSize = 19, VerticalOptions = LayoutOptions.Center };
         _title.SetThemeColor(Label.TextColorProperty, "Ink");
 
         var lens = new MauiIcon { Icon = FluentIcons.Search24, IconSize = 20, VerticalOptions = LayoutOptions.Center, InputTransparent = true };
@@ -220,7 +220,7 @@ public class ExpandingSearch : ContentView
             BindingContext = item,
             Padding = new Thickness(14, 11),
             StrokeThickness = 0,
-            StrokeShape = new RoundRectangle { CornerRadius = 12 },
+            StrokeShape = new RoundRectangle { CornerRadius = 10 },
             BackgroundColor = Colors.Transparent,
             Content = grid,
         };

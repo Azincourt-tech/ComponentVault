@@ -18,7 +18,7 @@ public class RetryRing : ContentView, IDrawable
     private readonly GraphicsView _canvas;
     private readonly Label _number = new()
     {
-        FontFamily = "JakartaSemiBold", FontSize = 17, FontAutoScalingEnabled = false,
+        FontFamily = "JakartaSemiBold", FontSize = 16, FontAutoScalingEnabled = false,
         // Ocupa o anel inteiro e some por Opacity: centralizado e escondido por IsVisible, o número não aparecia no Windows.
         HorizontalTextAlignment = TextAlignment.Center, VerticalTextAlignment = TextAlignment.Center,
     };

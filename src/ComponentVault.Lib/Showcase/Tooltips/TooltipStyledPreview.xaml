@@ -70,7 +70,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Label x:Name="ResultLabel" Style="{StaticResource Caption}" Text="Toque no ⓘ ou no ⋯." />
+            <Label x:Name="ResultLabel" Style="{StaticResource Caption}" Text="{OnPlatform WinUI='Clique no ⓘ ou no ⋯.', Default='Toque no ⓘ ou no ⋯.'}" />
             </VerticalStackLayout>
 
             <!-- Camada: pega o toque fora para fechar, e por cima dela o balão ou o menu. -->

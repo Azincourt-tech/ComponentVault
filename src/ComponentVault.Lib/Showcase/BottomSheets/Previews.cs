@@ -61,7 +61,7 @@ public partial class BottomSheetCustomPreview : ContentView
         {
             SheetStop.Peek => "Recolhido: só o resumo. Arraste o cabeçalho para cima.",
             SheetStop.Half => "Meia altura: resumo, começo da lista e o mapa ainda visível.",
-            _ => "Cheio: a lista inteira; toque no fundo escuro para voltar à metade.",
+            _ => TapWord.Say("Cheio: a lista inteira; toque no fundo escuro para voltar à metade."),
         };
     }
 }
@@ -92,7 +92,7 @@ public partial class BottomSheetSyncfusionPreview : ContentView
         BottomSheetState.FullExpanded => "Cheio",
         BottomSheetState.HalfExpanded => "Meia altura",
         BottomSheetState.Collapsed => "Recolhido",
-        _ => "Fechado: toque em Ver rota para abrir",
+        _ => TapWord.Say("Fechado: toque em Ver rota para abrir"),
     };
 
     // Background e GrabberBackground são Brush: o DynamicResource de cor não serve, então vão pelo código.

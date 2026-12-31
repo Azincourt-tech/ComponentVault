@@ -221,7 +221,7 @@ public partial class DocumentReaderPage
             Margin = margin,
             HorizontalOptions = horizontal,
             VerticalOptions = vertical,
-            StrokeShape = new RoundRectangle { CornerRadius = 18 },
+            StrokeShape = new RoundRectangle { CornerRadius = 20 },
         };
         if (width > 0) panel.WidthRequest = Math.Min(width, _root.Width - margin.HorizontalThickness);
         panel.SetThemeColor(BackgroundColorProperty, "SurfaceOpaque");
@@ -349,8 +349,8 @@ public partial class DocumentReaderPage
         foreach (var paper in Enum.GetValues<DocPaper>())
         {
             var colors = (_look with { Paper = paper }).Colors();
-            var sample = new Label { Text = "Aa", FontFamily = "JakartaSemiBold", FontSize = 17, TextColor = (Color)colors["Ink"], HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
-            var swatch = new Border { HeightRequest = 52, Padding = 0, StrokeShape = new RoundRectangle { CornerRadius = 12 }, BackgroundColor = (Color)colors["Ground"], Content = sample };
+            var sample = new Label { Text = "Aa", FontFamily = "JakartaSemiBold", FontSize = 16, TextColor = (Color)colors["Ink"], HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
+            var swatch = new Border { HeightRequest = 52, Padding = 0, StrokeShape = new RoundRectangle { CornerRadius = 14 }, BackgroundColor = (Color)colors["Ground"], Content = sample };
             var name = Text(paper switch { DocPaper.White => "Branco", DocPaper.Sepia => "Sépia", DocPaper.Night => "Noturno", _ => "Do app" }, "InkSecondary", 13);
             name.HorizontalTextAlignment = TextAlignment.Center;
             SemanticProperties.SetDescription(swatch, $"Papel {name.Text}");

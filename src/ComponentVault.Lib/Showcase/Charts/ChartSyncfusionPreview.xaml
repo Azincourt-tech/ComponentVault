@@ -21,7 +21,7 @@
                         <chart:SfCartesianChart.XAxes>
                             <chart:CategoryAxis ShowMajorGridLines="False">
                                 <chart:CategoryAxis.LabelStyle>
-                                    <chart:ChartAxisLabelStyle FontFamily="JakartaRegular" FontSize="12" TextColor="{DynamicResource InkTertiary}" />
+                                    <chart:ChartAxisLabelStyle FontFamily="JakartaRegular" FontSize="{StaticResource TextLabel}" TextColor="{DynamicResource InkTertiary}" />
                                 </chart:CategoryAxis.LabelStyle>
                                 <chart:CategoryAxis.AxisLineStyle>
                                     <chart:ChartLineStyle Stroke="{DynamicResource Hairline}" />
@@ -34,7 +34,7 @@
                         <chart:SfCartesianChart.YAxes>
                             <chart:NumericalAxis Minimum="0" Interval="5">
                                 <chart:NumericalAxis.LabelStyle>
-                                    <chart:ChartAxisLabelStyle FontFamily="JakartaRegular" FontSize="12" TextColor="{DynamicResource InkTertiary}" LabelFormat="0'k'" />
+                                    <chart:ChartAxisLabelStyle FontFamily="JakartaRegular" FontSize="{StaticResource TextLabel}" TextColor="{DynamicResource InkTertiary}" LabelFormat="0'k'" />
                                 </chart:NumericalAxis.LabelStyle>
                                 <chart:NumericalAxis.AxisLineStyle>
                                     <chart:ChartLineStyle StrokeWidth="0" />
@@ -66,7 +66,7 @@
                                               EnableTooltip="True" EnableAnimation="True">
                             <chart:DoughnutSeries.CenterView>
                                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
-                                    <Label Text="62%" FontFamily="JakartaBold" FontSize="22" TextColor="{DynamicResource Ink}" HorizontalOptions="Center" />
+                                    <Label Text="62%" FontFamily="JakartaBold" FontSize="{StaticResource TextTitle}" TextColor="{DynamicResource Ink}" HorizontalOptions="Center" />
                                     <Label Text="Android" Style="{StaticResource Caption}" HorizontalOptions="Center" />
                                 </VerticalStackLayout>
                             </chart:DoughnutSeries.CenterView>

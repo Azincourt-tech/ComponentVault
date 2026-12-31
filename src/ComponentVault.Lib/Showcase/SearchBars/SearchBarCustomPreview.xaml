@@ -18,7 +18,7 @@
                                        ItemChosen="OnItemChosen" />
 
                 <Label x:Name="ResultLabel" Style="{StaticResource BodyMuted}"
-                       Text="Toque na lupa para buscar um componente do catálogo." />
+                       Text="{OnPlatform WinUI='Clique na lupa para buscar um componente do catálogo.', Default='Toque na lupa para buscar um componente do catálogo.'}" />
 
             </VerticalStackLayout>
         </Border>

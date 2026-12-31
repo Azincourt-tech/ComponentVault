@@ -19,7 +19,7 @@ public class StoryView : ContentView
     private readonly Grid _photos = [];
     private readonly Grid _overlay;
     private readonly VerticalStackLayout _caption;
-    private readonly Label _title = new() { TextColor = Colors.White, FontFamily = "JakartaSemiBold", FontSize = 20 };
+    private readonly Label _title = new() { TextColor = Colors.White, FontFamily = "JakartaSemiBold", FontSize = 19 };
     private readonly Label _text = new() { TextColor = Colors.White, FontFamily = "JakartaRegular", Opacity = 0.86, FontSize = 14 };
     private IReadOnlyList<MediaSlide> _slides = [];
     private IDispatcherTimer? _holdTimer;

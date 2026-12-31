@@ -19,7 +19,7 @@
                         <VerticalStackLayout Spacing="4">
                             <Label Style="{StaticResource Caption}" Text="Componentes no catálogo" />
                             <HorizontalStackLayout Spacing="10">
-                                <Label Style="{StaticResource Display}" FontSize="36" Text="30" />
+                                <Label Style="{StaticResource Display}" FontSize="{StaticResource TextDisplay}" Text="30" />
                                 <Label Style="{StaticResource Caption}" TextColor="{DynamicResource SuccessText}"
                                        Text="+12 este mês" VerticalOptions="End" Margin="0,0,0,8" />
                             </HorizontalStackLayout>
@@ -28,7 +28,7 @@
                     <Border Grid.Column="{adaptive:OnWidth Compact=0, Default=1}" Grid.Row="{adaptive:OnWidth Compact=1, Default=0}"
                             Style="{StaticResource Card}" Padding="20">
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
-                            <Border WidthRequest="48" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                            <Border WidthRequest="48" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 10"
                                     BackgroundColor="{DynamicResource AccentTint}">
                                 <mi:MauiIcon Icon="{x:Static fluent:FluentIcons.Play24}" IconSize="20"
                                              IconColor="{DynamicResource AccentText}" HorizontalOptions="Center" VerticalOptions="Center" />

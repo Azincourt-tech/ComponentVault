@@ -9,11 +9,11 @@
             <Label Style="{StaticResource FieldLabel}" Text="Padrão da plataforma" />
             <!-- snippet:button.base -->
             <HorizontalStackLayout Spacing="12">
-                <Button Text="Clique aqui" Clicked="OnClicked" />
+                <Button Text="{OnPlatform WinUI='Clique aqui', Default='Toque aqui'}" Clicked="OnClicked" />
                 <Button Text="Desabilitado" IsEnabled="False" />
             </HorizontalStackLayout>
             <!-- /snippet:button.base -->
-            <Label x:Name="CounterLabel" Style="{StaticResource Caption}" Text="Nenhum clique ainda" />
+            <Label x:Name="CounterLabel" Style="{StaticResource Caption}" Text="{OnPlatform WinUI='Nenhum clique ainda', Default='Nenhum toque ainda'}" />
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"

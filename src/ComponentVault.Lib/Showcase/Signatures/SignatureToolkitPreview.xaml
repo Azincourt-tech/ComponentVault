@@ -9,7 +9,7 @@
         <Style x:Key="InkSwatch" TargetType="Border">
             <Setter Property="WidthRequest" Value="32" />
             <Setter Property="HeightRequest" Value="32" />
-            <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
             <Setter Property="StrokeThickness" Value="2" />
             <Setter Property="Stroke" Value="Transparent" />
         </Style>
@@ -42,7 +42,7 @@
                    Text="Desenhe algo e exporte." />
         </Grid>
 
-        <Border x:Name="ExportFrame" IsVisible="False" StrokeShape="RoundRectangle 12" StrokeThickness="1"
+        <Border x:Name="ExportFrame" IsVisible="False" StrokeShape="RoundRectangle 14" StrokeThickness="1"
                 Stroke="{DynamicResource Hairline}" BackgroundColor="{DynamicResource SurfaceAlt}" Padding="8"
                 HorizontalOptions="Start">
             <Image x:Name="ExportImage" SemanticProperties.Description="A assinatura exportada" HeightRequest="90" Aspect="AspectFit" />

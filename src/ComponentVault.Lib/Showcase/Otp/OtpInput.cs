@@ -91,7 +91,7 @@ public class OtpInput : ContentView
                 Content = new Label
                 {
                     FontFamily = "JakartaSemiBold",
-                    FontSize = 22,
+                    FontSize = 26,
                     HorizontalOptions = LayoutOptions.Center,
                     VerticalOptions = LayoutOptions.Center,
                 },

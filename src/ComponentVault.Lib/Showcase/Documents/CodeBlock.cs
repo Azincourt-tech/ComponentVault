@@ -45,7 +45,7 @@ public class CodeBlock : ContentView
         {
             Padding = 0,
             StrokeThickness = 1,
-            StrokeShape = new RoundRectangle { CornerRadius = 12 },
+            StrokeShape = new RoundRectangle { CornerRadius = 14 },
             Content = new VerticalStackLayout { Children = { _header, _body } },
         };
         _frame.SetThemeColor(BackgroundColorProperty, "SurfaceAlt");

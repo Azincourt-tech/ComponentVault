@@ -18,7 +18,7 @@
                         <TapGestureRecognizer Tapped="OnSelectAllTapped" />
                     </Grid.GestureRecognizers>
                     <Border x:Name="SelectAllBox" WidthRequest="20" HeightRequest="20"
-                            StrokeShape="RoundRectangle 5" StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 6" StrokeThickness="1.5"
                             Stroke="{DynamicResource HairlineStrong}"
                             VerticalOptions="Center" Margin="6,0,18,0">
                         <Path x:Name="SelectAllMark" Stroke="White" StrokeThickness="2"

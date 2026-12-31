@@ -14,7 +14,7 @@
           tipo, tamanho, barra de envio e um X para tirar. Tocar na área abre o seletor do sistema.
         -->
         <VerticalStackLayout Spacing="14">
-            <Border x:Name="DropZone" StrokeThickness="1.5" StrokeDashArray="6,4" StrokeShape="RoundRectangle 18"
+            <Border x:Name="DropZone" StrokeThickness="1.5" StrokeDashArray="6,4" StrokeShape="RoundRectangle 14"
                     Stroke="{DynamicResource HairlineStrong}" BackgroundColor="{DynamicResource SurfaceAlt}"
                     Padding="20,24" motion:Motion.Press="True" SemanticProperties.Description="Escolher arquivos para enviar">
                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnPickTapped" /></Border.GestureRecognizers>

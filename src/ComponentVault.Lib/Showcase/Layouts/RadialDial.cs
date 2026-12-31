@@ -19,7 +19,7 @@ public class RadialDial : ContentView
     private const double Largest = 280;
     private readonly RadialLayout _ring = new() { Side = Largest };
     private readonly Grid _stage;
-    private readonly Label _name = new() { FontFamily = "JakartaBold", FontSize = 20, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, InputTransparent = true };
+    private readonly Label _name = new() { FontFamily = "JakartaBold", FontSize = 19, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, InputTransparent = true };
     private IReadOnlyList<DialItem> _items = [];
     private PointF _last;
     private double _travel;

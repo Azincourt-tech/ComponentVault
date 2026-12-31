@@ -11,7 +11,7 @@
         <!-- snippet:docviewer.custom -->
         <!-- Um leitor só, que se ajusta ao tipo do arquivo. -->
         <VerticalStackLayout Spacing="12">
-            <Label Style="{StaticResource FieldLabel}" Text="Toque para abrir no leitor" />
+            <Label Style="{StaticResource FieldLabel}" Text="{OnPlatform WinUI='Clique para abrir no leitor', Default='Toque para abrir no leitor'}" />
             <Border Style="{StaticResource Card}" Padding="0">
                 <VerticalStackLayout x:Name="Files" />
             </Border>
@@ -31,7 +31,7 @@
             <Border Style="{StaticResource Card}" Padding="20">
                 <documents:DocumentView x:Name="ListSample" TasksChanged="OnTasksChanged" />
             </Border>
-            <Label x:Name="TasksLabel" Style="{StaticResource Caption}" Text="Toque numa tarefa para marcar." />
+            <Label x:Name="TasksLabel" Style="{StaticResource Caption}" Text="{OnPlatform WinUI='Clique numa tarefa para marcar.', Default='Toque numa tarefa para marcar.'}" />
         </VerticalStackLayout>
 
         <VerticalStackLayout Spacing="12">

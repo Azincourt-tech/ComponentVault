@@ -242,7 +242,7 @@ internal static partial class ComponentCatalog
                     [
                         "O rótulo diz a ação (\"Nova nota\") enquanto a lista está no topo.",
                         "Rolar para baixo recolhe o rótulo; rolar para cima estende de novo.",
-                        "Cantos de 18 e sombra, para flutuar sobre o conteúdo.",
+                        "Cantos de 20 e sombra, para flutuar sobre o conteúdo.",
                     ],
                     Snippets = [Xaml("Uso", "fab.styled")],
                 },

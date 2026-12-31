@@ -84,7 +84,7 @@
                         <FormattedString>
                             <Span Text="Você quis dizer " />
                             <Span Text="{Binding EmailSuggestion}" TextColor="{DynamicResource AccentText}" FontFamily="{StaticResource FontSemiBold}" />
-                            <Span Text="? Toque para corrigir." />
+                            <Span Text="{OnPlatform WinUI='? Clique para corrigir.', Default='? Toque para corrigir.'}" />
                         </FormattedString>
                     </Label.FormattedText>
                 </Label>
@@ -140,7 +140,7 @@
 
             <!-- O que o servidor respondeu fica junto do botão, e o que foi digitado continua no lugar. -->
             <Border IsVisible="{Binding Failure, Converter={toolkit:IsStringNotNullOrEmptyConverter}}"
-                    StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{DynamicResource WarningTint}" Padding="14,12">
+                    StrokeThickness="0" StrokeShape="RoundRectangle 14" BackgroundColor="{DynamicResource WarningTint}" Padding="14,12">
                 <Label Text="{Binding Failure}" Style="{StaticResource Body}" LineHeight="1.3" />
             </Border>
 

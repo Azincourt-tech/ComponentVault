@@ -91,7 +91,7 @@ public class SnapSheet : Grid
         {
             VerticalOptions = LayoutOptions.End,
             StrokeThickness = 1,
-            StrokeShape = new RoundRectangle { CornerRadius = new CornerRadius(24, 24, 0, 0) },
+            StrokeShape = new RoundRectangle { CornerRadius = new CornerRadius(20, 20, 0, 0) },
             Padding = new Thickness(20, 0, 20, 0),
             Content = layout,
         };

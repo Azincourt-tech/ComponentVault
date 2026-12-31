@@ -215,7 +215,7 @@ public partial class DocumentReaderPage : ContentPage
     {
         var label = Text(text, "Ink", 14);
         label.LineBreakMode = LineBreakMode.WordWrap;
-        var frame = new Border { Padding = new Thickness(14, 12), StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 12 }, Content = label };
+        var frame = new Border { Padding = new Thickness(14, 12), StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 14 }, Content = label };
         frame.SetThemeColor(BackgroundColorProperty, "WarningTint");
         return frame;
     }

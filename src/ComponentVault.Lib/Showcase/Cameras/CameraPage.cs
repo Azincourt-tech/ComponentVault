@@ -49,7 +49,7 @@ public partial class CameraPage : ContentPage
 
     private readonly Grid _root = new() { BackgroundColor = Colors.Black, SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.None) };
     private readonly Grid _stageHost = new();
-    private readonly Border _stage = new() { StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 18 }, BackgroundColor = Color.FromArgb("#111827"), HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
+    private readonly Border _stage = new() { StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 20 }, BackgroundColor = Color.FromArgb("#111827"), HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
     private readonly Grid _live = new();
     private readonly CameraOverlay _overlay = new();
     private readonly Grid _white = new() { BackgroundColor = Colors.White, Opacity = 0, InputTransparent = true };

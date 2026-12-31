@@ -42,7 +42,7 @@ public class LiveCard : ContentView
 
         var chip = new Border
         {
-            WidthRequest = 40, HeightRequest = 30, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 7 },
+            WidthRequest = 40, HeightRequest = 30, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 6 },
             HorizontalOptions = LayoutOptions.Start,
             Background = new LinearGradientBrush([new(Color.FromArgb("#FFE3A1"), 0), new(Color.FromArgb("#C98A12"), 1)], new Point(0, 0), new Point(1, 1)),
         };
@@ -132,7 +132,7 @@ public class LiveCard : ContentView
     {
         StrokeThickness = 1,
         Stroke = new SolidColorBrush(Colors.White.WithAlpha(0.14f)),
-        StrokeShape = new RoundRectangle { CornerRadius = 18 },
+        StrokeShape = new RoundRectangle { CornerRadius = 20 },
         Padding = 20,
         Content = content,
     };
@@ -141,6 +141,6 @@ public class LiveCard : ContentView
         new() { FontFamily = font, FontSize = size, TextColor = Colors.White, FontAutoScalingEnabled = false, VerticalOptions = LayoutOptions.Center, LineBreakMode = LineBreakMode.NoWrap };
 
     private static Label Caption(string text) =>
-        new() { Text = text, FontFamily = "JakartaRegular", FontSize = 12, FontAutoScalingEnabled = false, TextColor = Colors.White.WithAlpha(0.72f) };
+        new() { Text = text, FontFamily = "JakartaRegular", FontSize = 13, FontAutoScalingEnabled = false, TextColor = Colors.White.WithAlpha(0.72f) };
 }
 // /snippet:control.livecard

@@ -27,7 +27,7 @@ public class RippleTile : ContentView, IDrawable
         nameof(OffText), typeof(string), typeof(RippleTile), "Desligada", propertyChanged: (b, _, _) => ((RippleTile)b).ShowState());
 
     private const string WaveAnimation = "Wave";
-    private const float Corner = 18;
+    private const float Corner = 20;
     private readonly GraphicsView _canvas;
     private readonly MauiIcon _icon = new() { Icon = FluentIcons.Lightbulb24, IconSize = 24, HeightRequest = 26, WidthRequest = 26, HorizontalOptions = LayoutOptions.Start };
     private readonly Label _title = new() { FontFamily = "JakartaSemiBold", FontSize = 16, LineBreakMode = LineBreakMode.TailTruncation };

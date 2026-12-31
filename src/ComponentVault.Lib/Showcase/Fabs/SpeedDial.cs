@@ -53,7 +53,7 @@ public class SpeedDial : Grid
             WidthRequest = FabSize,
             HeightRequest = FabSize,
             StrokeThickness = 0,
-            StrokeShape = new RoundRectangle { CornerRadius = 18 },
+            StrokeShape = new RoundRectangle { CornerRadius = 20 },
             HorizontalOptions = LayoutOptions.End,
             VerticalOptions = LayoutOptions.End,
             Margin = new Thickness(0, 0, Edge, Edge),
@@ -100,7 +100,7 @@ public class SpeedDial : Grid
             WidthRequest = MiniSize,
             HeightRequest = MiniSize,
             StrokeThickness = 1,
-            StrokeShape = new RoundRectangle { CornerRadius = 16 },
+            StrokeShape = new RoundRectangle { CornerRadius = 14 },
             HorizontalOptions = LayoutOptions.Center,
             Content = icon,
         };
@@ -111,7 +111,7 @@ public class SpeedDial : Grid
         {
             Text = action.Label,
             FontFamily = "JakartaSemiBold",
-            FontSize = 12,
+            FontSize = 13,
             HorizontalTextAlignment = TextAlignment.Center,
             TextColor = Colors.White,
         };

@@ -21,7 +21,7 @@
         <Style x:Key="PaperFrame" TargetType="Border">
             <Setter Property="Padding" Value="0" />
             <Setter Property="StrokeThickness" Value="1" />
-            <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 6" />
             <Setter Property="Stroke" Value="{DynamicResource Hairline}" />
         </Style>
     </ContentView.Resources>
@@ -80,7 +80,7 @@
         </VerticalStackLayout>
         <!-- /snippet:pdf.styled -->
 
-        <Label Style="{StaticResource Caption}" Text="Deslize para virar a página; toque duplo amplia, e de novo volta." />
+        <Label Style="{StaticResource Caption}" Text="{OnPlatform WinUI='Arraste para virar a página; clique duplo amplia, e de novo volta.', Default='Deslize para virar a página; toque duplo amplia, e de novo volta.'}" />
 
         <Label Style="{StaticResource PreviewNote}"
                Text="As páginas são desenhadas pelo leitor que o Android e o Windows já trazem, sem biblioteca nem internet." />

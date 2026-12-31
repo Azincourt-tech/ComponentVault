@@ -29,7 +29,7 @@
                     <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnSceneTapped" /></Border.GestureRecognizers>
                     <local:LottieView x:Name="PlayIcon" Source="lottie_tocar.json" AutoPlay="False" Repeat="Once" UsesThemeColors="True" InputTransparent="True" />
                 </Border>
-                <Label x:Name="Clock" Grid.Column="1" Text="00:00" FontFamily="{StaticResource FontMono}" FontSize="22"
+                <Label x:Name="Clock" Grid.Column="1" Text="00:00" FontFamily="{StaticResource FontMono}" FontSize="{StaticResource TextTitle}"
                        TextColor="{DynamicResource Ink}" VerticalOptions="Center" />
             </Grid>
             <VerticalStackLayout x:Name="PlayOptions" Spacing="12">
@@ -73,7 +73,7 @@
                 <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnLikeTapped" /></Border.GestureRecognizers>
                 <Grid ColumnDefinitions="88,*" ColumnSpacing="8" InputTransparent="True">
                     <local:LottieView x:Name="Like" Source="lottie_curtir.json" AutoPlay="False" UsesThemeColors="True" WidthRequest="88" HeightRequest="88" />
-                    <Label x:Name="LikeLabel" Grid.Column="1" Style="{StaticResource Body}" Text="Toque para curtir" VerticalOptions="Center" />
+                    <Label x:Name="LikeLabel" Grid.Column="1" Style="{StaticResource Body}" Text="{OnPlatform WinUI='Clique para curtir', Default='Toque para curtir'}" VerticalOptions="Center" />
                 </Grid>
             </Border>
         </VerticalStackLayout>

@@ -35,7 +35,7 @@ public class WheelPicker : ContentView
             HeightRequest = ItemHeight,
             VerticalOptions = LayoutOptions.Center,
             StrokeThickness = 0,
-            StrokeShape = new RoundRectangle { CornerRadius = 12 },
+            StrokeShape = new RoundRectangle { CornerRadius = 10 },
             InputTransparent = true,
         };
         band.SetThemeColor(BackgroundColorProperty, "AccentTint");
@@ -85,7 +85,7 @@ public class WheelPicker : ContentView
                 {
                     Text = _items[i],
                     HeightRequest = ItemHeight,
-                    FontSize = 18,
+                    FontSize = 19,
                     HorizontalTextAlignment = TextAlignment.Center,
                     VerticalTextAlignment = TextAlignment.Center,
                     VerticalOptions = LayoutOptions.Center,

@@ -274,7 +274,7 @@ public partial class CameraCustomPreview : ContentView
     {
         var icon = new MauiIcon { Icon = use.Icon, IconSize = 22, HeightRequest = 22, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
         icon.SetThemeColor(MauiIcon.IconColorProperty, "AccentText");
-        var thumb = new Border { WidthRequest = 46, HeightRequest = 46, Padding = 0, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 12 }, VerticalOptions = LayoutOptions.Center, Content = icon };
+        var thumb = new Border { WidthRequest = 46, HeightRequest = 46, Padding = 0, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 10 }, VerticalOptions = LayoutOptions.Center, Content = icon };
         thumb.SetThemeColor(BackgroundColorProperty, "SurfaceAlt");
         var title = new Label { Text = use.Title, FontFamily = "JakartaSemiBold", FontSize = 16 };
         title.SetThemeColor(Label.TextColorProperty, "Ink");
@@ -294,7 +294,7 @@ public partial class CameraCustomPreview : ContentView
 
     private static void ShowThumb(Border thumb, CameraShot photo, bool round)
     {
-        thumb.StrokeShape = new RoundRectangle { CornerRadius = round ? 23 : 12 };
+        thumb.StrokeShape = new RoundRectangle { CornerRadius = round ? 23 : 10 };
         thumb.Content = new Image { Source = ImageSource.FromFile(photo.Path), Aspect = Aspect.AspectFill };
     }
 

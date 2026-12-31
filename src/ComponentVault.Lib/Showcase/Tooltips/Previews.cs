@@ -98,7 +98,7 @@ public partial class TooltipCustomPreview : ContentView
         [
             new(SearchBox, "Busque pelo nome", "Ou por tag e biblioteca: \"gráfico\", \"syncfusion\", \"senha\"."),
             new(CustomChip, "Filtre pela origem", "Custom mostra só o que foi desenhado à mão, sem biblioteca."),
-            new(Fab, "Sugira um componente", "Falta algum? Toque aqui e conte o que precisa."),
+            new(Fab, "Sugira um componente", TapWord.Say("Falta algum? Toque aqui e conte o que precisa.")),
         ]);
     }
     // /snippet:tooltip.custom.steps

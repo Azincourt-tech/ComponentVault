@@ -58,7 +58,7 @@ public class SideMenu : DragSurface, IDrawable
     private const string WobbleAnimation = "SideMenuWobble";
     private const double Spare = 0.06;   // o que o painel tem além da largura, para ceder sem abrir uma fresta
     private const double LiquidRoom = 80; // espaço para a gota passar da borda
-    private const float Corner = 24;
+    private const float Corner = 20;
 
     private readonly ContentView _body = new();
     private readonly ContentView _menu = new();

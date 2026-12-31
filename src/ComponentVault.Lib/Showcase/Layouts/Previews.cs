@@ -56,7 +56,7 @@ public partial class LayoutBasePreview : ContentView
         OrderStepper.Value = FlexLayout.GetOrder(block);
         SelfPicker.SelectedItem = FlexLayout.GetAlignSelf(block);
         block.FontAttributes = FontAttributes.Bold;
-        ItemTitle.Text = $"Só no bloco {block.Text[0]} (toque em outro para trocar)";
+        ItemTitle.Text = TapWord.Say($"Só no bloco {block.Text[0]} (toque em outro para trocar)");
         _picked = block;
     }
 
@@ -177,7 +177,7 @@ public partial class LayoutCustomPreview : ContentView
     {
         var label = new Label { Text = text, LineHeight = 1, VerticalOptions = LayoutOptions.Center };
         label.SetDynamicResource(StyleProperty, "BodySmall");
-        var chip = new Border { Padding = new Thickness(14, 9), StrokeThickness = 1, StrokeShape = new RoundRectangle { CornerRadius = 12 }, Content = label };
+        var chip = new Border { Padding = new Thickness(14, 9), StrokeThickness = 1, StrokeShape = new RoundRectangle { CornerRadius = 10 }, Content = label };
         chip.SetThemeColor(BackgroundColorProperty, "SurfaceAlt");
         chip.SetThemeBrush(Border.StrokeProperty, "Hairline");
         return chip;
@@ -225,7 +225,7 @@ public partial class LayoutToolkitPreview : ContentView
     // O UniformItemsLayout não tem vão entre as células: cada uma traz a própria folga.
     private Grid Key(string text)
     {
-        var button = new Button { Text = text, FontSize = 20, MinimumHeightRequest = 52 };
+        var button = new Button { Text = text, FontSize = 19, MinimumHeightRequest = 52 };
         button.SetDynamicResource(StyleProperty, "SecondaryButton");
         SemanticProperties.SetDescription(button, text switch { "C" => "Limpar", "⌫" => "Apagar", _ => text });
         button.Clicked += (_, _) =>
@@ -260,7 +260,7 @@ public partial class LayoutUraniumPreview : ContentView
         // snippet:layout.uranium.code
         for (var i = 0; i < 24; i++) Seats.Children.Add(Seat($"{(char)('A' + i / 6)}{i % 6 + 1}"));
         foreach (var color in Colors)
-            Swatches.Children.Add(new Border { BackgroundColor = Color.FromArgb(color), StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 12 } });
+            Swatches.Children.Add(new Border { BackgroundColor = Color.FromArgb(color), StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 10 } });
         // /snippet:layout.uranium.code
     }
 

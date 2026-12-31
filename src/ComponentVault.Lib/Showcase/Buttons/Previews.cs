@@ -1,3 +1,5 @@
+using ComponentVault.Lib.Theming;
+
 namespace ComponentVault.Lib.Showcase.Buttons;
 
 [ShowcasePreview("button.base")]
@@ -8,7 +10,7 @@ public partial class ButtonBasePreview : ContentView
     public ButtonBasePreview() => InitializeComponent();
 
     private void OnClicked(object? sender, EventArgs e) =>
-        CounterLabel.Text = ++_clicks == 1 ? "1 clique" : $"{_clicks} cliques";
+        CounterLabel.Text = TapWord.Say(++_clicks == 1 ? "1 toque" : $"{_clicks} toques");
 }
 
 [ShowcasePreview("button.styled")]

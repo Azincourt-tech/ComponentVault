@@ -14,7 +14,7 @@
             <Setter Property="WidthRequest" Value="{OnPlatform WinUI=32, Default=44}" />
             <Setter Property="HeightRequest" Value="{OnPlatform WinUI=32, Default=44}" />
             <Setter Property="StrokeThickness" Value="0" />
-            <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 10" />
             <Setter Property="BackgroundColor" Value="Transparent" />
         </Style>
     </ContentView.Resources>

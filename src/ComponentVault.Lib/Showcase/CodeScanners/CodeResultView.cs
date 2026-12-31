@@ -28,7 +28,7 @@ public class CodeResultView : ContentView
     public CodeResultView()
     {
         IsVisible = _status.IsVisible = false;
-        var tile = new Border { WidthRequest = 46, HeightRequest = 46, Padding = 0, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 12 }, VerticalOptions = LayoutOptions.Start, Content = _icon };
+        var tile = new Border { WidthRequest = 46, HeightRequest = 46, Padding = 0, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 10 }, VerticalOptions = LayoutOptions.Start, Content = _icon };
         tile.SetThemeColor(BackgroundColorProperty, "SurfaceAlt");
         _icon.SetThemeColor(MauiIcon.IconColorProperty, "AccentText");
         _title.LineBreakMode = LineBreakMode.CharacterWrap;
@@ -41,7 +41,7 @@ public class CodeResultView : ContentView
         var note = new Grid { ColumnDefinitions = [new(GridLength.Auto), new(GridLength.Star)], ColumnSpacing = 10 };
         note.Add(alert);
         note.Add(_warningText, 1);
-        _warning = new Border { StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 12 }, Padding = 12, Content = note };
+        _warning = new Border { StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 14 }, Padding = 12, Content = note };
         _warning.SetThemeColor(BackgroundColorProperty, "WarningTint");
 
         Use(_action, "PrimaryButton");

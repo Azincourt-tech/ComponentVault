@@ -68,7 +68,7 @@ public partial class GalleryCustomPreview : ContentView
             {
                 HeightRequest = side,
                 StrokeThickness = 0,
-                StrokeShape = new RoundRectangle { CornerRadius = 12 },
+                StrokeShape = new RoundRectangle { CornerRadius = 10 },
                 Content = new Image { Source = SamplePhotos.All[i], Aspect = Aspect.AspectFill },
             };
             tile.SetThemeColor(BackgroundColorProperty, "SurfaceAlt");

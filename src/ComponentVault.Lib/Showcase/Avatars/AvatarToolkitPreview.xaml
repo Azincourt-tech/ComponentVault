@@ -31,8 +31,8 @@
             <HorizontalStackLayout Spacing="14">
                 <toolkit:AvatarView Style="{StaticResource Avatar}" Text="WA" WidthRequest="32" HeightRequest="32" CornerRadius="16" FontSize="13" VerticalOptions="Center" />
                 <toolkit:AvatarView Style="{StaticResource Avatar}" Text="WA" WidthRequest="40" HeightRequest="40" CornerRadius="20" FontSize="14" VerticalOptions="Center" />
-                <toolkit:AvatarView Style="{StaticResource Avatar}" Text="WA" WidthRequest="56" HeightRequest="56" CornerRadius="28" FontSize="18" VerticalOptions="Center" />
-                <toolkit:AvatarView Style="{StaticResource Avatar}" Text="WA" WidthRequest="72" HeightRequest="72" CornerRadius="36" FontSize="22" VerticalOptions="Center" />
+                <toolkit:AvatarView Style="{StaticResource Avatar}" Text="WA" WidthRequest="56" HeightRequest="56" CornerRadius="28" FontSize="{StaticResource TextHeadline}" VerticalOptions="Center" />
+                <toolkit:AvatarView Style="{StaticResource Avatar}" Text="WA" WidthRequest="72" HeightRequest="72" CornerRadius="36" FontSize="{StaticResource TextTitle}" VerticalOptions="Center" />
             </HorizontalStackLayout>
         </VerticalStackLayout>
 

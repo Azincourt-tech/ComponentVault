@@ -14,7 +14,7 @@
         <VerticalStackLayout Spacing="8">
             <Label Style="{StaticResource FieldLabel}" Text="Esfera que ouve" />
             <speeches:VoiceOrb x:Name="Orb" />
-            <Label x:Name="OrbText" Style="{StaticResource CardTitle}" FontSize="20" HorizontalTextAlignment="Center" MinimumHeightRequest="56" />
+            <Label x:Name="OrbText" Style="{StaticResource CardTitle}" FontSize="{StaticResource TextHeadline}" HorizontalTextAlignment="Center" MinimumHeightRequest="56" />
             <speeches:EarNotice x:Name="OrbNotice" />
             <VerticalStackLayout x:Name="GuessBlock" Spacing="8" IsVisible="False">
                 <Label Style="{StaticResource BodySmall}" Text="Também pode ter sido" />

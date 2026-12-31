@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Globalization;
+using ComponentVault.Lib.Theming;
 
 namespace ComponentVault.Lib.Showcase.DatePickers;
 
@@ -125,7 +126,7 @@ public partial class DatePickerCustomPreview : ContentView
     {
         if (SummaryLabel is null) return;
         SummaryLabel.Text = Strip.StartDate is not DateTime from ? "Escolha a entrada"
-            : Strip.EndDate is not DateTime to ? $"Entrada em {from.ToString("d MMM", PtBr)}. Toque na saída"
+            : Strip.EndDate is not DateTime to ? $"Entrada em {from.ToString("d MMM", PtBr)}. {TapWord.Say("Toque na saída")}"
             : $"{from.ToString("ddd, d MMM", PtBr)} → {to.ToString("ddd, d MMM", PtBr)} · {(to - from).Days} {((to - from).Days == 1 ? "noite" : "noites")}";
     }
 }

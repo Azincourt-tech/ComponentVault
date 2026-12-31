@@ -60,7 +60,7 @@
                     <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Text="Limpar" uranium:FormView.IsResetButton="True" />
                 </Grid>
             </uranium:FormView>
-            <Label x:Name="SignUpStatus" Style="{StaticResource BodySmall}" Text="Toque em Enviar com tudo vazio." />
+            <Label x:Name="SignUpStatus" Style="{StaticResource BodySmall}" Text="{OnPlatform WinUI='Clique em Enviar com tudo vazio.', Default='Toque em Enviar com tudo vazio.'}" />
         </VerticalStackLayout>
         <!-- /snippet:form.uranium -->
 
@@ -97,7 +97,7 @@
                     <VerticalStackLayout Spacing="16" />
                 </uranium:AutoFormView.ItemsLayout>
             </uranium:AutoFormView>
-            <Label x:Name="TripStatus" Style="{StaticResource BodySmall}" Text="Apague o destino e toque em Pedir a viagem." />
+            <Label x:Name="TripStatus" Style="{StaticResource BodySmall}" Text="{OnPlatform WinUI='Apague o destino e clique em Pedir a viagem.', Default='Apague o destino e toque em Pedir a viagem.'}" />
         </VerticalStackLayout>
         <!-- /snippet:form.uranium.auto -->
 

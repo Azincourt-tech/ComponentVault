@@ -48,7 +48,7 @@ public class DateRangeStrip : ContentView, IDrawable
             {
                 Text = PtBr.DateTimeFormat.AbbreviatedDayNames[c].TrimEnd('.'),
                 FontFamily = "JakartaMedium",
-                FontSize = 12,
+                FontSize = 13,
                 HorizontalTextAlignment = TextAlignment.Center,
             };
             name.SetThemeColor(Label.TextColorProperty, "InkTertiary");

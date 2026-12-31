@@ -71,7 +71,7 @@
         <!-- Os avisos na ordem em que chegam: é o jeito de ver como cada aparelho se comporta. -->
         <VerticalStackLayout Spacing="8">
             <Label Style="{StaticResource FieldLabel}" Text="Avisos recebidos" />
-            <Label x:Name="Log" FontFamily="{StaticResource FontMono}" FontSize="12.5" TextColor="{DynamicResource InkSecondary}" Text="Nenhum ainda" />
+            <Label x:Name="Log" FontFamily="{StaticResource FontMono}" FontSize="{StaticResource TextLabel}" TextColor="{DynamicResource InkSecondary}" Text="Nenhum ainda" />
         </VerticalStackLayout>
 
     </VerticalStackLayout>

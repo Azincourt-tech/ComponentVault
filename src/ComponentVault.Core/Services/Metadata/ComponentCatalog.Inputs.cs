@@ -618,7 +618,7 @@ internal static partial class ComponentCatalog
                     Summary = "Faixa de três semanas para escolher um período arrastando de um dia a outro.",
                     Highlights =
                     [
-                        "Pressione e arraste, ou toque na entrada e depois na saída.",
+                        "Pressione e arraste, ou marque a entrada e depois a saída.",
                         "A faixa é desenhada e estica até o dia sob o dedo (180 ms).",
                         "Dias passados ficam bloqueados; hoje tem um ponto embaixo.",
                         "Resumo em frase com o número de noites.",

@@ -37,7 +37,7 @@
 
             <Border x:Name="ResultCard" Style="{StaticResource Card}" Padding="14" IsVisible="False">
                 <Grid ColumnDefinitions="72,*" ColumnSpacing="14">
-                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 12" HeightRequest="72" BackgroundColor="{DynamicResource SurfaceAlt}">
+                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 10" HeightRequest="72" BackgroundColor="{DynamicResource SurfaceAlt}">
                         <Grid>
                             <!-- Aparece quando é vídeo, que não tem miniatura. -->
                             <mic:MauiIcon Icon="{mi:Fluent Icon=Video24}" IconSize="26" HeightRequest="26" IconColor="{DynamicResource AccentText}" HorizontalOptions="Center" VerticalOptions="Center" />

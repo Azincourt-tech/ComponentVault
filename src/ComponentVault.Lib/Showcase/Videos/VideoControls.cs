@@ -50,7 +50,7 @@ public class VideoControls : Grid
     private readonly MauiIcon _aspectIcon = Icon(FluentIcons.ScaleFill24, 18);
     private readonly MauiIcon _fullIcon = Icon(FluentIcons.FullScreenMaximize24, 18);
     private readonly Label _speed = new() { TextColor = Colors.White, FontFamily = "JakartaSemiBold", FontSize = 13, VerticalOptions = LayoutOptions.Center, HorizontalOptions = LayoutOptions.Center };
-    private readonly Label _time = new() { TextColor = Colors.White, FontFamily = "JetBrainsMono", FontSize = 12, VerticalOptions = LayoutOptions.Center };
+    private readonly Label _time = new() { TextColor = Colors.White, FontFamily = "JetBrainsMono", FontSize = 13, VerticalOptions = LayoutOptions.Center };
     private readonly Slider _seek = new() { Minimum = 0, Maximum = 1, VerticalOptions = LayoutOptions.Center };
     private readonly Slider _volume = new() { Minimum = 0, Maximum = 1, Value = 1, WidthRequest = 84, VerticalOptions = LayoutOptions.Center };
     private readonly View _back10;

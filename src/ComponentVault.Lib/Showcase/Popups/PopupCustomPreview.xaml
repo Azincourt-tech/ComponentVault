@@ -16,13 +16,13 @@
             <Setter Property="WidthRequest" Value="52" />
             <Setter Property="HeightRequest" Value="52" />
             <Setter Property="StrokeThickness" Value="0" />
-            <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
             <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceAlt}" />
             <Setter Property="HorizontalOptions" Value="Center" />
         </Style>
         <Style x:Key="ShareName" TargetType="Label">
             <Setter Property="FontFamily" Value="JakartaRegular" />
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="{StaticResource TextLabel}" />
             <Setter Property="TextColor" Value="{DynamicResource InkSecondary}" />
             <Setter Property="HorizontalTextAlignment" Value="Center" />
         </Style>
@@ -35,13 +35,13 @@
           Moldura de celular com a folha por cima do conteúdo (mesma célula do Grid). A folha fecha
           tocando fora, arrastando a alça para baixo ou escolhendo uma opção.
         -->
-        <Border fit:Fit.MaxWidth="380" HeightRequest="460" StrokeThickness="1" StrokeShape="RoundRectangle 28"
+        <Border fit:Fit.MaxWidth="380" HeightRequest="460" StrokeThickness="1" StrokeShape="RoundRectangle 20"
                 Stroke="{DynamicResource HairlineStrong}" BackgroundColor="{DynamicResource Ground}" Padding="0">
             <Grid IsClippedToBounds="True">
 
                 <!-- Tela do app por baixo. -->
                 <VerticalStackLayout Padding="20,24" Spacing="14">
-                    <Border HeightRequest="200" StrokeThickness="0" StrokeShape="RoundRectangle 18">
+                    <Border HeightRequest="200" StrokeThickness="0" StrokeShape="RoundRectangle 14">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                                 <GradientStop Color="#FFBA08" Offset="0" />

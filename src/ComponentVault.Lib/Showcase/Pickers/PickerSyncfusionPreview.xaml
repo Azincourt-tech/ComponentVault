@@ -26,10 +26,10 @@
                              SelectionChanged="OnSelectionChanged">
                     <!-- Faixa do meio no tom do destaque; a opção escolhida forte, as vizinhas esmaecidas. -->
                     <pk:SfPicker.SelectionView>
-                        <pk:PickerSelectionView Background="{DynamicResource AccentTint}" CornerRadius="12" Padding="12,0" />
+                        <pk:PickerSelectionView Background="{DynamicResource AccentTint}" CornerRadius="10" Padding="12,0" />
                     </pk:SfPicker.SelectionView>
                     <pk:SfPicker.SelectedTextStyle>
-                        <pk:PickerTextStyle FontFamily="JakartaSemiBold" FontSize="17" TextColor="{DynamicResource Ink}" />
+                        <pk:PickerTextStyle FontFamily="JakartaSemiBold" FontSize="{StaticResource TextBody}" TextColor="{DynamicResource Ink}" />
                     </pk:SfPicker.SelectedTextStyle>
                     <pk:SfPicker.TextStyle>
                         <pk:PickerTextStyle FontFamily="JakartaRegular" FontSize="15" TextColor="{DynamicResource InkTertiary}" />

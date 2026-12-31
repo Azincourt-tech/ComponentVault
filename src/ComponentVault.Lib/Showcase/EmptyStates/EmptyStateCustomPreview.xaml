@@ -16,7 +16,7 @@
 
         <empty:SearchIllustration HorizontalOptions="Center" motion:Motion.Entrance="True" />
 
-        <Label Style="{StaticResource CardTitle}" FontSize="18" HorizontalTextAlignment="Center"
+        <Label Style="{StaticResource CardTitle}" FontSize="{StaticResource TextHeadline}" HorizontalTextAlignment="Center"
                Text="{Binding Title}"
                motion:Motion.Entrance="True" motion:Motion.Delay="80" />
         <Label Style="{StaticResource BodySmall}" HorizontalTextAlignment="Center"

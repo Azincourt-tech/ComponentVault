@@ -160,7 +160,7 @@ public partial class BarcodeCustomPreview : ContentView
                 : new(ScanVerdict.Accept, CodeSamples.Products.FirstOrDefault(p => p.Code == code.Text).Name ?? "Produto sem cadastro"),
         }),
         ("Entrada do evento", "Bilhete válido, já usado ou desconhecido", FluentIcons.TicketDiagonal24, Gate),
-        ("Escolher entre vários", "Marca todos na imagem, e você toca no certo", FluentIcons.SelectObject24, () => new ScanOptions
+        ("Escolher entre vários", TapWord.Say("Marca todos na imagem, e você toca no certo"), FluentIcons.SelectObject24, () => new ScanOptions
         {
             Choose = true,
             Hint = "Enquadre os códigos e escolha um",
@@ -236,7 +236,7 @@ public partial class BarcodeCustomPreview : ContentView
     {
         var icon = new MauiIcon { Icon = use.Icon, IconSize = 22, HeightRequest = 22, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
         icon.SetThemeColor(MauiIcon.IconColorProperty, "AccentText");
-        var tile = new Border { WidthRequest = 46, HeightRequest = 46, Padding = 0, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 12 }, VerticalOptions = LayoutOptions.Center, Content = icon };
+        var tile = new Border { WidthRequest = 46, HeightRequest = 46, Padding = 0, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 10 }, VerticalOptions = LayoutOptions.Center, Content = icon };
         tile.SetThemeColor(BackgroundColorProperty, "SurfaceAlt");
         var arrow = new MauiIcon { Icon = FluentIcons.ChevronRight20, IconSize = 18, HeightRequest = 18, VerticalOptions = LayoutOptions.Center };
         arrow.SetThemeColor(MauiIcon.IconColorProperty, "InkSecondary");

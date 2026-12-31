@@ -18,7 +18,7 @@
                     <Label Style="{StaticResource BodySmall}" Text="Pedido 4821 · 3 volumes entregues às 14:20" />
                 </VerticalStackLayout>
 
-                <Border StrokeShape="RoundRectangle 16" StrokeThickness="1" Padding="0"
+                <Border StrokeShape="RoundRectangle 14" StrokeThickness="1" Padding="0"
                         Stroke="{DynamicResource HairlineStrong}" BackgroundColor="{DynamicResource FieldFill}">
                     <local:SignaturePad x:Name="Pad" Changed="OnPadChanged" />
                 </Border>

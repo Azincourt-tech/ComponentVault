@@ -66,7 +66,7 @@ public class RollingStepper : ContentView
             {
                 Text = glyph,
                 FontFamily = "JakartaSemiBold",
-                FontSize = 18,
+                FontSize = 19,
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center,
             },
@@ -88,7 +88,7 @@ public class RollingStepper : ContentView
         {
             Text = value.ToString(),
             FontFamily = "JakartaSemiBold",
-            FontSize = 18,
+            FontSize = 19,
             HorizontalOptions = LayoutOptions.Center,
             VerticalOptions = LayoutOptions.Center,
         };

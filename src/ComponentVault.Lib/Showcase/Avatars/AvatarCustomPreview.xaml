@@ -7,7 +7,7 @@
     <ContentView.Resources>
         <Style x:Key="StoryName" TargetType="Label">
             <Setter Property="FontFamily" Value="JakartaRegular" />
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="{StaticResource TextLabel}" />
             <Setter Property="TextColor" Value="{DynamicResource InkSecondary}" />
             <Setter Property="HorizontalTextAlignment" Value="Center" />
         </Style>

@@ -33,12 +33,12 @@ public partial class SpeechStyledPreview : ContentView
         // Três segundos de silêncio encerram: numa busca, ninguém quer tocar de novo para dizer que acabou.
         _search = VoiceEars.For(this, () => new ToolkitEngine(silence: TimeSpan.FromSeconds(3)));
         SearchMic.Ear = SearchNotice.Ear = SearchPhrases.Ear = _search;
-        _search.Changed += () => SearchStatus.Text = _search.State.Say("Toque no microfone ou digite");
+        _search.Changed += () => SearchStatus.Text = _search.State.Say(TapWord.Say("Toque no microfone ou digite"));
         _search.Hearing += phrase => Fill(phrase, [phrase]);
         _search.Heard += guesses => Fill(null, guesses);
         // /snippet:speech.styled.search
         SearchPhrases.Phrases = ["quero ver a pedra alta", "cachoeira", "praia do farol"];
-        SearchStatus.Text = EarState.Idle.Say("Toque no microfone ou digite");
+        SearchStatus.Text = EarState.Idle.Say(TapWord.Say("Toque no microfone ou digite"));
         ShowResults([.. Trails.Select(trail => trail.Name)]);
 
         // snippet:speech.styled.dictation
@@ -150,7 +150,7 @@ public partial class SpeechCustomPreview : ContentView
         Orb.Ear = OrbNotice.Ear = OrbPhrases.Ear = orb;
         orb.Changed += () =>
         {
-            if (orb.State == EarState.Idle) { if (OrbText.Text == EarState.Finishing.Say("") || orb.Trouble != EarTrouble.None) OrbText.Text = "Toque e fale"; return; }
+            if (orb.State == EarState.Idle) { if (OrbText.Text == EarState.Finishing.Say("") || orb.Trouble != EarTrouble.None) OrbText.Text = TapWord.Say("Toque e fale"); return; }
             GuessBlock.IsVisible = false;
             if (orb.Phrase.Length == 0) OrbText.Text = orb.State.Say("");
         };
@@ -161,7 +161,7 @@ public partial class SpeechCustomPreview : ContentView
             ShowGuesses(guesses);
         };
         // /snippet:speech.custom.guesses
-        OrbText.Text = "Toque e fale";
+        OrbText.Text = TapWord.Say("Toque e fale");
         OrbPhrases.OtherGuesses["a cela está no canto"] = ["a sela está no canto", "a cela está no campo"];
         OrbPhrases.Phrases = ["a cela está no canto", "que horas são"];
 
@@ -187,7 +187,7 @@ public partial class SpeechCustomPreview : ContentView
         string[] names = [.. _tiles.Select(tile => tile.Title)];
         var home = VoiceEars.For(this, () => new SystemEngine(expected: names));
         HomeMic.Ear = HomeNotice.Ear = HomePhrases.Ear = home;
-        home.Changed += () => { if (home.IsOn && home.Phrase.Length == 0) HomeStatus.Text = home.State.Say(""); else if (home.Trouble != EarTrouble.None) HomeStatus.Text = "Toque num cartão ou fale"; };
+        home.Changed += () => { if (home.IsOn && home.Phrase.Length == 0) HomeStatus.Text = home.State.Say(""); else if (home.Trouble != EarTrouble.None) HomeStatus.Text = TapWord.Say("Toque num cartão ou fale"); };
         home.Hearing += phrase => HomeStatus.Text = phrase;
         home.Heard += guesses =>
         {
@@ -198,7 +198,7 @@ public partial class SpeechCustomPreview : ContentView
             HomeStatus.Text = orders.Count == 0 ? $"Não achei uma ordem em “{guesses[0]}”" : string.Join(", ", orders.Select(order => Told(order.Name, order.On)));
         };
         // /snippet:speech.custom.home
-        HomeStatus.Text = "Toque num cartão ou fale";
+        HomeStatus.Text = TapWord.Say("Toque num cartão ou fale");
         HomePhrases.Phrases = ["acende a sala e a varanda", "abre o portão e desliga a música", "apaga tudo"];
 
         _chat = VoiceEars.For(this, () => new SystemEngine());
@@ -256,7 +256,7 @@ public partial class SpeechCustomPreview : ContentView
     {
         var title = new Label { Text = name };
         title.SetDynamicResource(StyleProperty, "BodySmall");
-        var value = new Label { FontFamily = "JakartaBold", FontSize = 18, LineBreakMode = LineBreakMode.TailTruncation };
+        var value = new Label { FontFamily = "JakartaBold", FontSize = 19, LineBreakMode = LineBreakMode.TailTruncation };
         var box = new Border { StrokeThickness = 0, Padding = new Thickness(12, 10), StrokeShape = new RoundRectangle { CornerRadius = 14 }, Content = new VerticalStackLayout { Spacing = 2, Children = { title, value } } };
         box.SetThemeColor(BackgroundColorProperty, "SurfaceAlt");
         Grid.SetColumn(box, column);
@@ -311,7 +311,7 @@ public partial class SpeechCustomPreview : ContentView
         {
             StrokeThickness = 0, Padding = new Thickness(14, 10), Content = label, HorizontalOptions = mine ? LayoutOptions.End : LayoutOptions.Start,
             Margin = mine ? new Thickness(48, 0, 0, 0) : new Thickness(0, 0, 48, 0),
-            StrokeShape = new RoundRectangle { CornerRadius = mine ? new CornerRadius(16, 16, 16, 4) : new CornerRadius(16, 16, 4, 16) },
+            StrokeShape = new RoundRectangle { CornerRadius = mine ? new CornerRadius(14, 14, 14, 4) : new CornerRadius(14, 14, 4, 14) },
         };
         bubble.SetThemeColor(BackgroundColorProperty, mine ? "AccentTint" : "SurfaceAlt");
         // Guarda só as últimas: é uma amostra, não uma conversa.

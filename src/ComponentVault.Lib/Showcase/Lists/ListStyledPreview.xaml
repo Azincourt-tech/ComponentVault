@@ -19,7 +19,7 @@
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout>
                     <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
-                        <Border WidthRequest="34" HeightRequest="34" StrokeThickness="0" StrokeShape="RoundRectangle 9"
+                        <Border WidthRequest="34" HeightRequest="34" StrokeThickness="0" StrokeShape="RoundRectangle 10"
                                 BackgroundColor="{DynamicResource SurfaceAlt}" VerticalOptions="Center">
                             <mic:MauiIcon Icon="{mi:Fluent Icon=Person24}" IconSize="18" IconColor="{DynamicResource Ink}"
                                           HorizontalOptions="Center" VerticalOptions="Center" />
@@ -34,7 +34,7 @@
                     <BoxView Style="{StaticResource Divider}" Margin="62,0,0,0" />
                     <!-- Com letra grande, o valor desce para baixo do título, em vez de espremê-lo. -->
                     <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                        <Border WidthRequest="34" HeightRequest="34" StrokeThickness="0" StrokeShape="RoundRectangle 9"
+                        <Border WidthRequest="34" HeightRequest="34" StrokeThickness="0" StrokeShape="RoundRectangle 10"
                                 BackgroundColor="{DynamicResource SurfaceAlt}" VerticalOptions="Center">
                             <mic:MauiIcon Icon="{mi:Fluent Icon=LockShield24}" IconSize="18" IconColor="{DynamicResource Ink}"
                                           HorizontalOptions="Center" VerticalOptions="Center" />
@@ -52,7 +52,7 @@
                     </Grid>
                     <BoxView Style="{StaticResource Divider}" Margin="62,0,0,0" />
                     <Grid Style="{StaticResource ListRow}" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                        <Border WidthRequest="34" HeightRequest="34" StrokeThickness="0" StrokeShape="RoundRectangle 9"
+                        <Border WidthRequest="34" HeightRequest="34" StrokeThickness="0" StrokeShape="RoundRectangle 10"
                                 BackgroundColor="{DynamicResource SurfaceAlt}" VerticalOptions="Center">
                             <mic:MauiIcon Icon="{mi:Fluent Icon=LocalLanguage24}" IconSize="18" IconColor="{DynamicResource Ink}"
                                           HorizontalOptions="Center" VerticalOptions="Center" />
@@ -124,7 +124,7 @@
             </Border>
 
             <!-- Desfazer: aparece após excluir e some ao restaurar. -->
-            <Border x:Name="UndoBar" IsVisible="False" Padding="16,10" StrokeThickness="0" StrokeShape="RoundRectangle 12"
+            <Border x:Name="UndoBar" IsVisible="False" Padding="16,10" StrokeThickness="0" StrokeShape="RoundRectangle 14"
                     BackgroundColor="{DynamicResource Ink}">
                 <Grid ColumnDefinitions="*,Auto">
                     <Label x:Name="UndoLabel" FontFamily="{StaticResource FontRegular}" FontSize="14"
@@ -196,7 +196,7 @@
                            Padding="16,20" HorizontalTextAlignment="Center" />
                 </Grid>
             </Border>
-            <Border x:Name="ArchiveBar" IsVisible="False" Padding="16,10" StrokeThickness="0" StrokeShape="RoundRectangle 12"
+            <Border x:Name="ArchiveBar" IsVisible="False" Padding="16,10" StrokeThickness="0" StrokeShape="RoundRectangle 14"
                     BackgroundColor="{DynamicResource Ink}">
                 <Grid ColumnDefinitions="*,Auto">
                     <Label x:Name="ArchiveLabel" FontFamily="{StaticResource FontRegular}" FontSize="14"

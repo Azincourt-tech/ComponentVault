@@ -47,7 +47,7 @@ public class MailPane : ContentView
     public MailPane(View? leading = null, bool showsTitle = true)
     {
         _title.SetDynamicResource(StyleProperty, "CardTitle");
-        _title.FontSize = 20;
+        _title.FontSize = 19;
         var top = new Grid { ColumnDefinitions = [new(GridLength.Auto), new(GridLength.Star)], ColumnSpacing = 4, MinimumHeightRequest = 60, Padding = new Thickness(leading is null ? 20 : 8, 0, 16, 0), IsVisible = showsTitle };
         if (leading is not null) top.Add(leading, 0, 0);
         top.Add(_title, 1, 0);
@@ -110,7 +110,7 @@ public class MenuProfile : Grid
             Content = new Label { Text = "LP", FontAutoScalingEnabled = false, TextColor = Color.FromArgb("#370617"), FontFamily = "JakartaBold", FontSize = 15, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center },
         };
         Accessible.Hide(avatar);
-        var name = new Label { Text = "Lia Prado", FontFamily = "JakartaSemiBold", FontSize = 17 };
+        var name = new Label { Text = "Lia Prado", FontFamily = "JakartaSemiBold", FontSize = 16 };
         name.SetThemeColor(Label.TextColorProperty, "Ink");
         var account = new Label { Text = "Conta pessoal", FontFamily = "JakartaRegular", FontSize = 13 };
         account.SetThemeColor(Label.TextColorProperty, "InkSecondary");

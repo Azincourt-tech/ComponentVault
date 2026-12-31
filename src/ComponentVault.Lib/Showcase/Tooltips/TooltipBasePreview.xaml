@@ -11,7 +11,7 @@
                 <!-- snippet:tooltip.base -->
                 <HorizontalStackLayout Spacing="12">
                     <Button Text="Salvar" ToolTipProperties.Text="Salva o rascunho (Ctrl+S)" />
-                    <Button Text="Relatório.pdf" ToolTipProperties.Text="Clique com o botão direito para mais opções">
+                    <Button Text="Relatório.pdf" ToolTipProperties.Text="{OnPlatform WinUI='Clique com o botão direito para mais opções', Default='Relatório do trimestre, em PDF'}">
                         <FlyoutBase.ContextFlyout>
                             <MenuFlyout>
                                 <MenuFlyoutItem Text="Abrir" />

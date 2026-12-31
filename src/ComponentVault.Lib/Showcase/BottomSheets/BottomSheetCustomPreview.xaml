@@ -12,7 +12,7 @@
             <Setter Property="WidthRequest" Value="36" />
             <Setter Property="HeightRequest" Value="36" />
             <Setter Property="StrokeThickness" Value="0" />
-            <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 10" />
             <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceAlt}" />
             <Setter Property="VerticalOptions" Value="Center" />
         </Style>
@@ -22,7 +22,7 @@
 
         <!-- snippet:bottomsheet.custom -->
         <!-- Mapa por baixo e o painel com três paradas por cima, na mesma célula do Grid. -->
-        <Border fit:Fit.MaxWidth="380" HeightRequest="520" StrokeThickness="1" StrokeShape="RoundRectangle 28"
+        <Border fit:Fit.MaxWidth="380" HeightRequest="520" StrokeThickness="1" StrokeShape="RoundRectangle 20"
                 Stroke="{DynamicResource HairlineStrong}" Padding="0">
             <Grid IsClippedToBounds="True">
                 <local:MapBackdrop />

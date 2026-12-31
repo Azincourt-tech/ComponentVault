@@ -77,7 +77,7 @@
         </VerticalStackLayout>
 
         <!--
-          3. Cards de catálogo em grade: clicáveis, sobem 2px e escurecem a borda no hover. As colunas
+          3. Cards de catálogo em grade: clicáveis, sobem 2 px e mudam de tom com o mouse em cima. As colunas
           dividem a largura (três na tela larga, duas no celular), sem largura fixa nem vazio no fim da linha.
         -->
         <VerticalStackLayout Spacing="10">

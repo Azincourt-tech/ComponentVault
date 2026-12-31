@@ -20,7 +20,7 @@
                                      IconColor="{DynamicResource InkSecondary}"
                                      HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
-                    <Label Style="{StaticResource CardTitle}" FontSize="17" HorizontalTextAlignment="Center"
+                    <Label Style="{StaticResource CardTitle}" FontSize="{StaticResource TextHeadline}" HorizontalTextAlignment="Center"
                            Text="Nenhum componente para “gráfico de radar”" />
                     <Label Style="{StaticResource BodySmall}" HorizontalTextAlignment="Center"
                            Text="Confira a grafia ou tire o filtro de categoria para buscar em todo o catálogo." />
@@ -43,7 +43,7 @@
                     </Border>
                     <Label Style="{StaticResource CardTitle}" HorizontalTextAlignment="Center" Text="Seus favoritos aparecem aqui" />
                     <Label Style="{StaticResource BodySmall}" HorizontalTextAlignment="Center"
-                           Text="Marque um componente para voltar a ele em um toque." />
+                           Text="{OnPlatform WinUI='Marque um componente para voltar a ele em um clique.', Default='Marque um componente para voltar a ele em um toque.'}" />
                     <Button Text="Explorar o catálogo" Style="{StaticResource SecondaryButton}" HorizontalOptions="Center" />
                 </VerticalStackLayout>
             </Border>

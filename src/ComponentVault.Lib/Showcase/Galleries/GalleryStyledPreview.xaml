@@ -36,7 +36,7 @@
                 <Grid>
                     <Image AutomationProperties.IsInAccessibleTree="False" Source="cena_serra.jpg" Aspect="AspectFill" />
                     <Grid BackgroundColor="#8C03071E">
-                        <Label Text="+2" TextColor="White" FontFamily="{StaticResource FontSemiBold}" FontSize="22"
+                        <Label Text="+2" TextColor="White" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource TextTitle}"
                                HorizontalOptions="Center" VerticalOptions="Center" />
                     </Grid>
                 </Grid>
@@ -44,7 +44,7 @@
         </Grid>
         <!-- /snippet:gallery.styled -->
 
-        <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="5 fotos · toque numa delas" />
+        <Label x:Name="StatusLabel" Style="{StaticResource Caption}" Text="{OnPlatform WinUI='5 fotos · clique numa delas', Default='5 fotos · toque numa delas'}" />
 
         <Label Style="{StaticResource PreviewNote}"
                Text="Grid com Borders de cantos de 14 e as fotos cortadas para encher (AspectFill). A primeira puxa o olhar; a última avisa quantas faltam em vez de cortar a lista; a altura do mosaico vem da largura." />

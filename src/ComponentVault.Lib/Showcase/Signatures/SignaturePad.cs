@@ -108,7 +108,7 @@ public class SignaturePad : GraphicsView, IDrawable
         if (IsEmpty)
         {
             canvas.FontColor = hint;
-            canvas.FontSize = 18;
+            canvas.FontSize = 19;
             canvas.DrawString("×", rect.Left + 24, baseline - 30, 20, 24, HorizontalAlignment.Left, VerticalAlignment.Bottom);
             canvas.FontSize = 13;
             canvas.DrawString("Assine aqui", rect.Left, baseline + 8, rect.Width, 20, HorizontalAlignment.Center, VerticalAlignment.Top);

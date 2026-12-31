@@ -98,7 +98,7 @@ public partial class SideMenuCustomPreview : ContentView
         var labels = new List<Label>();
         foreach (var folder in MailDemo.Folders)
         {
-            var label = new Label { Text = folder.Title, TextColor = Colors.White, FontSize = 22, MinimumHeightRequest = 48, VerticalTextAlignment = TextAlignment.Center };
+            var label = new Label { Text = folder.Title, TextColor = Colors.White, FontSize = 19, MinimumHeightRequest = 48, VerticalTextAlignment = TextAlignment.Center };
             var tap = new TapGestureRecognizer();
             tap.Tapped += (_, _) => { mail.Show(folder.Id); Mark(label); Shrink.IsOpen = false; };
             label.GestureRecognizers.Add(tap);
@@ -149,7 +149,7 @@ public partial class SideMenuCustomPreview : ContentView
         ShapeNote.Text = shape switch
         {
             MenuShape.Drawer => "Até 600 de largura: o menu some e abre por cima.",
-            MenuShape.Rail => "De 600 a 1000: os ícones ficam à vista. Toque num grupo para abrir.",
+            MenuShape.Rail => TapWord.Say("De 600 a 1000: os ícones ficam à vista. Toque num grupo para abrir."),
             _ => "A partir de 1000: aberto o tempo todo, ao lado do conteúdo.",
         } + " Em tela cheia, a largura escolhe sozinha.";
     }

@@ -9,7 +9,7 @@
 
     <VerticalStackLayout Spacing="24">
 
-        <Border fit:Fit.MaxWidth="380" HeightRequest="460" StrokeThickness="1" StrokeShape="RoundRectangle 28"
+        <Border fit:Fit.MaxWidth="380" HeightRequest="460" StrokeThickness="1" StrokeShape="RoundRectangle 20"
                 Stroke="{DynamicResource HairlineStrong}" Padding="0">
             <!-- snippet:bottomsheet.styled -->
             <Grid IsClippedToBounds="True">
@@ -24,7 +24,7 @@
 
                 <!-- Folha com alça, cantos de cima arredondados e tokens; sobe da borda em 260ms. -->
                 <Border x:Name="Sheet" fit:Accessible.IsLayer="True" IsVisible="False" VerticalOptions="End" Padding="20,0,20,20"
-                        StrokeThickness="1" StrokeShape="RoundRectangle 24,24,0,0"
+                        StrokeThickness="1" StrokeShape="RoundRectangle 20,20,0,0"
                         BackgroundColor="{DynamicResource SurfaceOpaque}" Stroke="{DynamicResource Hairline}">
                     <VerticalStackLayout Spacing="14">
                         <Border WidthRequest="40" HeightRequest="5" StrokeThickness="0" StrokeShape="RoundRectangle 3"

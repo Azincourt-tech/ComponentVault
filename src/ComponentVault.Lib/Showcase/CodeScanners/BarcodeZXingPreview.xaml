@@ -61,7 +61,7 @@
 
         <VerticalStackLayout Spacing="16">
             <Label Text="BarcodeGeneratorView" Style="{StaticResource FieldLabel}" />
-            <Border StrokeThickness="0" StrokeShape="RoundRectangle 18" BackgroundColor="White" Padding="16">
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 14" BackgroundColor="White" Padding="16">
                 <zxing:BarcodeGeneratorView x:Name="Generator" HeightRequest="200" Format="QrCode" Value="https://example.com"
                                             ForegroundColor="#03071E" BackgroundColor="White" BarcodeMargin="1" CharacterSet="UTF-8" />
             </Border>

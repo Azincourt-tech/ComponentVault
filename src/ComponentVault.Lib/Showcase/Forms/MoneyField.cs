@@ -15,10 +15,10 @@ public class MoneyField : ContentView
 
     private readonly BorderlessEntry _input = new()
     {
-        Keyboard = Keyboard.Numeric, ReturnType = ReturnType.Done, FontFamily = "JakartaBold", FontSize = 44, FontAutoScalingEnabled = false,
+        Keyboard = Keyboard.Numeric, ReturnType = ReturnType.Done, FontFamily = "JakartaBold", FontSize = 48, FontAutoScalingEnabled = false,
         BackgroundColor = Colors.Transparent, VerticalOptions = LayoutOptions.Center, IsTextPredictionEnabled = false,
     };
-    private readonly Label _symbol = new() { Text = "R$", FontFamily = "JakartaSemiBold", FontSize = 22, FontAutoScalingEnabled = false, VerticalOptions = LayoutOptions.Center };
+    private readonly Label _symbol = new() { Text = "R$", FontFamily = "JakartaSemiBold", FontSize = 26, FontAutoScalingEnabled = false, VerticalOptions = LayoutOptions.Center };
     private readonly BoxView _line = new() { HeightRequest = 2 };
 
     public MoneyField()

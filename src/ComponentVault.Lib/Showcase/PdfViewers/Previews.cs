@@ -245,7 +245,7 @@ public partial class PdfCustomPreview : ContentView
     private void UpdateOrder(int count) => OrderLabel.Text = _order.Released switch
     {
         0 => "Quatro segundos por página, sem pular",
-        var read when read >= count => "Leitura concluída. Toque para recomeçar",
+        var read when read >= count => TapWord.Say("Leitura concluída. Toque para recomeçar"),
         var read => $"{read} de {count} páginas lidas",
     };
 
@@ -311,7 +311,7 @@ public partial class PdfCustomPreview : ContentView
         var row = new Grid { ColumnDefinitions = [new(GridLength.Star), new(GridLength.Auto)] };
         row.Add(title);
         row.Add(hits, 1);
-        var frame = new Border { Content = row, Padding = new Thickness(16, 0), HeightRequest = 48, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 12 } };
+        var frame = new Border { Content = row, Padding = new Thickness(16, 0), HeightRequest = 48, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 14 } };
         frame.SetThemeColor(BackgroundColorProperty, "SurfaceAlt");
         frame.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => _ = ReadAsync(pages, _title, _reading, new() { Start = page, Search = text })) });
         Motion.SetPress(frame, true);
@@ -333,7 +333,7 @@ public partial class PdfCustomPreview : ContentView
             var page = i;
             var ratio = pages.Sizes[i].Height / pages.Sizes[i].Width;
             var image = new Image { Aspect = Aspect.AspectFill };
-            var paper = new Border { Content = image, Padding = 0, StrokeThickness = 1, StrokeShape = new RoundRectangle { CornerRadius = 8 }, BackgroundColor = Colors.White };
+            var paper = new Border { Content = image, Padding = 0, StrokeThickness = 1, StrokeShape = new RoundRectangle { CornerRadius = 6 }, BackgroundColor = Colors.White };
             paper.SetThemeBrush(Border.StrokeProperty, "Hairline");
             paper.SizeChanged += (_, _) => { if (Math.Abs(paper.HeightRequest - paper.Width * ratio) > 1) paper.HeightRequest = paper.Width * ratio; };
             paper.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => _ = ReadAsync(pages, _title, _reading, new() { Start = page })) });
@@ -369,7 +369,7 @@ public partial class PdfCustomPreview : ContentView
     // A escolha é uma troca, e quem baixa precisa saber qual.
     private void ShowMarkNote() => MarkNote.Text = MarkKind.SelectedIndex == 1
         ? "A marca faz parte da foto da página e não sai mais. O texto não se seleciona nem se busca, e os links param de funcionar."
-        : "Dá para selecionar, buscar e tocar nos links. Num editor de PDF, a marca pode ser retirada.";
+        : TapWord.Say("Dá para selecionar, buscar e tocar nos links. Num editor de PDF, a marca pode ser retirada.");
 
     private async Task ShowMarkAsync()
     {

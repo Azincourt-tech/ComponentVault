@@ -14,7 +14,7 @@
             <Setter Property="WidthRequest" Value="30" />
             <Setter Property="HeightRequest" Value="30" />
             <Setter Property="StrokeThickness" Value="0" />
-            <Setter Property="StrokeShape" Value="RoundRectangle 9" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 10" />
             <Setter Property="BackgroundColor" Value="{DynamicResource AccentTint}" />
             <Setter Property="VerticalOptions" Value="Center" />
             <Setter Property="Margin" Value="0,0,12,0" />

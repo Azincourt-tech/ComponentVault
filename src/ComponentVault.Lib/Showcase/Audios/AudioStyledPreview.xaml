@@ -30,7 +30,7 @@
                 <tkv:MediaElement x:Name="Player" Source="embed://faixa_demonstracao.wav" ShouldShowPlaybackControls="False"
                                   HeightRequest="1" Opacity="0" InputTransparent="True" />
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
-                    <Border WidthRequest="64" HeightRequest="64" StrokeThickness="0" StrokeShape="RoundRectangle 16">
+                    <Border WidthRequest="64" HeightRequest="64" StrokeThickness="0" StrokeShape="RoundRectangle 14">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                                 <GradientStop Color="#FFBA08" Offset="0" />
@@ -100,7 +100,7 @@
         -->
         <VerticalStackLayout Spacing="12" Margin="0,20,0,0">
             <Label Style="{StaticResource FieldLabel}" Text="Ao rolar, ele fica à mão" />
-            <Border StrokeThickness="1" StrokeShape="RoundRectangle 24" Stroke="{DynamicResource HairlineStrong}" HeightRequest="440">
+            <Border StrokeThickness="1" StrokeShape="RoundRectangle 20" Stroke="{DynamicResource HairlineStrong}" HeightRequest="440">
                 <Grid BackgroundColor="{DynamicResource Ground}">
                     <tkv:MediaElement x:Name="Train" Source="embed://faixa_ultimo_trem.wav" ShouldShowPlaybackControls="False"
                                       HeightRequest="1" WidthRequest="1" Opacity="0" InputTransparent="True" />
@@ -123,7 +123,7 @@
                             <Label Style="{StaticResource Body}" Text="O chimbal é ruído puro, cortado antes de virar chiado. No fim, tudo baixa de volume junto, para a última batida não parar no susto." />
                         </VerticalStackLayout>
                     </ScrollView>
-                    <Border x:Name="Sticky" VerticalOptions="Start" Padding="14,10,14,10" StrokeThickness="1" StrokeShape="RoundRectangle 0,0,18,18" Stroke="{DynamicResource HairlineStrong}"
+                    <Border x:Name="Sticky" VerticalOptions="Start" Padding="14,10,14,10" StrokeThickness="1" StrokeShape="RoundRectangle 0,0,20,20" Stroke="{DynamicResource HairlineStrong}"
                             BackgroundColor="{DynamicResource SurfaceOpaque}" TranslationY="-90" IsVisible="False">
                         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnStickyTapped" /></Border.GestureRecognizers>
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" RowDefinitions="Auto,Auto" RowSpacing="6">

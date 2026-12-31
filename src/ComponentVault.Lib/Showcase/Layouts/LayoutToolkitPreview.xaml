@@ -69,10 +69,10 @@
             </segmented:SegmentedControl>
             <Border Style="{StaticResource Card}" Padding="8">
                 <tk:DockLayout x:Name="Dock" HeightRequest="170" HorizontalSpacing="8" VerticalSpacing="8">
-                    <Border x:Name="Bar" tk:DockLayout.DockPosition="Top" MinimumHeightRequest="40" MinimumWidthRequest="84" StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{StaticResource Accent}">
+                    <Border x:Name="Bar" tk:DockLayout.DockPosition="Top" MinimumHeightRequest="40" MinimumWidthRequest="84" StrokeThickness="0" StrokeShape="RoundRectangle 10" BackgroundColor="{StaticResource Accent}">
                         <Label Text="Barra" TextColor="{StaticResource OnAccent}" FontFamily="{StaticResource FontSemiBold}" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
-                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{DynamicResource SurfaceAlt}" Padding="12">
+                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 14" BackgroundColor="{DynamicResource SurfaceAlt}" Padding="12">
                         <Label Style="{StaticResource BodySmall}" Text="Conteúdo" HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
                 </tk:DockLayout>

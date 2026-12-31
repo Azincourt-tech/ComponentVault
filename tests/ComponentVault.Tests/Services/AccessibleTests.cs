@@ -92,6 +92,35 @@ public class AccessibleTests
         Assert.Empty(found);
     }
 
+    [Theory]
+    [InlineData("Toque em Enviar.", "Clique em Enviar.")]
+    [InlineData("Escreva ou toque no microfone", "Escreva ou clique no microfone")]
+    [InlineData("Marca todos, e você toca no certo", "Marca todos, e você clica no certo")]
+    [InlineData("logo depois de tocar nele", "logo depois de clicar nele")]
+    [InlineData("2 toques", "2 cliques")]
+    [InlineData("Retoque a foto", "Retoque a foto")]
+    public void No_Windows_toque_vira_clique(string phone, string windows)
+    {
+        Assert.Equal(windows, TapWord.Say(phone, mouse: true));
+        Assert.Equal(phone, TapWord.Say(phone, mouse: false));
+    }
+
+    /// <summary>Quem está no Windows usa o mouse: uma instrução escrita só com "toque" falha aqui.</summary>
+    [Fact]
+    public void Instrucao_de_toque_diz_clique_no_Windows()
+    {
+        const string order = @"(?:\bToque|(?:[(·,;] |\bou |\be )toque) (?:em|n[oa]s?|numa?|para|aqui|fora)\b";
+        var xaml = new Regex(@"(?:Text|Placeholder)=""(?!\{)[^""]*" + order);
+        var code = new Regex(@"""[^""]*" + order);
+        var found =
+            from file in Files("*.xaml").Concat(Files("*.cs"))
+            from line in File.ReadAllLines(file)
+            where (file.EndsWith(".xaml", StringComparison.Ordinal) ? xaml : code).IsMatch(line)
+            where !line.Contains("TapWord.Say") && !line.Contains("IsWindows()") && !line.TrimStart().StartsWith("//", StringComparison.Ordinal)
+            select $"{Path.GetFileName(file)}: {line.Trim()}";
+        Assert.Empty(found);
+    }
+
     /// <summary>O rótulo ao lado não basta: o leitor de tela diria só "chave, ligada". Um controle sem nome falha aqui.</summary>
     [Fact]
     public void Todo_controle_sem_texto_proprio_tem_nome()

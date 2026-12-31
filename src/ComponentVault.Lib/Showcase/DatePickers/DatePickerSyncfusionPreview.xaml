@@ -37,7 +37,7 @@
                             <cal:CalendarMonthView.HeaderView>
                                 <cal:CalendarMonthHeaderView TextFormat="ddd" Height="36">
                                     <cal:CalendarMonthHeaderView.TextStyle>
-                                        <cal:CalendarTextStyle TextColor="{StaticResource InkSecondary}" FontFamily="JakartaMedium" FontSize="12" />
+                                        <cal:CalendarTextStyle TextColor="{StaticResource InkSecondary}" FontFamily="JakartaMedium" FontSize="{StaticResource TextLabel}" />
                                     </cal:CalendarMonthHeaderView.TextStyle>
                                 </cal:CalendarMonthHeaderView>
                             </cal:CalendarMonthView.HeaderView>

@@ -44,7 +44,7 @@
                 <Label Style="{StaticResource FieldLabel}" Text="Tamanhos" />
                 <HorizontalStackLayout Spacing="14">
                     <Border Style="{StaticResource AvatarSmall}" VerticalOptions="Center">
-                        <Label Style="{StaticResource Initials}" FontSize="12" Text="AS" />
+                        <Label Style="{StaticResource Initials}" FontSize="{StaticResource TextLabel}" Text="AS" />
                     </Border>
                     <Border Style="{StaticResource AvatarMedium}" VerticalOptions="Center">
                         <Label Style="{StaticResource Initials}" Text="AS" />

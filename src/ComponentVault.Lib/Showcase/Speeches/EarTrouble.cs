@@ -1,3 +1,5 @@
+using ComponentVault.Lib.Theming;
+
 namespace ComponentVault.Lib.Showcase.Speeches;
 
 // snippet:control.eartrouble
@@ -52,7 +54,7 @@ public static class EarTroubles
     public static EarAdvice? Explain(EarTrouble trouble) => trouble switch
     {
         EarTrouble.None => null,
-        EarTrouble.NothingHeard => new("Não ouvi nada", "Fale perto do microfone, logo depois de tocar nele.", "Tentar de novo", EarRemedy.TryAgain),
+        EarTrouble.NothingHeard => new("Não ouvi nada", TapWord.Say("Fale perto do microfone, logo depois de tocar nele."), "Tentar de novo", EarRemedy.TryAgain),
         EarTrouble.NotUnderstood => new("Não entendi", "Tente uma frase curta, num lugar com menos barulho.", "Tentar de novo", EarRemedy.TryAgain),
         EarTrouble.MicrophoneDenied => new("Microfone bloqueado", "Para falar, libere o microfone para este app nas configurações.", "Abrir configurações", EarRemedy.AppSettings),
         EarTrouble.NoNetwork => new("Sem conexão", "A fala é entendida pela internet. Confira a rede ou digite.", "Tentar de novo", EarRemedy.TryAgain),

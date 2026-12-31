@@ -228,7 +228,7 @@ public partial class LottieCustomPreview : ContentView
     private async void OnLikeTapped(object? sender, TappedEventArgs e)
     {
         _liked = !_liked;
-        LikeLabel.Text = _liked ? "Você curtiu" : "Toque para curtir";
+        LikeLabel.Text = _liked ? "Você curtiu" : TapWord.Say("Toque para curtir");
         Accessible.SetIsOn(LikeButton, _liked);
         await Like.PlayAsync(_liked ? "ligar" : "desligar"); // um toque novo interrompe o trecho anterior
     }
