@@ -237,7 +237,7 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **"A pessoa",** e não "o usuário". **"Não deu para",** e não "falha ao".
 - **Em português quando há palavra corrente:** esmaecer ou aparecer aos poucos (fade), quicar (bounce), passar o mouse (hover), biblioteca (lib), seta (chevron), esqueleto (placeholder do Skeleton), marcador (a bolinha do slider). Nome de API, de componente e de nível (Custom, Preview, Docs) não muda.
 - **"O Base", "o Estilizado", "o Custom",** e não "a variante custom". **A** UraniumUI, **a** Syncfusion, **o** Syncfusion Toolkit.
-- **Uma palavra só para cada coisa,** no app e no site: variante (e não variação), menu (e não painel) para o menu lateral do Windows.
+- **Uma palavra só para cada coisa,** no app e no site: variante (e não variação nem versão), menu (e não painel) para o menu lateral do Windows.
 - **Unidade separada do número:** 44 px, 200 ms, 0,3 s. "Cerca de" ou "uns", e não "~".
 - **O resumo de cada componente** também está em `site/index.html`, e o `SiteTests` cobra que sejam iguais.
 - **Mudou o visual, confira o texto que fala dele:** cor do botão primário, raio do card e sombra ficaram errados no catálogo depois das trocas de tema, e nenhum teste pega isso.
@@ -537,7 +537,7 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 
 - **Linha que se escolhe:** estilo `SelectableRow` na raiz do template, com `theming:RowSelection.Mark` apontando para o elemento que aparece quando escolhida (`Lib/Theming/RowSelection.cs`), e `theming:RowSelection.HidesNative="True"` na `CollectionView`. Sem este último, o Windows desenha por cima a barra azul e uma segunda caixa de marcar.
 - **Sem `PointerOver` no estilo de linha escolhida:** ele divide o grupo de estados com o `Selected`, e a saída do mouse devolveria a linha ao `Normal`.
-- **`EmptyView` numa `CollectionView` sem altura fixa** não aparece no Android: a lista vazia encolhe até zero. Ponha o aviso fora dela, num `Grid`.
+- **Aviso de lista vazia fica fora da `CollectionView`,** num `Grid`, ligado à ViewModel. No Android, sem altura fixa, a lista vazia encolhe até zero e leva o `EmptyView` junto. No Windows, o de uma lista agrupada só aparecia às vezes, e o Catálogo ficava em branco.
 - **`ScrollTo` só mira itens:** com `Start`, o cabeçalho do grupo fica escondido logo acima.
 - **Exemplo de `FlexLayout`:** os blocos precisam de alturas diferentes. Com alturas iguais, `AlignItems` e `AlignSelf` mudam e nada se mexe.
 - **`MultiTrigger` só compara igualdade:** não sabe dizer "tem texto". Sem código, um `DataTrigger` mostra um aviso no campo vazio, e a condição olha se o aviso sumiu (veja o `FormBasePreview`).
@@ -593,10 +593,12 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **Conferir as 210 versões no emulador:** uns 9 s por foto no Debug, perto de 40 min com o Escuro. Rode em segundo plano, com o APK inteiro instalado (`adb install -r`), porque o emulador religado pode voltar com o antigo.
 - **Ícone de satélite na barra de status do emulador:** é falta de rede. Ligue o wifi e os dados antes do modo de demonstração.
 - **Ícone de botão segue a cor do texto** (`ButtonIconColor`): a cor escrita no `ImageSource` é lida uma vez só, e ao trocar de tema com a tela aberta o ícone sumia. Não mude a cor do ícone durante a carga: ela pede outra, uma cancela a outra, e o botão fica sem ícone.
-- **Ícone em exemplo** entra onde ajuda a reconhecer a ação (excluir, compartilhar, tirar foto), e não em todo botão. Confira o prefixo do XAML: em alguns arquivos `mi` é o `MauiIcons.Core`, e o erro só aparece ao abrir a tela.
+- **`DynamicResource` dentro de `{mi:Fluent IconColor=...}` nunca é resolvido:** o ícone sai branco ou preto, a cor padrão da biblioteca. Num `Button` não se nota, porque o `ButtonIconColor` põe a do texto. Em outro controle, como o `SfButton`, use `StaticResource`: o exemplo de biblioteca é montado de novo a cada troca de tema.
+- **Ícone em exemplo** entra onde ajuda a reconhecer a ação (excluir, compartilhar, tirar foto), e não em todo botão. No Fluent, `Navigation20` é o de menu (três linhas), e o de rota é o `Directions20`. Confira o prefixo do XAML: em alguns arquivos `mi` é o `MauiIcons.Core`, e o erro só aparece ao abrir a tela.
 - **Botões da janela no Windows** ficavam azuis sem foco: o `TitleBarOverlay` os pinta com a tinta da paleta.
 - **Emulador com a tela congelada:** se o relógio da barra parar, as capturas repetem o último quadro. Reinicie. Um "isn't responding" antigo também fica por cima de tudo: `adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS`.
 - **Emulador sem janela** (`-no-window`): ligue com `-gpu host`, senão as capturas saem em branco. Numa rodada longa, `adb shell svc power stayon true` (e `false` no fim), porque a tela apagada sai preta.
+- **Foto no meio do movimento não é defeito:** no Debug, o primeiro desenho depois de girar a tela dura segundos, e a faixa dos níveis ainda rola depois do `ready`. Já foram anotados dois defeitos que não existiam assim. Antes de anotar, tire várias fotos em sequência ou espere uns 4 s.
 
 ### Encontradas no painel lateral (30/12/2026)
 
@@ -614,6 +616,8 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **A UraniumUI põe um handler próprio em todo `Button` do app,** e ele quebrava a navegação ao fechar uma página com o mouse em cima de um botão (Alt ←). O `UseVaultDesignSystem` devolve o do MAUI. Ao atualizar a biblioteca, confira se ainda vale.
 - **`CollectionView` no meio da página:** use `controls:CenteredColumn`. Com a margem calculada no `SizeChanged`, a lista se media duas vezes a cada mudança de largura.
 - **Foco no `SfButton`:** a cor de foco dele ficava depois do clique e parecia "ligado". O `SyncfusionColors` tira essas chaves.
+- **Cor do `Switch` em página fora da tela:** se o tema muda enquanto ela está por baixo de outra, o Windows devolve o interruptor com as cores do sistema. O `KeepSwitchColors` (`VaultHostingExtensions`) as põe de novo na volta. Botão e campo não sofrem disso (conferido); com outro controle nativo colorido numa página que fica por baixo, confira.
+- **Campo que escreve em si mesmo ao perder o foco:** ao sair da página com o cursor nele, o MAUI solta o controle nativo e só depois avisa que o foco acabou. Mudar o `Entry` nessa hora dava erro, e a página não saía da tela. O `QuietEntryHandler` ignora a mudança, em todos os campos. O `Editor` não tem esse ajuste: se um deles passar a escrever ao perder o foco, faça igual.
 - **Testar sem atrapalhar o dono:** com o app dele aberto pelo Visual Studio, copie o projeto para outra pasta, sem `bin` nem `obj`, e compile com `-p:ApplicationId=tech.azincourt.componentvault.teste`: o banco e as preferências ficam separados. Na cópia, nunca abra `present=true`: vai para tela cheia no monitor dele.
 - **Mouse simulado:** `WM_MOUSEMOVE` por `PostMessage` não chega ao WinUI. Para fotografar um destaque, chame-o pelo código. A mãozinha só se confere com um mouse de verdade.
 - **O link de testes** aceita `menu`, que abre e fecha o painel, e escreve o erro no `.pronto` quando a tela não abre.
@@ -669,13 +673,19 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **Atualização de tema a partir de thread de fundo:** use `Application.Current.Dispatcher.Dispatch`. O `MainThread.BeginInvokeOnMainThread` falha na abertura do Windows com "Unable to find main thread".
 - **Abas do Shell escondidas (`TabBarIsVisible=False`) não trocam de conteúdo no Windows:** o Shell muda de rota, mas a tela fica na aba anterior. Por isso não há `TabBar`, só páginas empilhadas.
 - **`SizeChanged` de um layout dispara antes de os filhos serem posicionados.** Para ler `X`/`Width` dos filhos, adie com `Dispatcher.Dispatch`. Para pílula ou sublinhado que desliza até o item selecionado, use `Lib/Controls/SlidingIndicator.cs`, que já trata isso (usado na barra, nas abas, no seletor de nível e nos chips Custom).
+- **Pílula que nasce no canto:** diga o alvo ao `SlidingIndicator` (`JumpTo`) já na montagem, antes do primeiro layout, e ele se põe no lugar antes do primeiro desenho. Se o alvo só chega no `Measured`, a tela aparece por um instante com a pílula sobre o item errado: era o que se via na barra ao girar o celular.
 - **Numa rota com várias páginas (`catalog/component`), o Shell insere as de baixo na pilha só depois que a de cima carrega.** O `CurrentState` também pode estar atrasado no `Loaded`. Confira de novo no `Shell.Navigated` (veja `NavDock.UpdateSectionFromStack`).
 - **`FlexLayout` não conta `Margin` dos filhos ao medir** e corta os itens embaixo. Dê o espaço com um `Grid Padding="0,0,8,8"` em volta de cada item. Percentual em `FlexLayout.Basis` não funciona no Windows: calcule a largura no code-behind, ou use o `MasonryLayout` (veja a aba Lado a lado).
+- **Medido em uma linha e desenhado em duas:** quando o conteúdo cabe por um triz, o Android arredonda a largura entre medir e desenhar. No `FlexLayout`, a segunda linha cobre o que vem embaixo; num `Label`, ela some. Para uma fila que quebra, use o `FlowLayout`, que desenha com a mesma conta da medida. Num rótulo, use uma frase que não fique no limite da largura.
 - **Larguras responsivas, nunca fixas.**
   - **`MaximumWidthRequest` engana:** com `HorizontalOptions="Fill"` ele centraliza o elemento; com `"Start"` o elemento encolhe até o conteúdo.
   - **`WidthRequest` fixo estoura** em telas e cards estreitos. O mesmo preview aparece no card da aba Lado a lado, que é mais estreito.
   - **Previews ocupam a largura toda do card**, como os Base. Não limite a largura do bloco raiz nem dos blocos de dentro: um bloco estreito deixa um vazio só à direita, e centralizado ele fica flutuando no meio. O dono achou as duas formas estranhas.
   - **Use `theming:Fit.MaxWidth="N"`** (`Lib/Theming/Fit.cs`) só para o que é pequeno por natureza (campo de data, campo de tags, tile). O elemento ocupa o espaço até N, encolhe quando falta espaço e fica à esquerda.
+  - **Exemplo do tamanho de um celular** (uma folha, um cartão, uma roda) ganha ao lado um guia de estados: `GuidedExample` e `StateGuide` (`Lib/Showcase/StateGuide.cs`, escolha do dono em 31/12/2026). Ele preenche o vazio à direita e dá ao mouse o que no celular se faz com gesto.
+    - Ele só entra quando sobram 240 px ao lado do exemplo. A conta é com a largura dele, e não com a da janela: na aba Lado a lado e no celular em pé ele não aparece, e as linhas nem são montadas.
+    - Cada linha leva o exemplo até um estado (`Picked`), e quem acende a linha é o exemplo (`Selected`), também quando a pessoa arrasta ou toca nele. O controle precisa avisar que mudou.
+    - O guia fica fora dos marcadores de snippet. A legenda que diz o mesmo que ele vai no `Replaces` e some enquanto ele está à vista.
   - **Itens soltos estreitos** (um tile, um card pequeno) viram grade com colunas `*` (`OnWidth`), em vez de largura fixa.
   - **Para itens lado a lado**, use um Grid com colunas `*` e `OnIdiom` (uma coluna no celular), e não larguras fixas.
 - **No Release, o XamlC descarta todo recurso embutido que termina em `.xaml`.** Os fontes dos snippets entram por um alvo no `ComponentVault.Lib.csproj`, com o sufixo `.src`, que o `EmbeddedSnippetSource` tira. Os testes leem do disco e não pegam esse caso: confira a aba Código num build Release.
@@ -696,6 +706,7 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **`CharacterSpacing` muito negativo cola as palavras** na Plus Jakarta. O limite seguro é -0.4.
 - **Windows + UI Automation/Narrador derruba o app em páginas com `ScrollView`.** É bug do framework (ver README). Por isso, não automatize cliques via UIA.
 - **UraniumUI nos temas escuros:** o cabeçalho padrão do `TabView` usa cores do Material que somem no Escuro e no Vidro. Use `TabHeaderItemTemplate` com `x:DataType="material:TabItem"` (`Title`, `IsSelected` e `Command`). No `AutoCompleteTextField`, o ícone fica desalinhado do texto; prefira sem ícone.
+- **Campo da UraniumUI:** use o estilo `UraniumField` (`Resources/Theme/UraniumFields.xaml`, junto aos `Resources` do exemplo) e o `TextColor` no próprio campo. Sem isso, a dica sai pequena, num cinza que some no escuro.
 - **Plugin.Maui.Calendar:** `Culture` é `CultureInfo` (defina no código). Um estilo próprio nas setas (`PreviousMonthArrowButtonStyle`) substitui o da lib inteiro, inclusive o texto da seta: inclua um `Setter` de `Text`. Dias com evento usam `EventIndicatorTextColor`, não `DeselectedDayTextColor`.
 - **Microcharts:** registre com `UseMicrocharts()`. Ele desenha com SkiaSharp e não enxerga as fontes do MAUI: passe `VaultHostingExtensions.Typeface` e as cores como `SKColor`, e refaça o gráfico no `ThemeColors.PaletteChanged`.
 - **Syncfusion Toolkit** (`Syncfusion.Maui.Toolkit`, MIT, registrado com `ConfigureSyncfusionToolkit()`):
@@ -703,10 +714,12 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
   - Várias propriedades documentadas são internas (`HoveredBackground`, `FocusedStroke` e `SeparatorColor` do OTP) ou fogem da convenção (`SelectedSegmentTextColor`). Algumas o XamlC barra; outras só quebram ao abrir a tela ("Attempt to access field ...Property failed"). Antes de usar uma propriedade, confira por reflexão se o setter é público.
   - Cores de foco, seleção e hover vêm das chaves globais `Primary*` (`PrimaryBackground`, `PrimaryBorderFocused`...), sobrescritas no `Colors.xaml` com o Cayenne. Sem isso, a lib sai no roxo do Material 3.
   - No `SfChip`, `IsSelected` não é definível no XAML: selecione pelo grupo (`SelectedItem`) no código.
+  - O `SfChipGroup` só passa o estilo (`ChipCornerRadius`, `ItemHeight`, letra, X de remover) aos chips que ele mesmo cria, pelo `ItemsSource`. Escritos um a um em `Items`, eles ficam de fábrica, sem aviso. `ChipPadding` é a margem entre eles. Para poder remover, a lista precisa ser uma `ObservableCollection`: um `x:Array` tem tamanho fixo. Depois do primeiro toque, o grupo passa a usar as chaves `SfChipGroupNormal*` do tema, que vencem as cores escritas nele: elas estão no `s_states` do `SyncfusionColors`. Ao conferir um controle da Syncfusion, toque nele antes da foto.
   - **Tema da lib:** o `VaultThemeManager` põe um `SyncfusionThemeResourceDictionary` no início dos recursos, `MaterialLight` no Claro e `MaterialDark` no Escuro e no Vidro. Sem isso, a lib usa sempre o claro e o texto some nos temas escuros (o calendário ficava ilegível).
   - Tipos que o XAML não converte: `SfButton.DashArray` é `float[]` (defina no código) e `SfButton.Content` é um `DataTemplate`. O `Stroke` do `SfTextInputLayout` é uma cor, não um pincel.
   - Estados que a chave de tema não alcança (erro do `SfTextInputLayout`) vão pelas propriedades do controle: `ErrorLabelStyle` e `HintLabelStyle` são `Element` e aceitam `DynamicResource`.
   - No `SfCalendar`, `MonthView.HeaderView.TextFormat="ddd"` mostra os dias da semana com três letras.
+  - Num formulário, o `SfNumericEntry` e o `SfNumericUpDown` vão dentro do `SfTextInputLayout`, que lhes dá o contorno, o rótulo e a ajuda dos outros campos. Soltos, no Windows, saem com o contorno do sistema.
   - O `SfSegmentedControl` usa largura fixa por segmento e se centraliza. Para ocupar a linha, use `VisibleSegmentsCount` igual ao número de itens; mudar o `SegmentWidth` pelo código não pega.
   - Ele traz um WebView2 que pede o `WinRT.Runtime` 2.3.1. Por isso o `Directory.Build.props` fixa o `WindowsSdkPackageVersion` em 10.0.19041.86; sem isso, o build avisa (MSB3277).
   - Origem no catálogo: `ComponentOrigin.Syncfusion`, nível `Library`, `PackageId = "Syncfusion.Maui.Toolkit"`.
@@ -760,4 +773,4 @@ Para uma revisão geral, capture todas as variantes no modo Apresentar e as pág
 
 ## Próximos passos
 
-Siga o [ROADMAP.md](ROADMAP.md). O destino é um Release no GitHub, com uma página do app no GitHub Pages, e **nada pago entra** (conta de loja, certificado, servidor). A Play Store fica por último, só para o portfólio, e o iOS saiu da lista. A ordem é dele (31/12/2026): primeiro o que dá para fazer sem ele, depois o que depende dele e, com isso resolvido, o Release. Item novo entra na seção certa. O ROADMAP só tem itens pendentes: ao terminar um, remova-o de lá e leve para este arquivo o que for armadilha ou decisão.
+Siga o [ROADMAP.md](ROADMAP.md). O destino é um Release no GitHub, com uma página do app no GitHub Pages, e **nada pago entra** (conta de loja, certificado, servidor). A Play Store fica por último, só para o portfólio, e o iOS saiu da lista. A ordem é dele (31/12/2026): primeiro o que dá para fazer sem ele, depois o que depende dele, em seguida as imagens do site e, com isso resolvido, o Release. Item novo entra na seção certa. O ROADMAP só tem itens pendentes: ao terminar um, remova-o de lá e leve para este arquivo o que for armadilha ou decisão.
