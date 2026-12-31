@@ -21,7 +21,14 @@ public partial class FabStyledPreview : ContentView
     private double _lastY;
     private bool _extended = true;
 
-    public FabStyledPreview() => InitializeComponent();
+    public FabStyledPreview()
+    {
+        InitializeComponent();
+        Guide.Selected = 0;
+    }
+
+    // Quem encolhe o botão é a própria rolagem: o guia só rola a lista.
+    private void OnStatePicked(object? sender, int state) => _ = Notes.ScrollToAsync(0, state == 0 ? 0 : 160, true);
 
     private void OnFabTapped(object? sender, TappedEventArgs e) => ResultLabel.Text = "Nova nota criada.";
 
@@ -38,6 +45,7 @@ public partial class FabStyledPreview : ContentView
     private async void SetExtended(bool extended)
     {
         _extended = extended;
+        Guide.Selected = extended ? 0 : 1;
         if (extended)
         {
             Fab.Padding = new Thickness(18, 0);
@@ -67,6 +75,9 @@ public partial class FabCustomPreview : ContentView
             new SpeedDialAction { Icon = FluentIcons.Note20, Label = "Nota" },
         ];
 
+        Guide.Selected = 0;
+        Dial.OpenChanged += (_, _) => Guide.Selected = Dial.IsOpen ? 1 : 0;
+
         // Abre sozinho na primeira vez, para o preview já mostrar o leque.
         var shown = false;
         Loaded += (_, _) =>
@@ -75,6 +86,12 @@ public partial class FabCustomPreview : ContentView
             shown = true;
             Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(500), Dial.Open);
         };
+    }
+
+    private void OnStatePicked(object? sender, int state)
+    {
+        if (state == 1) Dial.Open();
+        else Dial.Close();
     }
 
     private void OnActionInvoked(object? sender, SpeedDialAction action) => ResultLabel.Text = $"Criar: {action.Label}";

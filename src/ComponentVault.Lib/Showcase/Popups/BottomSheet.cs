@@ -20,7 +20,11 @@ public class BottomSheet : Grid
     private readonly ContentView _body = new();
     private bool _open;
 
+    /// <summary>Terminou de fechar.</summary>
     public event EventHandler? Closed;
+
+    /// <summary>Começou a abrir ou a fechar: veja <see cref="IsOpen"/>.</summary>
+    public event EventHandler? OpenChanged;
 
     public BottomSheet()
     {
@@ -77,6 +81,7 @@ public class BottomSheet : Grid
     {
         if (_open) return;
         _open = true;
+        OpenChanged?.Invoke(this, EventArgs.Empty);
         IsVisible = true;
         // Mede a folha antes de animar: ela começa logo abaixo da borda.
         await Task.Yield();
@@ -90,6 +95,7 @@ public class BottomSheet : Grid
     {
         if (!_open) return;
         _open = false;
+        OpenChanged?.Invoke(this, EventArgs.Empty);
         await Task.WhenAll(
             _scrim.FadeToAsync(0, 180),
             _sheet.TranslateToAsync(0, Math.Max(_sheet.Height, 300), 200, Easing.CubicIn));

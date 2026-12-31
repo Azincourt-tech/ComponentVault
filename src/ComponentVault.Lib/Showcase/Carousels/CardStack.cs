@@ -42,6 +42,13 @@ public class CardStack : ContentView
 
     public async void Next() => await FlyOutAsync(-1);
 
+    /// <summary>Vai direto a um cartão: só o de cima voa, e a pilha gira até o pedido.</summary>
+    public async void Show(int index)
+    {
+        var steps = (index - CurrentIndex + Cards.Count) % Cards.Count;
+        if (steps > 0) await FlyOutAsync(-1, steps);
+    }
+
     public async void Previous()
     {
         if (_busy || _order.Count < 2) return;
@@ -129,8 +136,8 @@ public class CardStack : ContentView
         }
     }
 
-    // Voa para o lado (direction -1 esquerda, +1 direita) e vai para o fim da pilha.
-    private async Task FlyOutAsync(int direction)
+    // Voa para o lado (direction -1 esquerda, +1 direita) e vai para o fim da pilha. Com mais de um passo, os seguintes vão junto.
+    private async Task FlyOutAsync(int direction, int steps = 1)
     {
         if (_busy || _order.Count < 2) return;
         _busy = true;
@@ -140,8 +147,11 @@ public class CardStack : ContentView
             top.TranslateToAsync(distance, top.TranslationY, 200, Easing.CubicIn),
             top.RotateToAsync(14 * direction, 200, Easing.CubicIn));
 
-        _order.RemoveAt(0);
-        _order.Add(top);
+        for (var i = 0; i < steps; i++)
+        {
+            _order.Add(_order[0]);
+            _order.RemoveAt(0);
+        }
         top.Rotation = 0;
         top.TranslationX = 0;
         top.Opacity = 0;

@@ -28,9 +28,16 @@ public partial class BottomSheetStyledPreview : ContentView
 
     private void OnCloseClicked(object? sender, EventArgs e) => Close();
 
+    private void OnStatePicked(object? sender, int state)
+    {
+        if (state == 1) Open();
+        else Close();
+    }
+
     private async void Open()
     {
         if (Sheet.IsVisible) return;
+        Guide.Selected = 1;
         Scrim.IsVisible = Sheet.IsVisible = true;
         await Task.Yield(); // mede a folha antes de posicioná-la logo abaixo da borda
         Sheet.TranslationY = Math.Max(Sheet.Height, 240);
@@ -40,6 +47,7 @@ public partial class BottomSheetStyledPreview : ContentView
     private async void Close()
     {
         if (!Sheet.IsVisible) return;
+        Guide.Selected = 0;
         await Task.WhenAll(Scrim.FadeToAsync(0, 180), Sheet.TranslateToAsync(0, Math.Max(Sheet.Height, 240), 200, Easing.CubicIn));
         Scrim.IsVisible = Sheet.IsVisible = false;
     }
@@ -56,7 +64,8 @@ public partial class BottomSheetCustomPreview : ContentView
 
     private void OnStopChanged(object? sender, EventArgs e)
     {
-        if (StopLabel is null) return;
+        if (StopLabel is null || Guide is null) return;
+        Guide.Selected = (int)Sheet.Stop;
         StopLabel.Text = Sheet.Stop switch
         {
             SheetStop.Peek => "Recolhido: só o resumo. Arraste o cabeçalho para cima.",
@@ -64,6 +73,8 @@ public partial class BottomSheetCustomPreview : ContentView
             _ => TapWord.Say("Cheio: a lista inteira; toque no fundo escuro para voltar à metade."),
         };
     }
+
+    private void OnStatePicked(object? sender, int state) => Sheet.Stop = (SheetStop)state;
 }
 
 [ShowcasePreview("bottomsheet.syncfusion")]
@@ -77,6 +88,7 @@ public partial class BottomSheetSyncfusionPreview : ContentView
         {
             ThemeColors.PaletteChanged += OnPaletteChanged;
             Sheet.IsOpen = true;
+            Guide.Selected = 2; // abre assim, sem avisar pelo StateChanged
         };
         Unloaded += (_, _) => ThemeColors.PaletteChanged -= OnPaletteChanged;
     }
@@ -87,13 +99,19 @@ public partial class BottomSheetSyncfusionPreview : ContentView
         Sheet.IsOpen = true;
     }
 
-    private void OnStateChanged(object? sender, StateChangedEventArgs e) => StateLabel.Text = e.NewState switch
+    private void OnStateChanged(object? sender, StateChangedEventArgs e) => (Guide.Selected, StateLabel.Text) = e.NewState switch
     {
-        BottomSheetState.FullExpanded => "Cheio",
-        BottomSheetState.HalfExpanded => "Meia altura",
-        BottomSheetState.Collapsed => "Recolhido",
-        _ => TapWord.Say("Fechado: toque em Ver rota para abrir"),
+        BottomSheetState.FullExpanded => (3, "Cheio"),
+        BottomSheetState.HalfExpanded => (2, "Meia altura"),
+        BottomSheetState.Collapsed => (1, "Recolhido"),
+        _ => (0, TapWord.Say("Fechado: toque em Ver rota para abrir")),
     };
+
+    private void OnStatePicked(object? sender, int state)
+    {
+        if (state > 0) Sheet.State = state switch { 1 => BottomSheetState.Collapsed, 2 => BottomSheetState.HalfExpanded, _ => BottomSheetState.FullExpanded };
+        Sheet.IsOpen = state > 0;
+    }
 
     // Background e GrabberBackground são Brush: o DynamicResource de cor não serve, então vão pelo código.
     private void ApplyColors()

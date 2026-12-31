@@ -165,7 +165,7 @@ public partial class PaginationStyledPreview : ContentView
 }
 
 /// <summary>Um slide da galeria do preview.</summary>
-public sealed record GallerySlide(string Title, string Place, Color Color);
+public sealed record GallerySlide(string Photo, string Title, string Text);
 
 [ShowcasePreview("pagination.custom")]
 public partial class PaginationCustomPreview : ContentView
@@ -175,11 +175,11 @@ public partial class PaginationCustomPreview : ContentView
         InitializeComponent();
         Gallery.ItemsSource = new List<GallerySlide>
         {
-            new("Pôr do sol", "Paulista, São Paulo", Color.FromArgb("#E85D04")),
-            new("Feira", "Pinheiros", Color.FromArgb("#9D0208")),
-            new("Mirante", "Sumaré", Color.FromArgb("#F48C06")),
-            new("Parque", "Ibirapuera", Color.FromArgb("#14A394")),
-            new("Noite", "Centro", Color.FromArgb("#370617")),
+            new("cena_por_do_sol.jpg", "Pôr do sol", "Trilha até o mirante, às 18h"),
+            new("cena_cidade.jpg", "Centro à noite", "A pé pelos prédios antigos"),
+            new("cena_serra.jpg", "Serra", "Duas noites em cabana"),
+            new("cena_noite.jpg", "Acampamento", "Sob a lua, longe das luzes"),
+            new("cena_mar.jpg", "Mar", "Primeiro mergulho do dia"),
         };
     }
 

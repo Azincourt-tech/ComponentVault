@@ -21,11 +21,23 @@
                     <CarouselView.ItemTemplate>
                         <DataTemplate x:DataType="local:GallerySlide">
                             <Grid Padding="2,0">
-                                <Border StrokeThickness="0" StrokeShape="RoundRectangle 14" BackgroundColor="{Binding Color}" Padding="20">
-                                    <VerticalStackLayout VerticalOptions="End" Spacing="2">
-                                        <Label Text="{Binding Title}" TextColor="White" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource TextHeadline}" />
-                                        <Label Text="{Binding Place}" TextColor="White" FontFamily="{StaticResource FontRegular}" Opacity="0.85" FontSize="14" />
-                                    </VerticalStackLayout>
+                                <Border StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="0">
+                                    <Grid>
+                                        <Image Source="{Binding Photo}" Aspect="AspectFill" AutomationProperties.IsInAccessibleTree="False" />
+                                        <!-- O escuro que sobe atrás do texto: sem ele, o branco se perde na luz do sol. -->
+                                        <Grid VerticalOptions="End" Padding="20,48,20,18">
+                                            <Grid.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                    <GradientStop Color="#0003071E" Offset="0" />
+                                                    <GradientStop Color="#D003071E" Offset="1" />
+                                                </LinearGradientBrush>
+                                            </Grid.Background>
+                                            <VerticalStackLayout Spacing="2">
+                                                <Label Text="{Binding Title}" TextColor="White" FontFamily="{StaticResource FontSemiBold}" FontSize="{StaticResource TextHeadline}" />
+                                                <Label Text="{Binding Text}" TextColor="White" FontFamily="{StaticResource FontRegular}" Opacity="0.86" FontSize="14" />
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </Grid>
                                 </Border>
                             </Grid>
                         </DataTemplate>

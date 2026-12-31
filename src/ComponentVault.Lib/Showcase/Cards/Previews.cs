@@ -31,12 +31,22 @@ public partial class CardSyncfusionPreview : ContentView
 [ShowcasePreview("card.custom")]
 public partial class CardCustomPreview : ContentView
 {
-    public CardCustomPreview() => InitializeComponent();
+    public CardCustomPreview()
+    {
+        InitializeComponent();
+        Guide.Selected = 0;
+    }
 
     // A dica acompanha a face visível.
     private void OnCardPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         if (e.PropertyName != nameof(FlipCard.IsFlipped) || SideLabel is null) return;
         SideLabel.Text = TapWord.Say(CreditCard.IsFlipped ? "Toque para voltar à frente" : "Toque no cartão para ver o verso");
+        Guide.Selected = CreditCard.IsFlipped ? 1 : 0;
+    }
+
+    private void OnStatePicked(object? sender, int state)
+    {
+        if (CreditCard.IsFlipped != (state == 1)) _ = CreditCard.FlipAsync();
     }
 }

@@ -139,6 +139,9 @@ public class WheelPicker : ContentView
         }
     }
 
+    /// <summary>Gira até a opção, como se a pessoa tivesse arrastado. Mudar o <see cref="SelectedIndex"/> leva até ela sem girar.</summary>
+    public void SpinTo(int index) => SnapTo(index);
+
     private void SnapTo(int index)
     {
         if (_items.Count == 0) return;

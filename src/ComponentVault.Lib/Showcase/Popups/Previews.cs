@@ -109,7 +109,18 @@ public partial class PopupSyncfusionPreview : ContentView
 [ShowcasePreview("popup.custom")]
 public partial class PopupCustomPreview : ContentView
 {
-    public PopupCustomPreview() => InitializeComponent();
+    public PopupCustomPreview()
+    {
+        InitializeComponent();
+        Guide.Selected = 0;
+        ShareSheet.OpenChanged += (_, _) => Guide.Selected = ShareSheet.IsOpen ? 1 : 0;
+    }
+
+    private void OnStatePicked(object? sender, int state)
+    {
+        if (state == 1) ShareSheet.Open();
+        else ShareSheet.Close();
+    }
 
     private void OnShareClicked(object? sender, EventArgs e) => ShareSheet.Open();
 

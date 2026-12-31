@@ -37,6 +37,9 @@ public class SpeedDial : Grid
 
     public event EventHandler<SpeedDialAction>? ActionInvoked;
 
+    /// <summary>Começou a abrir ou a fechar: veja <see cref="IsOpen"/>.</summary>
+    public event EventHandler? OpenChanged;
+
     public SpeedDial()
     {
         _scrim = new BoxView { Color = Colors.Black, Opacity = 0, IsVisible = false };
@@ -154,6 +157,7 @@ public class SpeedDial : Grid
         if (_open) return;
         _open = true;
         Accessible.SetIsOpen(_fab, true);
+        OpenChanged?.Invoke(this, EventArgs.Empty);
         _scrim.IsVisible = true;
         _ = _scrim.FadeToAsync(0.45, 200);
         _ = _plus.RotateToAsync(45, 220, Easing.CubicOut);
@@ -178,6 +182,7 @@ public class SpeedDial : Grid
         if (!_open) return;
         _open = false;
         Accessible.SetIsOpen(_fab, false);
+        OpenChanged?.Invoke(this, EventArgs.Empty);
         _ = _scrim.FadeToAsync(0, 160);
         _ = _plus.RotateToAsync(0, 200, Easing.CubicOut);
 

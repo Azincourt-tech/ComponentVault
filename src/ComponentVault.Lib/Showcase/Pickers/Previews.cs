@@ -73,7 +73,17 @@ public partial class PickerCustomPreview : ContentView
 
     private void OnTimeChanged(object? sender, EventArgs e)
     {
-        if (SummaryLabel is null || HourWheel is null || MinuteWheel is null) return;
+        if (SummaryLabel is null || HourWheel is null || MinuteWheel is null || Guide is null) return;
         SummaryLabel.Text = $"Todo dia às {HourWheel.SelectedItem}:{MinuteWheel.SelectedItem}";
+        Guide.Selected = Array.IndexOf(ReadyTimes, (HourWheel.SelectedIndex, MinuteWheel.SelectedIndex));
+    }
+
+    // As posições nas duas rodas: a dos minutos anda de cinco em cinco.
+    private static readonly (int Hour, int Minute)[] ReadyTimes = [(8, 6), (12, 0), (21, 6)];
+
+    private void OnStatePicked(object? sender, int state)
+    {
+        HourWheel.SpinTo(ReadyTimes[state].Hour);
+        MinuteWheel.SpinTo(ReadyTimes[state].Minute);
     }
 }
