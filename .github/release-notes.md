@@ -17,6 +17,8 @@
 | Emulador do Android no computador | `ComponentGallery-android-x64.apk` |
 | Windows 11 ou Windows 10 (versão 1809 ou mais nova), de 64 bits | `ComponentGallery-windows-x64.zip` |
 
+Alguns exemplos usam recursos de versões mais novas do Android: no leitor de PDF, a busca, os links e os arquivos com senha precisam do Android 15 ou mais novo.
+
 ## Como instalar
 
 **Android:** abra o APK no aparelho. Na primeira vez, o Android pede para liberar a instalação de apps baixados pelo navegador.
