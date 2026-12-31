@@ -20,7 +20,7 @@ O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou
 
 Uma passada pelo app inteiro para cada uma, com um commit por revisão. As regras do `AGENTS.md` valem mais que as das skills.
 
-- [ ] **Textos do site e do README, com a `better-portuguese`:** o app já foi revisado em 30/12/2026, e o bordão dele virou "Um componente, quatro jeitos."; a página, o README e o texto do Release ainda dizem "do cru ao acabado". O título da página foi desenhado para duas linhas de até 7,4 vezes o tamanho da letra, e "Um componente," tem 8,1: ali é preciso outra frase ou um ajuste do título. Refazer também as capturas do Card e do Glass, que ainda mostram "vault".
+- [ ] **Textos do site e do README, com a `better-portuguese`:** o app já foi revisado em 30/12/2026, e o bordão dele e da página virou "Um componente, quatro jeitos."; o README e o texto do Release ainda dizem "do cru ao acabado". Revisar também os textos novos da página.
 
 ### Pontos já conhecidos
 
@@ -37,6 +37,18 @@ Uma passada pelo app inteiro para cada uma, com um commit por revisão. As regra
   - [ ] impressão do PDF numa impressora de verdade
   - [ ] tempo de abertura no Release: o do emulador muda com a velocidade da máquina e só serve para comparar versões
   - [ ] rolagem do catálogo e Animação Lottie, para comparar com o emulador
+
+### Imagens do site
+
+Pedido do dono em 30/12/2026: imagens melhores, no celular e no Windows, e uma gama maior para mostrar.
+
+- [ ] **Capturas maiores:** hoje são 360x800 no celular e 1024x706 na janela, e ficam sem nitidez em tela de alta densidade e no notebook em tela cheia. Fazer com o dobro do tamanho, em WebP, e comparar o peso: as de agora somam 9,5 MB.
+- [ ] **As variantes:** hoje só o nível Custom tem captura, 56 das 210 versões. Capturar também Base, Estilizado e Biblioteca, no celular e na janela, e pôr no catálogo um jeito de trocar de nível. No notebook, as abas dos níveis já existem na imagem e hoje só mostram um aviso.
+- [ ] **Tema Vidro:** os componentes só têm captura no Claro e no Escuro, e com a página no Vidro aparece a do Escuro.
+- [ ] **Telas com texto antigo:** as três do Início no celular (`celular-*.jpg`), que aparecem na cena e ainda dizem "Do controle cru ao acabado", e as do Card e do Glass, que ainda mostram "vault".
+- [ ] **Imagem de compartilhamento** (`og:image`): hoje é a janela do catálogo. Trocar por uma da cena, com a pilha ou o notebook.
+
+Decidir antes como gerar tudo de uma vez: são 210 versões, dois aparelhos e três temas, mais de mil imagens. O `COMPONENTVAULT_LINK` faz uma captura da janela a cada 3 s. Medir também quanto isso pesa no repositório.
 
 ### Windows, à mão
 

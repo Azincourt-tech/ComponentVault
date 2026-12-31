@@ -165,6 +165,8 @@ src/
   ComponentVault.App     app MAUI: Shell, DI, páginas
 tests/
   ComponentVault.Tests   serviços, ViewModels e consistência do catálogo com o código
+site/                    a página do app, em HTML, CSS e JavaScript puros (site/README.md)
+tools/                   servidor local para ver a página
 ```
 
 - **Snippets nunca divergem do código.** A Lib embute o próprio fonte como recurso, e o app extrai as regiões marcadas com `<!-- snippet:id -->` / `// snippet:id`.

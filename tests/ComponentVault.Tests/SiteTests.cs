@@ -1,3 +1,5 @@
+using System.Buffers.Binary;
+using System.IO.Compression;
 using System.Net;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
@@ -57,6 +59,62 @@ public partial class SiteTests
         Assert.Empty(missing);
     }
 
+    // Sem uma destas imagens, a cena do começo não aparece, e a página cai na versão parada.
+    [Fact]
+    public void As_imagens_da_cena_existem()
+    {
+        var img = Path.Combine(Root(), "site", "img");
+        var levels =
+            from component in Swap().Matches(Html()).Select(m => m.Groups[1].Value)
+            from level in new[] { "base", "estilizado", "custom", "biblioteca" }
+            select $"niveis/{component}-{level}.jpg";
+        var screens = from theme in new[] { "claro", "escuro", "vidro" } from device in new[] { "celular", "janela" } select $"{device}-{theme}.jpg";
+        var needed = levels.Concat(screens).Append("icone.svg").ToList();
+
+        var missing = from file in needed where !File.Exists(Path.Combine(img, file)) select file;
+
+        Assert.True(needed.Count > 7, "A página não tem mais os botões de trocar o componente.");
+        Assert.Empty(missing);
+    }
+
+    // O navegador baixa a .woff2, feita da .ttf pelo tools/fontes-woff2.mjs. Trocou uma sem a outra, a letra nova não aparece.
+    [Fact]
+    public void Cada_fonte_compactada_tem_as_mesmas_letras_da_original()
+    {
+        var fonts = Directory.GetFiles(Path.Combine(Root(), "site", "letras"), "*.ttf");
+        Assert.NotEmpty(fonts);
+        foreach (var font in fonts)
+        {
+            var original = File.ReadAllBytes(font);
+            var packed = File.ReadAllBytes(Path.ChangeExtension(font, ".woff2"));
+            var size = (int)BinaryPrimitives.ReadUInt32BigEndian(packed.AsSpan(20)); // o fim do arquivo é o Brotli, com até 3 bytes de sobra
+            var start = Enumerable.Range(0, 4).Select(rest => packed.Length - rest - size).First(at => at > 48 && Unpack(packed, at, size).Length > 0);
+            var tables = Unpack(packed, start, size);
+            for (var i = 0; i < BinaryPrimitives.ReadUInt16BigEndian(original.AsSpan(4)); i++)
+            {
+                var entry = original.AsSpan(12 + i * 16, 16);
+                if (entry[..4].SequenceEqual("DSIG"u8)) continue;
+                var table = original.AsSpan((int)BinaryPrimitives.ReadUInt32BigEndian(entry[8..]), (int)BinaryPrimitives.ReadUInt32BigEndian(entry[12..]));
+                Assert.True(tables.AsSpan().IndexOf(table) >= 0, $"{Path.GetFileName(font)} mudou: rode node tools/fontes-woff2.mjs");
+            }
+        }
+    }
+
+    private static byte[] Unpack(byte[] file, int start, int size)
+    {
+        try
+        {
+            using var brotli = new BrotliStream(new MemoryStream(file, start, size), CompressionMode.Decompress);
+            using var output = new MemoryStream();
+            brotli.CopyTo(output);
+            return output.ToArray();
+        }
+        catch (InvalidOperationException)
+        {
+            return [];
+        }
+    }
+
     // A página promete que o código copiado é o que roda: o trecho dela também precisa ser.
     [Fact]
     public void O_trecho_da_pagina_esta_no_fonte_do_app()
@@ -91,6 +149,9 @@ public partial class SiteTests
 
     [GeneratedRegex("""<button type="button" data-id="([^"]+)" data-resumo="([^"]+)">([^<]+)</button>""")]
     private static partial Regex Entry();
+
+    [GeneratedRegex("""data-troca="([^"]+)""")]
+    private static partial Regex Swap();
 
     [GeneratedRegex(@"(\d+) componentes")]
     private static partial Regex Count();

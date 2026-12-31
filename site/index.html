@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#03071E">
-<title>Component Gallery: componentes .NET MAUI do cru ao acabado</title>
-<meta name="description" content="Veja 56 componentes .NET MAUI do controle cru à versão desenhada à mão, com o código de cada um. O app é grátis e roda no Android e no Windows.">
+<title>Component Gallery: componentes .NET MAUI em quatro níveis</title>
+<meta name="description" content="Veja 56 componentes .NET MAUI, do controle padrão à versão desenhada à mão, com o código de cada um. O app é grátis e roda no Android e no Windows.">
 <meta property="og:title" content="Component Gallery">
-<meta property="og:description" content="Veja 56 componentes .NET MAUI do controle cru à versão desenhada à mão, com o código de cada um.">
+<meta property="og:description" content="Veja 56 componentes .NET MAUI, do controle padrão à versão desenhada à mão, com o código de cada um.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="https://azincourt-tech.github.io/ComponentVault/img/janela-escuro.jpg">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="preload" href="letras/PlusJakartaSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="letras/PlusJakartaSans-Medium.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="letras/PlusJakartaSans-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="letras/PlusJakartaSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="letras/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="letras/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="letras/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="letras/PlusJakartaSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 <script>
   // Antes de pintar: o tema escolhido da última vez, ou o do aparelho.
@@ -28,13 +28,15 @@
     // A abertura espera os scripts escondida. Se eles não vierem, a página aparece parada, com os níveis abertos.
     var raiz = document.documentElement;
     raiz.classList.add('vivo');
-    setTimeout(function () { if (!raiz.classList.contains('pronto')) raiz.classList.remove('vivo'); }, 4000);
+    setTimeout(function () { if (!raiz.matches('.pronto, .armando')) raiz.classList.remove('vivo'); }, 4000);
   })();
 </script>
-<script defer src="gsap/gsap.min.js"></script>
-<script defer src="gsap/ScrollTrigger.min.js"></script>
 <script defer src="ao-vivo.js"></script>
+<script defer src="amostras.js"></script>
+<script defer src="notebook.js"></script>
 <script defer src="vitrine.js"></script>
+<script defer src="cena.js"></script>
+<script defer src="historia.js"></script>
 <script defer src="pagina.js"></script>
 </head>
 <body>
@@ -49,6 +51,11 @@
     <a href="#codigo">Código</a>
     <a href="#catalogo">Catálogo</a>
   </nav>
+  <div class="temas-barra" role="group" aria-label="Tema da página">
+    <button type="button" data-usar="claro" aria-label="Tema Claro" title="Claro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2M12 19.2v2M2.800 12h2M19.200 12h2M5.500 5.500l1.400 1.400M17.100 17.100l1.400 1.400M5.500 18.500l1.400-1.400M17.100 6.900l1.400-1.400"/></svg></button>
+    <button type="button" data-usar="escuro" aria-label="Tema Escuro" title="Escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.300 8.300 0 0 1 9.800 4a8.300 8.300 0 1 0 10.200 10.200z"/></svg></button>
+    <button type="button" data-usar="vidro" aria-label="Tema Vidro" title="Vidro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 5.500l1.700 4.300 4.300 1.700-4.300 1.700-1.700 4.300-1.700-4.300-4.300-1.700 4.300-1.700zM18.300 3.500v3.600M16.500 5.300h3.600M18.300 16.700v3.600M16.500 18.500h3.600"/></svg></button>
+  </div>
   <a class="botao pequeno" href="#baixar">Baixar</a>
 </header>
 
@@ -56,72 +63,81 @@
 
   <section class="palco" aria-labelledby="titulo">
     <div class="cena">
-      <div class="fala">
-        <h1 id="titulo">Do controle cru ao acabado.</h1>
-        <div class="convite">
-          <p>Escolha um dos 56 componentes .NET MAUI e compare o controle cru com as versões estilizada, desenhada do zero e de biblioteca. O código de cada uma está no próprio app, que é grátis e roda no Android e no Windows.</p>
+      <canvas id="tela" aria-hidden="true"></canvas>
+      <div class="textos">
+        <div class="fala">
+          <h1 id="titulo">Um componente, quatro jeitos.</h1>
+          <p>São 56 componentes .NET MAUI, cada um em até quatro níveis, e o código de todos vem junto. O app é grátis e roda no Android e no Windows.</p>
           <div class="acoes">
             <a class="botao" data-baixar href="#baixar">Baixar o app</a>
             <a class="botao vazado" href="https://github.com/Azincourt-tech/ComponentVault">Ver no GitHub</a>
           </div>
         </div>
-      </div>
+        <p class="dica"><span class="com-mouse">Arraste para girar, ou clique numa camada.</span><span class="com-dedo">Arraste para o lado, ou toque numa camada.</span></p>
 
-      <div class="troca" role="group" aria-label="Componente para comparar">
-        <button type="button" data-troca="data" aria-pressed="true">Data</button>
-        <button type="button" data-troca="quantidade" aria-pressed="false">Quantidade</button>
-        <button type="button" data-troca="progresso" aria-pressed="false">Progresso</button>
-        <button type="button" data-troca="campo" aria-pressed="false">Campo</button>
-      </div>
+        <ol class="niveis" aria-label="O mesmo componente nos quatro níveis">
+          <li class="base"><div class="placa"><img loading="lazy" src="img/niveis/data-base.jpg" alt="Data, sem estilo" width="712" height="188"></div><h2>Base MAUI</h2><p>É o que o sistema entrega, sem nenhum estilo.</p></li>
+          <li class="estilizado"><div class="placa"><img loading="lazy" src="img/niveis/data-estilizado.jpg" alt="Data, estilizado" width="712" height="276"></div><h2>Estilizado</h2><p>O mesmo controle recebe as cores, as medidas e os estados do design system.</p></li>
+          <li class="custom"><div class="placa"><img loading="lazy" src="img/niveis/data-custom.jpg" alt="Data, desenhado do zero" width="712" height="552"></div><h2>Custom</h2><p>Desenhado do zero quando o controle não dá conta, como esta faixa de três semanas.</p></li>
+          <li class="biblioteca"><div class="placa"><img loading="lazy" src="img/niveis/data-biblioteca.jpg" alt="Data, de biblioteca" width="712" height="724"></div><h2>Biblioteca</h2><p>Feito com um pacote gratuito. Este calendário é o da Syncfusion.</p></li>
+        </ol>
 
-      <ol class="pilha" aria-label="O mesmo componente nos quatro níveis">
-        <li class="base">
-          <div class="plano"><div class="placa"><img src="img/niveis/data-base.jpg" alt="Seletor de data e hora do Android: dois textos com um traço embaixo" width="712" height="188"></div></div>
-          <div class="legenda"><h2>Base MAUI</h2><p>É o que o sistema entrega, sem nenhum estilo.</p></div>
-        </li>
-        <li class="estilizado">
-          <div class="plano"><div class="placa"><img src="img/niveis/data-estilizado.jpg" alt="Os mesmos seletores em campos com rótulo, ícone e uma frase que confirma a escolha" width="712" height="276"></div></div>
-          <div class="legenda"><h2>Estilizado</h2><p>O mesmo controle recebe as cores, as medidas e os estados do design system.</p></div>
-        </li>
-        <li class="custom">
-          <div class="plano"><div class="placa"><img src="img/niveis/data-custom.jpg" alt="Três semanas de calendário com um período escolhido, de sábado a terça" width="712" height="552"></div></div>
-          <div class="legenda"><h2>Custom</h2><p>Desenhado do zero quando o controle não dá conta, como esta faixa de três semanas.</p></div>
-        </li>
-        <li class="biblioteca">
-          <div class="plano"><div class="placa"><img src="img/niveis/data-biblioteca.jpg" alt="Calendário de um mês inteiro com um período escolhido" width="712" height="724"></div></div>
-          <div class="legenda"><h2>Biblioteca</h2><p>Feito com um pacote gratuito. Este calendário é o da Syncfusion.</p></div>
-        </li>
-      </ol>
-    </div>
-  </section>
+        <div class="lado">
+          <h2>Lado a lado</h2>
+          <div class="troca" role="group" aria-label="Componente para comparar">
+            <button type="button" data-troca="data" aria-pressed="true">Data</button>
+            <button type="button" data-troca="quantidade" aria-pressed="false">Quantidade</button>
+            <button type="button" data-troca="progresso" aria-pressed="false">Progresso</button>
+            <button type="button" data-troca="campo" aria-pressed="false">Campo</button>
+          </div>
+          <ul class="legendas">
+            <li><button type="button" aria-haspopup="dialog" title="Abrir em tamanho grande">Base MAUI</button><span></span></li>
+            <li><button type="button" aria-haspopup="dialog" title="Abrir em tamanho grande">Estilizado</button><span></span></li>
+            <li><button type="button" aria-haspopup="dialog" title="Abrir em tamanho grande">Custom</button><span></span></li>
+            <li><button type="button" aria-haspopup="dialog" title="Abrir em tamanho grande">Biblioteca</button><span></span></li>
+          </ul>
+          <p class="dica-lado"><span class="com-mouse">Clique numa placa para abrir e usar.</span><span class="com-dedo">Toque numa placa para abrir e usar.</span></p>
+        </div>
 
-  <ul class="explica">
-    <li><strong>Base MAUI</strong><span>É o que o sistema entrega, sem nenhum estilo.</span></li>
-    <li><strong>Estilizado</strong><span>O mesmo controle recebe as cores, as medidas e os estados do design system.</span></li>
-    <li><strong>Custom</strong><span>Desenhado do zero quando o controle não dá conta, como esta faixa de três semanas.</span></li>
-    <li><strong>Biblioteca</strong><span>Feito com um pacote gratuito. Este calendário é o da Syncfusion.</span></li>
-  </ul>
+        <div class="ampliada" inert tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="t-ampliada">
+          <h2 id="t-ampliada"></h2>
+          <p></p>
+          <div class="comandos">
+            <button type="button" class="botao vazado" data-fechar>Fechar</button>
+            <button type="button" class="redondo" data-outra="-1" aria-label="Nível anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="redondo" data-outra="1" aria-label="Próximo nível"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="bancada" role="group"></div>
+        </div>
 
-  <section class="temas" id="temas" aria-labelledby="t-temas">
-    <div class="cabeca">
-      <h2 id="t-temas">Três temas, e a página muda junto</h2>
-      <p>O Claro, o Escuro e o Vidro são os temas do próprio app. A luz do fundo anda o tempo todo, e um teste confere que os textos sobre ela mantêm pelo menos 4,5:1 de contraste, o mínimo recomendado para leitura.</p>
-      <div class="seletor" role="group" aria-label="Tema da página">
-        <button type="button" data-usar="claro">Claro</button>
-        <button type="button" data-usar="escuro">Escuro</button>
-        <button type="button" data-usar="vidro">Vidro</button>
-      </div>
-    </div>
-    <div class="aparelhos">
-      <div class="janela">
-        <img class="claro" loading="lazy" src="img/janela-claro.jpg" alt="Catálogo no Windows, no tema Claro" width="1280" height="800">
-        <img class="escuro" loading="lazy" src="img/janela-escuro.jpg" alt="Catálogo no Windows, no tema Escuro" width="1280" height="800">
-        <img class="vidro" loading="lazy" src="img/janela-vidro.jpg" alt="Catálogo no Windows, no tema Vidro" width="1280" height="800">
-      </div>
-      <div class="celular">
-        <img class="claro" loading="lazy" src="img/celular-claro.jpg" alt="Tela inicial no Android, no tema Claro" width="540" height="1200">
-        <img class="escuro" loading="lazy" src="img/celular-escuro.jpg" alt="Tela inicial no Android, no tema Escuro" width="540" height="1200">
-        <img class="vidro" loading="lazy" src="img/celular-vidro.jpg" alt="Tela inicial no Android, no tema Vidro" width="540" height="1200">
+        <ol class="materiais" id="temas" aria-label="Os três temas do app">
+          <li data-material="claro"><h2>O app em pérola</h2><p>É o tema Claro: uma superfície fria, com uma luz quente por trás.</p><img loading="lazy" src="img/celular-claro.jpg" alt="Tela inicial do app no tema Claro" width="540" height="1200"><button type="button" class="botao vazado" data-usar="claro">Usar na página</button></li>
+          <li data-material="escuro"><h2>O app em titânio</h2><p>É o tema Escuro: metal cinza e fosco, com a aresta usinada.</p><img loading="lazy" src="img/celular-escuro.jpg" alt="Tela inicial do app no tema Escuro" width="540" height="1200"><button type="button" class="botao vazado" data-usar="escuro">Usar na página</button></li>
+          <li data-material="vidro"><h2>O app em vidro</h2><p>É o tema Vidro: superfícies translúcidas sobre uma luz que anda. Um teste confere que o texto continua legível em qualquer ponto dela.</p><img loading="lazy" src="img/celular-vidro.jpg" alt="Tela inicial do app no tema Vidro" width="540" height="1200"><button type="button" class="botao vazado" data-usar="vidro">Usar na página</button></li>
+        </ol>
+
+        <ol class="computadores" aria-label="O app no Windows, nos três temas">
+          <li><h2>No&nbsp;Windows, em pérola</h2><p>O mesmo app abre numa janela do Windows, com painel lateral e atalhos de teclado.</p><img loading="lazy" src="img/janela-claro.jpg" alt="Catálogo do app no Windows, no tema Claro" width="1280" height="800"><button type="button" class="botao vazado" data-usar="claro">Usar na página</button></li>
+          <li><h2>No&nbsp;Windows, em titânio</h2><p>O painel começa só com os ícones e se abre quando você quer. A busca e as categorias ficam sempre à mão.</p><img loading="lazy" src="img/janela-escuro.jpg" alt="Catálogo do app no Windows, no tema Escuro" width="1280" height="800"><button type="button" class="botao vazado" data-usar="escuro">Usar na página</button></li>
+          <li><h2>No&nbsp;Windows, em vidro</h2><p>No catálogo, mais abaixo, este notebook funciona: dá para abrir, buscar e usar os componentes.</p><img loading="lazy" src="img/janela-vidro.jpg" alt="Catálogo do app no Windows, no tema Vidro" width="1280" height="800"><button type="button" class="botao vazado" data-usar="vidro">Usar na página</button></li>
+        </ol>
+
+        <nav class="trilha" aria-label="Partes da história">
+          <button type="button" class="seta" data-passo="-1" aria-label="Parte anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-ir="0" aria-label="Começo" title="Começo"></button>
+          <button type="button" data-ir="1" data-cor="base" aria-label="Base MAUI" title="Base MAUI"></button>
+          <button type="button" data-ir="2" data-cor="estilizado" aria-label="Estilizado" title="Estilizado"></button>
+          <button type="button" data-ir="3" data-cor="custom" aria-label="Custom" title="Custom"></button>
+          <button type="button" data-ir="4" data-cor="biblioteca" aria-label="Biblioteca" title="Biblioteca"></button>
+          <button type="button" data-ir="5" aria-label="Lado a lado" title="Lado a lado"></button>
+          <button type="button" data-ir="6"></button>
+          <button type="button" data-ir="7" class="extra"></button>
+          <button type="button" data-ir="8" class="extra"></button>
+          <button type="button" data-ir="9"></button>
+          <button type="button" data-ir="10" class="extra"></button>
+          <button type="button" data-ir="11" class="extra"></button>
+          <button type="button" class="seta" data-passo="1" aria-label="Próxima parte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </nav>
       </div>
     </div>
   </section>
@@ -143,9 +159,13 @@
         <p class="so-leitor" role="status"></p>
       </div>
       <figcaption><span>No app, em XAML</span><button type="button" class="botao vazado pequeno" data-copiar>Copiar</button></figcaption>
-<pre tabindex="0"><code><b>&lt;</b><em>local:HoldButton</em> <i>x:Name</i><b>=</b><q>"DeleteButton"</q> <i>fit:Fit.MaxWidth</i><b>=</b><q>"360"</q> <i>Margin</i><b>=</b><q>"0,4,0,0"</q>
-                  <i>Text</i><b>=</b><q>"Segure para excluir"</q> <i>DoneText</i><b>=</b><q>"Projeto excluído"</q>
-                  <i>Confirmed</i><b>=</b><q>"OnConfirmed"</q> <b>/&gt;</b></code></pre>
+<pre><code><b>&lt;</b><em>local:HoldButton</em>
+    <i>x:Name</i><b>=</b><q>"DeleteButton"</q>
+    <i>fit:Fit.MaxWidth</i><b>=</b><q>"360"</q>
+    <i>Margin</i><b>=</b><q>"0,4,0,0"</q>
+    <i>Text</i><b>=</b><q>"Segure para excluir"</q>
+    <i>DoneText</i><b>=</b><q>"Projeto excluído"</q>
+    <i>Confirmed</i><b>=</b><q>"OnConfirmed"</q> <b>/&gt;</b></code></pre>
       <p class="origem">O controle inteiro está em <a href="https://github.com/Azincourt-tech/ComponentVault/blob/develop/src/ComponentVault.Lib/Showcase/Buttons/HoldButton.cs">HoldButton.cs</a>.</p>
     </figure>
   </section>
@@ -236,7 +256,8 @@
           <button type="button" data-onde="celular" aria-pressed="true">Celular</button>
           <button type="button" data-onde="janela" aria-pressed="false">Windows</button>
         </div>
-        <div class="celular"><div class="tela"></div><div class="tela"></div></div>
+        <div class="telefone"><div class="corpo"><i></i><i></i><i></i><div class="moldura"><div class="celular"><div class="tela"></div><div class="tela"></div></div></div></div></div>
+        <div class="portatil"></div>
         <div class="passar">
           <button type="button" data-passo="-1" aria-label="Componente anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <figcaption><strong></strong><span></span><em>Funciona aqui</em></figcaption>
@@ -273,6 +294,8 @@
   <p>Feito por Willian da Silva Almeida. Código aberto, sob a <a href="https://github.com/Azincourt-tech/ComponentVault/blob/develop/LICENSE">licença MIT</a>, no <a href="https://github.com/Azincourt-tech/ComponentVault">GitHub</a>.</p>
   <p>Este é um projeto independente, sem vínculo com a Microsoft, que é a dona da marca .NET.</p>
 </footer>
+
+<button type="button" class="ao-topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6 11.5l6-6 6 6"/></svg><span><span>Voltar ao topo</span></span></button>
 
 </body>
 </html>

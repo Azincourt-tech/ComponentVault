@@ -66,27 +66,54 @@ A `UpdateViewModel` (Core) conduz tudo, do aviso à instalação, e vive o app i
 
 ## Página do app
 
-A pasta `site` é a página inteira: HTML, CSS e três scripts, sem etapa de build. O `pagina.js` cuida dos temas, da abertura e dos botões de baixar; o `vitrine.js`, do celular do catálogo; o `ao-vivo.js`, dos componentes que funcionam dentro dele. Abra o `site/index.html` direto no navegador para ver. O `pages.yml` publica quando ela muda na `main`. Não publique antes do primeiro Release: os botões de baixar ainda não têm para onde ir.
+**Como ela funciona, o que cada arquivo faz e como mudar cada coisa está no [site/README.md](site/README.md).** Aqui ficam as decisões do dono e as armadilhas. Esta versão foi aprovada por ele em 30/12/2026 e substituiu a primeira, que usava o GSAP.
 
-- **A ideia:** as quatro camadas do ícone se abrem com a rolagem e viram os quatro níveis do seletor de data. A placa é a cor cheia do nível, com só o controle em cima, e os quatro recortes têm a mesma escala. No CSS, a posição final é a normal da página; o `pagina.js` calcula de onde cada camada sai. Sem script, ou com "reduzir movimento", os níveis já nascem abertos.
-- **O palco precisa caber na tela,** também com a barra do navegador do celular à vista. Confira em 390x664, 360x740, 1366x650 e 1440x900.
-- **GSAP** (com o ScrollTrigger) fica em `site/gsap`, copiado do npm. É gratuito para um site como este, com licença própria, e o aviso de autoria no começo dos arquivos não pode sair. Não use no app.
-- **Sem Three.js** (avaliado em 29/12/2026): são 199 KB compactados, contra 46 KB do GSAP, e o que a página precisa de profundidade o CSS já faz. Só valeria por vidro com refração de verdade.
-- **Movimento da vitrine:** a tela gruda no dedo e, ao soltar, uma mola segue na velocidade que ele tinha (`criarMola`). Um novo gesto pega a tela no meio do caminho. Escolher na lista troca na hora, sem animação: é ação repetida.
-- **Lista da vitrine** (pedido do dono em 30/12/2026): passar o mouse mostra cada componente; o clique fixa, com o alfinete, e aí passar o mouse não troca mais; clicar de novo solta. Avançar pelas setas leva o alfinete junto. No código, `data-vista` é o que está à vista, e `aria-pressed`, o fixado.
-- **Chave "Celular" e "Windows"** (pedido do dono em 30/12/2026): em cima do aparelho da vitrine. No Windows, ele vira uma janela larga, a lista cede espaço, e só aparecem capturas; o que funciona na página é do celular. O estado fica no `data-onde` da `.vitrine`.
-- **Componente novo no `ao-vivo.js`:** a chave é o id do catálogo. O ponto verde na lista e o aviso ao leitor de tela saem dela.
-- **Demo na placa Custom:** Quantidade e Progresso funcionam ali mesmo (`vivasNaPlaca`, no `pagina.js`), com o mesmo código do catálogo. Só entram se a placa tiver 230 px ou mais; abaixo disso, fica a foto.
-- **Pilha fechada:** enquanto as camadas não se abrem (`.presa` sem `.aberta`), o seletor e as legendas têm opacidade 0, e não `visibility: hidden`, para o Tab e o leitor de tela chegarem a eles. Eles e a demo ficam com `pointer-events: none`, senão tapam as placas. O foco que entra no seletor abre a pilha.
-- **Classe `pronto`:** a pilha só aparece depois que o script a põe no lugar. Se ele não chegar em 4 s, a página fica na versão parada, com os níveis abertos. Sem isso, a rede lenta mostrava as placas abertas e elas saltavam.
+A pasta `site` é a página inteira, sem etapa de build. Para ver, `node tools/servir-site.mjs`: aberta direto pelo arquivo, ela cai na versão parada. O `pages.yml` publica quando ela muda na `main`. Não publique antes do primeiro Release: os botões de baixar ainda não têm para onde ir.
+
+**Decisões do dono** (30/12/2026):
+
+- **Inspiração:** a página do Discko (discko.vercel.app), pela cena que continua com a rolagem e pelo objeto com luz de verdade.
+- **Ordem da pilha:** a mesma em que se conta, de cima para baixo, com o Base no topo. É diferente da do ícone de propósito: na ordem dele, as placas saíam fora de sequência e parecia erro.
+- **Notebook:** aparece depois do último celular, passa pelos três temas e é o mesmo do catálogo.
+- **Placa do "Lado a lado":** o clique abre em tamanho grande, com o componente funcionando, e fechar devolve a pessoa ao mesmo ponto.
+- **Lista do catálogo:** o item sob o mouse fica todo preenchido. O clique fixa, com o alfinete, e vira o celular de frente; clicar de novo solta. Avançar pelas setas leva o alfinete junto. No código, `data-vista` é o que está à vista, e `aria-pressed`, o fixado.
+- **Troca entre Celular e Windows:** suave, com o celular se deitando e a tampa se abrindo. A chave não pode sair do lugar embaixo do dedo.
+- **Código:** um atributo por linha, sem rolagem lateral.
+- **Tela larga:** texto e aparelho ficam juntos numa faixa central de até 1560 px (`borda` e `livre`, no `medir`). Antes o texto ficava no canto, longe do celular. Peça nova no palco se posiciona por essa faixa, e não pela largura da tela.
+- **Voltar ao topo:** seta no canto de baixo, à direita, que se abre com a frase ao passar o mouse.
+- **Hospedagem:** GitHub Pages. Ele tem Cloudflare e domínio próprio, para quando houver um motivo, como a API dos favoritos.
+
+**Armadilhas:**
+
+- **O palco precisa caber na tela,** também com a barra do navegador do celular à vista. Confira em 390x664, 360x740, 1366x650, 1440x900 e 1867x1273, que é a tela do dono.
+- **Celular do catálogo sempre em 9:20,** a proporção das capturas. Só a altura muda com a tela (`--alto`, na `.vitrine`): a largura vai atrás, e os componentes que funcionam encolhem juntos (`--k`, no `vitrine.js`). Com a largura fixa e a altura no que sobrava, ele ficava achatado no celular e em notebook de tela baixa, e o dono estranhou.
+- **Contraste sobre a luz:** todo texto do palco fica em 4,5:1 ou mais em qualquer momento do movimento. O pior medido foi 4,6:1, com uma estrela atrás da letra. As estrelas do Vidro são mais fracas do lado do texto porque uma delas baixava para 4:1.
+- **Sombreador (GLSL):**
+  - compile com `KHR_parallel_shader_compile` (`preparar`, no `cena.js`): sem isso, a primeira visita travava por mais de um segundo.
+  - `pow` de número negativo vira um pontilhado na tela: multiplique o número por ele mesmo.
+  - `centroid` só nas normais. Na posição, ele quebrava as linhas retas do papel.
+  - o risco do metal precisa ser longo e fino. Curto e grosso, parece madeira.
+- **Imagens feitas no meio da rolagem** (a tela e o teclado do notebook) travavam a cena por 0,3 s: elas são preparadas antes, nas folgas do navegador.
+- **Placas que se cruzam:** cada uma precisa do próprio plano no caminho (o `desvio`, no `montar`), senão uma atravessa a outra.
+- **Quem não acompanha ganha um desenho menor,** e não menos quadros, e a nitidez volta quando dá. Em testes, `historia.cena.fixa = true` desliga isso.
+- **Peso do desenho** (otimizado em 30/12/2026, com a imagem igual ponto a ponto): o que mais custava era calcular o fundo no tamanho cheio e copiar a tela a cada placa de vidro. Ao mexer no `cena.js`:
+  - meça a placa de vídeo com `EXT_disjoint_timer_query_webgl2`, e não os quadros por segundo, que param no limite do monitor.
+  - compare com a versão de antes no mesmo instante: `requestAnimationFrame` parado, `tempo` fixo e `historia.ir(n, true)`.
+  - não ligue na placa uma imagem que ela não mostra: ler com filtro numa placa deitada é caro mesmo sem aparecer.
+- **Se a cena falhar no meio** (`desistir`, no `historia.js`), os textos escondidos precisam voltar. Estilo novo posto por script nos textos do palco precisa ser desfeito ali.
+- **Temas:** as cores ficam em `[data-tema=...]`, e não em `:root`, porque o palco e a janela do notebook podem estar num tema diferente do da página.
+- **Transição entre celular e notebook** (`startViewTransition`): os nomes só existem durante a troca (classe `trocando-aparelho`), senão atrapalham o círculo da troca de tema.
+- **Classe `amostra`** é do seletor de cor do `ao-vivo.js`. Os exemplos das placas usam `exemplo`.
+- **Nome de estado nos componentes que funcionam** (`certo`, `feito`, `quase`) não pode repetir uma classe solta da página: com o código OTP certo, a tela sumia, porque `.certo` era o visto do botão de segurar, que nasce invisível. Prenda a regra ao dono (`.segurar .certo`) e leve o componente até o fim ao testar.
+- **Classe `pronto`:** marca que a cena já foi desenhada. Se o script não chegar em 4 s, a página fica na versão parada.
+- **Movimento da vitrine:** a tela gruda no dedo e, ao soltar, uma mola segue na velocidade que ele tinha (`criarMola`). Escolher na lista troca na hora, sem animação: é ação repetida.
 - **Texto só para leitor de tela (`.so-leitor`)** dentro de uma linha que rola precisa de um pai com `position: relative`. Sem isso, ele alargava a página no celular (1353 px numa tela de 390).
 - **Nada muda de altura ao trocar de componente:** a legenda e o "Funciona aqui" guardam o lugar mesmo vazios. A página pulava embaixo do dedo.
-- **Medir e filmar:** no painel do navegador do Claude, a página fica em segundo plano e quase não anima. Use o Edge sem janela (`--headless=new` com `--remote-debugging-port`) e chame `Page.bringToFront` depois de abrir a página. Compare versões alternadas: a mesma página variou de 0 a 12% de quadros lentos.
-- **Página no Chrome do emulador:** o endereço é `http://10.0.2.2:<porta>/`. Com outro navegador animando ao mesmo tempo, a memória de vídeo acaba e as capturas saem em branco; só reiniciar o emulador resolve.
-- **No GSAP, a rotação vem antes do achatamento:** deitar uma camada como no ícone pede dois elementos, um que achata (`.plano`) e um que gira (`.placa`).
-- **`SiteTests`** prende a página ao app: cores das paletas, lista, resumos e contagem do catálogo, as capturas de cada componente (celular e janela, nos dois temas) e o trecho de código. Componente novo falha até a página ter o nome e as quatro capturas.
+- **Medir e filmar:** no painel do navegador do Claude, a página fica em segundo plano e quase não anima. Use o Edge sem janela (`--headless=new` com `--remote-debugging-port`) e chame `Page.bringToFront` depois de abrir a página. Compare versões alternadas: a mesma página variou de 1 a 13% de quadros lentos no mesmo dia. Bloqueie `api.github.com` nos testes: são 60 consultas por hora para a rede inteira, as mesmas do aviso de versão do app.
+- **Página no Chrome do emulador:** o endereço é `http://10.0.2.2:4173`. Com outro navegador animando ao mesmo tempo, a memória de vídeo acaba e as capturas saem em branco; só reiniciar o emulador resolve.
+- **`SiteTests`** prende a página ao app: cores das paletas, lista, resumos e contagem do catálogo, as capturas de cada componente (celular e janela, nos dois temas), as imagens da cena e o trecho de código. Componente novo falha até a página ter o nome e as quatro capturas.
 - **Capturas** são do app de verdade. Para refazer as do catálogo, abra cada componente no modo Apresentar pelo link direto, uma passada por tema: trocar o tema a cada captura sai no meio da transição. São 360x800, em `site/img/componentes/claro` e `escuro`. Barra de status limpa no emulador: `adb shell settings put global sysui_demo_allowed 1` e `am broadcast -a com.android.systemui.demo -e command enter`.
-- **Capturas da janela** (`site/img/janelas`): a página do componente no nível Custom, com a janela em 1040x716, recortadas em 1024x706. Use o `COMPONENTVAULT_LINK` (veja "Verificação visual"): uma janela só, uns 3 s por captura.
+- **Capturas da janela** (`site/img/janelas`): a página do componente no nível Custom, com a janela em 1040x716, recortadas em 1024x706. Use o `COMPONENTVAULT_LINK` (veja "Verificação visual"): uma janela só, uns 3 s por captura. O `notebook.js` conta com esse tamanho e com o lugar do painel e das abas.
 - **Vícios a evitar,** da crítica de 29/12/2026: componente que parece funcionar e é foto, texto que passa por trás da barra, luz desfocada em toda seção, título com número e a mesma seção repetida.
 
 ## Git

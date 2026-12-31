@@ -196,7 +196,7 @@ const aoVivo = {
     const pintar = () => {
       const n = +demo.querySelector('input').value;
       demo.querySelector('circle + circle').style.strokeDashoffset = 100 - n;
-      demo.querySelector('.anel').classList.toggle('cheio', n >= 90);
+      demo.querySelector('.anel').classList.toggle('quase', n >= 90);
       demo.querySelector('.anel b').textContent = `${n}%`;
     };
     demo.addEventListener('input', pintar);
