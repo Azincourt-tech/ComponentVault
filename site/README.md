@@ -77,7 +77,7 @@ A função `montar` diz como as placas vão de uma parada à seguinte.
 
 1. Ponha o nome e o resumo na lista do `index.html`, iguais aos do app.
 2. Ponha as quatro capturas: `img/componentes/claro`, `img/componentes/escuro`, `img/janelas/claro` e `img/janelas/escuro`, com o id do componente como nome.
-3. Atualize os totais no texto ("São 56 componentes e 210 variações").
+3. Atualize os totais no texto ("São 56 componentes e 210 variantes").
 
 Se faltar algo, o teste diz o quê.
 

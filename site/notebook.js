@@ -73,7 +73,7 @@ const notebook = (() => {
   const MOLDURA = { signature: 440, rating: 298, slider: 171, switch: 285, stepper: 344, colorpicker: 422, progress: 274, otp: 243 };
   const GRUPOS = { 'Ações': 295, 'Entradas': 335, 'Seleção': 375, 'Feedback': 414, 'Exibição': 454, 'Contêineres': 494, 'Navegação': 534, 'Dados': 574 };
   const NO_APP = {
-    'Expandir o painel': [10, 43, 44, 40], 'Início': [10, 138, 44, 38], 'Favoritos': [10, 219, 44, 38], 'Sobre': [10, 658, 44, 40],
+    'Expandir o menu': [10, 43, 44, 40], 'Início': [10, 138, 44, 38], 'Favoritos': [10, 219, 44, 38], 'Sobre': [10, 658, 44, 40],
     'Favoritar': [797, 54, 40, 40], 'Lado a lado': [186, 152, 100, 38], 'Docs': [298, 152, 56, 38], 'Código': [366, 152, 70, 38],
   };
   const zona = (nome, [x, y, w, h], extra = '') => `<button type="button" class="nb-zona" aria-label="${nome}" title="${nome}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" ${extra}></button>`;
@@ -84,7 +84,7 @@ const notebook = (() => {
         <div class="nb-encaixe" hidden></div>
         <div class="nb-titulo"></div>
         ${zona('Voltar', [74, 6, 30, 30], 'data-voltar')}
-        ${zona('Pesquisar', [10, 88, 44, 38], 'data-menu="busca" aria-haspopup="true"')}${zona('Catálogo', [10, 178, 44, 38], 'data-menu="busca" aria-haspopup="true"')}
+        ${zona('Buscar no catálogo', [10, 88, 44, 38], 'data-menu="busca" aria-haspopup="true"')}${zona('Catálogo', [10, 178, 44, 38], 'data-menu="busca" aria-haspopup="true"')}
         ${Object.entries(GRUPOS).map(([n, y]) => zona(n, [10, y - 20, 44, 40], `data-menu="${n}" aria-haspopup="true"`)).join('')}
         ${zona('Trocar o tema', [10, 617, 44, 40], 'data-virar')}
         ${Object.entries(NO_APP).map(([n, r]) => zona(n, r, 'data-no-app')).join('')}
@@ -158,7 +158,7 @@ const notebook = (() => {
   }
   const telaCheia = () => {
     if (document.fullscreenElement) return document.exitFullscreen();
-    if (!ecra.requestFullscreen) return avisar('Este navegador não abre a tela cheia.');
+    if (!ecra.requestFullscreen) return avisar('Este navegador não abre em tela cheia.');
     return ecra.requestFullscreen().catch(() => avisar('O navegador não deixou abrir em tela cheia.'));
   };
   // No celular a janela ficaria pequena demais para o dedo: ela abre na tela inteira, deitada.

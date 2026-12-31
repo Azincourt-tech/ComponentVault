@@ -237,7 +237,7 @@ const amostras = (() => {
       const e = criar('sync', um('Nome completo', I.pessoa, '', 'Como aparece no seu perfil.', 'text') + um('E-mail', I.carta, 'ana.souza', 'Só para avisos da sua conta.', 'email') + um('Senha', I.cadeado, '', 'De 8 a 20 caracteres.', 'password', `<button type="button" class="espiar" aria-label="Mostrar a senha" aria-pressed="false">${I.olho}</button>`));
       const [, correio, senha] = e.querySelectorAll('input'), aviso = c => t => { const l = c.closest('.borda'), em = l.querySelector('em'); l.classList.toggle('errado', !!t); em.textContent = t || em.dataset.ajuda; };
       conferir(correio, email, aviso(correio))();
-      conferir(senha, v => v.length < 8 ? `Faltam ${8 - v.length} caracteres.` : v.length > 20 ? 'Passou de 20 caracteres.' : '', aviso(senha));
+      conferir(senha, v => v.length === 7 ? 'Falta 1 caractere.' : v.length < 7 ? `Faltam ${8 - v.length} caracteres.` : v.length > 20 ? 'Passou de 20 caracteres.' : '', aviso(senha));
       espiar(e, senha);
       return e;
     },

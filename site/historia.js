@@ -18,12 +18,12 @@ const historia = (() => {
 
   // ---- O componente da vez ----
   const frases = {
-    data: ['É o que o sistema entrega, sem nenhum estilo.', 'O mesmo controle recebe as cores, as medidas e os estados do design system.', 'Desenhado do zero quando o controle não dá conta, como esta faixa de três semanas.', 'Feito com um pacote gratuito. Este calendário é o da Syncfusion.'],
-    quantidade: ['É o que o sistema entrega. O valor precisa de um texto ao lado.', 'O valor vem para o meio dos botões, e o subtotal acompanha.', 'Desenhado do zero: o número rola na direção da mudança.', 'Feito com um pacote gratuito. O da Syncfusion também aceita digitar o valor.'],
-    progresso: ['É o que o sistema entrega: uma barra, sem dizer o que carrega.', 'A mesma barra ganha nome, porcentagem e etapas.', 'Desenhado do zero: o anel acompanha o valor sem pular.', 'Feito com um pacote gratuito. O da Syncfusion traz barra, etapas e anel.'],
-    campo: ['É o que o sistema entrega. A dica some quando se começa a digitar.', 'O mesmo campo ganha rótulo, ícone e estados de foco e de erro.', 'Desenhado do zero: a dica sobe e vira rótulo quando o campo tem texto.', 'Feito com um pacote gratuito. O da Syncfusion traz ajuda e aviso de erro.'],
+    data: ['É o que o sistema entrega, sem nenhum estilo.', 'O mesmo controle recebe as cores, as medidas e os estados do design system.', 'É desenhado do zero quando o controle não dá conta, como esta faixa de três semanas.', 'Vem de um pacote gratuito. Este calendário é o da Syncfusion.'],
+    quantidade: ['É o que o sistema entrega. O valor precisa de um texto ao lado.', 'O valor fica entre os botões, e o subtotal acompanha.', 'É desenhado do zero: o número rola na direção da mudança.', 'Vem de um pacote gratuito. O da Syncfusion também deixa digitar o valor.'],
+    progresso: ['É o que o sistema entrega: uma barra que não diz o que está carregando.', 'A mesma barra ganha nome, porcentagem e etapas.', 'É desenhado do zero: o anel acompanha o valor sem dar saltos.', 'Vem de um pacote gratuito. O da Syncfusion traz barra, etapas e anel.'],
+    campo: ['É o que o sistema entrega. A dica some quando se começa a digitar.', 'O mesmo campo ganha rótulo, ícone e estados de foco e de erro.', 'É desenhado do zero: ao entrar no campo, a dica sobe e vira rótulo.', 'Vem de um pacote gratuito. O da Syncfusion traz texto de ajuda e aviso de erro.'],
   };
-  const alternativas = { base: 'sem estilo', estilizado: 'estilizado', custom: 'desenhado do zero', biblioteca: 'de biblioteca' };
+  const alternativas = { base: 'Base MAUI', estilizado: 'Estilizado', custom: 'Custom', biblioteca: 'Biblioteca' };
   const opcoes = $$('[data-troca]');
   const legendas = $$('.legendas li');
   let qual = 'data', aoTrocar = () => { };
@@ -34,7 +34,7 @@ const historia = (() => {
       legendas[i].querySelector('span').textContent = frases[qual][i];
       const foto = $(`.niveis .${n} img`);
       foto.src = `img/niveis/${qual}-${n}.jpg`;
-      foto.alt = `${opcoes.find(o => o.dataset.troca === qual).textContent}, ${alternativas[n]}`;
+      foto.alt = `${opcoes.find(o => o.dataset.troca === qual).textContent}, no nível ${alternativas[n]}`;
       foto.removeAttribute('width'); foto.removeAttribute('height');
     });
   }

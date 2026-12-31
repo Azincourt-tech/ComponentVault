@@ -16,12 +16,6 @@ O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou
 
 ## 2. Qualidade
 
-### Revisão geral com as skills
-
-Uma passada pelo app inteiro para cada uma, com um commit por revisão. As regras do `AGENTS.md` valem mais que as das skills.
-
-- [ ] **Textos do site e do README, com a `better-portuguese`:** o app já foi revisado em 30/12/2026, e o bordão dele e da página virou "Um componente, quatro jeitos."; o README e o texto do Release ainda dizem "do cru ao acabado". Revisar também os textos novos da página.
-
 ### Pontos já conhecidos
 
 - [ ] **Letra e cantos dentro dos exemplos:** as telas do app já usam os tamanhos do `Tokens.xaml`, e os previews ainda têm os próprios (12, 17, 18, 20, 22 e 24, com mais de dez raios). Trocar pelos do `Tokens.xaml` e conferir as 210 versões.

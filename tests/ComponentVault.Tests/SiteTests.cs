@@ -43,7 +43,7 @@ public partial class SiteTests
         Assert.Equal(
             items.Select(i => (i.Id, i.Name, i.Summary)).OrderBy(i => i.Id, StringComparer.Ordinal),
             Entry().Matches(html).Select(m => (m.Groups[1].Value, WebUtility.HtmlDecode(m.Groups[3].Value), WebUtility.HtmlDecode(m.Groups[2].Value))).OrderBy(i => i.Item1, StringComparer.Ordinal));
-        Assert.Contains($"São {items.Count} componentes e {items.Sum(i => i.Variants.Count)} variações", html);
+        Assert.Contains($"São {items.Count} componentes e {items.Sum(i => i.Variants.Count)} variantes", html);
         Assert.All(Count().Matches(html), m => Assert.Equal(items.Count, int.Parse(m.Groups[1].Value)));
     }
 

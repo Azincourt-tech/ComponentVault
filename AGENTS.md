@@ -221,15 +221,16 @@ tests/ComponentVault.Tests xUnit v3.
 - **Níveis de cada componente** (pedido do dono em 27/11/2026): cada biblioteca que tem o componente ganha a própria aba, e todo componente que dá para desenhar à mão ganha o Custom.
   - Lacunas de propósito: Chart, Segmented, Skeleton, Tabs, Toast, Assinatura, Fala para texto e Animação Lottie não têm Base, porque o MAUI não tem esses controles. Skeleton, Rating e OTP não têm Estilizado: o Custom já resolve. Alert e FAB não têm Biblioteca: não há lib livre com .NET 10. Estados de tela não tem a aba da Syncfusion: ela não traz troca de estados, e o `SfShimmer` e o `SfPullToRefresh` já estão no Skeleton e na List. Layouts também não tem a da Syncfusion: ela não traz um layout próprio, e o `SfCardLayout` já está no Card.
 
-## Textos do app
+## Textos do app e do site
 
-Revisados em 30/12/2026 com a `better-portuguese`. Ao escrever um texto novo:
+Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto do Release. Ao escrever um texto novo:
 
-- **Bordão** (pedido do dono em 30/12/2026): "Um componente, quatro jeitos." O anterior, "Do controle cru ao acabado", soava estranho. Site, README e texto do Release ainda têm o antigo (veja o ROADMAP).
+- **Bordão** (pedido do dono em 30/12/2026): "Um componente, quatro jeitos." O anterior, "Do controle cru ao acabado", soava estranho.
 - **Frase inteira nas explicações,** com artigo e verbo. Rótulo e botão podem ser curtos.
 - **"A pessoa",** e não "o usuário". **"Não deu para",** e não "falha ao".
 - **Em português quando há palavra corrente:** esmaecer ou aparecer aos poucos (fade), quicar (bounce), passar o mouse (hover), biblioteca (lib), seta (chevron), esqueleto (placeholder do Skeleton), marcador (a bolinha do slider). Nome de API, de componente e de nível (Custom, Preview, Docs) não muda.
 - **"O Base", "o Estilizado", "o Custom",** e não "a variante custom". **A** UraniumUI, **a** Syncfusion, **o** Syncfusion Toolkit.
+- **Uma palavra só para cada coisa,** no app e no site: variante (e não variação), menu (e não painel) para o menu lateral do Windows.
 - **Unidade separada do número:** 44 px, 200 ms, 0,3 s. "Cerca de" ou "uns", e não "~".
 - **O resumo de cada componente** também está em `site/index.html`, e o `SiteTests` cobra que sejam iguais.
 - **Mudou o visual, confira o texto que fala dele:** cor do botão primário, raio do card e sombra ficaram errados no catálogo depois das trocas de tema, e nenhum teste pega isso.

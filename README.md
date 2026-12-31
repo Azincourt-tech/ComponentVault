@@ -2,7 +2,9 @@
 
 # Component Gallery
 
-**Uma vitrine viva de componentes .NET MAUI: do controle cru ao acabado, lado a lado.**
+**Um componente, quatro jeitos.**
+
+Uma vitrine de componentes .NET MAUI que funcionam, com os níveis lado a lado e o código para copiar.
 
 [![CI](https://github.com/Azincourt-tech/ComponentVault/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Azincourt-tech/ComponentVault/actions/workflows/ci.yml)
 [![.NET](https://img.shields.io/badge/.NET-10-E85D04?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
@@ -34,7 +36,7 @@
 
 ## Sobre
 
-O Component Gallery mostra, para cada componente de interface, **até onde dá para levar o .NET MAUI**. Em vez de um catálogo de prints, cada exemplo é código de verdade, rodando no app, com o snippet extraído do próprio fonte. O snippet nunca diverge do que está na tela.
+O Component Gallery mostra, para cada componente de interface, **até onde dá para levar o .NET MAUI**. Cada exemplo é código de verdade, rodando no app, e o trecho que se copia é extraído do próprio código-fonte. Por isso, ele nunca diverge do que está na tela.
 
 Cada componente tem quatro abas:
 
@@ -47,7 +49,7 @@ Cada componente tem quatro abas:
 
 No Windows, um menu lateral fica sempre à mão: só com os ícones ou expandido, com a lista de todos os componentes. **Ctrl F** busca, **Alt ←** ou o botão de voltar do mouse voltam, e **Esc** fecha o que abre em tela cheia.
 
-E um modo **Apresentar**, em tela cheia, que troca de nível com as setas do teclado ou deslizando o dedo.
+O modo **Apresentar** mostra o componente em tela cheia, e dá para trocar de nível com as setas do teclado ou deslizando o dedo.
 
 A estrela guarda os **favoritos**, que têm filtro próprio no Catálogo, e a tela Início mostra os **vistos por último**, cada um no nível em que você parou. Tudo fica só no aparelho.
 
@@ -62,7 +64,7 @@ Uma vez por dia, o app pergunta ao GitHub se há uma **versão nova**. Se houver
 | ![](https://img.shields.io/badge/-%20-8B93A1) | **Base MAUI** | O controle cru, sem nenhum estilo: o que a plataforma entrega. |
 | ![](https://img.shields.io/badge/-%20-E85D04) | **Estilizado** | O mesmo controle levado ao limite com os tokens do design system. |
 | ![](https://img.shields.io/badge/-%20-14A394) | **Custom** | Desenhado à mão, com Microsoft.Maui.Graphics, SkiaSharp e handlers. |
-| ![](https://img.shields.io/badge/-%20-FFBA08) | **Biblioteca** | Feito com libs livres do ecossistema. Quando mais de uma lib tem o componente, cada uma ganha a sua aba. |
+| ![](https://img.shields.io/badge/-%20-FFBA08) | **Biblioteca** | Feito com bibliotecas livres do ecossistema. Quando mais de uma tem o componente, cada uma ganha a própria aba. |
 
 A cor de cada nível é a mesma em todo o app: no seletor de nível, nos selos, na tela Início e no modo Apresentar.
 
@@ -89,7 +91,7 @@ Três temas, cada um com o próprio material, trocáveis ao vivo pelo menu:
 |---|---|
 | **Claro "Pérola"** | Fundo frio, cards brancos com aresta de aço e uma luz quente e fraca por trás, que dá a pérola. |
 | **Escuro "Titânio"** | Cinza de metal, com aresta usinada nos cards e luz de aço atrás do conteúdo. |
-| **Vidro** | Superfícies translúcidas sobre luzes vivas, inspirado no Liquid Glass da Apple. |
+| **Vidro** | Superfícies translúcidas sobre luzes vivas, no estilo do Liquid Glass da Apple. |
 
 O fundo é uma **luz animada**: manchas que fluem como líquido, contidas no Claro e no Escuro. No Vidro ela é mais forte e ganha um campo de estrelas, que pisca e gira devagar.
 
@@ -111,18 +113,18 @@ O destaque é o **Cayenne `#E85D04`**, de propósito longe do azul nativo do Win
 ### Princípios
 
 - **Uma cor de destaque**, usada com intenção nos pontos de ação e estado; o resto é neutro.
-- **Linhas finas no lugar de sombras**, tinta quase preta e corpo de 16px.
+- **Linhas finas no lugar de sombras**, tinta quase preta e corpo de 16 px.
 - **Tipografia:** Plus Jakarta Sans para a interface e JetBrains Mono para código.
-- **Movimento curto:** press de 90ms, transição de página com elemento compartilhado (Hero) e entrada em cascata nas listas.
+- **Movimento curto:** resposta ao toque em 90 ms, transição de página com elemento compartilhado (Hero) e entrada em cascata nas listas.
 - **Responsivo pela largura, não pelo aparelho:** três faixas (compacta, média e expandida) que mudam ao vivo quando a janela muda de tamanho.
 - **Estilos sempre nomeados**, nunca implícitos, para o nível Base continuar cru.
 - **Leitor de tela e teclado:** o que é desenhado à mão diz o nome, o papel e o estado, e aceita passos no lugar do arrasto. Conferido com o TalkBack; no Windows, com o Tab, o Enter e as setas.
 
-As cores trocáveis ficam em três paletas com as mesmas chaves, consumidas por `{DynamicResource}`. Um teste garante que as três têm as mesmas chaves e que toda chave usada no XAML existe.
+As cores trocáveis ficam em três paletas, consumidas por `{DynamicResource}`. Um teste garante que as três têm as mesmas chaves e que toda chave usada no XAML existe.
 
 ## Bibliotecas
 
-Só entram libs **100% livres** (MIT ou equivalente, sem cadastro nem chave) e com build para **.NET 10**.
+Só entram bibliotecas **100% livres** (MIT ou equivalente, sem cadastro nem chave) e com build para **.NET 10**.
 
 | Biblioteca | Licença | Usada em |
 |---|---|---|
@@ -146,7 +148,7 @@ Só entram libs **100% livres** (MIT ou equivalente, sem cadastro nem chave) e c
 
 A tela **Sobre** do app lista tudo o que ele leva de terceiros, inclusive o que vem junto com as bibliotecas, as letras, os ícones e o clipe de vídeo, com o texto de cada licença.
 
-> O **Syncfusion Toolkit** é o toolkit open source do Syncfusion, diferente da linha paga: não pede chave de licença.
+> O **Syncfusion Toolkit** tem o código aberto, é separado da linha paga da Syncfusion e não pede chave de licença.
 
 ## Arquitetura
 
@@ -194,7 +196,7 @@ No Visual Studio, abra `ComponentVault.slnx` e rode o perfil **Windows Machine**
 
 ### Variáveis de desenvolvimento
 
-Úteis para abrir direto numa tela e para capturas automatizadas:
+Servem para abrir o app direto numa tela e para fazer capturas automatizadas:
 
 | Variável | Efeito |
 |---|---|
@@ -206,7 +208,7 @@ No Windows, uma exceção não tratada é registrada em `%LOCALAPPDATA%\Componen
 
 ## Problemas conhecidos
 
-- **Windows com leitor de tela.** Com MAUI 10.0.130 e Windows App SDK 1.8 (WinUI 3.1.8), qualquer página com `ScrollView` derruba o app (access violation em `Microsoft.UI.Xaml.dll`) quando a UI Automation percorre a árvore, como faz o Narrador. Reproduz num app MAUI vazio com um `ScrollView` e um `Label`, inclusive com o Windows App SDK self-contained. É bug do framework; acompanhar as próximas versões do MAUI e do Windows App SDK.
+- **Windows com leitor de tela.** Com MAUI 10.0.130 e Windows App SDK 1.8 (WinUI 3.1.8), qualquer página com `ScrollView` derruba o app (access violation em `Microsoft.UI.Xaml.dll`) quando a UI Automation percorre a árvore, como faz o Narrador. O erro se repete num app MAUI vazio com um `ScrollView` e um `Label`, inclusive com o Windows App SDK self-contained. É um bug do framework, a conferir nas próximas versões do MAUI e do Windows App SDK.
 - **Android só no emulador.** O app roda no Android desde 17/12/2026, mas ainda não foi conferido num aparelho físico. Está no [roadmap](ROADMAP.md).
 
 ## Decisões (ADRs)
