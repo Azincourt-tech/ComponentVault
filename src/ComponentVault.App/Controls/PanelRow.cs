@@ -21,6 +21,14 @@ public sealed class PanelRow : Grid
     public static readonly BindableProperty CommandProperty = BindableProperty.Create(nameof(Command), typeof(ICommand), typeof(PanelRow));
     public static readonly BindableProperty CommandParameterProperty = BindableProperty.Create(nameof(CommandParameter), typeof(object), typeof(PanelRow));
 
+    /// <summary>
+    /// Quanto cada linha ocupa, com o vão até a vizinha. As que têm ícone ocupam o mesmo com o painel aberto ou fechado: os
+    /// ícones não saem do lugar quando ele abre.
+    /// </summary>
+    public const double Pitch = 40;
+    public const double ChildPitch = 36;
+    private const double Gap = 4;
+
     private const double IconColumn = 43; // o texto das linhas sem ícone começa junto do das outras
 
     private readonly Button _hit = new() { Padding = 0, BorderWidth = 0, CornerRadius = 10 };
@@ -89,6 +97,9 @@ public sealed class PanelRow : Grid
     /// <summary>Painel estreito: só o ícone, com o nome na dica.</summary>
     public bool IsNarrow { get => (bool)GetValue(IsNarrowProperty); set => SetValue(IsNarrowProperty, value); }
 
+    /// <summary>Quanto dos textos já apareceu, de 0 a 1, enquanto o painel abre ou fecha.</summary>
+    public double Words { set => _text.Opacity = _detail.Opacity = _chevron.Opacity = value; }
+
     public ICommand? Command { get => (ICommand?)GetValue(CommandProperty); set => SetValue(CommandProperty, value); }
 
     public object? CommandParameter { get => GetValue(CommandParameterProperty); set => SetValue(CommandParameterProperty, value); }
@@ -100,7 +111,10 @@ public sealed class PanelRow : Grid
     {
         if (_face is null) return;
         var isChild = Icon is null;
-        HeightRequest = IsNarrow ? 40 : isChild ? 33 : 36;
+        // Aberto, as linhas são largas, e sem um vão a de baixo do mouse encostaria na escolhida.
+        var gap = IsNarrow ? 0 : Gap;
+        HeightRequest = (isChild ? ChildPitch : Pitch) - gap;
+        Margin = new Thickness(0, gap / 2);
         if (Enum.TryParse<FluentIcons>(Icon, out var glyph)) _icon.Icon = glyph;
         _icon.IsVisible = !isChild;
         _face.ColumnDefinitions[0].Width = IsNarrow ? GridLength.Star : IconColumn;

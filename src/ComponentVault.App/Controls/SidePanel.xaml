@@ -14,22 +14,27 @@
       x:Class="ComponentVault.App.Controls.SidePanel"
       x:DataType="vm:SidePanelViewModel"
       x:Name="Self"
+      HorizontalOptions="Start"
       BackgroundColor="{DynamicResource PanelFill}"
       RowDefinitions="Auto,*,Auto">
 
+    <!-- Os vãos do painel aberto estão no SidePanel.xaml.cs (Slide), porque ele fechado usa outros. -->
     <VerticalStackLayout Padding="10,4,10,8" Spacing="4">
         <controls:PanelRow x:Name="WidthToggle" Icon="Navigation20" IsNarrow="True" WidthRequest="44" HorizontalOptions="Start" Command="{Binding ToggleWidthCommand}" />
-        <Grid x:Name="SearchWide">
-            <lib:VaultTextField x:Name="Search" Placeholder="Buscar" RefusesInitialFocus="True" ReturnType="Go"
-                                IconData="M7 1.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11M11 11L14.5 14.5"
-                                Text="{Binding SearchText, Mode=TwoWay}" />
-            <Border InputTransparent="True" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,10,0" Padding="7,4"
-                    StrokeThickness="1" StrokeShape="RoundRectangle 6" Stroke="{DynamicResource HairlineStrong}" BackgroundColor="Transparent"
-                    IsVisible="{Binding IsBrowsing}" AutomationProperties.IsInAccessibleTree="False">
-                <Label Style="{StaticResource Caption}" FontSize="12" Text="Ctrl F" />
-            </Border>
+        <Grid x:Name="SearchArea">
+            <Grid x:Name="SearchWide">
+                <lib:VaultTextField x:Name="Search" Placeholder="Buscar" RefusesInitialFocus="True" ReturnType="Go"
+                                    IconData="M7 1.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11M11 11L14.5 14.5"
+                                    Text="{Binding SearchText, Mode=TwoWay}" />
+                <Border InputTransparent="True" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,10,0" Padding="7,4"
+                        StrokeThickness="1" StrokeShape="RoundRectangle 6" Stroke="{DynamicResource HairlineStrong}" BackgroundColor="Transparent"
+                        IsVisible="{Binding IsBrowsing}" AutomationProperties.IsInAccessibleTree="False">
+                    <Label Style="{StaticResource Caption}" FontSize="12" Text="Ctrl F" />
+                </Border>
+            </Grid>
+            <controls:PanelRow x:Name="SearchNarrow" IsVisible="False" IsNarrow="True" Icon="Search20" Text="Buscar no catálogo" Command="{Binding SearchCatalogCommand}"
+                               WidthRequest="44" HorizontalOptions="Start" VerticalOptions="Start" />
         </Grid>
-        <controls:PanelRow x:Name="SearchNarrow" IsVisible="False" IsNarrow="True" Icon="Search20" Text="Buscar no catálogo" Command="{Binding SearchCatalogCommand}" />
     </VerticalStackLayout>
 
     <ScrollView x:Name="List" Grid.Row="1" VerticalScrollBarVisibility="Default">
@@ -43,7 +48,7 @@
                                    IsNarrow="{Binding IsNarrow, Source={x:Reference Self}, x:DataType=controls:SidePanel}" />
                 <controls:PanelRow Icon="Star20" Text="Favoritos" Detail="{Binding FavoriteCount}" IsSelected="{Binding IsFavorites}" Command="{Binding OpenFavoritesCommand}"
                                    IsNarrow="{Binding IsNarrow, Source={x:Reference Self}, x:DataType=controls:SidePanel}" />
-                <BoxView Style="{StaticResource Divider}" Margin="10,8" />
+                <BoxView x:Name="Rule" Style="{StaticResource Divider}" Margin="10,8" />
                 <VerticalStackLayout x:Name="Groups" BindableLayout.ItemsSource="{Binding Groups}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:PanelGroup">
@@ -58,6 +63,11 @@
                                                    CommandParameter="{Binding .}" />
                                 <VerticalStackLayout IsVisible="{Binding IsNarrow, Source={x:Reference Self}, x:DataType=controls:SidePanel, Converter={toolkit:InvertedBoolConverter}}"
                                                      BindableLayout.ItemsSource="{Binding VisibleItems}">
+                                    <VerticalStackLayout.Triggers>
+                                        <DataTrigger TargetType="VerticalStackLayout" Binding="{Binding IsExpanded}" Value="True">
+                                            <Setter Property="Margin" Value="0,0,0,8" />
+                                        </DataTrigger>
+                                    </VerticalStackLayout.Triggers>
                                     <BindableLayout.ItemTemplate>
                                         <DataTemplate x:DataType="vm:PanelItem">
                                             <controls:PanelRow Text="{Binding Name}" IsSelected="{Binding IsSelected}"
@@ -94,6 +104,10 @@
                            IsNarrow="{Binding IsNarrow, Source={x:Reference Self}, x:DataType=controls:SidePanel}" />
     </VerticalStackLayout>
 
+    <!-- O logo sobe até a altura da barra de título; o SidePanel diz onde ele está a cada instante. -->
+    <controls:BrandMark x:Name="Mark" Grid.RowSpan="3" WidthRequest="{x:Static controls:SidePanel.MarkArea}" HeightRequest="{x:Static controls:SidePanel.MarkArea}"
+                        HorizontalOptions="Start" VerticalOptions="Start" />
+
     <!-- A beira do painel sobe até o alto da janela, por trás da barra de título. -->
-    <BoxView Grid.RowSpan="3" WidthRequest="1" HorizontalOptions="End" Margin="{DynamicResource TitleBarBleed}" Color="{DynamicResource Hairline}" InputTransparent="True" />
+    <BoxView x:Name="Line" Grid.RowSpan="3" WidthRequest="1" HorizontalOptions="End" Margin="{DynamicResource TitleBarBleed}" Color="{DynamicResource Hairline}" InputTransparent="True" />
 </Grid>

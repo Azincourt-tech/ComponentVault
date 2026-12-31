@@ -15,7 +15,11 @@ public sealed class BrandMark : GraphicsView, IDrawable
     private static readonly string[] s_tiers = ["TierStyled", "TierLibrary", "TierCustom", "TierBase"];
     private static readonly RectF s_bounds = new(117, 100, 222, 256);
 
+    /// <summary>A altura na barra de título.</summary>
+    public const double Small = 26;
+
     private string _behind = "PanelFill";
+    private double _markSize = Small;
 
     public BrandMark()
     {
@@ -37,9 +41,23 @@ public sealed class BrandMark : GraphicsView, IDrawable
         }
     }
 
+    /// <summary>
+    /// Altura do desenho, no meio da área. Ele é refeito a cada tamanho, e não ampliado: assim fica nítido enquanto cresce.
+    /// </summary>
+    public double MarkSize
+    {
+        get => _markSize;
+        set
+        {
+            if (_markSize == value) return;
+            _markSize = value;
+            Invalidate();
+        }
+    }
+
     public void Draw(ICanvas canvas, RectF area)
     {
-        var scale = Math.Min(area.Width / s_bounds.Width, area.Height / s_bounds.Height);
+        var scale = (float)MarkSize / s_bounds.Height;
         canvas.Translate(area.Center.X - s_bounds.Center.X * scale, area.Center.Y - s_bounds.Center.Y * scale);
         canvas.Scale(scale, scale);
         canvas.StrokeColor = ThemeColors.Resolve(Behind, Colors.White);

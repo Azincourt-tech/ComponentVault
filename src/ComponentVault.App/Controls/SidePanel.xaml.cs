@@ -12,8 +12,23 @@ public partial class SidePanel : Grid
     public static readonly BindableProperty IsNarrowProperty = BindableProperty.Create(
         nameof(IsNarrow), typeof(bool), typeof(SidePanel), false, propertyChanged: (b, _, _) => ((SidePanel)b).OnNarrowChanged());
 
+    private const double Edge = 10; // o respiro dos lados, no XAML
+    private const double ToggleWidth = 44;
+
     private readonly SidePanelViewModel _viewModel;
     private readonly AppearanceViewModel _appearance;
+    // O que o painel aberto tem a mais que o fechado, onde só há ícones e tudo é mais junto.
+    private const double AboveSearch = 4; // 16 do logo à busca
+    private const double BelowSearch = 6; // 16 da busca à lista
+    private const double AroundRule = 4; // 12 de cada lado da linha que separa as seções das categorias
+    private const double AfterItems = 8; // do último componente à categoria seguinte (a margem está no XAML)
+
+    // O logo: pequeno sobre a coluna de ícones, na altura da barra de título; aberto, maior e no meio do alto do painel.
+    public const double MarkArea = 44;
+    private static readonly (Point Center, double Size) s_small = (new(NarrowWidth / 2, TitleBarOverlay.Height / 2), BrandMark.Small);
+    private static readonly (Point Center, double Size) s_large = (new(WideWidth / 2, 56), 40);
+
+    private IReadOnlyList<PanelRow>? _moving; // as linhas à vista, enquanto o painel anda
 
     public SidePanel(SidePanelViewModel viewModel, AppearanceViewModel appearance)
     {
@@ -61,6 +76,74 @@ public partial class SidePanel : Grid
 
     public static bool FitsWide(double window) => window - WideWidth >= Adaptive.CompactMax;
 
+    /// <summary>A largura do painel quando ele está <paramref name="open"/> aberto, de 0 a 1.</summary>
+    public static double WidthAt(double open) => NarrowWidth + (WideWidth - NarrowWidth) * open;
+
+    /// <summary>
+    /// Põe o painel num ponto do caminho entre só ícones (0) e expandido (1). O conteúdo já fica no lugar do fim, e é a
+    /// beira do painel que o descobre. No caminho, tudo é deslocamento e opacidade: nada aqui se mede de novo.
+    /// </summary>
+    public void Slide(double open)
+    {
+        var moves = open is > 0 and < 1;
+        if (IsNarrow != (open == 0) || WidthRequest < 0) Space(narrow: open == 0);
+        Line.TranslationX = WidthAt(open) - WidthRequest;
+
+        // Os nomes surgem depois que há lugar para eles; ao fechar, somem antes.
+        _moving ??= [.. this.GetVisualTreeDescendants().OfType<PanelRow>().Where(r => !r.IsNarrow)];
+        var words = Math.Clamp((open - 0.2) / 0.7, 0, 1);
+        foreach (var row in _moving) row.Words = words;
+        if (!moves) _moving = null;
+
+        // Os ícones não pulam: cada parte sai de onde estava com o painel fechado e desce o que falta. O que vem depois de uma
+        // categoria aberta sai colado nela, e cada componente dela aparece quando há lugar para ele.
+        var rest = IsNarrow ? 0 : open - 1;
+        SearchArea.TranslationY = AboveSearch * rest;
+        List.TranslationY = (AboveSearch + BelowSearch + Math.Max(0, SearchWide.Height - SearchNarrow.HeightRequest)) * rest;
+        Rule.TranslationY = AroundRule * rest;
+        var below = 2 * AroundRule;
+        foreach (var group in Groups.Children.OfType<Layout>())
+        {
+            group.TranslationY = below * rest;
+            if (IsNarrow || group.LastOrDefault() is not Layout { Count: > 0 } items) continue;
+            var height = items.Count * PanelRow.ChildPitch + AfterItems;
+            for (var i = 0; i < items.Count; i++) ((View)items[i]).Opacity = Math.Clamp(height * open / PanelRow.ChildPitch - i - 0.2, 0, words);
+            below += height;
+        }
+
+        SearchWide.IsVisible = open > 0;
+        SearchWide.Opacity = words;
+        SearchNarrow.IsVisible = open < 1;
+        SearchNarrow.Opacity = 1 - words;
+        (SearchNarrow.TranslationX, SearchNarrow.TranslationY) = (3 * open, 3 * open); // a lupa dele vai até onde está a do campo
+
+        Mark.MarkSize = s_small.Size + (s_large.Size - s_small.Size) * open;
+        Mark.TranslationX = s_small.Center.X + (s_large.Center.X - s_small.Center.X) * open - MarkArea / 2;
+        Mark.TranslationY = s_small.Center.Y + (s_large.Center.Y - s_small.Center.Y) * open - MarkArea / 2 - TitleBarOverlay.Height;
+
+        // O botão vai para o canto, ao lado do logo, e vira o de fechar no meio do caminho, quando está apagado.
+        WidthToggle.TranslationX = (WideWidth - 2 * Edge - ToggleWidth) * open;
+        WidthToggle.TranslationY = -8 * open;
+        WidthToggle.Icon = open < 0.5 ? "Navigation20" : "PanelLeftContract20";
+        WidthToggle.Opacity = moves ? Math.Abs(2 * open - 1) : 1;
+    }
+
+    // A largura e os vãos de cada jeito, postos de uma vez só, no começo ou no fim do caminho.
+    private void Space(bool narrow)
+    {
+        IsNarrow = narrow;
+        WidthRequest = narrow ? NarrowWidth : WideWidth;
+        SearchArea.Margin = narrow ? 0 : new Thickness(0, AboveSearch, 0, BelowSearch);
+        Rule.Margin = new Thickness(10, 8 + (narrow ? 0 : AroundRule));
+    }
+
+    /// <summary>Antes de fechar: sem lugar para os textos, a busca e os temas se recolhem.</summary>
+    public void Tidy()
+    {
+        Themes.IsVisible = false;
+        _viewModel.ClearSearchCommand.Execute(null);
+    }
+
 #if WINDOWS
     /// <summary>Leva o cursor à busca.</summary>
     public void FocusSearch()
@@ -91,11 +174,7 @@ public partial class SidePanel : Grid
 
     private void OnNarrowChanged()
     {
-        SearchWide.IsVisible = !IsNarrow;
-        SearchNarrow.IsVisible = IsNarrow;
         WidthToggle.Text = IsNarrow ? "Expandir o menu" : "Recolher o menu";
-        Themes.IsVisible = false;
-        if (IsNarrow) _viewModel.ClearSearchCommand.Execute(null);
         ShowTheme();
     }
 

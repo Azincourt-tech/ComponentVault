@@ -22,7 +22,10 @@ public partial class AppShell : Shell
         // Só no Windows, e só com a janela mais larga que um celular (FitPanel).
         if (OperatingSystem.IsWindows())
         {
-            FlyoutContent = _panel = new SidePanel(places, appearance);
+            // Dentro de outro Grid, o painel mede sempre a mesma largura: senão, tudo nele se media de novo a cada passo da
+            // abertura.
+            _panel = new SidePanel(places, appearance);
+            FlyoutContent = new Grid { Children = { _panel } };
             // As ViewModels vivem o app inteiro, como o Shell.
             catalog.PropertyChanged += (_, e) =>
             {
@@ -72,16 +75,53 @@ public partial class AppShell : Shell
         PlaceChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>Quanto o painel ocupa da janela; zero sem ele.</summary>
+    /// <summary>Quanto o painel ocupa da janela; zero sem ele. Enquanto ele abre ou fecha, já é a largura do fim.</summary>
     public double PanelWidth { get; private set; }
 
-    /// <summary>Painel só com ícones, expandido ou nenhum, conforme a escolha da pessoa e a largura da janela.</summary>
-    public void FitPanel(double window)
+    /// <summary>Quanto do painel está aberto agora: 0 só com os ícones, 1 com os nomes. Tudo o que se mexe sai daqui.</summary>
+    public double PanelOpen { get; private set; }
+
+    /// <summary>A beira do painel andou.</summary>
+    public event EventHandler? PanelSlid;
+
+    /// <summary>
+    /// Painel só com ícones, expandido ou nenhum, conforme a escolha da pessoa e a largura da janela. Quando a escolha
+    /// acabou de mudar (<paramref name="slides"/>), ele desliza até lá; quando a janela muda de tamanho, vai direto.
+    /// </summary>
+    /// <param name="settled">Chamado quando o painel chega ao lugar.</param>
+    public void FitPanel(double window, bool slides = false, Action? settled = null)
     {
         if (_panel is null) return;
         PanelWidth = SidePanel.WidthFor(window, _places.IsWide);
         _panel.CanWiden = SidePanel.FitsWide(window);
+        var open = PanelWidth == SidePanel.WideWidth ? 1d : 0;
+        if (open == 0) _panel.Tidy();
+
+        this.AbortAnimation(nameof(PanelOpen));
         ShowPanel();
+        if (slides && FlyoutBehavior == FlyoutBehavior.Locked && !ReducedMotion.IsOn)
+        {
+            new Animation(PlacePanel, PanelOpen, open, Easing.CubicOut)
+                .Commit(this, nameof(PanelOpen), length: 260, finished: (_, aborted) => { if (!aborted) Arrive(); });
+        }
+        else
+        {
+            Arrive();
+        }
+
+        void Arrive()
+        {
+            PlacePanel(open);
+            settled?.Invoke();
+        }
+    }
+
+    private void PlacePanel(double open)
+    {
+        PanelOpen = open;
+        _panel!.Slide(open);
+        if (PanelWidth > 0) FlyoutWidth = SidePanel.WidthAt(open);
+        PanelSlid?.Invoke(this, EventArgs.Empty);
     }
 
 #if WINDOWS
@@ -96,11 +136,6 @@ public partial class AppShell : Shell
     private void ShowPanel()
     {
         if (_panel is null) return;
-        if (PanelWidth > 0)
-        {
-            _panel.IsNarrow = PanelWidth < SidePanel.WideWidth;
-            if (FlyoutWidth != PanelWidth) FlyoutWidth = PanelWidth;
-        }
         var behavior = PanelWidth > 0 && !IsPresenting ? FlyoutBehavior.Locked : FlyoutBehavior.Disabled;
         if (FlyoutBehavior != behavior) FlyoutBehavior = behavior;
     }
