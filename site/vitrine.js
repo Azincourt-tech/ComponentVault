@@ -78,7 +78,7 @@ const vitrine = (() => {
       return;
     }
     const figura = tela.firstElementChild?.tagName === 'IMG' ? tela.firstElementChild : Object.assign(new Image(), { draggable: false });
-    figura.alt = `${rotulo(nome)} no app, na versão Custom`;
+    figura.alt = `${rotulo(nome)} no app, no nível Custom`;
     // Só troca quando a nova chegou: sem isso, a tela ficaria vazia entre uma e outra.
     const nova = new Image(), endereco = imagem(nome);
     figura.dataset.de = endereco;

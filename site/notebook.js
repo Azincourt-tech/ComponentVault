@@ -134,7 +134,7 @@ const notebook = (() => {
     const trocar = () => {
       if (imagem.dataset.de !== endereco) return;
       imagem.src = endereco;
-      imagem.alt = `${nome.firstChild.textContent} no app do Windows, na versão Custom`;
+      imagem.alt = `${nome.firstChild.textContent} no app do Windows, no nível Custom`;
       const funciona = vivo(id);
       encaixe.hidden = !funciona;
       if (!funciona) return encaixe.replaceChildren();

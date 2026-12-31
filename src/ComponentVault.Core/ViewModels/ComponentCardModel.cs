@@ -27,7 +27,7 @@ public sealed partial class ComponentCardModel(ComponentItem item, bool isNew) :
 
     public string CategoryText => Labels.Category(Item.Category);
 
-    public string VariantCountText => Labels.Count(Item.Variants.Count, "versão", "versões");
+    public string VariantCountText => Labels.Count(Item.Variants.Count, "variante", "variantes");
 
     /// <summary>A propriedade que fez a busca trazer este componente, quando o nome e o resumo não dizem por quê.</summary>
     public string? MatchedProperty { get; init; }

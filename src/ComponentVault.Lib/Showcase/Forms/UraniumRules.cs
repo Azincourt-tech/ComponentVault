@@ -82,10 +82,10 @@ public static class UraniumForms
             {
                 case TextField field:
                     field.SetThemeColor(TextField.TextColorProperty, "Ink");
-                    field.SetThemeColor(InputField.AccentColorProperty, "Accent");
+                    field.SetDynamicResource(VisualElement.StyleProperty, "UraniumField");
                     break;
                 case InputField field:
-                    field.SetThemeColor(InputField.AccentColorProperty, "Accent");
+                    field.SetDynamicResource(VisualElement.StyleProperty, "UraniumField");
                     break;
                 case SelectionView choice:
                     choice.SetThemeColor(SelectionView.ColorProperty, "Accent");

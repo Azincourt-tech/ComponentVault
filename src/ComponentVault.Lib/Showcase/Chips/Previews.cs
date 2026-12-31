@@ -100,8 +100,9 @@ public partial class ChipsSyncfusionPreview : ContentView
     public ChipsSyncfusionPreview()
     {
         InitializeComponent();
+        TagGroup.ItemsSource = new ObservableCollection<string> { "maui", "mvvm", "design-system" };
         // IsSelected do SfChip não é definível no XAML: a seleção inicial vai pelo grupo.
-        if (ChoiceGroup.Items is { Count: > 0 } choices) ChoiceGroup.SelectedItem = choices[0];
-        if (FilterGroup.Items is { Count: > 1 } filters) FilterGroup.SelectedItem = new ObservableCollection<object> { filters[0], filters[1] };
+        ChoiceGroup.SelectedItem = "Todos";
+        FilterGroup.SelectedItem = new ObservableCollection<object> { "Android", "Windows" };
     }
 }

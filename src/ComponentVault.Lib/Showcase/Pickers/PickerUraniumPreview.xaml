@@ -3,7 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
              xmlns:material="clr-namespace:UraniumUI.Material.Controls;assembly=UraniumUI.Material"
+             xmlns:theme="clr-namespace:ComponentVault.Lib.Resources.Theme"
              x:Class="ComponentVault.Lib.Showcase.Pickers.PickerUraniumPreview">
+
+    <ContentView.Resources>
+        <theme:UraniumFields />
+    </ContentView.Resources>
 
     <VerticalStackLayout Spacing="24">
 
@@ -11,7 +16,7 @@
             <Label Style="{StaticResource FieldLabel}" Text="PickerField Material" />
             <!-- snippet:picker.uranium -->
             <VerticalStackLayout Spacing="16">
-                <material:PickerField Title="Plataforma" AllowClear="True">
+                <material:PickerField Title="Plataforma" AllowClear="True" Style="{StaticResource UraniumField}" TextColor="{DynamicResource Ink}">
                     <material:PickerField.ItemsSource>
                         <x:Array Type="{x:Type x:String}">
                             <x:String>Android</x:String>

@@ -3,7 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
              xmlns:material="clr-namespace:UraniumUI.Material.Controls;assembly=UraniumUI.Material"
+             xmlns:theme="clr-namespace:ComponentVault.Lib.Resources.Theme"
              x:Class="ComponentVault.Lib.Showcase.DatePickers.DatePickerUraniumPreview">
+
+    <ContentView.Resources>
+        <theme:UraniumFields />
+    </ContentView.Resources>
 
     <VerticalStackLayout Spacing="24">
 
@@ -15,8 +20,8 @@
             -->
             <!-- snippet:datepicker.uranium -->
             <VerticalStackLayout Spacing="16" fit:Fit.MaxWidth="280">
-                <material:DatePickerField Title="Data de entrega" Format="dd/MM/yyyy" AllowClear="True" />
-                <material:TimePickerField Title="Horário" Format="HH:mm" AllowClear="True" Time="14:30" />
+                <material:DatePickerField Title="Data de entrega" Format="dd/MM/yyyy" AllowClear="True" Style="{StaticResource UraniumField}" TextColor="{DynamicResource Ink}" />
+                <material:TimePickerField Title="Horário" Format="HH:mm" AllowClear="True" Time="14:30" Style="{StaticResource UraniumField}" TextColor="{DynamicResource Ink}" />
             </VerticalStackLayout>
             <!-- /snippet:datepicker.uranium -->
         </VerticalStackLayout>

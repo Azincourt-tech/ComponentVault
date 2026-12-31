@@ -3,7 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:material="clr-namespace:UraniumUI.Material.Controls;assembly=UraniumUI.Material"
              xmlns:mi="clr-namespace:MauiIcons.Fluent;assembly=MauiIcons.Fluent"
+             xmlns:theme="clr-namespace:ComponentVault.Lib.Resources.Theme"
              x:Class="ComponentVault.Lib.Showcase.SearchBars.SearchBarUraniumPreview">
+
+    <ContentView.Resources>
+        <theme:UraniumFields />
+    </ContentView.Resources>
 
     <VerticalStackLayout Spacing="24">
 
@@ -19,13 +24,8 @@
                                             Title="Buscar componente"
                                             Threshold="1"
                                             AllowClear="True"
-                                            AccentColor="{StaticResource Accent}"
-                                            BorderColor="{DynamicResource HairlineStrong}"
-                                            TextColor="{DynamicResource Ink}"
-                                            TitleColor="{DynamicResource InkTertiary}"
-                                            FontFamily="JakartaRegular"
-                                            FontSize="16"
-                                            CornerRadius="14" />
+                                            Style="{StaticResource UraniumField}"
+                                            TextColor="{DynamicResource Ink}" />
 
             <Label x:Name="ResultLabel" Style="{StaticResource Caption}" Text="Digite, por exemplo, &quot;s&quot; ou &quot;pi&quot;." />
 

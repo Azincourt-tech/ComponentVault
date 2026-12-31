@@ -331,7 +331,7 @@ internal static partial class ComponentCatalog
                     [
                         "Separadores e contorno prontos, sem desenhar nada.",
                         "ViewSwitcher mantém só a visão escolhida visível.",
-                        "A opção escolhida fica na tinta do tema, com o texto invertido.",
+                        "A opção escolhida fica na cor de destaque; as outras, só com o contorno.",
                     ],
                     Snippets = [Xaml("Uso", "segmented.sharpnado")],
                 },

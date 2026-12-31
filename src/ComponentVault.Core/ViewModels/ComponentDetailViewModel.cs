@@ -78,7 +78,7 @@ public sealed partial class ComponentDetailViewModel : BaseViewModel, INavigatio
 
     public string Subtitle => Component is null
         ? string.Empty
-        : $"{Labels.Category(Component.Category)} · {Labels.Count(Component.Variants.Count, "versão", "versões")}";
+        : $"{Labels.Category(Component.Category)} · {Labels.Count(Component.Variants.Count, "variante", "variantes")}";
 
     public ComponentDocs? Docs => Component?.Docs;
 

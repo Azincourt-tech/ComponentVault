@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Só os exemplos da UraniumUI juntam este arquivo: no VaultTheme, ele carregaria a biblioteca na abertura do app.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:material="clr-namespace:UraniumUI.Material.Controls;assembly=UraniumUI.Material"
+                    x:Class="ComponentVault.Lib.Resources.Theme.UraniumFields">
+
+    <!-- snippet:styles.uraniumfield -->
+    <!-- Vale para todos os campos da biblioteca. Ela procura as cores do Material, que o app não tem: sem isto, a dica
+         sai pequena e num cinza que some no escuro. O TextColor fica em cada campo, porque não é da classe base. -->
+    <Style x:Key="UraniumField" TargetType="material:InputField">
+        <Setter Property="AccentColor" Value="{DynamicResource Accent}" />
+        <Setter Property="BorderColor" Value="{DynamicResource HairlineStrong}" />
+        <Setter Property="TitleColor" Value="{DynamicResource InkTertiary}" />
+        <Setter Property="TitleFontSize" Value="16" />
+        <Setter Property="FontFamily" Value="JakartaRegular" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="CornerRadius" Value="14" />
+    </Style>
+    <!-- /snippet:styles.uraniumfield -->
+
+</ResourceDictionary>

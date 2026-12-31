@@ -6,11 +6,12 @@
 
     <ContentView.Resources>
         <!-- Cada grupo fica numa linha que rola: com quebra de linha, o SfChipGroup estica cada chip na largura toda. -->
-        <!-- O que é comum aos grupos: altura de toque, raio de pílula, fonte e cores do design system. -->
+        <!-- O que é comum aos grupos: altura de toque, raio de pílula, fonte e cores do design system. Só vale para os chips que o
+             grupo cria (ItemsSource); escritos um a um em Items, eles ficam com o visual de fábrica. ChipPadding é o vão entre eles. -->
         <Style x:Key="VaultChipGroup" TargetType="chip:SfChipGroup">
             <Setter Property="ChipCornerRadius" Value="18" />
             <Setter Property="ItemHeight" Value="36" />
-            <Setter Property="ChipPadding" Value="14,0" />
+            <Setter Property="ChipPadding" Value="0,0,8,0" />
             <Setter Property="ChipFontFamily" Value="JakartaMedium" />
             <Setter Property="ChipTextSize" Value="14" />
             <Setter Property="ChipStrokeThickness" Value="1" />
@@ -32,12 +33,19 @@
                 <chip:SfChipGroup x:Name="ChoiceGroup" Style="{StaticResource VaultChipGroup}" ChipType="Choice" ChoiceMode="Single"
                                   SelectedChipBackground="{StaticResource Accent}"
                                   SelectedChipTextColor="{StaticResource OnAccent}">
-                    <chip:SfChipGroup.Items>
-                        <chip:SfChip Text="Todos" />
-                        <chip:SfChip Text="Nativos" />
-                        <chip:SfChip Text="Custom" />
-                        <chip:SfChip Text="Bibliotecas" />
-                    </chip:SfChipGroup.Items>
+                    <!-- Depois do primeiro toque, a lib usa estas chaves do tema no lugar das cores acima. Aqui, só para este grupo. -->
+                    <chip:SfChipGroup.Resources>
+                        <Color x:Key="SfChipGroupNormalSelectionBackground">#E85D04</Color>
+                        <Color x:Key="SfChipGroupNormalSelectedTextColor">#03071E</Color>
+                    </chip:SfChipGroup.Resources>
+                    <chip:SfChipGroup.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Todos</x:String>
+                            <x:String>Nativos</x:String>
+                            <x:String>Custom</x:String>
+                            <x:String>Bibliotecas</x:String>
+                        </x:Array>
+                    </chip:SfChipGroup.ItemsSource>
                 </chip:SfChipGroup>
                 </ScrollView>
             </VerticalStackLayout>
@@ -50,30 +58,26 @@
                                   SelectedChipBackground="{DynamicResource AccentTint}"
                                   SelectedChipTextColor="{DynamicResource AccentText}"
                                   SelectionIndicatorColor="{DynamicResource AccentText}">
-                    <chip:SfChipGroup.Items>
-                        <chip:SfChip Text="Android" />
-                        <chip:SfChip Text="Windows" />
-                        <chip:SfChip Text="iOS" />
-                        <chip:SfChip Text="Tema escuro" />
-                    </chip:SfChipGroup.Items>
+                    <chip:SfChipGroup.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Android</x:String>
+                            <x:String>Windows</x:String>
+                            <x:String>iOS</x:String>
+                            <x:String>Tema escuro</x:String>
+                        </x:Array>
+                    </chip:SfChipGroup.ItemsSource>
                 </chip:SfChipGroup>
                 </ScrollView>
             </VerticalStackLayout>
 
-            <!-- Entrada: cada tag com botão de remover. -->
+            <!-- Entrada: cada tag com botão de remover. A lista vem do código (ObservableCollection), porque o grupo tira dela a tag removida. -->
             <VerticalStackLayout Spacing="10">
                 <Label Style="{StaticResource FieldLabel}" Text="Tags (com remover)" />
                 <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                <chip:SfChipGroup Style="{StaticResource VaultChipGroup}" ChipType="Input"
+                <chip:SfChipGroup x:Name="TagGroup" Style="{StaticResource VaultChipGroup}" ChipType="Input"
                                   ChipBackground="{DynamicResource SurfaceAlt}"
                                   ChipStroke="Transparent"
-                                  CloseButtonColor="{DynamicResource InkTertiary}">
-                    <chip:SfChipGroup.Items>
-                        <chip:SfChip Text="maui" />
-                        <chip:SfChip Text="mvvm" />
-                        <chip:SfChip Text="design-system" />
-                    </chip:SfChipGroup.Items>
-                </chip:SfChipGroup>
+                                  CloseButtonColor="{DynamicResource InkTertiary}" />
                 </ScrollView>
             </VerticalStackLayout>
 

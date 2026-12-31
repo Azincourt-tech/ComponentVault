@@ -16,7 +16,7 @@
 
         <!-- Peça das faixas: vistos por último e favoritos -->
         <DataTemplate x:Key="ShelfTile" x:DataType="vm:ShelfTileModel">
-            <Border Style="{StaticResource Card}" WidthRequest="148" Padding="14" motion:Motion.Press="True" controls:Hero.Source="True"
+            <Border Style="{StaticResource Card}" WidthRequest="188" Padding="14" motion:Motion.Press="True" controls:Hero.Source="True"
                     SemanticProperties.Description="{Binding SpokenName}">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding OpenTileCommand, Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, x:DataType=vm:HomeViewModel}"
@@ -76,7 +76,7 @@
                         <Label Style="{StaticResource Display}" FontSize="{adaptive:OnWidth Compact=34, Default={StaticResource TextHero}}"
                                CharacterSpacing="-0.4" LineHeight="1.08"
                                MaximumWidthRequest="640" HorizontalOptions="Start"
-                               Text="Um componente, quatro jeitos."
+                               Text="Um componente,&#10;quatro jeitos."
                                motion:Motion.Entrance="True" />
                         <Label Style="{StaticResource BodyMuted}" MaximumWidthRequest="540" HorizontalOptions="Start"
                                Text="Componentes .NET MAUI em até quatro níveis, lado a lado, com as decisões de design e o código para copiar."

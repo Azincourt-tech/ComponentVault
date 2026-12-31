@@ -3,7 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
              xmlns:material="clr-namespace:UraniumUI.Material.Controls;assembly=UraniumUI.Material"
+             xmlns:theme="clr-namespace:ComponentVault.Lib.Resources.Theme"
              x:Class="ComponentVault.Lib.Showcase.Entries.EntryUraniumPreview">
+
+    <ContentView.Resources>
+        <theme:UraniumFields />
+    </ContentView.Resources>
 
     <VerticalStackLayout Spacing="24">
 
@@ -11,15 +16,15 @@
             <Label Style="{StaticResource FieldLabel}" Text="TextField Material" />
             <!-- snippet:entry.uranium -->
             <VerticalStackLayout Spacing="16">
-                <material:TextField Title="Nome do componente" AllowClear="True" />
-                <material:TextField Title="E-mail" Keyboard="Email" AccentColor="{StaticResource Accent}" />
-                <material:TextField Title="Senha" IsPassword="True" />
+                <material:TextField Title="Nome do componente" AllowClear="True" Style="{StaticResource UraniumField}" TextColor="{DynamicResource Ink}" />
+                <material:TextField Title="E-mail" Keyboard="Email" Style="{StaticResource UraniumField}" TextColor="{DynamicResource Ink}" />
+                <material:TextField Title="Senha" IsPassword="True" Style="{StaticResource UraniumField}" TextColor="{DynamicResource Ink}" />
             </VerticalStackLayout>
             <!-- /snippet:entry.uranium -->
         </VerticalStackLayout>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="O rótulo flutua para a borda ao focar ou preencher, e o AllowClear adiciona o botão de limpar. Tudo pronto, sem estilo próprio." />
+               Text="O rótulo flutua para a borda ao focar ou preencher, e o AllowClear adiciona o botão de limpar. As cores e a letra vêm de um estilo só, que serve a todos os campos da biblioteca." />
 
     </VerticalStackLayout>
 

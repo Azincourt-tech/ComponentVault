@@ -77,9 +77,9 @@ internal static partial class ComponentCatalog
                     Highlights =
                     [
                         "Rótulo flutuante: economiza altura em formulários longos.",
-                        "Botão de limpar (AllowClear) e cor (AccentColor) por propriedade, sem template.",
+                        "Botão de limpar (AllowClear) por propriedade, e um estilo só para as cores e a letra de todos os campos.",
                     ],
-                    Snippets = [Xaml("Uso", "entry.uranium")],
+                    Snippets = [Xaml("Uso", "entry.uranium"), Xaml("Estilo do campo (UraniumFields.xaml)", "styles.uraniumfield")],
                 },
                 new()
                 {
@@ -227,7 +227,7 @@ internal static partial class ComponentCatalog
                         "Escolher uma sugestão preenche o campo; o rótulo flutua para a borda.",
                         "Ícone de busca e botão de limpar no próprio campo.",
                     ],
-                    Snippets = [Xaml("Uso", "searchbar.uranium")],
+                    Snippets = [Xaml("Uso", "searchbar.uranium"), Xaml("Estilo do campo (UraniumFields.xaml)", "styles.uraniumfield")],
                 },
             ],
         },
@@ -550,7 +550,7 @@ internal static partial class ComponentCatalog
                         "Mesmo visual do TextField da biblioteca: o formulário fica uniforme sem esforço.",
                         "AllowClear permite voltar ao estado sem escolha.",
                     ],
-                    Snippets = [Xaml("Uso", "picker.uranium")],
+                    Snippets = [Xaml("Uso", "picker.uranium"), Xaml("Estilo do campo (UraniumFields.xaml)", "styles.uraniumfield")],
                 },
                 new()
                 {
@@ -638,7 +638,7 @@ internal static partial class ComponentCatalog
                         "Vazio é um estado válido: bom para datas opcionais.",
                         "Título flutuante igual aos demais campos da biblioteca.",
                     ],
-                    Snippets = [Xaml("Uso", "datepicker.uranium")],
+                    Snippets = [Xaml("Uso", "datepicker.uranium"), Xaml("Estilo do campo (UraniumFields.xaml)", "styles.uraniumfield")],
                 },
                 new()
                 {
@@ -1025,6 +1025,7 @@ internal static partial class ComponentCatalog
                     [
                         Xaml("FormView", "form.uranium"),
                         Xaml("Estilos do campo e do botão", "form.uranium.style"),
+                        Xaml("Estilo do campo (UraniumFields.xaml)", "styles.uraniumfield"),
                         Xaml("Conferir no servidor", "form.uranium.server"),
                         Xaml("AutoFormView", "form.uranium.auto"),
                         CSharp("A classe que vira formulário (UraniumRules.cs)", "form.uranium.model"),

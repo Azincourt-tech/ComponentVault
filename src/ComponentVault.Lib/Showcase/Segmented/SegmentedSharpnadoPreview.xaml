@@ -15,22 +15,22 @@
                               IsSegmented="True"
                               TabType="Fixed"
                               HeightRequest="40"
-                              CornerRadius="10"
+                              CornerRadius="20"
                               SegmentedHasSeparator="True"
                               SegmentedOutlineColor="{DynamicResource HairlineStrong}"
                               BackgroundColor="{DynamicResource Surface}"
                               SelectedIndex="0">
                 <tabs:SegmentedTabItem Label="Resumo" LabelSize="14" FontFamily="JakartaMedium"
-                                       SelectedTabColor="{DynamicResource Ink}"
-                                       SelectedLabelColor="{DynamicResource OnInk}"
+                                       SelectedTabColor="{StaticResource Accent}"
+                                       SelectedLabelColor="{StaticResource OnAccent}"
                                        UnselectedLabelColor="{DynamicResource InkSecondary}" />
                 <tabs:SegmentedTabItem Label="Detalhes" LabelSize="14" FontFamily="JakartaMedium"
-                                       SelectedTabColor="{DynamicResource Ink}"
-                                       SelectedLabelColor="{DynamicResource OnInk}"
+                                       SelectedTabColor="{StaticResource Accent}"
+                                       SelectedLabelColor="{StaticResource OnAccent}"
                                        UnselectedLabelColor="{DynamicResource InkSecondary}" />
                 <tabs:SegmentedTabItem Label="Histórico" LabelSize="14" FontFamily="JakartaMedium"
-                                       SelectedTabColor="{DynamicResource Ink}"
-                                       SelectedLabelColor="{DynamicResource OnInk}"
+                                       SelectedTabColor="{StaticResource Accent}"
+                                       SelectedLabelColor="{StaticResource OnAccent}"
                                        UnselectedLabelColor="{DynamicResource InkSecondary}" />
             </tabs:TabHostView>
 

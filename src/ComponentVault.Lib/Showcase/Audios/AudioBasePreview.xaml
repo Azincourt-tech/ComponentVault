@@ -17,7 +17,7 @@
         </Border>
 
         <Label Style="{StaticResource PreviewNote}"
-               Text="Para áudio, o MediaElement é o mesmo do vídeo: os controles são os do sistema, sobre um retângulo preto, sem capa, título nem nada que diga o que está tocando." />
+               Text="Para áudio, o MediaElement é o mesmo do vídeo: os controles são os do sistema, sobre um retângulo vazio, sem capa, título nem nada que diga o que está tocando." />
 
     </VerticalStackLayout>
 

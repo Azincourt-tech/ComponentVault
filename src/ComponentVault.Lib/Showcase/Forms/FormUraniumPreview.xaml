@@ -7,18 +7,23 @@
              xmlns:rules="clr-namespace:InputKit.Shared.Validations;assembly=InputKit.Maui"
              xmlns:controls="clr-namespace:ComponentVault.Lib.Controls"
              xmlns:forms="clr-namespace:ComponentVault.Lib.Showcase.Forms"
+             xmlns:theme="clr-namespace:ComponentVault.Lib.Resources.Theme"
              x:Class="ComponentVault.Lib.Showcase.Forms.FormUraniumPreview">
 
     <ContentView.Resources>
-        <!-- snippet:form.uranium.style -->
-        <!-- Sem isto, o que se digita sai cinza: a Uranium procura as cores do Material, que o app não tem. -->
-        <Style x:Key="FormField" TargetType="material:TextField">
-            <Setter Property="AccentColor" Value="{StaticResource Accent}" />
-            <Setter Property="TextColor" Value="{DynamicResource Ink}" />
-        </Style>
-        <!-- O botão do AutoFormView vem com esta classe: basta dizer como ela é. -->
-        <Style TargetType="Button" Class="FilledButton" BasedOn="{StaticResource PrimaryButton}" />
-        <!-- /snippet:form.uranium.style -->
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <theme:UraniumFields />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- snippet:form.uranium.style -->
+            <!-- Sem isto, o que se digita sai cinza: a Uranium procura as cores do Material, que o app não tem. -->
+            <Style x:Key="FormField" TargetType="material:TextField" BasedOn="{StaticResource UraniumField}">
+                <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+            </Style>
+            <!-- O botão do AutoFormView vem com esta classe: basta dizer como ela é. -->
+            <Style TargetType="Button" Class="FilledButton" BasedOn="{StaticResource PrimaryButton}" />
+            <!-- /snippet:form.uranium.style -->
+        </ResourceDictionary>
     </ContentView.Resources>
 
     <VerticalStackLayout Spacing="36">

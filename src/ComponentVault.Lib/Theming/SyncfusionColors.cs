@@ -50,16 +50,26 @@ internal static partial class SyncfusionColors
     private static readonly HashSet<string> s_clear =
         ["SfShimmerNormalBackground", "SfCircularProgressBarBackground", "SfLinearProgressBarBackground", "SfSegmentedControlNormalBackground"];
 
-    // O botão não sabe se é cheio ou só contorno, e a cor destes estados vale para todos. Um fundo discreto serve aos dois;
-    // o botão cheio que quiser outra põe estas chaves nos próprios Resources (veja o ButtonSyncfusionPreview).
-    private static readonly Dictionary<string, string> s_button = new()
+    // Estados que vencem as cores escritas no controle, e por isso valem para todos: quem quiser outra põe a chave nos
+    // próprios Resources (veja o ButtonSyncfusionPreview e o ChipsSyncfusionPreview).
+    private static readonly Dictionary<string, string> s_states = new()
     {
+        // O botão não sabe se é cheio ou só contorno. Um fundo discreto serve aos dois.
         ["SfButtonHoverBackground"] = "SurfaceHover",
         ["SfButtonHoverStroke"] = "HairlineStrong",
         ["SfButtonHoverTextColor"] = "Ink",
         ["SfButtonPressedBackground"] = "SurfaceHover",
         ["SfButtonPressedStroke"] = "HairlineStrong",
         ["SfButtonPressedTextColor"] = "Ink",
+        // Depois do primeiro toque, o grupo de chips troca as cores dele por estas.
+        ["SfChipGroupNormalBackground"] = "Surface",
+        ["SfChipGroupNormalTextColor"] = "InkSecondary",
+        ["SfChipGroupNormalStroke"] = "HairlineStrong",
+        ["SfChipGroupPressedStroke"] = "HairlineStrong",
+        ["SfChipGroupNormalSelectionBackground"] = "AccentTint",
+        ["SfChipGroupNormalSelectedTextColor"] = "AccentText",
+        ["SfChipGroupNormalSelectionIndicatorColor"] = "AccentText",
+        ["SfChipGroupNormalClearButtonIconColor"] = "InkTertiary",
     };
 
     private static Dictionary<string, (string Key, float Alpha)>? s_known;
@@ -97,7 +107,7 @@ internal static partial class SyncfusionColors
 
     private static (string Key, float Alpha)? Find(string key, string argb)
     {
-        if (s_button.TryGetValue(key, out var own)) return (own, 1);
+        if (s_states.TryGetValue(key, out var own)) return (own, 1);
         if (s_clear.Contains(key)) return ("Surface", 0);
         if (!s_families.TryGetValue(argb, out var family)) return null;
         return family.Key switch

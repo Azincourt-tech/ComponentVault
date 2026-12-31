@@ -535,7 +535,7 @@ internal static partial class ComponentCatalog
                     Origin = ComponentOrigin.FreeLibrary,
                     PackageId = "CommunityToolkit.Maui.MediaElement",
                     Summary = "MediaElement só com áudio e os controles do sistema.",
-                    Highlights = ["Os controles ficam sobre um retângulo preto, sem capa nem título."],
+                    Highlights = ["Os controles ficam sobre um retângulo vazio, sem capa nem título."],
                     Snippets = [Xaml("Uso", "audio.base")],
                 },
                 new()
