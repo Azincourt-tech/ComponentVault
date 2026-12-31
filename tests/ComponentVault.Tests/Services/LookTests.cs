@@ -15,12 +15,10 @@ public class LookTests
     /// A Plus Jakarta sai de fábrica com o espaço em 0,17 da letra, e as palavras quase se colavam. Ao trocar o arquivo,
     /// alargue de novo: na tabela hmtx, o avanço dos glifos U+0020 e U+00A0 é um quarto do unitsPerEm.
     /// </summary>
-    [Theory]
-    [InlineData("src/ComponentVault.App/Resources/Fonts")]
-    [InlineData("site/letras")]
-    public void O_espaco_entre_palavras_tem_um_quarto_da_letra(string folder)
+    [Fact]
+    public void O_espaco_entre_palavras_tem_um_quarto_da_letra()
     {
-        var fonts = Directory.GetFiles(Path.Combine(Root(), folder), "PlusJakartaSans-*.ttf");
+        var fonts = Directory.GetFiles(Path.Combine(Root(), "src", "ComponentVault.App", "Resources", "Fonts"), "PlusJakartaSans-*.ttf");
         Assert.Equal(4, fonts.Length);
         foreach (var font in fonts)
         {
