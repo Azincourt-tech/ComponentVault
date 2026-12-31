@@ -68,6 +68,7 @@ public static class VaultHostingExtensions
         LineSpacing.Register();
         ButtonIconColor.Register();
         Accessible.Register();
+        PointerCue.Register();
         Showcase.Forms.UraniumForms.NameFields();
 #if ANDROID
         StripFade.Register();
@@ -75,6 +76,11 @@ public static class VaultHostingExtensions
             // A área que arrasta (menu lateral) precisa ver o toque antes dos filhos.
             .AddHandler<Showcase.SideMenus.DragSurface, Showcase.SideMenus.DragSurfaceHandler>()
             .AddHandler<Button, RoomyButtonHandler>());
+#elif WINDOWS
+        // A UraniumUI põe um handler próprio em todo Button do app. Ele volta o botão ao estado normal depois de já ter
+        // soltado o controle nativo, e fechar uma página com o mouse em cima de um botão (Alt ←) dava erro no meio da
+        // navegação. O do MAUI cuida dos mesmos estados.
+        builder.ConfigureMauiHandlers(handlers => handlers.AddHandler<Button, ButtonHandler>());
 #endif
         return builder;
     }

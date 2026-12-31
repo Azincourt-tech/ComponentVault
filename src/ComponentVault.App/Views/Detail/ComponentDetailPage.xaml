@@ -201,7 +201,7 @@
                                 <DataTemplate x:DataType="vm:VariantOption">
                                     <HorizontalStackLayout Padding="16,0" HeightRequest="44" Spacing="8"
                                                            BackgroundColor="Transparent"
-                                                           motion:Motion.Press="True"
+                                                           motion:Motion.Press="True" motion:PointerCue.Radius="22"
                                                            SemanticProperties.Description="{Binding Title, StringFormat='Nível {0}'}"
                                                            motion:Accessible.Role="Choice" motion:Accessible.IsOn="{Binding IsSelected}">
                                         <HorizontalStackLayout.GestureRecognizers>

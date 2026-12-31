@@ -58,6 +58,7 @@ public static partial class Accessible
         view.UseSystemFocusVisuals = acts;
         if (!acts || view.GetValue(s_owner) is not null) return;
         view.SetValue(s_owner, new object());
+        PointerCue.Attach(view, element, glows: true);
         view.KeyDown += (_, e) => e.Handled = !e.Handled && ReferenceEquals(e.OriginalSource, view) && Press(element, e.Key);
         element.PropertyChanged += (_, e) =>
         {

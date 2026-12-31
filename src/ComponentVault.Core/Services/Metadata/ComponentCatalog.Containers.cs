@@ -129,7 +129,7 @@ internal static partial class ComponentCatalog
                         "Linha fina de 1 px no lugar de sombra: separa sem pesar, nos três temas.",
                         "Uma única ação por card, no botão secundário; o primário fica para a tela.",
                         "Linhas de lista com 56 px de altura mínima e a linha inteira como alvo de toque.",
-                        "Com o mouse em cima, o card clicável sobe 2 px e escurece a borda.",
+                        "Com o mouse em cima, o card clicável sobe 2 px e muda de tom aos poucos.",
                     ],
                     Snippets = [Xaml("Uso", "card.styled"), Xaml("Estilos (VaultTheme.xaml)", "styles.card")],
                 },

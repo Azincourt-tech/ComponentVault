@@ -45,31 +45,31 @@
     <!--
       Syncfusion Toolkit: os controles Sf* usam estas chaves globais para foco, seleção e hover. O padrão
       é o roxo do Material 3; aqui vira o Cayenne da marca, para nenhum controle da lib sair violeta.
-      Os estados desabilitados ficam com o cinza do próprio Syncfusion.
+      O resto das cores da biblioteca é traduzido no SyncfusionColors.
     -->
     <Color x:Key="PrimaryBackground">#E85D04</Color>
     <Color x:Key="PrimaryBackgroundFocused">#E85D04</Color>
     <Color x:Key="PrimaryBackgroundSelected">#E85D04</Color>
-    <Color x:Key="PrimaryBackgroundHovered">#DC2F02</Color>
-    <Color x:Key="PrimaryBackgroundPressed">#DC2F02</Color>
+    <Color x:Key="PrimaryBackgroundHovered">#F48C06</Color>
+    <Color x:Key="PrimaryBackgroundPressed">#F48C06</Color>
     <Color x:Key="PrimaryBackgroundLight">#1FE85D04</Color>
     <Color x:Key="PrimaryBorder">#E85D04</Color>
     <Color x:Key="PrimaryBorderFocused">#E85D04</Color>
     <Color x:Key="PrimaryBorderSelected">#E85D04</Color>
-    <Color x:Key="PrimaryBorderHovered">#DC2F02</Color>
-    <Color x:Key="PrimaryBorderPressed">#DC2F02</Color>
+    <Color x:Key="PrimaryBorderHovered">#F48C06</Color>
+    <Color x:Key="PrimaryBorderPressed">#F48C06</Color>
     <Color x:Key="PrimaryForeground">#E85D04</Color>
     <Color x:Key="PrimaryForegroundFocused">#E85D04</Color>
     <Color x:Key="PrimaryForegroundSelected">#E85D04</Color>
-    <Color x:Key="PrimaryForegroundHovered">#DC2F02</Color>
-    <Color x:Key="PrimaryForegroundPressed">#DC2F02</Color>
+    <Color x:Key="PrimaryForegroundHovered">#F48C06</Color>
+    <Color x:Key="PrimaryForegroundPressed">#F48C06</Color>
     <Color x:Key="PrimaryOverlayBackgroundHovered">#14E85D04</Color>
     <Color x:Key="PrimaryOverlayBackgroundFocused">#1FE85D04</Color>
     <Color x:Key="PrimaryOverlayBackgroundPressed">#29E85D04</Color>
     <Color x:Key="PrimaryOverlayBackgroundSelected">#1FE85D04</Color>
-    <!-- Calendário: faixa do intervalo no tom do destaque, número escolhido em branco e "hoje" no Cayenne. -->
+    <!-- Calendário: faixa do intervalo no tom do destaque, número escolhido na tinta e "hoje" no Cayenne. -->
     <Color x:Key="SfCalendarRangeSelectionColor">#38E85D04</Color>
-    <Color x:Key="SfCalendarMonthSelectionTextColor">#FFFFFF</Color>
+    <Color x:Key="SfCalendarMonthSelectionTextColor">#03071E</Color>
     <Color x:Key="SfCalendarTodayHighlightColor">#E85D04</Color>
     <!-- No celular o primeiro item do acordeão nasce com foco e ganhava um fundo cinza, como se estivesse tocado.
          No Windows o foco fica visível, para quem navega pelo teclado. -->

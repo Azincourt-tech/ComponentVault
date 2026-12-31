@@ -47,18 +47,21 @@ public static class VaultThemeManager
         }
 
         foreach (var old in merged.Where(IsPalette).ToArray()) merged.Remove(old);
-        merged.Add(Create(palette));
+        var colors = Create(palette);
+        merged.Add(colors);
 
         // Tema dos controles do Syncfusion Toolkit: claro no Pérola, escuro no Escuro e no Vidro (sem isto,
-        // a lib usa sempre o claro e o texto some nos temas escuros). Entra no início da lista para as
-        // nossas chaves (as Primary* do Colors.xaml, no Cayenne) continuarem valendo por cima das dele.
+        // a lib usa sempre o claro e o texto some nos temas escuros), repintado com a nossa paleta. Entra no
+        // início da lista para as nossas chaves (as Primary* do Colors.xaml) continuarem valendo por cima das dele.
         // MergedDictionaries não tem Insert: refaz a lista com o do Syncfusion primeiro.
         var ours = merged.Where(d => d is not SyncfusionThemeResourceDictionary).ToArray();
-        merged.Clear();
-        merged.Add(new SyncfusionThemeResourceDictionary
+        var library = new SyncfusionThemeResourceDictionary
         {
             VisualTheme = palette == VaultPalette.Light ? SfVisuals.MaterialLight : SfVisuals.MaterialDark,
-        });
+        };
+        SyncfusionColors.Repaint(library, colors);
+        merged.Clear();
+        merged.Add(library);
         foreach (var dictionary in ours) merged.Add(dictionary);
 
         app.UserAppTheme = native;

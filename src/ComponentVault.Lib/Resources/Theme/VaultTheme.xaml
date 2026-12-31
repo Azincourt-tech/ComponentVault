@@ -368,50 +368,28 @@
         <Setter Property="Padding" Value="0" />
     </Style>
 
-    <!-- Card clicável: no hover a borda escurece e o card sobe 2px. -->
+    <!-- Card clicável: com o mouse em cima, ele muda de tom aos poucos e sobe 2 px (PointerCue). -->
     <Style x:Key="InteractiveCard" TargetType="Border" BasedOn="{StaticResource Card}">
-        <Setter Property="VisualStateManager.VisualStateGroups">
-            <VisualStateGroupList>
-                <VisualStateGroup x:Name="CommonStates">
-                    <VisualState x:Name="Normal" />
-                    <VisualState x:Name="PointerOver">
-                        <VisualState.Setters>
-                            <Setter Property="Stroke" Value="{DynamicResource HairlineStrong}" />
-                            <Setter Property="TranslationY" Value="-2" />
-                        </VisualState.Setters>
-                    </VisualState>
-                </VisualStateGroup>
-            </VisualStateGroupList>
-        </Setter>
+        <Setter Property="theming:PointerCue.IsClickable" Value="True" />
+        <Setter Property="theming:PointerCue.Lifts" Value="True" />
     </Style>
 
-    <!-- Linha de lista com toque: realce de fundo no hover. -->
+    <!-- Linha de lista. O destaque do mouse vem sozinho quando ela tem um toque (PointerCue). -->
     <Style x:Key="ListRow" TargetType="Grid">
         <Setter Property="Padding" Value="16,12" />
         <Setter Property="ColumnSpacing" Value="14" />
         <Setter Property="MinimumHeightRequest" Value="56" />
         <Setter Property="BackgroundColor" Value="Transparent" />
-        <Setter Property="VisualStateManager.VisualStateGroups">
-            <VisualStateGroupList>
-                <VisualStateGroup x:Name="CommonStates">
-                    <VisualState x:Name="Normal" />
-                    <VisualState x:Name="PointerOver">
-                        <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceAlt}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                </VisualStateGroup>
-            </VisualStateGroupList>
-        </Setter>
     </Style>
 
     <!--
       Linha escolhida numa CollectionView (SelectionMode Single ou Multiple): fundo no tom do destaque e a
       marca de RowSelection.Mark à vista. Sem PointerOver de propósito: ao sair, o mouse devolveria a linha
-      ao Normal e apagaria a escolha.
+      ao Normal e apagaria a escolha. O destaque do mouse é o do PointerCue, por cima do fundo.
     -->
     <!-- snippet:style.selectablerow -->
     <Style x:Key="SelectableRow" TargetType="Grid" BasedOn="{StaticResource ListRow}">
+        <Setter Property="theming:PointerCue.IsClickable" Value="True" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
                 <VisualStateGroup x:Name="CommonStates">

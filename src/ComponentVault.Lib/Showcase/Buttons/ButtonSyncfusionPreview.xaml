@@ -27,6 +27,21 @@
                                 <GradientStop Color="#DC2F02" Offset="1" />
                             </LinearGradientBrush>
                         </sfb:SfButton.Background>
+                        <!-- Com o mouse em cima e no clique, a lib usa estas chaves do tema. Aqui, só para este botão. -->
+                        <sfb:SfButton.Resources>
+                            <LinearGradientBrush x:Key="SfButtonHoverBackground" StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FFBA08" Offset="0" />
+                                <GradientStop Color="#F48C06" Offset="0.55" />
+                                <GradientStop Color="#E85D04" Offset="1" />
+                            </LinearGradientBrush>
+                            <LinearGradientBrush x:Key="SfButtonPressedBackground" StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FFBA08" Offset="0" />
+                                <GradientStop Color="#F48C06" Offset="0.55" />
+                                <GradientStop Color="#E85D04" Offset="1" />
+                            </LinearGradientBrush>
+                            <Color x:Key="SfButtonHoverTextColor">#03071E</Color>
+                            <Color x:Key="SfButtonPressedTextColor">#03071E</Color>
+                        </sfb:SfButton.Resources>
                     </sfb:SfButton>
                     </Grid>
 
