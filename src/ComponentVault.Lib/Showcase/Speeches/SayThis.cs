@@ -1,6 +1,6 @@
+using ComponentVault.Lib.Showcase.Layouts;
 using ComponentVault.Lib.Theming;
 using Microsoft.Maui.Controls.Shapes;
-using Microsoft.Maui.Layouts;
 
 namespace ComponentVault.Lib.Showcase.Speeches;
 
@@ -11,7 +11,9 @@ namespace ComponentVault.Lib.Showcase.Speeches;
 /// </summary>
 public class SayThis : ContentView
 {
-    private readonly FlexLayout _phrases = new() { Wrap = FlexWrap.Wrap, AlignItems = FlexAlignItems.Start };
+    // FlowLayout (do componente Layouts), e não FlexLayout: quando as frases cabiam na linha por um triz, o FlexLayout media
+    // uma linha, desenhava duas, e a segunda cobria o que vinha embaixo.
+    private readonly FlowLayout _phrases = new() { Spacing = 8 };
 
     public SayThis()
     {
@@ -34,7 +36,7 @@ public class SayThis : ContentView
     /// <summary>Outros palpites para uma frase, como o reconhecedor daria.</summary>
     public Dictionary<string, string[]> OtherGuesses { get; } = [];
 
-    private Grid Chip(string phrase)
+    private Border Chip(string phrase)
     {
         var text = new Label { Text = $"“{phrase}”", FontFamily = "JakartaMedium", FontSize = 14, LineHeight = 1.2, VerticalOptions = LayoutOptions.Center };
         text.SetThemeColor(Label.TextColorProperty, "Ink");
@@ -46,7 +48,7 @@ public class SayThis : ContentView
         var tap = new TapGestureRecognizer();
         tap.Tapped += async (_, _) => await SayAsync(phrase);
         chip.GestureRecognizers.Add(tap);
-        return new Grid { Padding = new Thickness(0, 0, 8, 8), Children = { chip } };
+        return chip;
     }
 
     public async Task SayAsync(string phrase)

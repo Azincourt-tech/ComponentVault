@@ -129,6 +129,13 @@ public sealed partial class NavDock : ContentView
         UpdateNavItems();
         UpdateThemeItems();
         _themeSlider.JumpTo(SelectedThemeView());
+        if (IsLoaded)
+        {
+            // O celular girou com a página aberta: a pílula já nasce no lugar, sem deslizar desde a seção da outra página.
+            _placed = true;
+            s_lastSection = Section;
+            _navSlider.JumpTo(SelectedNavView());
+        }
         return _capsule;
     }
 
@@ -145,7 +152,6 @@ public sealed partial class NavDock : ContentView
         AddMobileThemeEntry(mobileNavRow, 3);
         _mobileNav = new Grid { Children = { mobileNavIndicator, mobileNavRow } };
         _mobileNavSlider = new SlidingIndicator(mobileNavIndicator, mobileNavRow);
-        _mobileNavSlider.Measured += (_, _) => { if (_mobileNavSlider.Target is null) _mobileNavSlider.JumpTo(SelectedMobileNavView()); };
 
         _mobileItems = new Grid { Children = { _mobileNav } };
         _mobileBar = Floating(_mobileItems, padding: 6, radius: 24);
@@ -155,6 +161,7 @@ public sealed partial class NavDock : ContentView
 
         UpdateNavItems();
         UpdateThemeItems();
+        _mobileNavSlider.JumpTo(SelectedMobileNavView());
         return _mobile;
     }
 

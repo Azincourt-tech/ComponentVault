@@ -548,7 +548,7 @@ internal static partial class ComponentCatalog
                     Summary = "Três layouts próprios: mural, fila que quebra com limite de linhas e roda, com itens que deslizam ao mudar de lugar.",
                     Highlights =
                     [
-                        "Embaralhar, somar e tirar deslizam cada recado até o lugar novo.",
+                        "Misturar, somar e tirar deslizam cada recado até o lugar novo.",
                         "A fila tem um vão só nas duas direções e diz quantos itens ficaram de fora.",
                         "A roda gira com o dedo, encaixa no item mais próximo e vibra a cada troca.",
                         "Girar só desloca os itens, sem refazer o layout a cada quadro.",

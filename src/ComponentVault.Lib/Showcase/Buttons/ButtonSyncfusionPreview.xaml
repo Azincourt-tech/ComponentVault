@@ -56,11 +56,12 @@
                 </FlexLayout>
             </VerticalStackLayout>
 
-            <!-- Contorno tracejado (DashArray, definido no código: é um float[]): área de soltar arquivos, com ícone. -->
+            <!-- Contorno tracejado (DashArray, definido no código: é um float[]): área de soltar arquivos, com ícone.
+                 A cor do ícone é StaticResource: dentro do mi:Fluent, um DynamicResource nunca é resolvido. -->
             <VerticalStackLayout Spacing="10">
                 <Label Style="{StaticResource FieldLabel}" Text="Contorno tracejado" />
-                <sfb:SfButton x:Name="DropZone" Text="{OnPlatform WinUI='Solte os arquivos aqui ou clique para escolher', Default='Toque para escolher os arquivos'}"
-                              ImageSource="{mi:Fluent Icon=ArrowUpload20, IconSize=20, IconColor={DynamicResource AccentText}}"
+                <sfb:SfButton x:Name="DropZone" Text="{OnPlatform WinUI='Solte aqui ou clique para escolher', Default='Toque para escolher os arquivos'}"
+                              ImageSource="{mi:Fluent Icon=ArrowUpload20, IconSize=20, IconColor={StaticResource AccentText}}"
                               ShowIcon="True" ImageAlignment="Top" ImageSize="22"
                               HeightRequest="96" CornerRadius="14" StrokeThickness="1.5"
                               FontFamily="JakartaMedium" FontSize="14"

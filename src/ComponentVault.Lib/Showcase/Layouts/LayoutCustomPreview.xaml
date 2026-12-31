@@ -16,7 +16,7 @@
             <Label Style="{StaticResource FieldLabel}" Text="Mural (MasonryLayout)" />
             <layouts:MasonryLayout x:Name="Wall" MinColumnWidth="140" Spacing="10" />
             <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" fit:LargeText.Stack="True">
-                <Button Style="{StaticResource SecondaryButtonSmall}" Text="Embaralhar" Clicked="OnShuffleClicked" />
+                <Button Style="{StaticResource SecondaryButtonSmall}" Text="Misturar" Clicked="OnShuffleClicked" />
                 <Button Grid.Column="1" Style="{StaticResource SecondaryButtonSmall}" Text="Somar" Clicked="OnAddNoteClicked" />
                 <Button Grid.Column="2" Style="{StaticResource SecondaryButtonSmall}" Text="Tirar" Clicked="OnRemoveNoteClicked" />
             </Grid>

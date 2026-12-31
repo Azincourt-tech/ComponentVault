@@ -135,20 +135,24 @@
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
 
-                <CollectionView.EmptyView>
-                    <VerticalStackLayout Padding="24,56" Spacing="12" HorizontalOptions="Center">
-                        <Label Style="{StaticResource CardTitle}" Text="{Binding EmptyTitle}" HorizontalOptions="Center" />
-                        <Label Style="{StaticResource BodySmall}" Text="{Binding EmptyText}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
-                        <Button Text="Ver todos" Style="{StaticResource SecondaryButton}" HorizontalOptions="Center"
-                                Command="{Binding ClearSearchCommand}" />
-                    </VerticalStackLayout>
-                </CollectionView.EmptyView>
-
                 <CollectionView.Footer>
                     <BoxView HeightRequest="{adaptive:OnWidth Compact=118, Default=32}" Color="Transparent" />
                 </CollectionView.Footer>
             </CollectionView>
         </controls:CenteredColumn>
+
+        <!--
+          Fora da lista: no Windows, o EmptyView de uma lista agrupada só aparecia às vezes, e a página ficava em branco.
+          O espaço em cima é uma parte do que sobra: com o celular deitado, ele some, e o botão continua na tela.
+        -->
+        <Grid Grid.Row="1" Padding="24,0" RowDefinitions="*,Auto,8*" IsVisible="{Binding IsEmpty}">
+            <VerticalStackLayout Grid.Row="1" Spacing="12">
+                <Label Style="{StaticResource CardTitle}" Text="{Binding EmptyTitle}" HorizontalOptions="Center" />
+                <Label Style="{StaticResource BodySmall}" Text="{Binding EmptyText}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                <Button Text="Ver todos" Style="{StaticResource SecondaryButton}" HorizontalOptions="Center"
+                        Command="{Binding ClearSearchCommand}" />
+            </VerticalStackLayout>
+        </Grid>
 
     </Grid>
     </Grid>

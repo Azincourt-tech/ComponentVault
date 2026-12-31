@@ -23,12 +23,12 @@ public sealed class SlidingIndicator
         // para depois da passada de layout: ler X/Width ali dava medidas velhas e o indicador
         // ficava torto.
         row.SizeChanged += (_, _) => Remeasure();
-        foreach (var child in row.Children.OfType<VisualElement>()) child.SizeChanged += (_, _) => Remeasure();
+        foreach (var child in row.Children.OfType<VisualElement>()) Watch(child);
 
         // Itens que chegam depois (BindableLayout preenchido quando os dados carregam).
         row.ChildAdded += (_, e) =>
         {
-            if (e.Element is VisualElement child) child.SizeChanged += (_, _) => Remeasure();
+            if (e.Element is VisualElement child) Watch(child);
             Remeasure();
         };
         row.ChildRemoved += (_, _) => Remeasure();
@@ -73,6 +73,14 @@ public sealed class SlidingIndicator
         _indicator.WidthRequest = target.Width;
         _goal = (target.X, target.Width);
     }
+
+    private void Watch(VisualElement item) => item.SizeChanged += (_, _) =>
+    {
+        // A primeira vez não espera: o item acabou de receber o lugar dele. Adiada, a tela aparecia por um instante com o
+        // indicador no canto, sobre o item errado (ao girar o celular, com a barra montada na hora).
+        if (_goal is null && ReferenceEquals(item, Target)) JumpTo(Target);
+        Remeasure();
+    };
 
     private void Remeasure() => _indicator.Dispatcher.Dispatch(() =>
     {

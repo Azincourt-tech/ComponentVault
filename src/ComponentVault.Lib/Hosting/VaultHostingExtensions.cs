@@ -64,6 +64,7 @@ public static class VaultHostingExtensions
         });
 
         RemoveNativeChrome();
+        KeepSwitchColors();
         FillCameraFrame();
         LineSpacing.Register();
         ButtonIconColor.Register();
@@ -80,7 +81,9 @@ public static class VaultHostingExtensions
         // A UraniumUI põe um handler próprio em todo Button do app. Ele volta o botão ao estado normal depois de já ter
         // soltado o controle nativo, e fechar uma página com o mouse em cima de um botão (Alt ←) dava erro no meio da
         // navegação. O do MAUI cuida dos mesmos estados.
-        builder.ConfigureMauiHandlers(handlers => handlers.AddHandler<Button, ButtonHandler>());
+        builder.ConfigureMauiHandlers(handlers => handlers
+            .AddHandler<Button, ButtonHandler>()
+            .AddHandler<Entry, QuietEntryHandler>());
 #endif
         return builder;
     }
@@ -167,6 +170,28 @@ public static class VaultHostingExtensions
             // desenhava caixas cinzas atrás de hora e minuto, destoando do campo de data ao lado.
             if (view is BorderlessTimePicker || IsInside(view as Element, "TimePickerField")) Strip(handler.PlatformView);
         });
+    }
+
+    // No Windows, o interruptor que está numa página fora da tela enquanto o tema muda volta com as cores do sistema: ao
+    // entrar de novo, ele relê o tema e deixa de ver as cores que o MAUI pôs nele. Ao voltar, elas são postas outra vez.
+    private static void KeepSwitchColors()
+    {
+#if WINDOWS
+        SwitchHandler.Mapper.AppendToMapping("VaultSwitchColors", (handler, _) =>
+        {
+            Microsoft.UI.Xaml.ElementTheme? seen = null;
+            handler.PlatformView.Loaded += (sender, _) =>
+            {
+                var theme = ((Microsoft.UI.Xaml.FrameworkElement)sender).ActualTheme;
+                if (seen is not null && seen != theme)
+                {
+                    handler.UpdateValue(nameof(ISwitch.TrackColor));
+                    handler.UpdateValue(nameof(ISwitch.ThumbColor));
+                }
+                seen = theme;
+            };
+        });
+#endif
     }
 
     private static bool IsInside(Element? element, string typeName)

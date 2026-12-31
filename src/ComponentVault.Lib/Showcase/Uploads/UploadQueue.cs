@@ -30,7 +30,7 @@ public static class FileBits
 
 // snippet:control.uploadqueue
 /// <summary>
-/// Fila de envio: cada arquivo com um anel de progresso, quanto já foi, a velocidade e o tempo que
+/// Fila de envio: cada arquivo com um anel de progresso, quanto já foi e o tempo que
 /// falta. Dá para pausar e retomar; se o envio cair, a linha diz o que houve e oferece tentar de
 /// novo, sem perder os outros. O envio aqui é simulado (uns 900 KB/s, dois por vez); num app, o
 /// progresso viria do upload de verdade.
@@ -135,10 +135,11 @@ public class UploadQueue : VerticalStackLayout
         job.Status.Text = job.State switch
         {
             JobState.Done => $"Enviado · {FileBits.Size(job.Bytes)}",
-            JobState.Failed => $"A conexão caiu em {job.Progress:P0} · tente de novo",
-            JobState.Paused => $"Pausado em {FileBits.Size(sent)} de {FileBits.Size(job.Bytes)}",
+            JobState.Failed => $"A conexão caiu em {job.Progress:P0}. Tente de novo.",
+            JobState.Paused => $"Pausado em {job.Progress:P0}",
             JobState.Waiting => $"Na fila · {FileBits.Size(job.Bytes)}",
-            _ => $"{FileBits.Size(sent)} de {FileBits.Size(job.Bytes)} · faltam {seconds:0}\u00A0 s", // espaço que não quebra: "1 s" fica junto
+            // Curto para caber em uma linha no celular: quebrando, a altura da linha mudaria a cada segundo.
+            _ => $"{job.Progress:P0} · {(seconds > 1 ? "faltam" : "falta")} {seconds:0}\u00A0s",
         };
         job.Status.SetThemeColor(Label.TextColorProperty, job.State == JobState.Failed ? "DangerText" : "InkSecondary");
 
@@ -174,7 +175,7 @@ public class UploadQueue : VerticalStackLayout
             Mark = new Label { FontSize = 15, FontFamily = "JakartaSemiBold", HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
             var title = new Label { Text = name, FontFamily = "JakartaMedium", FontSize = 15, LineBreakMode = LineBreakMode.MiddleTruncation };
             title.SetThemeColor(Label.TextColorProperty, "Ink");
-            Status = new Label { FontSize = 13 };
+            Status = new Label { FontFamily = "JakartaRegular", FontSize = 13 };
             ActionIcon = new MauiIcon { IconSize = 18, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
             ActionIcon.SetThemeColor(MauiIcon.IconColorProperty, "InkSecondary");
             Action = new Border

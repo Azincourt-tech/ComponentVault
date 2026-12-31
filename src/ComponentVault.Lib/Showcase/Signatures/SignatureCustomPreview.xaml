@@ -2,6 +2,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:ComponentVault.Lib.Showcase.Signatures"
+             xmlns:fit="clr-namespace:ComponentVault.Lib.Theming"
              x:Class="ComponentVault.Lib.Showcase.Signatures.SignatureCustomPreview">
 
     <VerticalStackLayout Spacing="24">
@@ -15,7 +16,7 @@
             <VerticalStackLayout Spacing="14">
                 <VerticalStackLayout Spacing="2">
                     <Label Style="{StaticResource CardTitle}" Text="Confirme o recebimento" />
-                    <Label Style="{StaticResource BodySmall}" Text="Pedido 4821 · 3 volumes entregues às 14:20" />
+                    <Label Style="{StaticResource BodySmall}" Text="Pedido 4821 · 3 volumes, às 14:20" />
                 </VerticalStackLayout>
 
                 <Border StrokeShape="RoundRectangle 14" StrokeThickness="1" Padding="0"
@@ -23,13 +24,16 @@
                     <local:SignaturePad x:Name="Pad" Changed="OnPadChanged" />
                 </Border>
 
-                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="4">
+                <!-- Em tela estreita, os três na mesma linha não cabem: o "Confirmar" ocupa a de baixo inteira. -->
+                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="4" RowSpacing="4" RowDefinitions="{fit:OnWidth Compact='Auto,Auto', Default='Auto'}">
                     <Button x:Name="UndoButton" Text="Desfazer" Style="{StaticResource TertiaryButton}"
                             IsEnabled="False" Clicked="OnUndoClicked" />
                     <Button x:Name="ClearButton" Grid.Column="1" Text="Limpar" Style="{StaticResource TertiaryButton}"
                             IsEnabled="False" Clicked="OnClearClicked" />
-                    <Button x:Name="ConfirmButton" Grid.Column="2" Text="Confirmar" Style="{StaticResource PrimaryButton}"
-                            HorizontalOptions="End" IsEnabled="False" Clicked="OnConfirmClicked" />
+                    <Button x:Name="ConfirmButton" Text="Confirmar" Style="{StaticResource PrimaryButton}"
+                            Grid.Row="{fit:OnWidth Compact=1, Default=0}" Grid.Column="{fit:OnWidth Compact=0, Default=2}"
+                            Grid.ColumnSpan="{fit:OnWidth Compact=3, Default=1}" HorizontalOptions="{fit:OnWidth Compact=Fill, Default=End}"
+                            IsEnabled="False" Clicked="OnConfirmClicked" />
                 </Grid>
             </VerticalStackLayout>
         </Border>

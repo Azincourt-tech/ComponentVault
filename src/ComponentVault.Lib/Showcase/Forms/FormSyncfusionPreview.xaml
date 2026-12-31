@@ -61,21 +61,20 @@
         <!-- /snippet:form.syncfusion -->
 
         <!-- snippet:form.syncfusion.numbers -->
-        <!-- Número que não sai do limite: ao deixar o campo, o valor volta para dentro da faixa. -->
+        <!-- Número que não sai do limite: ao deixar o campo, o valor volta para dentro da faixa.
+             Dentro do SfTextInputLayout, ele ganha o mesmo contorno, rótulo e ajuda dos outros campos. -->
         <VerticalStackLayout Spacing="12">
             <Label Style="{StaticResource FieldLabel}" Text="Números com limite e formato" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
-                <VerticalStackLayout Spacing="6">
-                    <Label Style="{StaticResource BodySmall}" Text="Orçamento, até 5.000" />
+                <til:SfTextInputLayout Style="{StaticResource FormLayout}" Hint="Orçamento" HelperText="Até R$ 5.000">
                     <num:SfNumericEntry x:Name="BudgetEntry" CustomFormat="C2" Minimum="0" Maximum="5000" Value="350" MaximumNumberDecimalDigits="2"
-                                        TextColor="{DynamicResource Ink}" Stroke="{DynamicResource HairlineStrong}" HeightRequest="48" ValueChanged="OnNumbersChanged" />
-                </VerticalStackLayout>
-                <VerticalStackLayout Grid.Column="1" Spacing="6">
-                    <Label Style="{StaticResource BodySmall}" Text="Pessoas, de 1 a 8" />
+                                        FontFamily="JakartaRegular" FontSize="16" TextColor="{DynamicResource Ink}" ValueChanged="OnNumbersChanged" />
+                </til:SfTextInputLayout>
+                <til:SfTextInputLayout Grid.Column="1" Style="{StaticResource FormLayout}" Hint="Pessoas" HelperText="De 1 a 8">
                     <updown:SfNumericUpDown x:Name="PeopleEntry" CustomFormat="0" Minimum="1" Maximum="8" Value="2" UpDownPlacementMode="Inline"
-                                            UpDownButtonColor="{DynamicResource Ink}" TextColor="{DynamicResource Ink}" Stroke="{DynamicResource HairlineStrong}"
-                                            HeightRequest="48" ValueChanged="OnNumbersChanged" />
-                </VerticalStackLayout>
+                                            FontFamily="JakartaRegular" FontSize="16" TextColor="{DynamicResource Ink}" UpDownButtonColor="{DynamicResource Ink}"
+                                            ValueChanged="OnNumbersChanged" />
+                </til:SfTextInputLayout>
             </Grid>
             <Label x:Name="NumbersNote" Style="{StaticResource BodySmall}" />
         </VerticalStackLayout>

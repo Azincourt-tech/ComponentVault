@@ -83,7 +83,7 @@
                 </Grid>
                 <VerticalStackLayout x:Name="Results" Spacing="6" />
             </VerticalStackLayout>
-            <Label x:Name="NoSearchLabel" IsVisible="False" Style="{StaticResource BodySmall}" Text="O leitor deste sistema só desenha as páginas. Busca, texto e links precisam do Android 15 ou mais novo." />
+            <Label x:Name="NoSearchLabel" IsVisible="False" Style="{StaticResource BodySmall}" Text="{OnPlatform WinUI='O leitor do Windows só desenha as páginas: ele não busca palavras nem segue links.', Default='O leitor deste Android só desenha as páginas. Busca, texto e links precisam do Android 15 ou mais novo.'}" />
         </VerticalStackLayout>
 
         <!-- Todas as páginas de uma vez: toque para abrir nela. -->
