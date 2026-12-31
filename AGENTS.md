@@ -160,9 +160,11 @@ tests/ComponentVault.Tests xUnit v3.
   - Para testar, abra a janela num tamanho com `COMPONENTVAULT_SIZE=390x844` (ou `768x1024`, `1280x800`).
 - **Painel lateral da janela** (Windows, a partir de 600 px; pedido do dono em 30/12/2026): `SidePanel` e `PanelRow` (App/Controls), `SidePanelViewModel` (Core, com testes), dentro do menu do Shell (`FlyoutContent`, travado). É um só para o app inteiro, e por isso a busca e as categorias abertas ficam como estavam.
   - **Nasce só com os ícones** (64 px), e a pessoa expande no botão do alto (264 px). A escolha fica guardada. Só expande se a página ainda ficar com 600 px.
+  - **Aberto** (pedido do dono em 31/12/2026): o logo fica maior e no meio do alto, com o ícone de fechar no canto, e o voltar vai para a beira da página. Os vãos são 16 entre o logo, a busca e a lista, 4 entre as linhas e 8 depois de uma categoria aberta. Fechado, os ícones ficam mais juntos e não mudam de lugar: as capturas do site contam com isso.
+  - **Tudo o que se mexe ao abrir sai de um número só,** `PanelOpen`, de 0 a 1 (`FitPanel`, no `AppShell`, e `Slide`, no `SidePanel`). O painel já fica com a largura do fim, e a beira dele descobre o conteúdo. No caminho, use só deslocamento e opacidade: o que se mede de novo a cada passo faz a abertura engasgar.
   - Só com ícones, a categoria abre um menu do Windows com os componentes dela, e a busca é a do Catálogo.
   - **De um componente para outro, a página é a mesma:** o `ShellNavigationService` chama `SwitchTo`, que mantém a aba, e a `ComponentDetailViewModel` guarda por onde a pessoa passou. Volte sempre por `INavigationService.GoBackAsync()`, e não por `GoToAsync("..")`, que pularia esses passos.
-  - **Barra de título:** o ícone do app no lugar do nome (`BrandMark`) e o voltar, que só aparece quando há para onde ir. Atalhos: Ctrl F, Alt ← e o botão de voltar do mouse (`WindowNavigation`). Com uma página modal por cima, ou no Apresentar, nada disso vale.
+  - **Barra de título:** o voltar, que só aparece quando há para onde ir, e, sem o painel, o logo (`BrandMark`), que com ele é do `SidePanel`. Só o voltar recebe clique (`PassthroughElements`): no resto, o mouse arrasta a janela. Atalhos: Ctrl F, Alt ← e o botão de voltar do mouse (`WindowNavigation`). Com uma página modal por cima, ou no Apresentar, nada disso vale.
   - **Esc nas telas cheias:** a `WindowNavigation` chama o `OnBackButtonPressed` da página modal, o mesmo do voltar do Android. Página nova que abre por cima o implementa fechando primeiro o que tem aberto (menu, busca), e o Esc funciona sem mais nada. O `Modal.PushAsync` devolve o foco a quem a abriu pelo teclado.
   - Página nova na navegação entra no `AppShell.MarkPlace`; categoria nova pede um ícone em `PanelGroup` (o teste falha sem ele).
 - **ViewModels** usam CommunityToolkit.Mvvm com campos `[ObservableProperty]`. A navegação passa por `INavigationService`, o tema por `IThemeService`/`IThemeApplier`: nada de `Microsoft.Maui.*` no Core.
@@ -197,6 +199,11 @@ tests/ComponentVault.Tests xUnit v3.
 - **Tipografia:** Plus Jakarta Sans (`FontRegular`/`Medium`/`SemiBold`/`Bold`) e JetBrains Mono (`FontMono`). Os arquivos ficam em `App/Resources/Fonts` como `MauiFont`.
 - **Transição de página (Hero):** a linha tocável recebe `controls:Hero.Source="True"`, e o ícone e o título, na linha e no destino, recebem `controls:Hero.Key="thumb"` / `"title"`. A página de destino chama `Hero.PlayInto(...)` no `Loaded`. Na volta, o destino chama `Hero.CaptureReturn(...)` no `OnDisappearing`, e a origem chama `Hero.PlayReturn(Root)` no `OnAppearing`, passando o Grid raiz, onde as cópias voam sem o recorte da lista. As posições vêm da janela nativa (`TransformToVisual` no Windows, `GetLocationInWindow` no Android).
 - **Cascata em listas:** `controls:Cascade.Item="True"` na raiz do template do item, e `Cascade.Begin()` na página quando a lista deve entrar em sequência (abrir, trocar filtro). Itens que surgem fora dessa janela de 700ms entram parados.
+- **Mouse, no Windows** (pedido do dono em 31/12/2026): tudo o que é clicável tem a mãozinha e um destaque suave. Quem tem um toque ganha os dois sozinho (`PointerCue`, chamado pelo `Accessible`); botão e controle do sistema, pelos handlers.
+  - O destaque segue o contorno do elemento ou da pílula dentro dele. Quando o desenho está fora do elemento, diga o raio: `PointerCue.Radius`.
+  - O que responde ao clique sem ter um toque próprio leva `PointerCue.IsClickable="True"`. Card solto leva também `Lifts`, e sobe 2 px.
+  - Não escreva um estado `PointerOver` só para isso: ele troca a cor de uma vez. Fica nos botões, que têm cor própria e ganham a transição.
+  - O nível Base fica de fora (`IsRaw`, posto pelo `NativeLook`).
 - **Movimento:** use `Motion.Entrance`, `Motion.Delay` e `Motion.Press` (propriedades anexadas em `Lib/Theming/Motion.cs`). O `AmbientBackground` é o fundo de galáxia dos três temas:
   - quatro manchas de luz fluem como líquido, em curvas de Lissajous com frequências inteiras num ciclo de 42s, mais escala e giro;
   - um campo de estrelas pisca e gira devagar, só no Vidro;
@@ -248,7 +255,7 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **`SfChipGroup` com `FlexLayout` estica cada chip na largura toda.** Deixe o grupo numa linha que rola.
 - **Microcharts desenha em pixels físicos:** multiplique tamanhos de texto e linha pela densidade da tela.
 - **O fundo da janela do Android é branco** e aparecia entre uma tela e outra. O `SystemBars` pinta a janela com a cor `Ground` e ajusta os ícones da barra de status (escuros no Claro).
-- **Texto de interação:** no celular não há "clique" nem "botão direito". Use `OnPlatform` (`WinUI` e `Default`) quando o texto falar de mouse.
+- **Texto de interação:** no celular não há "clique", e no Windows não há "toque". Instrução ("Toque em Enviar") usa `OnPlatform` (`WinUI` e `Default`) no XAML e `TapWord.Say` no código; o `AccessibleTests` falha sem isso. Nome de gesto ("Toque longo") e explicação ficam como estão.
 - **Linhas que não cabem no celular:** use `OverflowScroller` (seta e esmaecimento na ponta) para faixas de opções, ou `FlexLayout` com quebra.
 
 ### Encontradas no Android (18/12/2026)
@@ -572,7 +579,7 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **O componente abre no Base** (decisão do dono): a pessoa começa no controle cru e vai vendo cada nível melhorar. Não troque para o Custom.
 - **Ordem do Início** (decisão do dono): abertura, o bloco dos níveis, vistos por último, favoritos e recentes. O bloco dos níveis explica o app, e por isso vem antes do que é de cada pessoa.
 - **Filtros do Catálogo por categoria,** e não por nível: todo componente tem o Custom e quase todos têm o Base, então a lista mal mudava.
-- **Tamanho de letra e raio vêm do `Tokens.xaml`:** 48, 34, 26, 19, 16, 15 (botão e aba), 14 e 13; raios 6, 10, 14 e 20, e metade da altura em botão e pílula. Os previews ainda têm tamanhos próprios (veja o ROADMAP).
+- **Tamanho de letra e raio vêm do `Tokens.xaml`:** 48, 34, 26, 19, 16, 15 (botão e aba), 14 e 13; raios 6 (selo), 10 (controle e bloco pequeno), 14 (campo, painel e aviso) e 20 (card, palco e folha), e metade da altura em botão e pílula. Os exemplos seguem a mesma escala desde 31/12/2026, menos o nível Base, que é cru.
 - **Alvo de 44 no celular,** mesmo quando o desenho é menor: o toque fica num `Grid` de 44 em volta (filtros do Catálogo, pontos do Apresentar). Os botões pequenos têm 36 só no Windows.
 - **Um marcador só nas listas de texto:** `controls:BulletLabel`.
 - **Opção escolhida num trilho `SurfaceAlt`:** use `SegmentPill`. Com `Surface`, ela sumia no Vidro.
@@ -581,7 +588,7 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **Faixa horizontal que não cabe** esmaece na ponta sozinha, no Android (`StripFade`, para toda `ScrollView` horizontal). Fila de itens precisa estar numa `ScrollView`: a dos Stories não estava, e o quinto era inalcançável no celular.
 - **`LinearGradient` com duas cores em `int`** escolhe a versão de cor longa, que só existe do Android 10 em diante (aviso CA1416). Passe as cores numa lista.
 - **`Fit.MaxWidth` mede quem contém o elemento.** Numa célula de `Grid`, isso é a linha toda, e o cartão do Formulário passava por cima dos campos: ponha um `Grid` em volta.
-- **Cores da Syncfusion que escapam das chaves `Primary*`:** o rótulo em foco do campo e a aba escolhida saíam no roxo do Material 3. As chaves próprias estão nas três paletas (`SfTextInputLayout...`, `SfTabView...`). O fundo branco do `SfCircularProgressBar` sai com `BackgroundColor="Transparent"`.
+- **Cores da Syncfusion:** são mais de 600 chaves, uma por estado de cada controle, tiradas de poucas famílias do Material 3. O `SyncfusionColors` traduz cada família para a nossa paleta ao trocar de tema. Para mudar uma só, ponha a chave dela nas três paletas ou, para um controle, nos `Resources` dele. Os gráficos ficam de fora. O fundo branco do `SfCircularProgressBar` sai com `BackgroundColor="Transparent"`.
 - **Ícones:** ficam no Fluent (`MauiIcons`). A fonte inteira tem 1,7 MB, num APK de quase 50, e o próprio pacote é um exemplo do catálogo, então trocar por uma fonte só com os usados pouparia pouco. O Fontello serve para um ícone que o Fluent não tenha: confira a licença da coleção e ponha o crédito.
 - **Conferir as 210 versões no emulador:** uns 9 s por foto no Debug, perto de 40 min com o Escuro. Rode em segundo plano, com o APK inteiro instalado (`adb install -r`), porque o emulador religado pode voltar com o antigo.
 - **Ícone de satélite na barra de status do emulador:** é falta de rede. Ligue o wifi e os dados antes do modo de demonstração.
@@ -589,6 +596,7 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **Ícone em exemplo** entra onde ajuda a reconhecer a ação (excluir, compartilhar, tirar foto), e não em todo botão. Confira o prefixo do XAML: em alguns arquivos `mi` é o `MauiIcons.Core`, e o erro só aparece ao abrir a tela.
 - **Botões da janela no Windows** ficavam azuis sem foco: o `TitleBarOverlay` os pinta com a tinta da paleta.
 - **Emulador com a tela congelada:** se o relógio da barra parar, as capturas repetem o último quadro. Reinicie. Um "isn't responding" antigo também fica por cima de tudo: `adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS`.
+- **Emulador sem janela** (`-no-window`): ligue com `-gpu host`, senão as capturas saem em branco. Numa rodada longa, `adb shell svc power stayon true` (e `false` no fim), porque a tela apagada sai preta.
 
 ### Encontradas no painel lateral (30/12/2026)
 
@@ -600,6 +608,15 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **Linha clicável no Windows:** um `Button` por baixo e o desenho por cima, com `InputTransparent` (`PanelRow`). Um `TapGestureRecognizer` sozinho não recebe o Tab nem o Enter; hoje o `Accessible` dá os dois a ele.
 - **`TitleBar` do MAUI:** o que vai no `LeadingContent` recebe cliques sozinho, sem `PassthroughElements`.
 - **`#if WINDOWS` no que usa a janela nativa:** o App compila também para Android. O build do Windows não acusa o que falta lá.
+
+### Encontradas no mouse e no menu do Windows (31/12/2026)
+
+- **A UraniumUI põe um handler próprio em todo `Button` do app,** e ele quebrava a navegação ao fechar uma página com o mouse em cima de um botão (Alt ←). O `UseVaultDesignSystem` devolve o do MAUI. Ao atualizar a biblioteca, confira se ainda vale.
+- **`CollectionView` no meio da página:** use `controls:CenteredColumn`. Com a margem calculada no `SizeChanged`, a lista se media duas vezes a cada mudança de largura.
+- **Foco no `SfButton`:** a cor de foco dele ficava depois do clique e parecia "ligado". O `SyncfusionColors` tira essas chaves.
+- **Testar sem atrapalhar o dono:** com o app dele aberto pelo Visual Studio, copie o projeto para outra pasta, sem `bin` nem `obj`, e compile com `-p:ApplicationId=tech.azincourt.componentvault.teste`: o banco e as preferências ficam separados. Na cópia, nunca abra `present=true`: vai para tela cheia no monitor dele.
+- **Mouse simulado:** `WM_MOUSEMOVE` por `PostMessage` não chega ao WinUI. Para fotografar um destaque, chame-o pelo código. A mãozinha só se confere com um mouse de verdade.
+- **O link de testes** aceita `menu`, que abre e fecha o painel, e escreve o erro no `.pronto` quando a tela não abre.
 
 ### Encontradas no leitor de tela (30/12/2026)
 
@@ -743,4 +760,4 @@ Para uma revisão geral, capture todas as variantes no modo Apresentar e as pág
 
 ## Próximos passos
 
-Siga o [ROADMAP.md](ROADMAP.md). O destino é um Release no GitHub, com uma página do app no GitHub Pages, e **nada pago entra** (conta de loja, certificado, servidor). A Play Store fica por último, só para o portfólio, e o iOS saiu da lista. O que tem a marca `dono` espera por ele; o resto dá para tocar sem ele. O ROADMAP só tem itens pendentes: ao terminar um, remova-o de lá e leve para este arquivo o que for armadilha ou decisão.
+Siga o [ROADMAP.md](ROADMAP.md). O destino é um Release no GitHub, com uma página do app no GitHub Pages, e **nada pago entra** (conta de loja, certificado, servidor). A Play Store fica por último, só para o portfólio, e o iOS saiu da lista. A ordem é dele (31/12/2026): primeiro o que dá para fazer sem ele, depois o que depende dele e, com isso resolvido, o Release. Item novo entra na seção certa. O ROADMAP só tem itens pendentes: ao terminar um, remova-o de lá e leve para este arquivo o que for armadilha ou decisão.

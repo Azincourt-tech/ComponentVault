@@ -2,53 +2,66 @@
 
 O que ainda falta no Component Gallery, em ordem de prioridade. Só entram itens pendentes: o que ficou pronto sai daqui e continua no histórico do Git.
 
-**Decisão do dono em 29/12/2026:** o app é distribuído por Release no GitHub, e a pessoa baixa e instala por lá. Nada pago entra. A Play Store fica por último, só para o portfólio, e o iOS saiu da lista.
+**Ordem definida pelo dono em 31/12/2026:** primeiro o que dá para fazer sem ele, depois o que depende dele e, com isso resolvido, o Release.
 
-O que tem a marca `dono` depende do dono: uma escolha, uma senha, um aparelho ou uma conta. O resto dá para fazer sem ele.
+**Distribuição, decidida em 29/12/2026:** o app sai por Release no GitHub, e a pessoa baixa e instala por lá. Nada pago entra. A Play Store fica por último, só para o portfólio, e o iOS saiu da lista.
 
-## 1. Release no GitHub
+## 1. Sem depender do dono
 
-- [ ] `dono` **Chave de assinatura:** criar, guardar fora do repositório com cópia de segurança, e pôr nos segredos do GitHub: `ANDROID_KEYSTORE_BASE64` (o arquivo em base64), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`. O CI do Release já lê esses nomes. Se ela se perder, ninguém consegue atualizar o app instalado.
-- [ ] `dono` **Ligar o GitHub Pages** (Settings, Pages, Source "GitHub Actions"), depois do PR para a `main` e do primeiro Release: a página é publicada da `main`, e os botões de baixar apontam para o Release.
-- [ ] `dono` **PR da `develop` para a `main`**: a `main` só tem o commit inicial, então o README novo ainda não aparece na página do repositório.
+Na ordem em que vale a pena fazer: o que muda a aparência vem antes das imagens do site, para elas não serem feitas duas vezes.
 
-**Instalar fora da loja, no Brasil:** a verificação de desenvolvedor do Android vale desde 30/09/2026 só para as lojas participantes, e ainda não para o APK baixado direto. Ela se amplia em 2027. Daí em diante, sem registro, a pessoa libera a instalação uma vez no aparelho, com um dia de espera. A conta limitada é grátis e serve até 50 aparelhos ([perguntas frequentes do Google](https://developer.android.com/developer-verification/guides/faq)).
+### Achados da revisão geral
 
-## 2. Qualidade
+Revisão de 31/12/2026: as 210 variantes e as páginas do app, no Windows e no Android.
 
-### Pontos já conhecidos
+**Defeitos**
 
-- [ ] **Letra e cantos dentro dos exemplos:** as telas do app já usam os tamanhos do `Tokens.xaml`, e os previews ainda têm os próprios (12, 17, 18, 20, 22 e 24, com mais de dez raios). Trocar pelos do `Tokens.xaml` e conferir as 210 versões.
-- [ ] **Botões da UraniumUI em verde:** é a cor de fábrica da biblioteca, sem relação com a paleta, e o texto claro sobre ela tem pouco contraste. Decidir se o exemplo mostra a lib crua ou com as cores do app, como já fazem os campos e os da Syncfusion.
-- [ ] **Desempenho, no emulador:** com a estrela em cada linha, a rolagem bem rápida do catálogo ainda atrasa mais quadros (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha. A cena do Lottie tocando levou cerca de 36 ms por quadro em 29/12/2026, contra 19 ms parada.
-- [ ] `dono` **Aparelho físico,** de preferência modesto. Até aqui, tudo rodou só no emulador, que usa uma GPU traduzida. Conferir:
-  - [ ] fluidez (no emulador, ~23 ms por quadro), bateria e o custo do fundo animado
-  - [ ] gestos com o dedo de verdade (no emulador foram simulados)
-  - [ ] câmera: flash, lanterna e som do vídeo
-  - [ ] leitor de código com papel de verdade: boleto impresso, lanterna, zoom e tempo de leitura
-  - [ ] som da leitura em voz alta nos leitores de PDF e de documentos
-  - [ ] fala para texto com a voz ao vivo: volume na esfera, palpites e ditado seguido (no emulador, só gravação e frases de exemplo)
-  - [ ] impressão do PDF numa impressora de verdade
-  - [ ] tempo de abertura no Release: o do emulador muda com a velocidade da máquina e só serve para comparar versões
-  - [ ] rolagem do catálogo e Animação Lottie, para comparar com o emulador
+- [ ] **Interruptor "Estilizado" azul no Windows:** quando o tema muda com o Início fora da tela, ele volta com a cor do sistema. O MAUI perde o `OnColor` na troca do tema nativo; pôr a cor de novo no `PaletteChanged`.
+- [ ] **Button da Syncfusion no Claro:** o ícone da área de "Contorno tracejado" sai branco e some, no Windows e no Android. A cor escrita no `ImageSource` é lida uma vez só (veja o `ButtonIconColor`).
+- [ ] **Formulário da Syncfusion:** os campos de número saem com o contorno do sistema, reto e branco no Escuro, no meio dos nossos, arredondados.
+- [ ] **PDF no Windows:** em "Buscar dentro do documento", a frase manda ter Android 15. No Windows, dizer só que o leitor do sistema não busca.
+- [ ] **Layouts, Estilizado:** com seis colunas, "Guardadas" se parte em "Guardada" e "s".
+- [ ] **Button da Syncfusion em janela estreita:** "Solte os arquivos aqui ou clique para escolher" sai cortado, sem reticências. O texto do `SfButton` não quebra linha: usar uma frase mais curta.
+- [ ] **Fala para texto, Custom, no celular:** quando as frases sugeridas ocupam duas linhas, a segunda encosta no título "Reservar falando".
+- [ ] **Assinatura, Custom, no celular:** "3 volumes entregues às 14:20" perde o "14:20".
+- [ ] **Layouts, Custom, no celular:** o botão "Embaralhar" perde a última letra.
+- [ ] **Seletor de nível, no celular:** o nível escolhido no fim da faixa às vezes para embaixo da seta (visto no Chips e no Carousel, em "Syncfusion Toolkit").
+- [ ] **Envio de arquivos, Custom, no celular:** o tempo que falta quebra e deixa um "s" sozinho na linha de baixo. E "faltam 1 s" deve ser "falta 1 s".
+
+**Consistência**
+
+- [ ] **"5 versões":** a página do componente e os cards dizem "versões", e o resto do app e o site dizem "variantes".
+- [ ] **Título do Início:** quebra em "Um componente, quatro / jeitos.". Quebrar depois da vírgula, como no site.
+- [ ] **Chips da Syncfusion:** o texto diz "raio de pílula", mas os cantos saem quase retos.
+- [ ] **Player de áudio, Base:** o texto fala de "um retângulo preto", e no Android, parado, ele é branco.
+- [ ] **Vistos por último:** os cards cortam nomes comuns ("Segmented c…", "Syncfusion Too…"). Alargar um pouco ou deixar o nome em duas linhas.
+- [ ] **Sharpnado, controle segmentado:** cantos retos e cor invertida (branco no Escuro, quase preto no Claro), diferente de todos os outros.
+- [ ] **Campos da UraniumUI no Escuro:** a dica dentro do campo é pequena e tem pouco contraste.
+
+**Aparência**
+
+- [ ] **Exemplos estreitos no Windows:** FAB, Bottom sheet, Popup, Card, Carousel e Picker mostram uma peça do tamanho de um celular encostada à esquerda, com um vazio do lado direito. Aproveitar o espaço com um segundo estado do mesmo exemplo, ou com a explicação ao lado.
+- [ ] **Paginação, Custom:** o cartão "Pôr do sol" é um bloco laranja liso. Usar uma das fotos do catálogo.
 
 ### Imagens do site
 
 Pedido do dono em 30/12/2026: imagens melhores, no celular e no Windows, e uma gama maior para mostrar.
 
 - [ ] **Capturas maiores:** hoje são 360x800 no celular e 1024x706 na janela, e ficam sem nitidez em tela de alta densidade e no notebook em tela cheia. Fazer com o dobro do tamanho, em WebP, e comparar o peso: as de agora somam 9,5 MB.
-- [ ] **As variantes:** hoje só o nível Custom tem captura, 56 das 210 versões. Capturar também Base, Estilizado e Biblioteca, no celular e na janela, e pôr no catálogo um jeito de trocar de nível. No notebook, as abas dos níveis já existem na imagem e hoje só mostram um aviso.
+- [ ] **As variantes:** hoje só o nível Custom tem captura, 56 das 210. Capturar também Base, Estilizado e Biblioteca, no celular e na janela, e pôr no catálogo um jeito de trocar de nível. No notebook, as abas dos níveis já existem na imagem e hoje só mostram um aviso.
 - [ ] **Tema Vidro:** os componentes só têm captura no Claro e no Escuro, e com a página no Vidro aparece a do Escuro.
 - [ ] **Telas com texto antigo:** as três do Início no celular (`celular-*.jpg`), que aparecem na cena e ainda dizem "Do controle cru ao acabado", e as do Card e do Glass, que ainda mostram "vault".
 - [ ] **Imagem de compartilhamento** (`og:image`): hoje é a janela do catálogo. Trocar por uma da cena, com a pilha ou o notebook.
 
-Decidir antes como gerar tudo de uma vez: são 210 versões, dois aparelhos e três temas, mais de mil imagens. O `COMPONENTVAULT_LINK` faz uma captura da janela a cada 3 s. Medir também quanto isso pesa no repositório.
+Decidir antes como gerar tudo de uma vez: são 210 variantes, dois aparelhos e três temas, mais de mil imagens. O `COMPONENTVAULT_LINK` faz uma captura da janela a cada 3 s. Medir também quanto isso pesa no repositório.
 
-### Windows, à mão
+### Windows, com o mouse
 
-As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja "Esperando terceiros"). Falta clicar e conferir. Boa parte dá para tentar sem o dono, com o computador livre; voz, webcam e tecla de mídia precisam dele.
+As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja "Esperando terceiros"). Falta clicar e conferir, com o computador livre.
 
 - [ ] a aba Lado a lado, o copiar código, a busca e os filtros
+- [ ] a mãozinha e o destaque ao passar o mouse, em todas as páginas (o destaque foi conferido por código, e a mãozinha, só no programa: falta um mouse de verdade)
+- [ ] abrir e fechar o menu do app com o mouse e arrastar a janela pelo alto dele
 - [ ] menu lateral do app: o botão de voltar do mouse e as dicas ao parar em cima de cada ícone (teclado, clique, busca e larguras já foram conferidos)
 - [ ] a barra que se recolhe com a roda do mouse (janela estreita) e a luz do fundo seguindo o mouse
 - [ ] arrastar a janela pela barra de título
@@ -62,20 +75,61 @@ As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja
 - [ ] soltar arquivos no Envio de arquivos
 - [ ] leitores de PDF e de documentos: cliques e "salvar como"
 - [ ] gráficos do Microcharts
-- [ ] câmera na versão Release, que só foi compilada
-- [ ] leitor de código: ler um código de verdade com a webcam (os quadros chegam, mas nenhum código foi posto na frente dela)
-- [ ] fala para texto: tocar no microfone e falar (o reconhecedor em português está instalado, mas nenhuma fala passou por ele)
-- [ ] menu lateral: arrastar com o mouse, escolher itens, fixar e soltar o menu em tela cheia (só as telas e os menus já abertos foram conferidos)
-- [ ] mini player de áudio: puxar com o mouse para cima, para os lados e para baixo, arrastar a onda e pausar pela tecla de mídia
-- [ ] **Tela da câmera que não apareceu** por cima da página numa rodada com a webcam (23/12/2026). Não se repetiu, e a causa não foi encontrada.
+- [ ] menu lateral (o componente): arrastar com o mouse, escolher itens, fixar e soltar o menu em tela cheia (só as telas e os menus já abertos foram conferidos)
+- [ ] mini player de áudio: puxar com o mouse para cima, para os lados e para baixo, e arrastar a onda
 
-## 3. Melhorias
+### Desempenho
+
+- [ ] **No emulador:** com a estrela em cada linha, a rolagem bem rápida do catálogo ainda atrasa mais quadros (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha. A cena do Lottie tocando levou cerca de 36 ms por quadro em 29/12/2026, contra 19 ms parada.
+
+- [ ] **Memória que não volta, no Android:** depois de umas 240 telas abertas em seguida, no Debug, o app estava com 528 MB e 42 mil referências, e cada tela levava mais de 15 s para abrir. As telas simples devolvem o que usam (Button Custom e Syncfusion, sete vezes cada). Achar quais exemplos ficam presos: abrir cada um várias vezes, com uma coleta no fim, e comparar as referências (linha `ready` do `CVDEV`).
+
+### Melhorias
 
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD. Depois de traduzir, passar a `humanizer` nos textos em inglês.
 - [ ] **Coleções:** listas que a pessoa cria com vários componentes, como "Para o meu projeto". Um componente pode estar em mais de uma.
   - **No banco,** seriam as primeiras tabelas ligadas entre si: a coleção e os itens dela, que guardam só o id do componente. O catálogo continua no código.
-  - `dono` **EF Core com Migrations** no lugar do `sqlite-net`: o dono pensa em trocar, e as coleções dão um bom motivo. Medir antes a abertura e o tamanho no Release do Android, em branch separada e só quando ele pedir. Antes do primeiro Release sai mais barato, porque ninguém tem o banco instalado.
+  - **Antes de começar,** saber se o dono quer o EF Core (seção 2), para não escrever as tabelas duas vezes.
   - **Dado novo:** revisar a política de privacidade e o formulário de segurança dos dados na mesma mudança.
+
+## 2. Com o dono, antes do Release
+
+### Escolhas
+
+- [ ] **Botões da UraniumUI em verde:** é a cor de fábrica da biblioteca, sem relação com a paleta, e o texto claro sobre ela tem pouco contraste. Mostrar as duas opções, e o dono escolhe: a lib crua ou as cores do app, como já fazem os campos e os da Syncfusion. Se a escolha vier antes das imagens do site, as capturas dela não precisam ser refeitas.
+- [ ] **EF Core com Migrations** no lugar do `sqlite-net`: o dono pensa em trocar, e as coleções dão um bom motivo. Medir antes a abertura e o tamanho no Release do Android, em branch separada e só quando ele pedir. Antes do primeiro Release sai mais barato, porque ninguém tem o banco instalado.
+
+### Aparelho físico
+
+De preferência modesto. Até aqui, tudo rodou só no emulador, que usa uma GPU traduzida.
+
+- [ ] fluidez (no emulador, ~23 ms por quadro), bateria e o custo do fundo animado
+- [ ] gestos com o dedo de verdade (no emulador foram simulados)
+- [ ] câmera: flash, lanterna e som do vídeo
+- [ ] leitor de código com papel de verdade: boleto impresso, lanterna, zoom e tempo de leitura
+- [ ] som da leitura em voz alta nos leitores de PDF e de documentos
+- [ ] fala para texto com a voz ao vivo: volume na esfera, palpites e ditado seguido (no emulador, só gravação e frases de exemplo)
+- [ ] impressão do PDF numa impressora de verdade
+- [ ] tempo de abertura no Release: o do emulador muda com a velocidade da máquina e só serve para comparar versões
+- [ ] rolagem do catálogo e Animação Lottie, para comparar com o emulador
+
+### Windows, com webcam, voz e teclado
+
+- [ ] câmera na versão Release, que só foi compilada
+- [ ] **Tela da câmera que não apareceu** por cima da página numa rodada com a webcam (23/12/2026). Não se repetiu, e a causa não foi encontrada.
+- [ ] leitor de código: ler um código de verdade com a webcam (os quadros chegam, mas nenhum código foi posto na frente dela)
+- [ ] fala para texto: tocar no microfone e falar (o reconhecedor em português está instalado, mas nenhuma fala passou por ele)
+- [ ] mini player de áudio: pausar pela tecla de mídia
+
+## 3. Release no GitHub
+
+Depende do dono, nesta ordem. Com a chave pronta, a tag `v0.1.0` gera o rascunho do Release, que ele publica antes de ligar a página.
+
+- [ ] **Chave de assinatura:** criar, guardar fora do repositório com cópia de segurança, e pôr nos segredos do GitHub: `ANDROID_KEYSTORE_BASE64` (o arquivo em base64), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`. O CI do Release já lê esses nomes. Se ela se perder, ninguém consegue atualizar o app instalado.
+- [ ] **PR da `develop` para a `main`**: a `main` só tem o commit inicial, então o README novo ainda não aparece na página do repositório.
+- [ ] **Ligar o GitHub Pages** (Settings, Pages, Source "GitHub Actions"), depois do PR para a `main` e do primeiro Release: a página é publicada da `main`, e os botões de baixar apontam para o Release.
+
+**Instalar fora da loja, no Brasil:** a verificação de desenvolvedor do Android vale desde 30/09/2026 só para as lojas participantes, e ainda não para o APK baixado direto. Ela se amplia em 2027. Daí em diante, sem registro, a pessoa libera a instalação uma vez no aparelho, com um dia de espera. A conta limitada é grátis e serve até 50 aparelhos ([perguntas frequentes do Google](https://developer.android.com/developer-verification/guides/faq)).
 
 ## 4. Esperando terceiros
 
