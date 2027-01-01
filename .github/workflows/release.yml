@@ -21,7 +21,7 @@ jobs:
     name: Versão, chave e testes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Tag igual à versão do app
         if: env.IS_RELEASE == 'true'
         run: |
@@ -44,7 +44,7 @@ jobs:
               exit 1
             fi
           done
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
       - name: Testes xUnit
@@ -59,8 +59,8 @@ jobs:
         # arm64 é o dos celulares; x64, o do emulador.
         arch: [arm64, x64]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
       - name: Workload MAUI
@@ -92,7 +92,7 @@ jobs:
           tools=$(ls -d "$(cygpath -u "$ANDROID_HOME")"/build-tools/* | sort -V | tail -1)
           "$tools/apksigner.bat" verify --print-certs out/*.apk
           "$tools/aapt2.exe" dump badging out/*.apk | grep -E '^package|native-code'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: android-${{ matrix.arch }}
           path: out
@@ -104,8 +104,8 @@ jobs:
     needs: check
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
       - name: Workload MAUI
@@ -118,7 +118,7 @@ jobs:
           # O Windows procura os recursos pelo nome do programa: sem renomear o .pri junto, o app cai ao abrir.
           foreach ($ext in 'exe', 'pri') { Rename-Item "out/Component Gallery/ComponentVault.App.$ext" "Component Gallery.$ext" }
           Compress-Archive "out/Component Gallery" out/ComponentGallery-windows-x64.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-x64
           path: out/*.zip
@@ -133,8 +133,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           path: files
           merge-multiple: true
