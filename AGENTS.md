@@ -55,7 +55,7 @@ Os documentos de origem (PRD v2 e o design system inicial em HTML) ficaram fora 
   dotnet build src/ComponentVault.App -t:InstallAndroidDependencies -f net10.0-android "-p:AndroidSdkDirectory=$env:LOCALAPPDATA\Android\Sdk" "-p:JavaSdkDirectory=$env:LOCALAPPDATA\Android\jdk" -p:AcceptAndroidSdkLicenses=True
   ```
 
-  O segundo comando baixa o Android SDK e o Java que o projeto pede. Ele não foi rodado neste projeto: é o caminho da documentação da Microsoft. Emulador e imagem do sistema ficam de fora.
+  O segundo comando baixa o Android SDK e o Java que o projeto pede. Em 31/12/2026, numa máquina que já tinha o SDK, ele trouxe o Java 17, e o build do Android passou. Emulador e imagem do sistema ficam de fora.
 - Pacotes centralizados em `Directory.Packages.props` (Central Package Management). Para atualizar uma versão, mude lá, não no `.csproj`.
 - Os testes usam o Microsoft.Testing.Platform (configurado no `global.json`):
 
