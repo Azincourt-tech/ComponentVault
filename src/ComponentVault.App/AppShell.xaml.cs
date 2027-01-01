@@ -169,6 +169,7 @@ public partial class AppShell : Shell
     {
         QuietFrames(page);
         Accessible.Arrive(page);
+        MemoryCare.Tidy();
     }
 
     // Com teclado físico ou leitor de mesa, o foco pode cair numa das molduras que o Shell põe em volta da página, do

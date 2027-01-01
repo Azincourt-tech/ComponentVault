@@ -1,4 +1,4 @@
-#if DEBUG
+#if DEBUG || MEMORY_PROBE
 using Android.Content;
 using ComponentVault.Core.Models;
 using ComponentVault.Core.Services.Theming;
@@ -19,6 +19,12 @@ public partial class MainActivity
 
         var theme = intent.GetStringExtra("theme");
         var route = intent.GetStringExtra("start");
+        if (intent.GetStringExtra("leak") is { } leak)
+        {
+            if (int.TryParse(intent.GetStringExtra("enough"), out var enough)) MemoryCare.Enough = enough;
+            LeakHunt.Start(leak, intent.GetStringExtra("times"));
+            return;
+        }
         if (Microsoft.Maui.Controls.Application.Current is not { } app) return;
 
         app.Dispatcher.Dispatch(async () =>

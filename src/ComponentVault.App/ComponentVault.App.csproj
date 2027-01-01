@@ -39,6 +39,8 @@
   <PropertyGroup>
     <DefineConstants Condition="'$(StoreBuild)' == 'true'">$(DefineConstants);STORE</DefineConstants>
     <DefineConstants Condition="'$(TestUpdateFeed)' != ''">$(DefineConstants);TEST_UPDATE_FEED</DefineConstants>
+    <!-- Medir a memória no Release do Android (Platforms/Android/LeakHunt.cs): `-p:MemoryProbe=true`. No app publicado, nada disso existe. -->
+    <DefineConstants Condition="'$(MemoryProbe)' == 'true'">$(DefineConstants);MEMORY_PROBE</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(TestUpdateFeed)' != ''">
     <AssemblyMetadata Include="TestUpdateFeed" Value="$(TestUpdateFeed)" />

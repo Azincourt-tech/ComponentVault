@@ -623,6 +623,21 @@ Os 19 pontos que faltavam no Windows foram conferidos, com o computador liberado
 - **Conferir sem o mouse o que não é gesto:** numa cópia do projeto, o `App.DevLink.cs` pode receber comandos que acionam os botões e os toques por dentro, com a janela atrás de todas. O estilo `WS_EX_NOACTIVATE`, posto no `OnWindowCreated`, impede a janela de tomar a frente ao abrir.
 - **Link de testes logo depois de fechar o menu de uma categoria** (painel só com ícones, Esc e, em menos de 1 s, o link): o app caiu duas vezes, com `COMException` 0x80004005, sem pilha. Com 3 s de espera, não caiu. Trocando de tela com cliques e atalhos, em umas dez tentativas, também não. A causa não foi encontrada.
 
+### Encontradas na memória do Android (01/01/2027)
+
+No Release, depois de 163 telas abertas em seguida, o app ocupava 905 MB e continuava subindo; agora fica em torno de 500 MB a partir da centésima. Quase nada estava preso: era lixo que o .NET não recolhia. Abrir uma tela leva o mesmo tempo de antes.
+
+- **Quem recolhe é o `MemoryCare`** (`Platforms/Android`): cada tela vive metade no .NET e metade no Android, e a coleta automática só enxerga a metade pequena. Ele pede a coleta quando há umas 4.000 referências novas e ninguém toca na tela há 0,9 s. Ela segura a tela por uns 0,15 a 0,2 s, a cada quatro telas.
+- **`ScrollToAsync` numa rolagem que ainda não foi desenhada** prendia a página para sempre se a pessoa saísse em menos de 4 s. É defeito do MAUI 10.0.130: o `LayoutWaiter` se pendura na janela e não consegue sair. O `PendingScroll` o substitui em toda rolagem do app.
+- **Toda view da Syncfusion ficava registrada no serviço de acessibilidade do Android,** e o `SfPopup` levava a página junto. O `SyncfusionRelease` deixa o registro valer só enquanto a view está na tela. O leitor de tela continua lendo os controles dela, ligado antes ou depois de a tela abrir.
+- **Ao atualizar o MAUI ou a Syncfusion,** veja se os dois ajustes ainda são necessários.
+- **`View.Post` numa view que nunca chega à tela** não roda e fica guardado para sempre numa lista do .NET para Android. Use o `Dispatcher`.
+- **Achar o que fica preso:** `--es leak '<variantes ou rotas>' --es times 2` no link de testes (`LeakHunt.cs`, que explica as opções). Ele abre cada exemplo, sai, coleta e diz o que continua vivo e quem segura (`LeakPath.cs`). `--es times 0` imita o uso de verdade, sem forçar a coleta.
+  - Teste a rota de verdade (`component?id=...`), e não só o exemplo solto: os dois vazamentos só apareciam nela.
+  - "Sem caminho pelo .NET" quer dizer que quem segura está no Android: `am dumpheap`, `hprof-conv`, e procure a partir das raízes que não são JNI.
+  - Para medir no Release, compile com `-p:MemoryProbe=true`.
+- **Emulador só para medir:** ligado com `-read-only`, ele não grava nada no seu, e dá para abrir dois ao mesmo tempo (`-port 5556`). Para comparar duas versões, rode uma em cada um, juntas.
+
 ### Encontradas no leitor de tela (30/12/2026)
 
 - **Quem faz o quê:** o MAUI só sabe dizer nome, dica e título. O `Accessible` (`Lib/Theming`) diz o resto, no Android e no Windows: papel, estado, valor, ações e o que está por cima. As palavras saem do `AccessibleText`, em C# puro, nos testes por `Compile Include` com link.

@@ -75,6 +75,9 @@ public sealed class PreviewHost : ContentView
             return;
         }
 
+#if ANDROID
+        if (Content is not null) MemoryCare.Tidy(); // o exemplo que sai
+#endif
         next.Opacity = 0;
         next.TranslationY = 10;
         Content = next;

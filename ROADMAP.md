@@ -14,8 +14,6 @@ Na ordem em que vale a pena fazer.
 
 - [ ] **No emulador:** com a estrela em cada linha, a rolagem bem rápida do catálogo ainda atrasa mais quadros (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha. A cena do Lottie tocando levou cerca de 36 ms por quadro em 29/12/2026, contra 19 ms parada.
 
-- [ ] **Memória que não volta, no Android:** depois de umas 240 telas abertas em seguida, no Debug, o app estava com 528 MB e 42 mil referências, e cada tela levava mais de 15 s para abrir. As telas simples devolvem o que usam (Button Custom e Syncfusion, sete vezes cada). Achar quais exemplos ficam presos: abrir cada um várias vezes, com uma coleta no fim, e comparar as referências (linha `ready` do `CVDEV`).
-
 ### Melhorias
 
 - [ ] **Localização** com `.resx` (pt-BR e en-US), conforme o PRD. Depois de traduzir, passar a `humanizer` nos textos em inglês.
@@ -67,6 +65,7 @@ Depende do dono, nesta ordem. Com a chave pronta, a tag `v0.1.0` gera o rascunho
 - [ ] **ScrollView + UI Automation derruba o app no Windows** (bug do framework, descrito no README). Testar de novo a cada versão do MAUI e do Windows App SDK.
 - [ ] **Testes de UI** (Appium) para os fluxos principais, quando o bug de UIA do Windows for corrigido.
 - [ ] **Lottie com o controle pronto** (SkiaSharp.Extended, `SKLottieView`): vira mais uma aba da Animação Lottie quando publicarem a versão com .NET 10, que já está no código deles. Em 29/12/2026, a última no NuGet (3.0.0) só tinha .NET 9 e não compilava no Windows.
+- [ ] **`SfCarousel` que não sai da memória no Android:** cada visita ao `carousel.syncfusion` deixa umas 165 referências. A página se solta, e é o único dos 210 exemplos assim. Medir de novo a cada versão do Syncfusion Toolkit.
 
 As regras para entrar uma biblioteca estão no [AGENTS.md](AGENTS.md).
 

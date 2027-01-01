@@ -42,6 +42,7 @@ public partial class MainActivity : MauiAppCompatActivity
     // Todo toque da janela passa por aqui antes de ir para a tela: a luz do fundo pende para o dedo. Só olha, não toma.
     public override bool DispatchTouchEvent(MotionEvent? ev)
     {
+        MemoryCare.Touched();
         switch (ev?.ActionMasked)
         {
             case MotionEventActions.Down or MotionEventActions.Move:
