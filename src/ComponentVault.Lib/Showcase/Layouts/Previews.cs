@@ -37,6 +37,12 @@ public partial class LayoutBasePreview : ContentView
         if (WrapPicker.SelectedItem is FlexWrap wrap) Flex.Wrap = wrap;
         if (JustifyPicker.SelectedItem is FlexJustify justify) Flex.JustifyContent = justify;
         if (ItemsPicker.SelectedItem is FlexAlignItems items) Flex.AlignItems = items;
+        // Em fila que quebra, o item esticado só ganha tamanho se as linhas também esticarem: com outro AlignContent, o
+        // MAUI dá zero a ele, e os blocos somem.
+        var stretches = Flex.AlignItems == FlexAlignItems.Stretch && Flex.Wrap != FlexWrap.NoWrap;
+        ContentPicker.IsEnabled = !stretches;
+        ContentNote.IsVisible = stretches;
+        if (stretches) ContentPicker.SelectedItem = FlexAlignContent.Stretch;
         if (ContentPicker.SelectedItem is FlexAlignContent content) Flex.AlignContent = content;
     }
 
@@ -68,6 +74,7 @@ public partial class LayoutBasePreview : ContentView
         FlexLayout.SetShrink(block, (float)ShrinkStepper.Value);
         FlexLayout.SetOrder(block, (int)OrderStepper.Value);
         if (SelfPicker.SelectedItem is FlexAlignSelf self) FlexLayout.SetAlignSelf(block, self);
+        ((IView)Flex).InvalidateMeasure(); // as propriedades de um item não refazem o layout sozinhas
     }
     // /snippet:layout.base.flex.code
 }

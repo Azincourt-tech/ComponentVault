@@ -236,6 +236,7 @@ public class SideMenu : DragSurface, IDrawable
                 break;
         }
 
+        KeepClicks();
         // Nesta ordem: no Android, mudar InputTransparent troca a view por baixo, e a opacidade posta antes se perderia.
         _scrim.InputTransparent = inside < 0.5;
         _scrim.Opacity = (Look == MenuLook.Shrink ? 0 : 0.45) * inside;
@@ -248,6 +249,18 @@ public class SideMenu : DragSurface, IDrawable
         _covers = covers;
         AutomationProperties.SetIsInAccessibleTree(_scrim, inside >= 0.5); // fechado, não há o que fechar
         Moved?.Invoke(this, _plan.Shape == MenuShape.Fixed ? 1 : open);
+    }
+
+    // No Windows, a moldura só esconde o que passa dela, e o clique ainda chega lá: na faixa de ícones, o resto do menu,
+    // invisível, ficava com o clique dos botões do conteúdo. O recorte nativo vale também para o mouse.
+    private void KeepClicks()
+    {
+#if WINDOWS
+        if (_panel.Handler?.PlatformView is not Microsoft.UI.Xaml.UIElement native) return;
+        if (_plan.Shape != MenuShape.Rail) { native.Clip = null; return; }
+        native.Clip ??= new Microsoft.UI.Xaml.Media.RectangleGeometry();
+        native.Clip.Rect = new Windows.Foundation.Rect(0, 0, _panel.WidthRequest, Math.Max(0, Height));
+#endif
     }
 
     // Fechado, o conteúdo ocupa tudo e não tem canto: se tivesse, o fundo apareceria nas quatro pontas.

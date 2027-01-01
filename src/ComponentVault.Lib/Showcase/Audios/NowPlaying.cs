@@ -15,6 +15,7 @@ namespace ComponentVault.Lib.Showcase.Audios;
 public class NowPlaying : DragSurface, IDrawable
 {
     private const string OpenAnimation = "PlayerOpen", ShiftAnimation = "PlayerShift", SinkAnimation = "PlayerSink", LiftAnimation = "PlayerLift";
+    private const float BarRadius = 16;
     private readonly GraphicsView _back = new() { InputTransparent = true, BackgroundColor = Colors.Transparent };
     private readonly Grid _bar = new() { HeightRequest = PlayerSheet.Bar, VerticalOptions = LayoutOptions.Start, BackgroundColor = Colors.Transparent };
     private readonly Grid _full = new() { IsVisible = false, SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.None) };
@@ -45,6 +46,8 @@ public class NowPlaying : DragSurface, IDrawable
         _shrink = Button(Icon(FluentIcons.ChevronDown24, 24), "Recolher o player", () => IsOpen = false);
         _dismiss = Button(Icon(FluentIcons.Dismiss24, 20), "Parar e fechar o player", Dismiss);
         OnTap(_bar, () => IsOpen = true);
+        _bar.Margin = new Thickness(PlayerSheet.Margin, 0); // do tamanho da barra desenhada, para o destaque do mouse não passar dela
+        PointerCue.SetRadius(_bar, BarRadius);
         OnTap(_play, () => PlayTapped?.Invoke(this, EventArgs.Empty));
         _wave.SeekRequested += (_, at) => SeekRequested?.Invoke(this, at);
 
@@ -206,7 +209,7 @@ public class NowPlaying : DragSurface, IDrawable
         var margin = (float)PlayerSheet.Margin * closed;
         var bottom = (float)(PlayerSheet.Bar + ((area.Height - PlayerSheet.Bar) * _open));
         var box = new RectF(margin, 0, area.Width - (margin * 2), bottom);
-        var radius = 16 * closed;
+        var radius = BarRadius * closed;
         var shape = new PathF();
         shape.AppendRoundedRectangle(box, radius);
 

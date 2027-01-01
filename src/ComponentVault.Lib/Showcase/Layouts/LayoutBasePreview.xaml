@@ -71,6 +71,8 @@
                     <Label Text="AlignContent" />
                     <Picker x:Name="ContentPicker" SelectedIndexChanged="OnFlexChanged" SemanticProperties.Description="AlignContent" />
                 </VerticalStackLayout>
+                <Label x:Name="ContentNote" Grid.Row="2" Grid.Column="1" VerticalOptions="End" IsVisible="False"
+                       Text="Com Wrap e AlignItems em Stretch, o AlignContent também precisa ser Stretch: sem isso, os blocos somem." />
             </Grid>
             <!-- O bloco 3 é mais alto de propósito: com alturas iguais, AlignItems e AlignSelf não mudariam nada. -->
             <FlexLayout x:Name="Flex" HeightRequest="220" BackgroundColor="Gainsboro" Padding="6,6,0,0">

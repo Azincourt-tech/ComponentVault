@@ -528,6 +528,8 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **Aviso de lista vazia fica fora da `CollectionView`,** num `Grid`, ligado à ViewModel. No Android, sem altura fixa, a lista vazia encolhe até zero e leva o `EmptyView` junto. No Windows, o de uma lista agrupada só aparecia às vezes, e o Catálogo ficava em branco.
 - **`ScrollTo` só mira itens:** com `Start`, o cabeçalho do grupo fica escondido logo acima.
 - **Exemplo de `FlexLayout`:** os blocos precisam de alturas diferentes. Com alturas iguais, `AlignItems` e `AlignSelf` mudam e nada se mexe.
+- **`FlexLayout` que quebra, com `AlignItems=Stretch`:** só funciona com `AlignContent=Stretch`. Com qualquer outro valor, o MAUI dá tamanho zero aos itens, e eles somem. O exemplo do nível Base trava o seletor nesse caso.
+- **`Grow`, `Shrink`, `Order` e `AlignSelf` mudados pelo código** não refazem o `FlexLayout`. Chame `((IView)flex).InvalidateMeasure()`.
 - **`MultiTrigger` só compara igualdade:** não sabe dizer "tem texto". Sem código, um `DataTrigger` mostra um aviso no campo vazio, e a condição olha se o aviso sumiu (veja o `FormBasePreview`).
 - **Antes de tirar itens escolhidos,** limpe a seleção com `UpdateSelectedItems([])`.
 - **Testar o reordenar pelo `adb`:** `input motionevent DOWN`, uns 0,9 s de espera, vários `MOVE` e `UP`.
@@ -609,6 +611,17 @@ Revisados em 30/12/2026 com a `better-portuguese`, junto com o README e o texto 
 - **Testar sem atrapalhar o dono:** com o app dele aberto pelo Visual Studio, copie o projeto para outra pasta, sem `bin` nem `obj`, e compile com `-p:ApplicationId=tech.azincourt.componentvault.teste`: o banco e as preferências ficam separados. Na cópia, nunca abra `present=true`: vai para tela cheia no monitor dele.
 - **Mouse simulado:** `WM_MOUSEMOVE` por `PostMessage` não chega ao WinUI. Para fotografar um destaque, chame-o pelo código. A mãozinha só se confere com um mouse de verdade.
 - **O link de testes** aceita `menu`, que abre e fecha o painel, e escreve o erro no `.pronto` quando a tela não abre.
+
+### Encontradas no teste com mouse de verdade (01/01/2027)
+
+Os 19 pontos que faltavam no Windows foram conferidos, com o computador liberado pelo dono.
+
+- **O que a moldura esconde ainda recebe o clique, no Windows:** o recorte do `Border` é só de desenho. No menu lateral recolhido em ícones, o resto do menu, invisível, ficava com o clique dos botões do conteúdo. O `Clip` nativo (`UIElement.Clip`) vale também para o mouse (veja `SideMenu.KeepClicks`). Acionando o toque por dentro, o defeito não aparece: só com um clique de verdade.
+- **Destaque maior que o desenho:** quando a área clicável é mais larga que o que se vê, o destaque do mouse passa da borda. Dê à área a mesma margem do desenho, e o raio dele em `PointerCue.Radius` (veja a barra do `NowPlaying`).
+- **Número dobrado no campo da Syncfusion** ("112200" no lugar de "120") é só da tecla simulada por `PostMessage`. Com o `SendInput`, sai certo.
+- **Mouse e teclado de verdade por código:** `SendInput`, com a janela na frente e o computador livre. Antes de clicar, confira com `WindowFromPoint` que o ponto é do app, e pare se o mouse não estiver onde o roteiro o deixou: é a pessoa usando.
+- **Conferir sem o mouse o que não é gesto:** numa cópia do projeto, o `App.DevLink.cs` pode receber comandos que acionam os botões e os toques por dentro, com a janela atrás de todas. O estilo `WS_EX_NOACTIVATE`, posto no `OnWindowCreated`, impede a janela de tomar a frente ao abrir.
+- **Link de testes logo depois de fechar o menu de uma categoria** (painel só com ícones, Esc e, em menos de 1 s, o link): o app caiu duas vezes, com `COMException` 0x80004005, sem pilha. Com 3 s de espera, não caiu. Trocando de tela com cliques e atalhos, em umas dez tentativas, também não. A causa não foi encontrada.
 
 ### Encontradas no leitor de tela (30/12/2026)
 

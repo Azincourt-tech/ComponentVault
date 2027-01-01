@@ -10,30 +10,6 @@ O que ainda falta no Component Gallery, em ordem de prioridade. Só entram itens
 
 Na ordem em que vale a pena fazer.
 
-### Windows, com o mouse
-
-As capturas automatizadas só abrem rotas, e a UI Automation derruba o app (veja "Esperando terceiros"). Falta clicar e conferir, com o computador livre.
-
-- [ ] a aba Lado a lado, o copiar código, a busca e os filtros
-- [ ] a mãozinha e o destaque ao passar o mouse, em todas as páginas (o destaque foi conferido por código, e a mãozinha, só no programa: falta um mouse de verdade)
-- [ ] abrir e fechar o menu do app com o mouse e arrastar a janela pelo alto dele
-- [ ] digitar 120 em "Orçamento", no Formulário da Syncfusion: com teclas simuladas, cada número saiu dobrado ("112200"). Deve ser só da simulação, porque num campo comum não acontece.
-- [ ] menu lateral do app: o botão de voltar do mouse e as dicas ao parar em cima de cada ícone (teclado, clique, busca e larguras já foram conferidos)
-- [ ] a barra que se recolhe com a roda do mouse (janela estreita) e a luz do fundo seguindo o mouse
-- [ ] arrastar a janela pela barra de título
-- [ ] arrasto com o mouse nos controles Custom (`PanGestureRecognizer`) e nas folhas inferiores
-- [ ] List: escolher uma e várias linhas, arquivar e desfazer, reordenar com o mouse, rolagem infinita e atalhos dos grupos (só o visual foi conferido)
-- [ ] Layouts, nível Base: escolher um bloco com o mouse e mudar as propriedades do FlexLayout (só o visual foi conferido)
-- [ ] Form, nível Base: preencher os campos e ver o botão do MultiTrigger liberar (só o visual foi conferido)
-- [ ] Animação Lottie: arrastar a cena com o mouse, os botões e abrir um arquivo do computador (só o visual foi conferido)
-- [ ] tela Sobre: abrir pelo menu, ler uma licença, voltar e abrir o site (só o visual foi conferido)
-- [ ] abrir e fechar o Expander, o FAB (toque e rolagem) e os Chips
-- [ ] soltar arquivos no Envio de arquivos
-- [ ] leitores de PDF e de documentos: cliques e "salvar como"
-- [ ] gráficos do Microcharts
-- [ ] menu lateral (o componente): arrastar com o mouse, escolher itens, fixar e soltar o menu em tela cheia (só as telas e os menus já abertos foram conferidos)
-- [ ] mini player de áudio: puxar com o mouse para cima, para os lados e para baixo, e arrastar a onda
-
 ### Desempenho
 
 - [ ] **No emulador:** com a estrela em cada linha, a rolagem bem rápida do catálogo ainda atrasa mais quadros (17% contra 12% sem ela, média de três rodadas em 28/12/2026); o quadro típico ficou igual. O próximo passo seria medir a montagem de cada linha. A cena do Lottie tocando levou cerca de 36 ms por quadro em 29/12/2026, contra 19 ms parada.

@@ -503,6 +503,8 @@ internal static partial class ComponentCatalog
                     "O UniformItemsLayout não tem vão entre as células. Cada item traz a própria folga.",
                     "O FlexLayout usa a margem dos itens como vão, e ela não entra na conta da altura.",
                     "No FlexLayout, o AlignContent só aparece quando há mais de uma linha, e o Shrink, quando falta espaço com NoWrap.",
+                    "No FlexLayout que quebra, AlignItems=Stretch só funciona com AlignContent=Stretch: com outro valor, os itens ficam com tamanho zero.",
+                    "Mudar Grow, Shrink, Order ou AlignSelf de um item pelo código não refaz o FlexLayout: chame InvalidateMeasure.",
                     "Fora dos exemplos: FlexLayout.Basis. O tamanho em pontos faz o papel do WidthRequest, e a porcentagem não funciona no Windows.",
                     "O GridLayout da UraniumUI não move os itens quando o ColumnCount muda: sem refazer as posições, eles se empilham.",
                     "O mural não mantém a ordem de leitura: o próximo item vai para a coluna mais curta, e não para o lado.",
